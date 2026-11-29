@@ -83,16 +83,16 @@
   .btn.ghost{background:#fff; color:var(--ink); box-shadow:none; border:1.5px solid var(--ink);}
 
   /* ---------- hero ---------- */
-  header{padding:34px 0 30px; background:
+  header{padding:26px 0 26px; background:
       radial-gradient(120% 90% at 82% -10%, #f0e3d6 0%, rgba(240,227,214,0) 62%),
       radial-gradient(90% 70% at 0% 0%, #e8eee9 0%, rgba(232,238,233,0) 58%);}
   .brand{display:flex; align-items:center; gap:9px; font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--sub);}
   .brand i{width:9px; height:9px; border-radius:50%; background:var(--accent); display:block;}
-  h1{font-size:clamp(30px,8.4vw,40px); margin:16px 0 14px; font-weight:800;}
+  h1{font-size:clamp(30px,8.4vw,40px); margin:12px 0 10px; font-weight:800;}
   h1 em{font-style:normal; color:var(--accent);}
   .lead{font-size:16.5px; color:var(--ink2);}
   .lead b{background:linear-gradient(transparent 62%, #f6ddc9 62%);}
-  .chips{display:flex; flex-wrap:wrap; gap:7px; margin:20px 0 22px;}
+  .chips{display:flex; flex-wrap:wrap; gap:7px; margin:16px 0 16px;}
   .chip{font-size:12.5px; font-weight:700; color:var(--ink2); background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 11px;}
   .fineprint{font-size:12.5px; color:var(--sub); margin-top:12px; text-align:center;}
 
@@ -231,7 +231,11 @@
     padding:11px 20px calc(11px + env(safe-area-inset-bottom));
     background:rgba(251,250,247,.94); backdrop-filter:blur(12px);
     border-top:1px solid var(--line);
+    transition:transform .22s ease, opacity .22s ease;
   }
+  /* While the hero button is on screen the bottom bar steps out of the way,
+     so the first screen shows the price line under the button instead of two stacked buttons. */
+  .sticky.is-away{transform:translateY(calc(100% + 8px)); opacity:0; pointer-events:none;}
   .sticky .inner{max-width:640px; margin:0 auto;}
   .sticky .sub2{font-size:11.5px; color:var(--sub); text-align:center; margin-top:6px;}
 
@@ -274,14 +278,12 @@
       <nav class="langbar" aria-label="Language"><a href="./" hreflang="en" data-keep-ref aria-current="page">English</a><a href="guides/seoul-beauty-reservation-ja.html" hreflang="ja" data-keep-ref>日本語</a><a href="guides/seoul-beauty-reservation-zh.html" hreflang="zh-Hant" data-keep-ref>繁體中文</a><a href="guides/seoul-beauty-reservation-zh-hans.html" hreflang="zh-Hans" data-keep-ref>简体中文</a></nav>
     </div>
     <h1>The Seoul spot you saved on Instagram <em>books only in Korean.</em></h1>
-    <p class="lead">The big booking apps carry the venues that signed with them. The one-chair salon, private scrub room or neighbourhood head spa you found on Instagram, TikTok or Xiaohongshu isn’t one of them — it takes bookings on KakaoTalk, a phone call or a Korean-only app, with a Korean number, a Korean card and a reply in Korean. <b>Send us the link and we book that exact shop for you</b> — a confirmed time, an English voucher, and a Korean card for the counter.</p>
+    <p class="lead">We call those shops in Korean for you: <b>send the link and we come back with a confirmed time</b>, an English voucher with a Korean card for the counter, or a full refund if none of your three times work.</p>
     <div class="chips">
       <span class="chip">Instagram link is enough</span>
       <span class="chip">No Korean number</span>
-      <span class="chip">No Korean card</span>
-      <span class="chip">Reply within 2 hours</span>
-      <span class="chip">Voucher in 2–4 hours</span>
-      <span class="chip">No shop? Just pick an area</span>
+      <span class="chip">Reply in 2 hours</span>
+      <span class="chip">No shop? Pick an area</span>
     </div>
     <a class="btn" href="https://tally.so/r/vXr0r0">Book a slot · <span class="price">$9.90</span> flat</a>
     <p class="fineprint">Regular $15.00 · Full refund if we can’t get you in</p>
@@ -754,6 +756,25 @@
 </div>
 
 <script src="./booking-tracking.js" defer></script>
+<script>
+/* Bottom bar waits until the first button has scrolled away (2026-11-29).
+   No effect when IntersectionObserver is missing: the bar simply stays visible. */
+(function () {
+  var bar = document.querySelector('.sticky');
+  var heroBtn = document.querySelector('header .btn');
+  if (!bar || !heroBtn || !('IntersectionObserver' in window)) return;
+  try {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        bar.classList.toggle('is-away', entry.isIntersecting);
+      });
+    }, { threshold: 0.75 });
+    io.observe(heroBtn);
+  } catch (e) {
+    bar.classList.remove('is-away');
+  }
+})();
+</script>
 
 </body>
 </html>

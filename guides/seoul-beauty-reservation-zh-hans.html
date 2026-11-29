@@ -58,16 +58,16 @@
   .btn.ghost{background:#fff; color:var(--ink); box-shadow:none; border:1.5px solid var(--ink);}
 
   /* ---------- hero ---------- */
-  header{padding:34px 0 30px; background:
+  header{padding:26px 0 26px; background:
       radial-gradient(120% 90% at 82% -10%, #f0e3d6 0%, rgba(240,227,214,0) 62%),
       radial-gradient(90% 70% at 0% 0%, #e8eee9 0%, rgba(232,238,233,0) 58%);}
   .brand{display:flex; align-items:center; gap:9px; font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--sub);}
   .brand i{width:9px; height:9px; border-radius:50%; background:var(--accent); display:block;}
-  h1{font-size:clamp(30px,8.4vw,40px); margin:16px 0 14px; font-weight:800;}
+  h1{font-size:clamp(30px,8.4vw,40px); margin:12px 0 10px; font-weight:800;}
   h1 em{font-style:normal; color:var(--accent);}
   .lead{font-size:16.5px; color:var(--ink2);}
   .lead b{background:linear-gradient(transparent 62%, #f6ddc9 62%);}
-  .chips{display:flex; flex-wrap:wrap; gap:7px; margin:20px 0 22px;}
+  .chips{display:flex; flex-wrap:wrap; gap:7px; margin:16px 0 16px;}
   .chip{font-size:12.5px; font-weight:700; color:var(--ink2); background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 11px;}
   .fineprint{font-size:12.5px; color:var(--sub); margin-top:12px; text-align:center;}
 
@@ -141,7 +141,10 @@
     padding:11px 20px calc(11px + env(safe-area-inset-bottom));
     background:rgba(251,250,247,.94); backdrop-filter:blur(12px);
     border-top:1px solid var(--line);
+    transition:transform .22s ease, opacity .22s ease;
   }
+  /* 首屏按钮还在画面上时，把底部固定条收起来 */
+  .sticky.is-away{transform:translateY(calc(100% + 8px)); opacity:0; pointer-events:none;}
   .sticky .inner{max-width:640px; margin:0 auto;}
   .sticky .sub2{font-size:11.5px; color:var(--sub); text-align:center; margin-top:6px;}
 
@@ -222,22 +225,20 @@
 {"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"韩国头皮SPA、美发沙龙怎么预约？没有韩国手机号也能订到（首尔・2026）","description":"首尔头皮SPA和美发店预约卡壳的四个地方、付款前该确认的12件事、实际价格的四档区间，以及不会韩语、没有韩国号码时把时段订下来的方法。","inLanguage":"zh-Hans","datePublished":"2026-11-28","dateModified":"2026-11-28","mainEntityOfPage":{"@type":"WebPage","@id":"https://nineonehn.github.io/k-pass-beauty/guides/seoul-beauty-reservation-zh-hans.html"},"author":{"@type":"Organization","name":"K-Pass Beauty","url":"https://nineonehn.github.io/k-pass-beauty/"},"publisher":{"@type":"Organization","name":"K-Pass Beauty","url":"https://nineonehn.github.io/k-pass-beauty/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"除了代订费，还要另外付定金吗？","acceptedAnswer":{"@type":"Answer","text":"店家若要定金，我们会先确认怎么处理，并在安排前告诉你。定金和9.90美元代订费分开计算，按店家规则办理。"}},{"@type":"Question","name":"可以挑有中文或英文服务人员的店吗？","acceptedAnswer":{"@type":"Answer","text":"不少店打着语言服务的招牌，但当天现场是哪位发型师或护理师值班并不固定。我们只转述店家确认过的内容；真正可靠的是给前台看的韩语确认卡，即使现场没人听得懂你的语言也能沟通。"}},{"@type":"Question","name":"当天在店里临时出了状况怎么办？","acceptedAnswer":{"@type":"Answer","text":"发消息给我们，我们会在你还站在现场的时候打电话给店家。"}},{"@type":"Question","name":"两个人可以同一间包间吗？","acceptedAnswer":{"@type":"Answer","text":"包间形式各家不同，头皮SPA多为一人一间。把需求写进委托里，我们会就这个条件向店家确认。"}},{"@type":"Question","name":"取消或不到场会怎样？","acceptedAnswer":{"@type":"Answer","text":"有些店家会没收定金，并拒绝之后的预约。行程有变，请尽早告诉我们。"}}]}]}
 </script>
 
-<header>
+<header id="top">
   <div class="wrap">
     <div class="brandrow">
       <a class="brand" href="#top" data-keep-ref><i></i> K-Pass Beauty · Seoul</a>
       <nav class="langbar" aria-label="Language"><a href="seoul-beauty-reservation-en.html" hreflang="en" data-keep-ref>English</a><a href="seoul-beauty-reservation-ja.html" hreflang="ja" data-keep-ref>日本語</a><a href="seoul-beauty-reservation-zh.html" hreflang="zh-Hant" data-keep-ref>繁體中文</a><a href="seoul-beauty-reservation-zh-hans.html" hreflang="zh-Hans" data-keep-ref aria-current="page">简体中文</a></nav>
     </div>
     <h1>没有韩国手机号，<em>也能订到韩国的头皮SPA</em></h1>
-    <p class="lead">你在 Instagram 或小红书上刷到一家店——延南洞只有一把椅子的头皮SPA，明洞的单间搓澡房。地址写在配文里，价目表在照片里，置顶帖写着"私信预约"。你发了消息，然后就没了下文。<b>最后那一步——把时段真正握在手里——只存在于韩语那边。</b></p>
+    <p class="lead">首尔的美发沙龙、头皮SPA、单间搓澡，预约只开在韩语那一边。<b>把链接发给我们，我们打韩语电话订好时段</b>，再送上中文预约凭证和给前台看的韩语小卡。</p>
     <div class="chips">
       <span class="chip">有 IG 链接就够</span>
-      <span class="chip">不用韩国号码</span>
-      <span class="chip">不用韩国银行卡转账</span>
+      <span class="chip">不用韩国号码和卡</span>
       <span class="chip">2 小时内回复</span>
       <span class="chip">店家未定也可选地区</span>
-      <span class="chip">可用微信联系</span>
-      <span class="chip">微信 / 支付宝付款</span>
+      <span class="chip">可微信联系 · 微信/支付宝付款</span>
     </div>
     <a class="btn" href="https://tally.so/r/NqoMbl">提交预约需求 · <span class="price">$9.90</span> 固定费用</a>
     <p class="fineprint">原价 $15.00 · 三个时段都订不到，全额退款</p>
@@ -625,6 +626,24 @@
 </div>
 
 <script src="../booking-tracking.js?v=20261128-5zh" defer></script>
+<script>
+/* 首屏按钮滚出画面后才显示底部固定条（2026-11-29） */
+(function () {
+  var bar = document.querySelector('.sticky');
+  var heroBtn = document.querySelector('header .btn');
+  if (!bar || !heroBtn || !('IntersectionObserver' in window)) return;
+  try {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        bar.classList.toggle('is-away', entry.isIntersecting);
+      });
+    }, { threshold: 0.75 });
+    io.observe(heroBtn);
+  } catch (e) {
+    bar.classList.remove('is-away');
+  }
+})();
+</script>
 
 </body>
 </html>

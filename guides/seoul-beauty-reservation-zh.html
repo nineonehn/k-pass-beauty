@@ -58,16 +58,16 @@
   .btn.ghost{background:#fff; color:var(--ink); box-shadow:none; border:1.5px solid var(--ink);}
 
   /* ---------- hero ---------- */
-  header{padding:34px 0 30px; background:
+  header{padding:26px 0 26px; background:
       radial-gradient(120% 90% at 82% -10%, #f0e3d6 0%, rgba(240,227,214,0) 62%),
       radial-gradient(90% 70% at 0% 0%, #e8eee9 0%, rgba(232,238,233,0) 58%);}
   .brand{display:flex; align-items:center; gap:9px; font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--sub);}
   .brand i{width:9px; height:9px; border-radius:50%; background:var(--accent); display:block;}
-  h1{font-size:clamp(30px,8.4vw,40px); margin:16px 0 14px; font-weight:800;}
+  h1{font-size:clamp(30px,8.4vw,40px); margin:12px 0 10px; font-weight:800;}
   h1 em{font-style:normal; color:var(--accent);}
   .lead{font-size:16.5px; color:var(--ink2);}
   .lead b{background:linear-gradient(transparent 62%, #f6ddc9 62%);}
-  .chips{display:flex; flex-wrap:wrap; gap:7px; margin:20px 0 22px;}
+  .chips{display:flex; flex-wrap:wrap; gap:7px; margin:16px 0 16px;}
   .chip{font-size:12.5px; font-weight:700; color:var(--ink2); background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 11px;}
   .fineprint{font-size:12.5px; color:var(--sub); margin-top:12px; text-align:center;}
 
@@ -190,7 +190,10 @@
     padding:11px 20px calc(11px + env(safe-area-inset-bottom));
     background:rgba(251,250,247,.94); backdrop-filter:blur(12px);
     border-top:1px solid var(--line);
+    transition:transform .22s ease, opacity .22s ease;
   }
+  /* 首頁按鈕還在畫面上時，把底部固定條收起來 */
+  .sticky.is-away{transform:translateY(calc(100% + 8px)); opacity:0; pointer-events:none;}
   .sticky .inner{max-width:640px; margin:0 auto;}
   .sticky .sub2{font-size:11.5px; color:var(--sub); text-align:center; margin-top:6px;}
 
@@ -263,18 +266,17 @@
 {"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"韓國頭皮SPA、美髮沙龍怎麼預約？沒有韓國手機號碼也能訂到位（首爾・2026）","description":"首爾頭皮SPA與髮廊預約卡關的四個地方、付款前該確認的12件事、實際價格的四個級距，以及不會韓語、沒有韓國號碼時把時段訂下來的方法。","inLanguage":"zh-Hant","datePublished":"2026-11-27","dateModified":"2026-11-27","mainEntityOfPage":{"@type":"WebPage","@id":"https://nineonehn.github.io/k-pass-beauty/guides/seoul-beauty-reservation-zh.html"},"author":{"@type":"Organization","name":"K-Pass Beauty","url":"https://nineonehn.github.io/k-pass-beauty/"},"publisher":{"@type":"Organization","name":"K-Pass Beauty","url":"https://nineonehn.github.io/k-pass-beauty/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"除了預約費，還要另外付訂金嗎？","acceptedAnswer":{"@type":"Answer","text":"店家若要求訂金，我們會先確認處理方式再告訴你。訂金與9.90美元的代訂費分開計算，依店家規定辦理。"}},{"@type":"Question","name":"可以挑有中文或英文服務人員的店嗎？","acceptedAnswer":{"@type":"Answer","text":"不少店掛著語言服務的招牌，但當天現場是哪位設計師或治療師值班並不固定。我們只轉述店家確認過的內容；真正可靠的是櫃檯用的韓語確認卡，即使現場沒人聽得懂你的語言也能溝通。"}},{"@type":"Question","name":"當天在店裡臨時有狀況怎麼辦？","acceptedAnswer":{"@type":"Answer","text":"傳訊息給我們，我們會在你還站在現場的時候打電話給店家。"}},{"@type":"Question","name":"兩個人可以同一間包廂嗎？","acceptedAnswer":{"@type":"Answer","text":"包廂型式各家不同，頭皮SPA多為一人一室。把需求寫進委託裡，我們會就這個條件向店家確認。"}},{"@type":"Question","name":"取消或不到場會怎樣？","acceptedAnswer":{"@type":"Answer","text":"有些店家會沒收訂金，並拒絕之後的預約。行程有變，請盡早告訴我們。"}}]}]}
 </script>
 
-<header>
+<header id="top">
   <div class="wrap">
     <div class="brandrow">
       <a class="brand" href="#top" data-keep-ref><i></i> K-Pass Beauty · Seoul</a>
       <nav class="langbar" aria-label="Language"><a href="seoul-beauty-reservation-en.html" hreflang="en" data-keep-ref>English</a><a href="seoul-beauty-reservation-ja.html" hreflang="ja" data-keep-ref>日本語</a><a href="seoul-beauty-reservation-zh.html" hreflang="zh-Hant" data-keep-ref aria-current="page">繁體中文</a><a href="seoul-beauty-reservation-zh-hans.html" hreflang="zh-Hans" data-keep-ref>简体中文</a></nav>
     </div>
     <h1>沒有韓國手機號碼，<em>也能訂到韓國的頭皮SPA</em></h1>
-    <p class="lead">你在 Instagram 上滑到一間店——延南洞只有一張椅子的頭皮SPA，明洞的個人搓澡包廂。地址寫在貼文說明裡，價目表在照片裡，置頂貼文寫著「DM 預約」。你傳了訊息，然後就沒有然後了。<b>最後那一步——把時段真正握在手裡——只存在於韓語那一邊。</b></p>
+    <p class="lead">首爾的美髮沙龍、頭皮SPA、單間搓澡，預約只開在韓語那一邊。<b>把連結丟給我們，我們打韓語電話訂好時段</b>，再送上中文預約憑證和給櫃檯看的韓語小卡。</p>
     <div class="chips">
       <span class="chip">有 IG 連結就夠</span>
-      <span class="chip">不用韓國號碼</span>
-      <span class="chip">不用韓國帳戶轉帳</span>
+      <span class="chip">不用韓國號碼和帳戶</span>
       <span class="chip">2 小時內回覆</span>
       <span class="chip">店家未定也可選地區</span>
     </div>
@@ -634,6 +636,24 @@
 </div>
 
 <script src="../booking-tracking.js?v=20261127-i18n" defer></script>
+<script>
+/* 首頁按鈕捲出畫面後才顯示底部固定條（2026-11-29） */
+(function () {
+  var bar = document.querySelector('.sticky');
+  var heroBtn = document.querySelector('header .btn');
+  if (!bar || !heroBtn || !('IntersectionObserver' in window)) return;
+  try {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        bar.classList.toggle('is-away', entry.isIntersecting);
+      });
+    }, { threshold: 0.75 });
+    io.observe(heroBtn);
+  } catch (e) {
+    bar.classList.remove('is-away');
+  }
+})();
+</script>
 
 </body>
 </html>

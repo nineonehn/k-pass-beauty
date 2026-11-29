@@ -58,16 +58,16 @@
   .btn.ghost{background:#fff; color:var(--ink); box-shadow:none; border:1.5px solid var(--ink);}
 
   /* ---------- hero ---------- */
-  header{padding:34px 0 30px; background:
+  header{padding:26px 0 26px; background:
       radial-gradient(120% 90% at 82% -10%, #f0e3d6 0%, rgba(240,227,214,0) 62%),
       radial-gradient(90% 70% at 0% 0%, #e8eee9 0%, rgba(232,238,233,0) 58%);}
   .brand{display:flex; align-items:center; gap:9px; font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--sub);}
   .brand i{width:9px; height:9px; border-radius:50%; background:var(--accent); display:block;}
-  h1{font-size:clamp(30px,8.4vw,40px); margin:16px 0 14px; font-weight:800;}
+  h1{font-size:clamp(30px,8.4vw,40px); margin:12px 0 10px; font-weight:800;}
   h1 em{font-style:normal; color:var(--accent);}
   .lead{font-size:16.5px; color:var(--ink2);}
   .lead b{background:linear-gradient(transparent 62%, #f6ddc9 62%);}
-  .chips{display:flex; flex-wrap:wrap; gap:7px; margin:20px 0 22px;}
+  .chips{display:flex; flex-wrap:wrap; gap:7px; margin:16px 0 16px;}
   .chip{font-size:12.5px; font-weight:700; color:var(--ink2); background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 11px;}
   .fineprint{font-size:12.5px; color:var(--sub); margin-top:12px; text-align:center;}
 
@@ -190,7 +190,10 @@
     padding:11px 20px calc(11px + env(safe-area-inset-bottom));
     background:rgba(251,250,247,.94); backdrop-filter:blur(12px);
     border-top:1px solid var(--line);
+    transition:transform .22s ease, opacity .22s ease;
   }
+  /* ヒーローボタンが画面内にある間は下の固定バーを引っ込める（ボタンの二重表示を避ける） */
+  .sticky.is-away{transform:translateY(calc(100% + 8px)); opacity:0; pointer-events:none;}
   .sticky .inner{max-width:640px; margin:0 auto;}
   .sticky .sub2{font-size:11.5px; color:var(--sub); text-align:center; margin-top:6px;}
 
@@ -263,18 +266,17 @@
 {"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"韓国ヘッドスパ・美容室の予約を、日本語だけで終わらせる（2026年11月・ソウル）","description":"ソウルのヘッドスパ・美容室で予約が止まる4つの地点、支払い前に確認する12項目、価格の目安、日本語と英語だけで枠を押さえる方法。","inLanguage":"ja","datePublished":"2026-11-27","dateModified":"2026-11-27","mainEntityOfPage":{"@type":"WebPage","@id":"https://nineonehn.github.io/k-pass-beauty/guides/seoul-beauty-reservation-ja.html"},"author":{"@type":"Organization","name":"K-Pass Beauty","url":"https://nineonehn.github.io/k-pass-beauty/"},"publisher":{"@type":"Organization","name":"K-Pass Beauty","url":"https://nineonehn.github.io/k-pass-beauty/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"予約金は手数料とは別に払う必要がありますか？","acceptedAnswer":{"@type":"Answer","text":"店が予約金を求める場合、当方で扱いを確認してからご案内します。手数料9.90ドルとは別で、店の規定に従います。"}},{"@type":"Question","name":"日本語対応の店を選べますか？","acceptedAnswer":{"@type":"Answer","text":"「日本語対応」を掲げていても、実際に対応するスタッフは店ごとに違います。確認できる範囲でお伝えします。確実なのは、カウンターで見せる韓国語の確認カードです。"}},{"@type":"Question","name":"当日、店で困ったらどうなりますか？","acceptedAnswer":{"@type":"Answer","text":"メッセージをいただければ、その場で店に韓国語で電話します。"}},{"@type":"Question","name":"2人で同じ部屋にできますか？","acceptedAnswer":{"@type":"Answer","text":"部屋のタイプは店ごとに異なり、1人室が多いです。ご希望を書いていただければ、その条件で店に確認します。"}},{"@type":"Question","name":"キャンセルやノーショーの場合は？","acceptedAnswer":{"@type":"Answer","text":"店によっては予約金没収・以後の予約不可があります。変更・キャンセルは分かった時点で早めにご連絡ください。"}}]}]}
 </script>
 
-<header>
+<header id="top">
   <div class="wrap">
     <div class="brandrow">
       <a class="brand" href="#top" data-keep-ref><i></i> K-Pass Beauty · Seoul</a>
       <nav class="langbar" aria-label="Language"><a href="seoul-beauty-reservation-en.html" hreflang="en" data-keep-ref>English</a><a href="seoul-beauty-reservation-ja.html" hreflang="ja" data-keep-ref aria-current="page">日本語</a><a href="seoul-beauty-reservation-zh.html" hreflang="zh-Hant" data-keep-ref>繁體中文</a><a href="seoul-beauty-reservation-zh-hans.html" hreflang="zh-Hans" data-keep-ref>简体中文</a></nav>
     </div>
     <h1>韓国ヘッドスパ・美容室の予約を、<em>日本語だけで</em>終わらせる</h1>
-    <p class="lead">インスタで見つけたソウルのヘッドスパ。写真もメニューも住所も揃っている。ところが予約の段階で止まる。DMを送っても返事がない。電話をかければ韓国語。予約フォームは韓国の携帯番号を求めてくる。これは語学の問題ではなく、<b>予約の窓口が韓国語側にしか開いていない</b>という構造の問題です。</p>
+    <p class="lead">お店のリンクを送っていただければ、<b>こちらから韓国語で電話して日時を確定させ</b>、日本語の予約確認書をお送りします。お店が決まっていなければエリアを指定してください。</p>
     <div class="chips">
       <span class="chip">インスタのリンクだけでOK</span>
-      <span class="chip">韓国の電話番号不要</span>
-      <span class="chip">韓国口座への振込不要</span>
+      <span class="chip">韓国の番号・口座は不要</span>
       <span class="chip">2時間以内に返信</span>
       <span class="chip">お店が未定でもエリア指定でOK</span>
     </div>
@@ -634,6 +636,24 @@
 </div>
 
 <script src="../booking-tracking.js?v=20261127-i18n" defer></script>
+<script>
+/* 最初のボタンが画面外に流れたら下の固定バーを出す（2026-11-29） */
+(function () {
+  var bar = document.querySelector('.sticky');
+  var heroBtn = document.querySelector('header .btn');
+  if (!bar || !heroBtn || !('IntersectionObserver' in window)) return;
+  try {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        bar.classList.toggle('is-away', entry.isIntersecting);
+      });
+    }, { threshold: 0.75 });
+    io.observe(heroBtn);
+  } catch (e) {
+    bar.classList.remove('is-away');
+  }
+})();
+</script>
 
 </body>
 </html>
