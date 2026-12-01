@@ -232,6 +232,74 @@
     .tbl table{font-size:12.5px;}
     .tbl th,.tbl td{padding:9px 9px;}
   }
+  /* ---------- area toggles + per-shop price tables (2026-12-01) ---------- */
+  .areas{display:grid; gap:10px; margin-top:20px;}
+  details.area{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; padding:0;}
+  details.area > summary{display:flex; align-items:center; gap:13px; cursor:pointer; list-style:none;
+    padding:15px 15px 15px 17px; min-height:62px;}
+  details.area > summary::-webkit-details-marker{display:none;}
+  details.area > summary::marker{content:"";}
+  details.area > summary::after{content:none;}
+  details.area > summary:active{background:var(--soft);}
+  details.area > summary:focus-visible{outline:2px solid var(--accent2); outline-offset:-3px;}
+  details.area .atxt{flex:1 1 auto; min-width:0; display:block;}
+  details.area .areahead{display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 9px;}
+  details.area .areahead h3{font-size:17.5px; line-height:1.28; margin:0;}
+  details.area .areahead .kr{font-size:12px; color:var(--sub); font-weight:600; margin:0;}
+  details.area .asum{display:block; font-size:12.5px; color:var(--sub); margin-top:4px; line-height:1.45;}
+  details.area .aicon{flex:0 0 auto; width:30px; height:30px; border-radius:50%; position:relative;
+    background:var(--soft); border:1px solid var(--line); transition:background .18s ease, border-color .18s ease;}
+  details.area .aicon::before, details.area .aicon::after{content:""; position:absolute; left:50%; top:50%;
+    width:12px; height:1.8px; border-radius:2px; background:var(--ink2); transform:translate(-50%,-50%);
+    transition:transform .22s ease, opacity .22s ease, background .18s ease;}
+  details.area .aicon::after{transform:translate(-50%,-50%) rotate(90deg);}
+  details.area[open] .aicon{background:var(--ink); border-color:var(--ink);}
+  details.area[open] .aicon::before{background:#fff;}
+  details.area[open] .aicon::after{transform:translate(-50%,-50%) rotate(90deg) scaleX(0); opacity:0;}
+  details.area .abody{padding:0 17px 17px; overflow:hidden;}
+  details.area[open] > summary{padding-bottom:11px;}
+  details.area .abody ul{margin:0; padding:0; list-style:none; font-size:14.5px;}
+  details.area .abody li{position:relative; padding-left:19px; margin-bottom:7px; color:var(--ink2);}
+  details.area .abody li::before{content:""; position:absolute; left:0; top:9px; width:7px; height:7px;
+    border-radius:50%; background:var(--accent); opacity:.55;}
+  details.area .abody li:last-child{margin-bottom:0;}
+  details.area .abody p{font-size:14.5px; color:var(--ink2);}
+  .areas + .card{margin-top:14px; background:var(--soft);}
+  .ptable{width:100%; border-collapse:collapse; font-size:13px; line-height:1.5;}
+  .ptable thead th{font-size:9.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--sub); text-align:left; padding:8px 10px; border-bottom:1px solid var(--line);}
+  .ptable tbody th, .ptable td{text-align:left; vertical-align:top; padding:10px 10px 11px;
+    border-bottom:1px solid var(--line); font-weight:400;}
+  .ptable tbody th{font-weight:800; color:var(--ink);}
+  .ptable td.type{color:var(--sub); font-size:11.5px;}
+  .ptable td.price{color:var(--ink2); font-variant-numeric:tabular-nums;}
+  .ptable td.price em{font-style:normal; color:var(--sub); font-size:11.5px;}
+  .ptable tr:last-child th, .ptable tr:last-child td{border-bottom:0;}
+  .fees{display:grid; gap:12px; margin-top:20px;}
+  .fee{background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px;}
+  .fee.ours{background:var(--ink); border-color:var(--ink); color:#fff;}
+  .fee .flabel{font-size:10px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--accent); line-height:1.5;}
+  .fee.ours .flabel{color:#f0c9ae;}
+  .fee .fnum{font-size:26px; font-weight:800; letter-spacing:-.02em; line-height:1.1; margin-top:7px;}
+  .fee .fnum s{font-size:14px; font-weight:600; color:var(--sub); margin-left:7px;}
+  .fee.ours .fnum s{color:#a9aeb8;}
+  .fee p{font-size:13px; color:var(--sub); margin-top:9px;}
+  .fee.ours p{color:#c9ced7;}
+  .pcap{font-size:11.5px; color:var(--sub); margin-top:16px;}
+  @media (max-width:600px){
+    .ptable, .ptable tbody, .ptable tr, .ptable tbody th, .ptable td{display:block; width:auto;}
+    .ptable thead{display:none;}
+    .ptable tr{background:var(--soft); border:1px solid var(--line); border-radius:10px;
+      padding:11px 13px 12px; margin:0 0 8px;}
+    .ptable tr:last-child{margin-bottom:0;}
+    .ptable tbody th, .ptable td{border:0; padding:0;}
+    .ptable tbody th{font-size:15px; line-height:1.35;}
+    .ptable td.type{font-size:9.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+      color:var(--accent); margin:3px 0 6px;}
+    .ptable td.price{font-size:13px;}
+  }
   /* mobile horizontal-overflow guards: nothing may widen the document */
   html,body{max-width:100%; overflow-x:hidden;}
   .wrap{width:100%;}
@@ -444,6 +512,126 @@
   </div>
 </section>
 
+<!-- i18n area+price toggles (2026-12-01) -->
+<section id="prices">
+  <div class="wrap">
+    <div class="kicker">Shop menus</div>
+    <h2>What each shop publishes, by area</h2>
+    <p class="sub">The treatment is paid at the shop’s counter at the shop’s own price — we add nothing to it. Tap an area to read its shops’ menus, then choose that area on the form and we call them in Korean.</p>
+
+    <div class="fees">
+      <div class="fee shop">
+        <div class="flabel">Shop menu price — paid directly at the salon (KRW)</div>
+        <div class="fnum">₩25,000 – ₩450,000</div>
+        <p>What the treatment itself costs, in Korean won, by card or cash at the venue. Length, stylist rank and 10% VAT can move the final amount. The salon quotes it — we don’t touch it.</p>
+      </div>
+      <div class="fee ours">
+        <div class="flabel">K-Pass booking fee ($9.90)</div>
+        <div class="fnum">$9.90 <s>$15.00</s></div>
+        <p>One fee per booking request, the same whether the treatment is ₩28,000 or ₩450,000. Nothing is added to the shop’s price and we take no commission from the venue. If none of the times you gave can be confirmed, it is refunded in full.</p>
+      </div>
+    </div>
+
+    <p class="pcap">Shop menu prices as published by the venue — November 2026, KRW. Nineteen shops in four areas: open one to read its menu.</p>
+
+    <div class="areas">
+      <details class="area parea">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>Hongdae · Sinchon · Yeonnam</h3><span class="kr">홍대 · 신촌 · 연남</span></span>
+            <span class="asum"><b>5 shops</b> · head spa, hair, extensions · ₩30,000–₩390,000</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
+          <table class="ptable">
+            <thead>
+              <tr><th scope="col">Shop</th><th scope="col">Type</th><th scope="col">Programme &amp; shop price</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Head Spa Seoul</th><td class="type">Head spa</td><td class="price">45 min ₩120,000 · 60 min ₩200,000–230,000 · 90 min ₩300,000 <em>(VAT extra)</em></td></tr>
+              <tr><th scope="row">THE SEOL:HA</th><td class="type">Head spa + scrub</td><td class="price">45 min ₩158,000 · 60 min ₩216,000 · 75 min ₩285,000 · 100 min ₩362,000 <em>(VAT extra; scrub price not published)</em></td></tr>
+              <tr><th scope="row">Salon de Moon</th><td class="type">Hair · one chair</td><td class="price">Cut from ₩30,000 · perm from ₩100,000 · bleach ₩100,000</td></tr>
+              <tr><th scope="row">Ciel de Scalp</th><td class="type">Scalp &amp; head spa</td><td class="price">25 min ₩68,000 · 50 min ₩136,000 · 60 min from ₩124,000</td></tr>
+              <tr><th scope="row">Cherish Hair Extensions</th><td class="type">Hair extensions</td><td class="price">18 in from ₩330,000 · 20 in ₩360,000 · 22 in ₩390,000 · retouch from ₩150,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <details class="area parea">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>Myeongdong · Euljiro · Jongno</h3><span class="kr">명동 · 을지로 · 종로</span></span>
+            <span class="asum"><b>5 shops</b> · Korean scrub, hair, head spa · ₩25,000–₩240,000</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
+          <table class="ptable">
+            <thead>
+              <tr><th scope="col">Shop</th><th scope="col">Type</th><th scope="col">Programme &amp; shop price</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">La:Hin</th><td class="type">Korean scrub · women only</td><td class="price">Classic 60 min ₩99,000 · seaweed 75 min ₩132,000 · aroma 75 min ₩154,000 · herbal 90 min ₩165,000</td></tr>
+              <tr><th scope="row">Moon Hair Salon</th><td class="type">Hair</td><td class="price">Women’s cut ₩35,000 · men’s cut ₩25,000 · colour ₩100,000 · perm from ₩120,000</td></tr>
+              <tr><th scope="row">Grabelle Hair Euljiro</th><td class="type">Hair</td><td class="price">Cut from ₩25,000 · full colour from ₩120,000 · design perm ₩160,000 · digital perm ₩180,000</td></tr>
+              <tr><th scope="row">Lee Hye-kyung Esthetic</th><td class="type">Head spa</td><td class="price">Basic 50 min ₩99,000 · aroma 60 min ₩129,000 · nano 60 min ₩159,000 · head spa + facial 100 min ₩240,000</td></tr>
+              <tr><th scope="row">Wellkin Jongno</th><td class="type">Head spa &amp; scalp</td><td class="price">Deep-tox ₩69,000 · oxygen scaling ₩69,000 · power detox ₩89,000 · all-in-one ₩129,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <details class="area parea">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>Seongsu · Konkuk</h3><span class="kr">성수 · 건대</span></span>
+            <span class="asum"><b>5 shops</b> · hair, head spa · ₩26,000–₩180,000</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
+          <table class="ptable">
+            <thead>
+              <tr><th scope="col">Shop</th><th scope="col">Type</th><th scope="col">Programme &amp; shop price</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Seongsu Salon</th><td class="type">Hair · one stylist</td><td class="price">Women’s cut ₩28,000 · men’s cut ₩26,000 · basic perm ₩100,000 · scalp clinic ₩80,000</td></tr>
+              <tr><th scope="row">ONYAD Seongsu</th><td class="type">Hair + head spa</td><td class="price">Cut + shampoo + blow-dry ₩45,000 · colour from ₩170,000 · head spa 30 min ₩110,000 / 60 min ₩180,000</td></tr>
+              <tr><th scope="row">Mercdi</th><td class="type">Hair · one chair</td><td class="price">Design cut ₩40,000 <em>(perm and colour quoted by length)</em></td></tr>
+              <tr><th scope="row">Bbay by Heo Seul-ki, Seoul Forest</th><td class="type">Hair + head spa</td><td class="price">Designer cut ₩35,000 · team leader ₩45,000 · director ₩55,000 · premium head spa ₩180,000</td></tr>
+              <tr><th scope="row">Hair the View Konkuk</th><td class="type">Hair &amp; scalp</td><td class="price">Cushion cut ₩35,000 · view-spa cut ₩40,000 · anti-ageing cut ₩48,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <details class="area parea">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>Gangnam · Apgujeong · Hannam</h3><span class="kr">강남 · 압구정 · 한남</span></span>
+            <span class="asum"><b>4 shops</b> · hair, head spa, Korean scrub · ₩38,000–₩450,000</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
+          <table class="ptable">
+            <thead>
+              <tr><th scope="col">Shop</th><th scope="col">Type</th><th scope="col">Programme &amp; shop price</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">MY SPRING, HAIR</th><td class="type">Hair · private 1:1</td><td class="price">Cut from ₩38,000 <em>(other items quoted on the day)</em></td></tr>
+              <tr><th scope="row">AHEAD Head Spa</th><td class="type">Head spa</td><td class="price">Relaxing 60 min ₩190,000 · dual 70 min ₩230,000 · lifting dual 70 min ₩250,000 · all-in-one 80 min ₩290,000</td></tr>
+              <tr><th scope="row">Spa Heum</th><td class="type">Korean scrub · women only</td><td class="price">85 min ₩132,000–165,000 · 100 min ₩198,000 · 150 min ₩297,000</td></tr>
+              <tr><th scope="row">Chahong Ardor, Cheongdam</th><td class="type">Hair · premium</td><td class="price">Fixed prices · cut + perm with a senior director around ₩450,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+    <p class="fineprint" style="text-align:left">Where a shop publishes no price — the scrub at THE SEOL:HA, perm and colour at Mercdi, most of the MY SPRING menu — the row says so instead of a number. We ask the shop when we call and tell you before anything is booked. Figures were read from each venue’s own site, menu or official booking page in November 2026; menus and hours change, so we re-confirm your day on the phone. Salons are paid by you at the counter, never through us.</p>
+  </div>
+</section>
+
+
 <section>
   <div class="wrap">
     <div class="kicker">On the day</div>
@@ -461,51 +649,82 @@
   </div>
 </section>
 
-<section>
+<section id="areas">
   <div class="wrap">
     <div class="kicker">Neighbourhoods</div>
     <h2>Where the shops cluster</h2>
-    <div class="two">
-      <div class="card">
-        <h3>Myeongdong</h3>
-        <div class="kr">명동</div>
-        <ul>
+        <p class="sub">Tap an area to open it. Prices are what each shop publishes; the treatment is paid at the shop’s counter.</p>
+
+    <div class="areas">
+      <details class="area">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>Myeongdong</h3><span class="kr">명동</span></span>
+            <span class="asum">Korean scrub &amp; hair · from ₩25,000</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
+          <ul>
           <li>The highest concentration of shops advertising Japanese and English service, tiers 2–4.</li>
           <li>Easy to slot into an arrival day or a departure morning.</li>
           <li><b>We call first:</b> La:Hin (세신샵 라힌), Korean scrub · Chungmuro Stn exits 1 &amp; 2, 3–4 min · daily 07:00–23:00, last booking 22:00 · women only · 02-6949-5677</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Seongsu</h3>
-        <div class="kr">성수</div>
-        <ul>
+          </ul>
+        </div>
+      </details>
+      <details class="area">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>Seongsu</h3><span class="kr">성수</span></span>
+            <span class="asum">Hair &amp; head spa · from ₩26,000</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
+          <ul>
           <li>Small hostels and independent salons on the same blocks.</li>
           <li>DM is the realistic channel here.</li>
           <li><b>We call first:</b> Seongsu Salon (성수살롱), one-stylist hair · Ttukseom Stn exit 5, 2–4 min · Mon–Fri 10:30–20:30, Sat 10:30–18:30, closed Sun · 02-463-8988</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Hongdae · Yeonnam · Hapjeong</h3>
-        <div class="kr">홍대 · 연남 · 합정</div>
-        <ul>
+          </ul>
+        </div>
+      </details>
+      <details class="area">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>Hongdae · Yeonnam · Hapjeong</h3><span class="kr">홍대 · 연남 · 합정</span></span>
+            <span class="asum">Head spa &amp; hair · from ₩30,000</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
+          <ul>
           <li>Dense with one-chair salons and private 1:1 spas.</li>
           <li>Weekend slots often go two to three days ahead.</li>
           <li><b>We call first:</b> Head Spa Seoul (헤드스파서울), private 1:1 head spa, English spoken · Hongdae Stn exit 1, 7–8 min · daily 10:00–21:00 · 0507-791-2377</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Gangnam · Apgujeong · Hannam</h3>
-        <div class="kr">강남 · 압구정 · 한남</div>
-        <ul>
+          </ul>
+        </div>
+      </details>
+      <details class="area">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>Gangnam · Apgujeong · Hannam</h3><span class="kr">강남 · 압구정 · 한남</span></span>
+            <span class="asum">Hair &amp; head spa · from ₩38,000</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
+          <ul>
           <li>Highest prices, the most English-capable venues, and the longest walk from the station.</li>
           <li><b>We call first:</b> MY SPRING, HAIR (나의봄헤어), private 1:1 hair, English spoken · Sinsa Stn, 2–3 min walk · closed Thu &amp; Sun · +82 70-4616-1450</li>
           <li><b>Head spa here:</b> AHEAD (어헤드 헤드스파) · English &amp; Japanese interpretation · Sinsa Stn direction, 5–10 min · daily 10:00–20:00 · 010-8296-8456</li>
-        </ul>
-      </div>
-      <div class="card" style="background:var(--soft)">
-        <h3>If you already know the shop</h3>
-        <p style="font-size:14.5px; color:var(--ink2)">Identify its booking channel first — that is the shortest path. An Instagram post, a Naver Map pin, a Kakao Map link, a screenshot, or just the shop's name and nearest station is enough to start.</p>
-      </div>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="card" style="background:var(--soft)">
+      <h3>If you already know the shop</h3>
+      <p style="font-size:14.5px; color:var(--ink2)">Identify its booking channel first — that is the shortest path. An Instagram post, a Naver Map pin, a Kakao Map link, a screenshot, or just the shop's name and nearest station is enough to start.</p>
     </div>
   </div>
 </section>
@@ -655,5 +874,55 @@
 })();
 </script>
 
+<script>
+/* Area toggles: native <details> handles the open state (works with JS off);
+   this only adds the slide, and does nothing when motion is reduced (2026-12-01). */
+(function () {
+  var areas = document.querySelectorAll('details.area');
+  if (!areas.length || !window.Element || !Element.prototype.animate) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  Array.prototype.forEach.call(areas, function (d) {
+    var head = d.querySelector('summary');
+    var body = d.querySelector('.abody');
+    if (!head || !body) return;
+    var anim = null;
+    head.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (anim && anim.playState === 'running') return;
+      if (!d.open) {
+        d.open = true;
+        var full = body.scrollHeight;
+        anim = body.animate(
+          [{ height: '0px', opacity: 0 }, { height: full + 'px', opacity: 1 }],
+          { duration: 280, easing: 'cubic-bezier(.2,.7,.3,1)' }
+        );
+        anim.onfinish = function () { anim = null; };
+      } else {
+        var now = body.offsetHeight;
+        anim = body.animate(
+          [{ height: now + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
+          { duration: 210, easing: 'cubic-bezier(.4,0,.6,1)' }
+        );
+        anim.onfinish = function () { d.open = false; anim = null; };
+      }
+    });
+  });
+})();
+</script>
+<script>
+/* Price tables: closed on a phone, open on a wide screen where the table reads
+   better (same behaviour as the English landing, 2026-12-01). No JS: closed. */
+(function () {
+  var blocks = document.querySelectorAll('details.parea');
+  if (!blocks.length || !window.matchMedia) return;
+  var wide = window.matchMedia('(min-width: 601px)');
+  function apply() {
+    Array.prototype.forEach.call(blocks, function (d) { d.open = wide.matches; });
+  }
+  apply();
+  if (wide.addEventListener) wide.addEventListener('change', apply);
+  else if (wide.addListener) wide.addListener(apply);
+})();
+</script>
 </body>
 </html>
