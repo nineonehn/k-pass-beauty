@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>390 preview</title>
+<style>
+  html,body{margin:0;background:#2b2f36;}
+  body{display:flex;gap:24px;padding:16px;align-items:flex-start;}
+  iframe{width:390px;height:844px;border:0;background:#fff;flex:0 0 auto;border-radius:8px;}
+</style></head>
+<body>
+<iframe id="f1" src="../#areas" title="390 preview"></iframe>
+<iframe id="f2" src="../#areas" title="390 preview opened"></iframe>
+<script>
+  var f2 = document.getElementById('f2');
+  f2.addEventListener('load', function () {
+    var d = f2.contentDocument;
+    var first = d.querySelector('details.area');
+    if (first) first.open = true;
+  });
+</script>
+</body></html>
