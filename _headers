@@ -1,0 +1,61 @@
+# kpassbeauty.com — Content-Type 보정 (2026-12-02)
+# 대시보드 업로더가 .html/.xml을 application/octet-stream으로 기록해
+# 브라우저가 페이지를 다운로드하던 문제를 응답 헤더 단계에서 덮어쓴다.
+# 확장자 없는 경로(/guides/xxx 등)로 307 리다이렉트된 뒤의 요청 URL에 규칙을 건다.
+
+/
+  Content-Type: text/html; charset=utf-8
+
+/index.html
+  Content-Type: text/html; charset=utf-8
+
+/guides/*
+  Content-Type: text/html; charset=utf-8
+
+/annual-leave-calc
+  Content-Type: text/html; charset=utf-8
+/annual-leave-calc/
+  Content-Type: text/html; charset=utf-8
+/annual-leave-calc/index.html
+  Content-Type: text/html; charset=utf-8
+
+/toolbox
+  Content-Type: text/html; charset=utf-8
+/toolbox/
+  Content-Type: text/html; charset=utf-8
+/toolbox/index.html
+  Content-Type: text/html; charset=utf-8
+
+/yearend-risk-check
+  Content-Type: text/html; charset=utf-8
+/yearend-risk-check/
+  Content-Type: text/html; charset=utf-8
+/yearend-risk-check/index.html
+  Content-Type: text/html; charset=utf-8
+
+/severance-calc
+  Content-Type: text/html; charset=utf-8
+/severance-calc/
+  Content-Type: text/html; charset=utf-8
+/severance-calc/index.html
+  Content-Type: text/html; charset=utf-8
+
+/weekly-holiday-calc
+  Content-Type: text/html; charset=utf-8
+/weekly-holiday-calc/
+  Content-Type: text/html; charset=utf-8
+/weekly-holiday-calc/index.html
+  Content-Type: text/html; charset=utf-8
+
+/yearend-refund-sim
+  Content-Type: text/html; charset=utf-8
+/yearend-refund-sim/
+  Content-Type: text/html; charset=utf-8
+/yearend-refund-sim/index.html
+  Content-Type: text/html; charset=utf-8
+
+/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
+
+/*.webmanifest
+  Content-Type: application/manifest+json; charset=utf-8

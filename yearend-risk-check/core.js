@@ -13,7 +13,7 @@ var YR = (function () {
   "use strict";
 
   var KIT_URL = "https://www.latpeed.com/products/AX28q";
-  var CALC_URL = "https://nineonehn.github.io/k-pass-beauty/annual-leave-calc/";
+  var CALC_URL = "https://kpassbeauty.com/annual-leave-calc/";
 
   var HOURS_PER_MONTH = 209; // 주 40시간 + 주휴 8시간 = 월 209시간
   var DEFAULT_MONTHLY_WAGE = 2090000; // 1일 통상임금 8만원이 되는 값
