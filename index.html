@@ -170,14 +170,44 @@
   .picklinks a{display:inline-flex; align-items:center; font-size:12.5px; font-weight:700; text-decoration:none; border:1px solid var(--line); background:var(--soft); color:var(--ink2); border-radius:999px; padding:8px 13px;}
   .picknote{font-size:12.5px; color:var(--sub); margin-top:14px;}
 
-  /* ---------- by neighbourhood (2026-11-28) ---------- */
-  .areas{display:grid; gap:14px; margin-top:20px;}
-  .area .areahead{display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 9px;}
-  .area .areahead h3{font-size:19.5px;}
-  .area .areahead .kr{font-size:12.5px; color:var(--sub); font-weight:600; margin:0;}
+  /* ---------- by neighbourhood: collapsible area cards (2026-12-01) ----------
+     Each district is a closed <details>; the summary is the tap target.
+     Without JS the native details toggle still works; the script only adds the slide. */
+  .areas{display:grid; gap:10px; margin-top:20px;}
+  .area{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;}
+  .area > summary{
+    display:flex; align-items:center; gap:13px; cursor:pointer; list-style:none;
+    padding:15px 15px 15px 17px; min-height:62px;
+  }
+  .area > summary::-webkit-details-marker{display:none;}
+  .area > summary::marker{content:"";}
+  .area > summary:active{background:var(--soft);}
+  .area > summary:focus-visible{outline:2px solid var(--accent2); outline-offset:-3px;}
+  .area .atxt{flex:1 1 auto; min-width:0; display:block;}
+  .area .areahead{display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 9px;}
+  .area .areahead h3{font-size:17.5px; line-height:1.28;}
+  .area .areahead .kr{font-size:12px; color:var(--sub); font-weight:600; margin:0;}
+  .area .asum{display:block; font-size:12.5px; color:var(--sub); margin-top:4px; line-height:1.45;}
+  .area .asum b{color:var(--ink2); font-weight:700;}
+  .area .aicon{
+    flex:0 0 auto; width:30px; height:30px; border-radius:50%; position:relative;
+    background:var(--soft); border:1px solid var(--line);
+    transition:background .18s ease, border-color .18s ease;
+  }
+  .area .aicon::before, .area .aicon::after{
+    content:""; position:absolute; left:50%; top:50%; width:12px; height:1.8px; border-radius:2px;
+    background:var(--ink2); transform:translate(-50%,-50%);
+    transition:transform .22s ease, opacity .22s ease, background .18s ease;
+  }
+  .area .aicon::after{transform:translate(-50%,-50%) rotate(90deg);}
+  .area[open] .aicon{background:var(--ink); border-color:var(--ink);}
+  .area[open] .aicon::before{background:#fff;}
+  .area[open] .aicon::after{transform:translate(-50%,-50%) rotate(90deg) scaleX(0); opacity:0;}
+  .area .abody{padding:0 17px 17px; overflow:hidden;}
+  .area[open] > summary{padding-bottom:11px;}
   .area .shop{border-top:1px dashed var(--line); margin-top:14px; padding-top:14px;}
   .area .shop:first-of-type{border-top:0; margin-top:12px; padding-top:0;}
-  .area .sname{font-size:16px; font-weight:800; letter-spacing:-.01em;}
+  .area .sname{font-size:16px; font-weight:800; letter-spacing:-.01em; line-height:1.4;}
   .area .sname span{font-size:13px; font-weight:600; color:var(--sub); margin-left:6px;}
   .area .stype{font-size:10.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-top:3px;}
   .area dl{margin:9px 0 0; display:grid; gap:5px; font-size:13.5px;}
@@ -249,16 +279,16 @@
   .trustline span{font-size:11.5px; font-weight:700; color:var(--sub); background:var(--soft); border:1px solid var(--line); border-radius:999px; padding:5px 10px;}
 
   /* ---------- faq ---------- */
-  details{border-bottom:1px solid var(--line); padding:15px 0;}
-  details summary{
+  #faq details{border-bottom:1px solid var(--line); padding:15px 0;}
+  #faq details summary{
     list-style:none; cursor:pointer; font-weight:700; font-size:15.5px; letter-spacing:-.01em;
     display:flex; justify-content:space-between; gap:14px; align-items:flex-start;
   }
-  details summary::-webkit-details-marker{display:none;}
-  details summary::after{content:"+"; font-size:20px; font-weight:400; color:var(--sub); line-height:1; flex:0 0 auto;}
-  details[open] summary::after{content:"–";}
-  details .a{font-size:14.5px; color:var(--ink2); margin-top:9px; padding-right:26px;}
-  details .a p+p{margin-top:9px;}
+  #faq details summary::-webkit-details-marker{display:none;}
+  #faq details summary::after{content:"+"; font-size:20px; font-weight:400; color:var(--sub); line-height:1; flex:0 0 auto;}
+  #faq details[open] summary::after{content:"–";}
+  #faq details .a{font-size:14.5px; color:var(--ink2); margin-top:9px; padding-right:26px;}
+  #faq details .a p+p{margin-top:9px;}
 
   .note{background:#fff; border-left:3px solid var(--accent); border-radius:0 10px 10px 0; padding:14px 16px; font-size:14px; color:var(--ink2); margin-top:20px;}
 
@@ -443,12 +473,19 @@
   <div class="wrap">
     <div class="kicker">By neighbourhood</div>
     <h2>No shop in mind? Four areas — and who we call first.</h2>
-    <p class="sub">Everything below we checked ourselves: the station exit, the walking time, the phone number, the hours and the shop’s own price list. Choose your area on the form and we call these shops in Korean, confirm a slot and send the voucher in English. The treatment is paid to the shop at its own price — we add nothing to it.</p>
+    <p class="sub">Everything below we checked ourselves: the station exit, the walking time, the phone number, the hours and the shop’s own price list. <b>Tap an area to open its shops.</b> Choose that area on the form and we call them in Korean, confirm a slot and send the voucher in English. The treatment is paid to the shop at its own price — we add nothing to it.</p>
 
     <div class="areas">
 
-      <div class="card area">
-        <div class="areahead"><h3>Hongdae · Sinchon · Yeonnam</h3><span class="kr">홍대 · 신촌 · 연남</span></div>
+      <details class="area">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>Hongdae · Sinchon · Yeonnam</h3><span class="kr">홍대 · 신촌 · 연남</span></span>
+            <span class="asum"><b>2 shops</b> · head spa &amp; hair · from ₩30,000</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
         <div class="shop">
           <div class="sname">Head Spa Seoul <span>헤드스파서울</span></div>
           <div class="stype">Head spa · private 1:1 room · English spoken</div>
@@ -471,10 +508,18 @@
           </dl>
           <p class="snote">English at the chair is not confirmed — that is our job, not yours. The stylist works one guest at a time.</p>
         </div>
-      </div>
+        </div>
+      </details>
 
-      <div class="card area">
-        <div class="areahead"><h3>Myeongdong · Euljiro · Jongno</h3><span class="kr">명동 · 을지로 · 종로</span></div>
+      <details class="area">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>Myeongdong · Euljiro · Jongno</h3><span class="kr">명동 · 을지로 · 종로</span></span>
+            <span class="asum"><b>2 shops</b> · Korean scrub &amp; hair · from ₩25,000</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
         <div class="shop">
           <div class="sname">La:Hin <span>세신샵 라힌</span></div>
           <div class="stype">Korean scrub (seshin) · women only · private rooms</div>
@@ -497,10 +542,18 @@
           </dl>
           <p class="snote">The shop keeps its own English menu on an English booking site, so the price you see is the price we quote.</p>
         </div>
-      </div>
+        </div>
+      </details>
 
-      <div class="card area">
-        <div class="areahead"><h3>Seongsu · Konkuk</h3><span class="kr">성수 · 건대</span></div>
+      <details class="area">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>Seongsu · Konkuk</h3><span class="kr">성수 · 건대</span></span>
+            <span class="asum"><b>2 shops</b> · hair &amp; head spa · from ₩26,000</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
         <div class="shop">
           <div class="sname">Seongsu Salon <span>성수살롱</span></div>
           <div class="stype">Hair · one stylist · Korean only</div>
@@ -523,10 +576,18 @@
           </dl>
           <p class="snote">Five branches share the name — we read the exact one (“Seongsu-ro 8-gil 39-1, 2F”) so your taxi does not stop at another. Closed Tuesday.</p>
         </div>
-      </div>
+        </div>
+      </details>
 
-      <div class="card area">
-        <div class="areahead"><h3>Gangnam · Apgujeong · Hannam</h3><span class="kr">강남 · 압구정 · 한남</span></div>
+      <details class="area">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>Gangnam · Apgujeong · Hannam</h3><span class="kr">강남 · 압구정 · 한남</span></span>
+            <span class="asum"><b>2 shops</b> · hair &amp; head spa · from ₩38,000</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
         <div class="shop">
           <div class="sname">MY SPRING, HAIR <span>나의봄헤어</span></div>
           <div class="stype">Hair · private 1:1 · English spoken</div>
@@ -547,7 +608,8 @@
           </dl>
           <p class="snote">Walk time differs by source (5 or 10 minutes), so we give you the range and the map pin, not a promise.</p>
         </div>
-      </div>
+        </div>
+      </details>
 
     </div>
 
@@ -735,7 +797,7 @@
   </div>
 </section>
 
-<section>
+<section id="faq">
   <div class="wrap">
     <div class="kicker">Before you book</div>
     <h2>Questions people actually ask</h2>
@@ -873,6 +935,45 @@
   } catch (e) {
     bar.classList.remove('is-away');
   }
+})();
+</script>
+
+<script>
+/* Area toggles: native <details> handles open state (works with JS off);
+   this only adds the slide, and does nothing when motion is reduced (2026-12-01). */
+(function () {
+  var areas = document.querySelectorAll('details.area');
+  if (!areas.length || !window.Element || !Element.prototype.animate) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  Array.prototype.forEach.call(areas, function (d) {
+    var head = d.querySelector('summary');
+    var body = d.querySelector('.abody');
+    if (!head || !body) return;
+    var anim = null;
+
+    head.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (anim && anim.playState === 'running') return;
+
+      if (!d.open) {
+        d.open = true;
+        var full = body.scrollHeight;
+        anim = body.animate(
+          [{ height: '0px', opacity: 0 }, { height: full + 'px', opacity: 1 }],
+          { duration: 280, easing: 'cubic-bezier(.2,.7,.3,1)' }
+        );
+        anim.onfinish = function () { anim = null; };
+      } else {
+        var now = body.offsetHeight;
+        anim = body.animate(
+          [{ height: now + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
+          { duration: 210, easing: 'cubic-bezier(.4,0,.6,1)' }
+        );
+        anim.onfinish = function () { d.open = false; anim = null; };
+      }
+    });
+  });
 })();
 </script>
 
