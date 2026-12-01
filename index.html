@@ -239,34 +239,33 @@
   .fee p{font-size:13px; color:var(--sub); margin-top:9px;}
   .fee.ours p{color:#c9ced7;}
 
-  .ptable-wrap{margin-top:16px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:4px 0 0;}
+  .pcap{font-size:11.5px; color:var(--sub); margin-top:16px;}
   .ptable{width:100%; border-collapse:collapse; font-size:13px; line-height:1.5;}
-  .ptable caption{caption-side:top; text-align:left; font-size:11.5px; color:var(--sub); padding:12px 14px 10px;}
   .ptable thead th{font-size:9.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--sub); text-align:left; padding:8px 14px; border-bottom:1px solid var(--line);}
-  .ptable tbody th, .ptable td{text-align:left; vertical-align:top; padding:10px 14px; border-bottom:1px solid var(--line); font-weight:400;}
+  .ptable tbody th, .ptable td{text-align:left; vertical-align:top; padding:10px 14px 11px; border-bottom:1px solid var(--line); font-weight:400;}
   .ptable tbody th{font-weight:800; color:var(--ink);}
   .ptable td.type{color:var(--sub); font-size:11.5px; white-space:nowrap;}
   .ptable td.price{color:var(--ink2); font-variant-numeric:tabular-nums;}
   .ptable td.price em{font-style:normal; color:var(--sub); font-size:11.5px;}
-  .ptable tr.area-row th{background:var(--soft); color:var(--accent); font-size:10px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; padding:9px 14px; border-bottom:1px solid var(--line);}
-  .ptable tbody th, .ptable td{padding-bottom:11px;}
   .ptable tr:last-child th, .ptable tr:last-child td{border-bottom:0;}
-  .ptable-wrap .fineprint{text-align:left; padding:12px 14px 14px; margin:0;}
 
   @media (max-width:600px){
-    .ptable-wrap{background:transparent; border:0; padding:0;}
-    .ptable caption{display:block; width:100%; padding:0 0 10px;}
     .ptable, .ptable tbody, .ptable tr, .ptable tbody th, .ptable td{display:block; width:auto;}
     .ptable thead{display:none;}
-    .ptable tr{position:relative; background:#fff; border:1px solid var(--line); border-radius:12px; padding:11px 13px 12px; margin-bottom:8px;}
+    .ptable tr{background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:11px 13px 12px; margin:0 0 8px;}
+    .ptable tr:last-child{margin-bottom:0;}
     .ptable tbody th, .ptable td{border:0; padding:0;}
     .ptable tbody th{font-size:15px; line-height:1.35;}
     .ptable td.type{font-size:9.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); white-space:normal; margin:3px 0 6px;}
     .ptable td.price{font-size:13px;}
-    .ptable tr.area-row{background:transparent; border:0; padding:14px 2px 4px; margin:0;}
-    .ptable tr.area-row th{background:transparent; padding:0; font-size:10.5px;}
-    .ptable-wrap .fineprint{padding:10px 2px 0;}
   }
+
+  /* ---------- mood photos (2026-12-01) ---------- */
+  figure.mood{margin:20px 0 0;}
+  figure.mood img{display:block; width:100%; height:auto; border-radius:14px; border:1px solid var(--line); background:var(--soft);}
+  figure.mood figcaption{font-size:11.5px; color:var(--sub); margin-top:8px; line-height:1.5;}
+  header figure.mood{margin-top:18px;}
+  header figure.mood figcaption{margin-top:7px;}
 
   /* ---------- straight answers ---------- */
   .qa{margin-top:20px; display:grid; gap:10px;}
@@ -349,7 +348,7 @@
       <nav class="langbar" aria-label="Language"><a href="./" hreflang="en" data-keep-ref aria-current="page">English</a><a href="guides/seoul-beauty-reservation-ja.html" hreflang="ja" data-keep-ref>日本語</a><a href="guides/seoul-beauty-reservation-zh.html" hreflang="zh-Hant" data-keep-ref>繁體中文</a><a href="guides/seoul-beauty-reservation-zh-hans.html" hreflang="zh-Hans" data-keep-ref>简体中文</a></nav>
     </div>
     <h1>The Seoul spot you saved on Instagram <em>books only in Korean.</em></h1>
-    <p class="lead">We call those shops in Korean for you: <b>send the link and we come back with a confirmed time</b>, an English voucher with a Korean card for the counter, or a full refund if none of your three times work.</p>
+    <p class="lead">We call those shops in Korean for you: <b>send the link and we come back with a confirmed time</b>, an English voucher with a Korean card for the counter, or a full refund if none of the times you gave work.</p>
     <div class="chips">
       <span class="chip">Instagram link is enough</span>
       <span class="chip">No Korean number</span>
@@ -358,6 +357,11 @@
     </div>
     <a class="btn" href="https://tally.so/r/vXr0r0">Book a slot · <span class="price">$9.90</span> flat</a>
     <p class="fineprint">Regular $15.00 · Full refund if we can’t get you in</p>
+
+    <figure class="mood">
+      <img src="assets/mood-headspa.jpg" width="1400" height="876" alt="A quiet treatment room at a Seoul head spa: a low bed with cotton towels, a wooden scalp basin and soft daylight." decoding="async" fetchpriority="high">
+      <figcaption>Illustrative mood image, not a specific venue. Who we call: one-chair salons, private scrub rooms and neighbourhood head spas.</figcaption>
+    </figure>
   </div>
 </header>
 
@@ -474,6 +478,11 @@
     <div class="kicker">By neighbourhood</div>
     <h2>No shop in mind? Four areas — and who we call first.</h2>
     <p class="sub">Everything below we checked ourselves: the station exit, the walking time, the phone number, the hours and the shop’s own price list. <b>Tap an area to open its shops.</b> Choose that area on the form and we call them in Korean, confirm a slot and send the voucher in English. The treatment is paid to the shop at its own price — we add nothing to it.</p>
+
+    <figure class="mood">
+      <img src="assets/mood-seoul-street.jpg" width="1400" height="788" alt="A quiet Seoul side street at dusk with the warm window of a small hair salon." loading="lazy" decoding="async">
+      <figcaption>Illustrative mood image, not a specific venue. Seoul, a side street at dusk.</figcaption>
+    </figure>
 
     <div class="areas">
 
@@ -633,45 +642,108 @@
       <div class="fee ours">
         <div class="flabel">K-Pass booking fee ($9.90)</div>
         <div class="fnum">$9.90 <s>$15.00</s></div>
-        <p>One fee per booking request, the same whether the treatment is ₩28,000 or ₩450,000. Nothing is added to the shop’s price and we take no commission from the venue. If none of your three times can be confirmed, it is refunded in full.</p>
+        <p>One fee per booking request, the same whether the treatment is ₩28,000 or ₩450,000. Nothing is added to the shop’s price and we take no commission from the venue. If none of the times you gave can be confirmed, it is refunded in full.</p>
       </div>
     </div>
 
-    <div class="ptable-wrap">
-      <table class="ptable">
-        <caption>Shop menu prices as published by the venue — November 2026, KRW</caption>
-        <thead>
-          <tr><th scope="col">Shop</th><th scope="col">Type</th><th scope="col">Programme &amp; shop price</th></tr>
-        </thead>
-        <tbody>
-          <tr class="area-row"><th colspan="3">Hongdae · Sinchon · Yeonnam</th></tr>
-          <tr><th scope="row">Head Spa Seoul</th><td class="type">Head spa</td><td class="price">45 min ₩120,000 · 60 min ₩200,000–230,000 · 90 min ₩300,000 <em>(VAT extra)</em></td></tr>
-          <tr><th scope="row">THE SEOL:HA</th><td class="type">Head spa + scrub</td><td class="price">45 min ₩158,000 · 60 min ₩216,000 · 75 min ₩285,000 · 100 min ₩362,000 <em>(VAT extra; scrub price not published)</em></td></tr>
-          <tr><th scope="row">Salon de Moon</th><td class="type">Hair · one chair</td><td class="price">Cut from ₩30,000 · perm from ₩100,000 · bleach ₩100,000</td></tr>
-          <tr><th scope="row">Ciel de Scalp</th><td class="type">Scalp &amp; head spa</td><td class="price">25 min ₩68,000 · 50 min ₩136,000 · 60 min from ₩124,000</td></tr>
-          <tr><th scope="row">Cherish Hair Extensions</th><td class="type">Hair extensions</td><td class="price">18 in from ₩330,000 · 20 in ₩360,000 · 22 in ₩390,000 · retouch from ₩150,000</td></tr>
+    <p class="pcap">Shop menu prices as published by the venue — November 2026, KRW. Nineteen shops in four areas: open one to read its menu.</p>
 
-          <tr class="area-row"><th colspan="3">Myeongdong · Euljiro · Jongno</th></tr>
-          <tr><th scope="row">La:Hin</th><td class="type">Korean scrub · women only</td><td class="price">Classic 60 min ₩99,000 · seaweed 75 min ₩132,000 · aroma 75 min ₩154,000 · herbal 90 min ₩165,000</td></tr>
-          <tr><th scope="row">Moon Hair Salon</th><td class="type">Hair</td><td class="price">Women’s cut ₩35,000 · men’s cut ₩25,000 · colour ₩100,000 · perm from ₩120,000</td></tr>
-          <tr><th scope="row">Grabelle Hair Euljiro</th><td class="type">Hair</td><td class="price">Cut from ₩25,000 · full colour from ₩120,000 · design perm ₩160,000 · digital perm ₩180,000</td></tr>
-          <tr><th scope="row">Lee Hye-kyung Esthetic</th><td class="type">Head spa</td><td class="price">Basic 50 min ₩99,000 · aroma 60 min ₩129,000 · nano 60 min ₩159,000 · head spa + facial 100 min ₩240,000</td></tr>
-          <tr><th scope="row">Wellkin Jongno</th><td class="type">Head spa &amp; scalp</td><td class="price">Deep-tox ₩69,000 · oxygen scaling ₩69,000 · power detox ₩89,000 · all-in-one ₩129,000</td></tr>
+    <div class="areas">
+      <details class="area parea">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>Hongdae · Sinchon · Yeonnam</h3><span class="kr">홍대 · 신촌 · 연남</span></span>
+            <span class="asum"><b>5 shops</b> · head spa, hair, extensions · ₩30,000–₩390,000</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
+          <table class="ptable">
+            <thead>
+              <tr><th scope="col">Shop</th><th scope="col">Type</th><th scope="col">Programme &amp; shop price</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Head Spa Seoul</th><td class="type">Head spa</td><td class="price">45 min ₩120,000 · 60 min ₩200,000–230,000 · 90 min ₩300,000 <em>(VAT extra)</em></td></tr>
+              <tr><th scope="row">THE SEOL:HA</th><td class="type">Head spa + scrub</td><td class="price">45 min ₩158,000 · 60 min ₩216,000 · 75 min ₩285,000 · 100 min ₩362,000 <em>(VAT extra; scrub price not published)</em></td></tr>
+              <tr><th scope="row">Salon de Moon</th><td class="type">Hair · one chair</td><td class="price">Cut from ₩30,000 · perm from ₩100,000 · bleach ₩100,000</td></tr>
+              <tr><th scope="row">Ciel de Scalp</th><td class="type">Scalp &amp; head spa</td><td class="price">25 min ₩68,000 · 50 min ₩136,000 · 60 min from ₩124,000</td></tr>
+              <tr><th scope="row">Cherish Hair Extensions</th><td class="type">Hair extensions</td><td class="price">18 in from ₩330,000 · 20 in ₩360,000 · 22 in ₩390,000 · retouch from ₩150,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
 
-          <tr class="area-row"><th colspan="3">Seongsu · Konkuk</th></tr>
-          <tr><th scope="row">Seongsu Salon</th><td class="type">Hair · one stylist</td><td class="price">Women’s cut ₩28,000 · men’s cut ₩26,000 · basic perm ₩100,000 · scalp clinic ₩80,000</td></tr>
-          <tr><th scope="row">ONYAD Seongsu</th><td class="type">Hair + head spa</td><td class="price">Cut + shampoo + blow-dry ₩45,000 · colour from ₩170,000 · head spa 30 min ₩110,000 / 60 min ₩180,000</td></tr>
-          <tr><th scope="row">Mercdi</th><td class="type">Hair · one chair</td><td class="price">Design cut ₩40,000 <em>(perm and colour quoted by length)</em></td></tr>
-          <tr><th scope="row">Bbay by Heo Seul-ki, Seoul Forest</th><td class="type">Hair + head spa</td><td class="price">Designer cut ₩35,000 · team leader ₩45,000 · director ₩55,000 · premium head spa ₩180,000</td></tr>
-          <tr><th scope="row">Hair the View Konkuk</th><td class="type">Hair &amp; scalp</td><td class="price">Cushion cut ₩35,000 · view-spa cut ₩40,000 · anti-ageing cut ₩48,000</td></tr>
+      <details class="area parea">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>Myeongdong · Euljiro · Jongno</h3><span class="kr">명동 · 을지로 · 종로</span></span>
+            <span class="asum"><b>5 shops</b> · Korean scrub, hair, head spa · ₩25,000–₩240,000</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
+          <table class="ptable">
+            <thead>
+              <tr><th scope="col">Shop</th><th scope="col">Type</th><th scope="col">Programme &amp; shop price</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">La:Hin</th><td class="type">Korean scrub · women only</td><td class="price">Classic 60 min ₩99,000 · seaweed 75 min ₩132,000 · aroma 75 min ₩154,000 · herbal 90 min ₩165,000</td></tr>
+              <tr><th scope="row">Moon Hair Salon</th><td class="type">Hair</td><td class="price">Women’s cut ₩35,000 · men’s cut ₩25,000 · colour ₩100,000 · perm from ₩120,000</td></tr>
+              <tr><th scope="row">Grabelle Hair Euljiro</th><td class="type">Hair</td><td class="price">Cut from ₩25,000 · full colour from ₩120,000 · design perm ₩160,000 · digital perm ₩180,000</td></tr>
+              <tr><th scope="row">Lee Hye-kyung Esthetic</th><td class="type">Head spa</td><td class="price">Basic 50 min ₩99,000 · aroma 60 min ₩129,000 · nano 60 min ₩159,000 · head spa + facial 100 min ₩240,000</td></tr>
+              <tr><th scope="row">Wellkin Jongno</th><td class="type">Head spa &amp; scalp</td><td class="price">Deep-tox ₩69,000 · oxygen scaling ₩69,000 · power detox ₩89,000 · all-in-one ₩129,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
 
-          <tr class="area-row"><th colspan="3">Gangnam · Apgujeong · Hannam</th></tr>
-          <tr><th scope="row">MY SPRING, HAIR</th><td class="type">Hair · private 1:1</td><td class="price">Cut from ₩38,000 <em>(other items quoted on the day)</em></td></tr>
-          <tr><th scope="row">AHEAD Head Spa</th><td class="type">Head spa</td><td class="price">Relaxing 60 min ₩190,000 · dual 70 min ₩230,000 · lifting dual 70 min ₩250,000 · all-in-one 80 min ₩290,000</td></tr>
-          <tr><th scope="row">Spa Heum</th><td class="type">Korean scrub · women only</td><td class="price">85 min ₩132,000–165,000 · 100 min ₩198,000 · 150 min ₩297,000</td></tr>
-          <tr><th scope="row">Chahong Ardor, Cheongdam</th><td class="type">Hair · premium</td><td class="price">Fixed prices · cut + perm with a senior director around ₩450,000</td></tr>
-        </tbody>
-      </table>
+      <details class="area parea">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>Seongsu · Konkuk</h3><span class="kr">성수 · 건대</span></span>
+            <span class="asum"><b>5 shops</b> · hair, head spa · ₩26,000–₩180,000</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
+          <table class="ptable">
+            <thead>
+              <tr><th scope="col">Shop</th><th scope="col">Type</th><th scope="col">Programme &amp; shop price</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Seongsu Salon</th><td class="type">Hair · one stylist</td><td class="price">Women’s cut ₩28,000 · men’s cut ₩26,000 · basic perm ₩100,000 · scalp clinic ₩80,000</td></tr>
+              <tr><th scope="row">ONYAD Seongsu</th><td class="type">Hair + head spa</td><td class="price">Cut + shampoo + blow-dry ₩45,000 · colour from ₩170,000 · head spa 30 min ₩110,000 / 60 min ₩180,000</td></tr>
+              <tr><th scope="row">Mercdi</th><td class="type">Hair · one chair</td><td class="price">Design cut ₩40,000 <em>(perm and colour quoted by length)</em></td></tr>
+              <tr><th scope="row">Bbay by Heo Seul-ki, Seoul Forest</th><td class="type">Hair + head spa</td><td class="price">Designer cut ₩35,000 · team leader ₩45,000 · director ₩55,000 · premium head spa ₩180,000</td></tr>
+              <tr><th scope="row">Hair the View Konkuk</th><td class="type">Hair &amp; scalp</td><td class="price">Cushion cut ₩35,000 · view-spa cut ₩40,000 · anti-ageing cut ₩48,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="area parea">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>Gangnam · Apgujeong · Hannam</h3><span class="kr">강남 · 압구정 · 한남</span></span>
+            <span class="asum"><b>4 shops</b> · hair, head spa, Korean scrub · ₩38,000–₩450,000</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
+          <table class="ptable">
+            <thead>
+              <tr><th scope="col">Shop</th><th scope="col">Type</th><th scope="col">Programme &amp; shop price</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">MY SPRING, HAIR</th><td class="type">Hair · private 1:1</td><td class="price">Cut from ₩38,000 <em>(other items quoted on the day)</em></td></tr>
+              <tr><th scope="row">AHEAD Head Spa</th><td class="type">Head spa</td><td class="price">Relaxing 60 min ₩190,000 · dual 70 min ₩230,000 · lifting dual 70 min ₩250,000 · all-in-one 80 min ₩290,000</td></tr>
+              <tr><th scope="row">Spa Heum</th><td class="type">Korean scrub · women only</td><td class="price">85 min ₩132,000–165,000 · 100 min ₩198,000 · 150 min ₩297,000</td></tr>
+              <tr><th scope="row">Chahong Ardor, Cheongdam</th><td class="type">Hair · premium</td><td class="price">Fixed prices · cut + perm with a senior director around ₩450,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
       <p class="fineprint">Where a shop publishes no price — the scrub at THE SEOL:HA, perm and colour at Mercdi, most of the MY SPRING menu — the row says so instead of a number. We ask the shop when we call and tell you before anything is booked. Figures were read from each venue’s own site, menu or official booking page in November 2026; menus and hours change, so we re-confirm your day on the phone. Salons are paid by you at the counter, never through us.</p>
     </div>
   </div>
@@ -684,11 +756,11 @@
     <ol class="steps">
       <li>
         <b>Send the request</b>
-        <span>Venue, link, three possible times, the treatment, and — for scrubs and spas — pressure, tattoos, menstruation and allergies. Two minutes. A shop that exists only as an Instagram account is the normal case, not a problem. Three time options are required so we can actually get you in. No shop in mind yet? That’s fine — pick the area you’d like and we recommend a verified, foreigner-friendly shop and book it for you.</span>
+        <span>Venue, link, two possible times (a third if you have one), the treatment, and — for scrubs and spas — pressure, tattoos, menstruation and allergies. Two minutes. A shop that exists only as an Instagram account is the normal case, not a problem. Two time options are required — a third is optional if you have one. No shop in mind yet? That’s fine — pick the area you’d like and we recommend a verified, foreigner-friendly shop and book it for you.</span>
       </li>
       <li>
         <b>We call the venue in Korean</b>
-        <span>You hear back from us within 2 hours (09:00–22:00 KST, every day). If the venue is full, we try your second and third option before coming back to you.</span>
+        <span>You hear back from us within 2 hours (09:00–22:00 KST, every day). If the venue is full, we try your second option, and your third if you gave one, before coming back to you.</span>
       </li>
       <li>
         <b>You get the voucher</b>
@@ -731,7 +803,7 @@
       <ul>
         <li><b>Included:</b> Korean phone call, slot confirmation, English voucher, Korean cards, map links, rebooking if the venue cancels</li>
         <li><b>Included:</b> pressure / tattoo / menstruation / allergy questions asked <b>before</b> you pay the venue anything</li>
-        <li><b>Refunded in full</b> if none of your three times can be confirmed</li>
+        <li><b>Refunded in full</b> if none of the times you gave can be confirmed</li>
         <li class="no">Not included: the treatment itself. You pay the spa directly, at their normal local price. We add <b>zero</b> markup</li>
         <li class="no">Not included: hotel, flights, tours, KTX, concert tickets, or cheap public jjimjilbang day passes — we don’t book those at all</li>
       </ul>
@@ -759,7 +831,7 @@
         <div class="qa-n">02</div>
         <div>
           <h3>How long until the booking is confirmed?</h3>
-          <p>You hear from us <b>within 2 hours</b> (09:00–22:00 KST, every day) and the confirmed voucher lands <b>within 2–4 hours</b>. Requests sent overnight are answered by 11:00. That speed needs all three of your time options — if none of them can be confirmed, the $9.90 comes back in full the same day.</p>
+          <p>You hear from us <b>within 2 hours</b> (09:00–22:00 KST, every day) and the confirmed voucher lands <b>within 2–4 hours</b>. Requests sent overnight are answered by 11:00. That speed needs your first two time options — if none of them can be confirmed, the $9.90 comes back in full the same day.</p>
         </div>
       </div>
 
@@ -824,7 +896,7 @@
 
     <details>
       <summary>I haven’t picked a shop yet — can you choose one for me?</summary>
-      <div class="a"><p>Yes. On the form choose <b>“Not sure yet — recommend a salon for me”</b>, then the area you’d like: <b>Hongdae · Sinchon · Yeonnam</b>, <b>Myeongdong · Euljiro · Jongno</b>, <b>Seongsu · Konkuk Univ.</b>, <b>Gangnam · Apgujeong · Hannam</b>, or “anywhere convenient — near my hotel is fine”. Add your budget or the treatment you’re after if you have one.</p><p>We come back with two or three verified foreigner-friendly shops in that area and book the one that fits — the $9.90 fee stays the same, and the treatment is paid to the shop at its own price. If none of them can take you at one of your three times, we keep looking or refund the fee in full.</p></div>
+      <div class="a"><p>Yes. On the form choose <b>“Not sure yet — recommend a salon for me”</b>, then the area you’d like: <b>Hongdae · Sinchon · Yeonnam</b>, <b>Myeongdong · Euljiro · Jongno</b>, <b>Seongsu · Konkuk Univ.</b>, <b>Gangnam · Apgujeong · Hannam</b>, or “anywhere convenient — near my hotel is fine”. Add your budget or the treatment you’re after if you have one.</p><p>We come back with two or three verified foreigner-friendly shops in that area and book the one that fits — the $9.90 fee stays the same, and the treatment is paid to the shop at its own price. If none of them can take you at one of the times you gave, we keep looking or refund the fee in full.</p></div>
     </details>
 
     <details>
@@ -864,7 +936,7 @@
 
     <details>
       <summary>How fast is it, really?</summary>
-      <div class="a"><p>You hear from us within 2 hours between 09:00 and 22:00 KST, seven days a week. The confirmed voucher comes in 2–4 hours, and it needs all three of your time options. Requests sent overnight are answered by 11:00.</p></div>
+      <div class="a"><p>You hear from us within 2 hours between 09:00 and 22:00 KST, seven days a week. The confirmed voucher comes in 2–4 hours, and it needs your first two time options. Requests sent overnight are answered by 11:00.</p></div>
     </details>
 
     <details>
@@ -901,12 +973,12 @@
   </div>
 </section>
 
-<section id="booking-guides"><div class="wrap"><div class="kicker">Booking guides</div><h2>Book local Seoul beauty appointments in English</h2><p class="sub">K-Pass Beauty is an independent booking assistance service for Seoul hair salons, head spas, private Korean scrubs and wellness spas. Send the venue link and three preferred times — we contact the venue in Korean and come back with a confirmed slot.</p><div class="two"><div class="card"><h3><a href="guides/seoul-beauty-reservation-en.html" data-keep-ref>How to book a Korean head spa without a Korean phone number</a></h3></div><div class="card"><h3><a href="guides/seoul-beauty-reservation-ja.html" hreflang="ja" data-keep-ref>韓国ヘッドスパ・美容室の予約を、日本語だけで終わらせる（日本語）</a></h3></div><div class="card"><h3><a href="guides/seoul-beauty-reservation-zh.html" hreflang="zh-Hant" data-keep-ref>韓國頭皮SPA、美髮沙龍怎麼預約？沒有韓國手機號碼也能訂到位（中文・繁體）</a></h3></div><div class="card"><h3><a href="guides/seoul-beauty-reservation-zh-hans.html" hreflang="zh-Hans" data-keep-ref>韩国头皮SPA、美发沙龙怎么预约？没有韩国手机号也能订到（中文・简体）</a></h3></div><div class="card"><h3><a href="guides/hair-salon-without-korean-phone.html" data-keep-ref>How to book a Seoul hair salon without a Korean phone number</a></h3></div><div class="card"><h3><a href="guides/head-spa-booking.html" data-keep-ref>How to book a head spa in Seoul</a></h3></div><div class="card"><h3><a href="guides/private-korean-scrub.html" data-keep-ref>How to book a private Korean body scrub in Seoul</a></h3></div><div class="card"><h3><a href="guides/korean-beauty-booking-options.html" data-keep-ref>Korean beauty booking options for tourists in Seoul</a></h3></div></div></div></section>
+<section id="booking-guides"><div class="wrap"><div class="kicker">Booking guides</div><h2>Book local Seoul beauty appointments in English</h2><p class="sub">K-Pass Beauty is an independent booking assistance service for Seoul hair salons, head spas, private Korean scrubs and wellness spas. Send the venue link and two or three preferred times — we contact the venue in Korean and come back with a confirmed slot.</p><div class="two"><div class="card"><h3><a href="guides/seoul-beauty-reservation-en.html" data-keep-ref>How to book a Korean head spa without a Korean phone number</a></h3></div><div class="card"><h3><a href="guides/seoul-beauty-reservation-ja.html" hreflang="ja" data-keep-ref>韓国ヘッドスパ・美容室の予約を、日本語だけで終わらせる（日本語）</a></h3></div><div class="card"><h3><a href="guides/seoul-beauty-reservation-zh.html" hreflang="zh-Hant" data-keep-ref>韓國頭皮SPA、美髮沙龍怎麼預約？沒有韓國手機號碼也能訂到位（中文・繁體）</a></h3></div><div class="card"><h3><a href="guides/seoul-beauty-reservation-zh-hans.html" hreflang="zh-Hans" data-keep-ref>韩国头皮SPA、美发沙龙怎么预约？没有韩国手机号也能订到（中文・简体）</a></h3></div><div class="card"><h3><a href="guides/hair-salon-without-korean-phone.html" data-keep-ref>How to book a Seoul hair salon without a Korean phone number</a></h3></div><div class="card"><h3><a href="guides/head-spa-booking.html" data-keep-ref>How to book a head spa in Seoul</a></h3></div><div class="card"><h3><a href="guides/private-korean-scrub.html" data-keep-ref>How to book a private Korean body scrub in Seoul</a></h3></div><div class="card"><h3><a href="guides/korean-beauty-booking-options.html" data-keep-ref>Korean beauty booking options for tourists in Seoul</a></h3></div></div></div></section>
 <footer>
   <div class="wrap">
     <b>K-Pass Beauty</b> — booking assistance for hair salons, personal-colour studios, head spas, nails, private Korean scrubs and K-wellness spas in Seoul.<br>
     Seoul, Republic of Korea · <a href="mailto:slij2005@gmail.com">slij2005@gmail.com</a> · Business registration 662-38-01061 (Bogeo Market)<br>
-    <p class="disclaimer">We are an independent booking service and are not affiliated with, endorsed by, or acting as an agent of any venue named on this page. KakaoTalk, Naver and Instagram are trademarks of their respective owners; we are not affiliated with or endorsed by them. Venue prices, availability, tattoos, clothing and same-sex therapist policies are set by each venue and confirmed case by case. Treatment fees are paid directly to the venue. We do not provide medical, therapeutic or diagnostic services and make no health claims. Booking fees are charged for reservation assistance only; if we cannot confirm any of your three requested times, the fee is refunded in full.</p>
+    <p class="disclaimer">We are an independent booking service and are not affiliated with, endorsed by, or acting as an agent of any venue named on this page. KakaoTalk, Naver and Instagram are trademarks of their respective owners; we are not affiliated with or endorsed by them. Venue prices, availability, tattoos, clothing and same-sex therapist policies are set by each venue and confirmed case by case. Treatment fees are paid directly to the venue. We do not provide medical, therapeutic or diagnostic services and make no health claims. Booking fees are charged for reservation assistance only; if we cannot confirm any of the times you requested, the fee is refunded in full.</p>
   </div>
 </footer>
 
@@ -918,6 +990,22 @@
 </div>
 
 <script src="./booking-tracking.js" defer></script>
+<script>
+/* Price accordions: closed on a phone (the list stays short above the fold),
+   open on a wide screen where the three-column table reads better (2026-12-01).
+   No JS: every <details> is simply closed, which is still readable. */
+(function () {
+  var blocks = document.querySelectorAll('details.parea');
+  if (!blocks.length || !window.matchMedia) return;
+  var wide = window.matchMedia('(min-width: 601px)');
+  function apply() {
+    Array.prototype.forEach.call(blocks, function (d) { d.open = wide.matches; });
+  }
+  apply();
+  if (wide.addEventListener) wide.addEventListener('change', apply);
+  else if (wide.addListener) wide.addListener(apply);
+})();
+</script>
 <script>
 /* Bottom bar waits until the first button has scrolled away (2026-11-29).
    No effect when IntersectionObserver is missing: the bar simply stays visible. */
