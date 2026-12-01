@@ -182,6 +182,74 @@
     .tbl table{font-size:12.5px;}
     .tbl th,.tbl td{padding:9px 9px;}
   }
+  /* ---------- area toggles + per-shop price tables (2026-12-01) ---------- */
+  .areas{display:grid; gap:10px; margin-top:20px;}
+  details.area{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; padding:0;}
+  details.area > summary{display:flex; align-items:center; gap:13px; cursor:pointer; list-style:none;
+    padding:15px 15px 15px 17px; min-height:62px;}
+  details.area > summary::-webkit-details-marker{display:none;}
+  details.area > summary::marker{content:"";}
+  details.area > summary::after{content:none;}
+  details.area > summary:active{background:var(--soft);}
+  details.area > summary:focus-visible{outline:2px solid var(--accent2); outline-offset:-3px;}
+  details.area .atxt{flex:1 1 auto; min-width:0; display:block;}
+  details.area .areahead{display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 9px;}
+  details.area .areahead h3{font-size:17.5px; line-height:1.28; margin:0;}
+  details.area .areahead .kr{font-size:12px; color:var(--sub); font-weight:600; margin:0;}
+  details.area .asum{display:block; font-size:12.5px; color:var(--sub); margin-top:4px; line-height:1.45;}
+  details.area .aicon{flex:0 0 auto; width:30px; height:30px; border-radius:50%; position:relative;
+    background:var(--soft); border:1px solid var(--line); transition:background .18s ease, border-color .18s ease;}
+  details.area .aicon::before, details.area .aicon::after{content:""; position:absolute; left:50%; top:50%;
+    width:12px; height:1.8px; border-radius:2px; background:var(--ink2); transform:translate(-50%,-50%);
+    transition:transform .22s ease, opacity .22s ease, background .18s ease;}
+  details.area .aicon::after{transform:translate(-50%,-50%) rotate(90deg);}
+  details.area[open] .aicon{background:var(--ink); border-color:var(--ink);}
+  details.area[open] .aicon::before{background:#fff;}
+  details.area[open] .aicon::after{transform:translate(-50%,-50%) rotate(90deg) scaleX(0); opacity:0;}
+  details.area .abody{padding:0 17px 17px; overflow:hidden;}
+  details.area[open] > summary{padding-bottom:11px;}
+  details.area .abody ul{margin:0; padding:0; list-style:none; font-size:14.5px;}
+  details.area .abody li{position:relative; padding-left:19px; margin-bottom:7px; color:var(--ink2);}
+  details.area .abody li::before{content:""; position:absolute; left:0; top:9px; width:7px; height:7px;
+    border-radius:50%; background:var(--accent); opacity:.55;}
+  details.area .abody li:last-child{margin-bottom:0;}
+  details.area .abody p{font-size:14.5px; color:var(--ink2);}
+  .areas + .card{margin-top:14px; background:var(--soft);}
+  .ptable{width:100%; border-collapse:collapse; font-size:13px; line-height:1.5;}
+  .ptable thead th{font-size:9.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--sub); text-align:left; padding:8px 10px; border-bottom:1px solid var(--line);}
+  .ptable tbody th, .ptable td{text-align:left; vertical-align:top; padding:10px 10px 11px;
+    border-bottom:1px solid var(--line); font-weight:400;}
+  .ptable tbody th{font-weight:800; color:var(--ink);}
+  .ptable td.type{color:var(--sub); font-size:11.5px;}
+  .ptable td.price{color:var(--ink2); font-variant-numeric:tabular-nums;}
+  .ptable td.price em{font-style:normal; color:var(--sub); font-size:11.5px;}
+  .ptable tr:last-child th, .ptable tr:last-child td{border-bottom:0;}
+  .fees{display:grid; gap:12px; margin-top:20px;}
+  .fee{background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px;}
+  .fee.ours{background:var(--ink); border-color:var(--ink); color:#fff;}
+  .fee .flabel{font-size:10px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--accent); line-height:1.5;}
+  .fee.ours .flabel{color:#f0c9ae;}
+  .fee .fnum{font-size:26px; font-weight:800; letter-spacing:-.02em; line-height:1.1; margin-top:7px;}
+  .fee .fnum s{font-size:14px; font-weight:600; color:var(--sub); margin-left:7px;}
+  .fee.ours .fnum s{color:#a9aeb8;}
+  .fee p{font-size:13px; color:var(--sub); margin-top:9px;}
+  .fee.ours p{color:#c9ced7;}
+  .pcap{font-size:11.5px; color:var(--sub); margin-top:16px;}
+  @media (max-width:600px){
+    .ptable, .ptable tbody, .ptable tr, .ptable tbody th, .ptable td{display:block; width:auto;}
+    .ptable thead{display:none;}
+    .ptable tr{background:var(--soft); border:1px solid var(--line); border-radius:10px;
+      padding:11px 13px 12px; margin:0 0 8px;}
+    .ptable tr:last-child{margin-bottom:0;}
+    .ptable tbody th, .ptable td{border:0; padding:0;}
+    .ptable tbody th{font-size:15px; line-height:1.35;}
+    .ptable td.type{font-size:9.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+      color:var(--accent); margin:3px 0 6px;}
+    .ptable td.price{font-size:13px;}
+  }
   /* mobile horizontal-overflow guards: nothing may widen the document */
   html,body{max-width:100%; overflow-x:hidden;}
   .wrap{width:100%;}
@@ -404,6 +472,126 @@
   </div>
 </section>
 
+<!-- i18n area+price toggles (2026-12-01) -->
+<section id="prices">
+  <div class="wrap">
+    <div class="kicker">各店价目</div>
+    <h2>店家公开的疗程价目（按地区）</h2>
+    <p class="sub">疗程费用按店家公示价格，直接在店里付给店家，我们不加价。点地区名称就会展开该区店家的价目。</p>
+
+    <div class="fees">
+      <div class="fee shop">
+        <div class="flabel">疗程费用 — 直接在店里付（KRW）</div>
+        <div class="fnum">₩25,000 – ₩450,000</div>
+        <p>疗程本身的价格，以韩元计，当天在店内刷卡或付现。发长、设计师等级与 10% 增值税（VAT）会影响最终金额，价格由店家决定，我们不插手。</p>
+      </div>
+      <div class="fee ours">
+        <div class="flabel">K-Pass 代订费（$9.90）</div>
+        <div class="fnum">$9.90 <s>$15.00</s></div>
+        <p>每笔预约委托只收一次。疗程是 ₩28,000 还是 ₩450,000，费用都一样。我们不在店家价格上加价，也不向店家抽成。若提供的时段全部订不到，全额退款。</p>
+      </div>
+    </div>
+
+    <p class="pcap">2026 年 11 月各店公开的价目（KRW）。4 个地区、19 家店。点地区名称即可展开。</p>
+
+    <div class="areas">
+      <details class="area parea">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>弘大・新村・延南</h3><span class="kr">홍대 · 신촌 · 연남</span></span>
+            <span class="asum">5 家 · 头皮SPA、美发、接发 · ₩30,000–390,000</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
+          <table class="ptable">
+            <thead>
+              <tr><th scope="col">店家</th><th scope="col">类型</th><th scope="col">疗程与店家价目</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Head Spa Seoul</th><td class="type">头皮SPA</td><td class="price">45 分钟 ₩120,000 · 60 分钟 ₩200,000–230,000 · 90 分钟 ₩300,000 <em>(VAT 另计)</em></td></tr>
+              <tr><th scope="row">THE SEOL:HA</th><td class="type">头皮SPA＋搓澡</td><td class="price">45 分钟 ₩158,000 · 60 分钟 ₩216,000 · 75 分钟 ₩285,000 · 100 分钟 ₩362,000 <em>(VAT 另计；搓澡未公开价格)</em></td></tr>
+              <tr><th scope="row">Salon de Moon</th><td class="type">美发（单椅）</td><td class="price">剪发 ₩30,000 起 · 烫发 ₩100,000 起 · 漂发 ₩100,000</td></tr>
+              <tr><th scope="row">Ciel de Scalp</th><td class="type">头皮护理＋头皮SPA</td><td class="price">25 分钟 ₩68,000 · 50 分钟 ₩136,000 · 60 分钟 ₩124,000 起</td></tr>
+              <tr><th scope="row">Cherish Hair Extensions</th><td class="type">接发</td><td class="price">18 吋 ₩330,000 起 · 20 吋 ₩360,000 · 22 吋 ₩390,000 · 补接 ₩150,000 起</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <details class="area parea">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>明洞・乙支路・钟路</h3><span class="kr">명동 · 을지로 · 종로</span></span>
+            <span class="asum">5 家 · 搓澡、美发、头皮SPA · ₩25,000–240,000</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
+          <table class="ptable">
+            <thead>
+              <tr><th scope="col">店家</th><th scope="col">类型</th><th scope="col">疗程与店家价目</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">La:Hin</th><td class="type">韩式搓澡（女性专用）</td><td class="price">经典 60 分钟 ₩99,000 · 海藻 75 分钟 ₩132,000 · 香氛 75 分钟 ₩154,000 · 草本 90 分钟 ₩165,000</td></tr>
+              <tr><th scope="row">Moon Hair Salon</th><td class="type">美发</td><td class="price">女剪 ₩35,000 · 男剪 ₩25,000 · 染发 ₩100,000 · 烫发 ₩120,000 起</td></tr>
+              <tr><th scope="row">Grabelle Hair Euljiro</th><td class="type">美发</td><td class="price">剪发 ₩25,000 起 · 全染 ₩120,000 起 · 设计烫 ₩160,000 · 数码烫 ₩180,000</td></tr>
+              <tr><th scope="row">Lee Hye-kyung Esthetic</th><td class="type">头皮SPA</td><td class="price">基础 50 分钟 ₩99,000 · 香氛 60 分钟 ₩129,000 · 纳米 60 分钟 ₩159,000 · 头皮SPA＋脸部 100 分钟 ₩240,000</td></tr>
+              <tr><th scope="row">Wellkin Jongno</th><td class="type">头皮SPA・头皮</td><td class="price">深层排毒 ₩69,000 · 氧气去角质 ₩69,000 · 强效排毒 ₩89,000 · 全能 ₩129,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <details class="area parea">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>圣水・建大</h3><span class="kr">성수 · 건대</span></span>
+            <span class="asum">5 家 · 美发、头皮SPA · ₩26,000–180,000</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
+          <table class="ptable">
+            <thead>
+              <tr><th scope="col">店家</th><th scope="col">类型</th><th scope="col">疗程与店家价目</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Seongsu Salon</th><td class="type">美发（一人沙龙）</td><td class="price">女剪 ₩28,000 · 男剪 ₩26,000 · 基础烫 ₩100,000 · 头皮护理 ₩80,000</td></tr>
+              <tr><th scope="row">ONYAD Seongsu</th><td class="type">美发＋头皮SPA</td><td class="price">剪发＋洗头＋吹整 ₩45,000 · 染发 ₩170,000 起 · 头皮SPA 30 分钟 ₩110,000／60 分钟 ₩180,000</td></tr>
+              <tr><th scope="row">Mercdi</th><td class="type">美发（单椅）</td><td class="price">设计剪 ₩40,000 <em>(烫染按发长报价)</em></td></tr>
+              <tr><th scope="row">Bbay by Heo Seul-ki, Seoul Forest</th><td class="type">美发＋头皮SPA</td><td class="price">设计师剪 ₩35,000 · 组长 ₩45,000 · 室长 ₩55,000 · 顶级头皮SPA ₩180,000</td></tr>
+              <tr><th scope="row">Hair the View Konkuk</th><td class="type">美发・头皮</td><td class="price">空气剪 ₩35,000 · 景观剪 ₩40,000 · 抗老剪 ₩48,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <details class="area parea">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>江南・狎鸥亭・汉南</h3><span class="kr">강남 · 압구정 · 한남</span></span>
+            <span class="asum">4 家 · 美发、头皮SPA、搓澡 · ₩38,000–450,000</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
+          <table class="ptable">
+            <thead>
+              <tr><th scope="col">店家</th><th scope="col">类型</th><th scope="col">疗程与店家价目</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">MY SPRING, HAIR</th><td class="type">美发（一对一包间）</td><td class="price">剪发 ₩38,000 起 <em>(其他项目当天报价)</em></td></tr>
+              <tr><th scope="row">AHEAD Head Spa</th><td class="type">头皮SPA</td><td class="price">放松 60 分钟 ₩190,000 · 双人 70 分钟 ₩230,000 · 提拉双人 70 分钟 ₩250,000 · 全能 80 分钟 ₩290,000</td></tr>
+              <tr><th scope="row">Spa Heum</th><td class="type">韩式搓澡（女性专用）</td><td class="price">85 分钟 ₩132,000–165,000 · 100 分钟 ₩198,000 · 150 分钟 ₩297,000</td></tr>
+              <tr><th scope="row">Chahong Ardor, Cheongdam</th><td class="type">美发（顶级）</td><td class="price">固定价 · 资深室长剪＋烫约 ₩450,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+    <p class="fineprint" style="text-align:left">未公开价格的项目（THE SEOL:HA 的搓澡、Mercdi 的烫染、MY SPRING 多数项目）标为「未公开」而不是数字。我们打电话时会问店家，并在预约前告诉你。价目与营业时间会变动，当天再向店家确认一次。</p>
+  </div>
+</section>
+
+
 <section>
   <div class="wrap">
     <div class="kicker">当天</div>
@@ -421,51 +609,82 @@
   </div>
 </section>
 
-<section>
+<section id="areas">
   <div class="wrap">
     <div class="kicker">区域</div>
     <h2>店家集中在哪些地方</h2>
-    <div class="two">
-      <div class="card">
-        <h3>明洞</h3>
-        <div class="kr">명동</div>
-        <ul>
+    <p class="sub">点地区名称就会展开该区的店家信息。价目是店家自己公开的，疗程费用直接在店里付给店家。</p>
+
+    <div class="areas">
+      <details class="area">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>明洞</h3><span class="kr">명동</span></span>
+            <span class="asum">韩式搓澡・美发 · ₩25,000 起</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
+          <ul>
           <li>打中日文服务招牌的店密度最高，价位多落在第二到第四档。</li>
           <li>抵达当天或离开前的早上，最容易插进行程。</li>
           <li><b>我们先打电话的店：</b>La:Hin（세신샵 라힌）韩式搓澡 · 忠武路站1、2号出口步行3–4分钟 · 每天07:00–23:00（最后预约22:00）· <b>女性专用</b> · 02-6949-5677</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>圣水洞</h3>
-        <div class="kr">성수</div>
-        <ul>
+          </ul>
+        </div>
+      </details>
+      <details class="area">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>圣水洞</h3><span class="kr">성수</span></span>
+            <span class="asum">美发・头皮SPA · ₩26,000 起</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
+          <ul>
           <li>小旅馆和独立沙龙混在同一个街区。</li>
           <li>这里最实际的预约入口就是私信。</li>
           <li><b>我们先打电话的店：</b>圣水沙龙（성수살롱）一人沙龙 · 纛岛站5号出口步行2–4分钟 · 周一至五10:30–20:30／周六10:30–18:30／周日休息 · 02-463-8988</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>弘大 · 延南洞 · 合井</h3>
-        <div class="kr">홍대 · 연남 · 합정</div>
-        <ul>
+          </ul>
+        </div>
+      </details>
+      <details class="area">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>弘大 · 延南洞 · 合井</h3><span class="kr">홍대 · 연남 · 합정</span></span>
+            <span class="asum">头皮SPA・美发 · ₩30,000 起</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
+          <ul>
           <li>一人沙龙和一对一SPA最密集。</li>
           <li>周末时段通常两三天前就满。</li>
           <li><b>我们先打电话的店：</b>Head Spa Seoul（헤드스파서울）独立包间・可英语 · 弘大入口站1号出口步行7–8分钟 · 每天10:00–21:00 · 0507-791-2377</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>江南 · 狎鸥亭 · 汉南</h3>
-        <div class="kr">강남 · 압구정 · 한남</div>
-        <ul>
+          </ul>
+        </div>
+      </details>
+      <details class="area">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>江南 · 狎鸥亭 · 汉南</h3><span class="kr">강남 · 압구정 · 한남</span></span>
+            <span class="asum">美发・头皮SPA · ₩38,000 起</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
+          <ul>
           <li>价位最高、能说英语的店也最多，但离地铁站较远。</li>
           <li><b>我们先打电话的店：</b>MY SPRING, HAIR（나의봄헤어）一对一美发・可英语 · 新沙站步行2–3分钟 · 周四、周日休息 · +82 70-4616-1450</li>
           <li><b>这里的头皮SPA：</b>AHEAD（어헤드 헤드스파）可英语・日语翻译 · 新沙站方向步行5–10分钟 · 每天10:00–20:00 · 010-8296-8456</li>
-        </ul>
-      </div>
-      <div class="card" style="background:var(--soft)">
-        <h3>已经锁定店家了吗</h3>
-        <p style="font-size:14.5px; color:var(--ink2)">先确认它的预约入口，这是最短路径。一条 Instagram 帖子、Naver 地图上的地点、Kakao 地图链接、一张截图，或者只给店名加最近的地铁站，就可以开始。</p>
-      </div>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="card" style="background:var(--soft)">
+      <h3>已经锁定店家了吗</h3>
+      <p style="font-size:14.5px; color:var(--ink2)">先确认它的预约入口，这是最短路径。一条 Instagram 帖子、Naver 地图上的地点、Kakao 地图链接、一张截图，或者只给店名加最近的地铁站，就可以开始。</p>
     </div>
   </div>
 </section>
@@ -642,6 +861,57 @@
   } catch (e) {
     bar.classList.remove('is-away');
   }
+})();
+</script>
+
+<script>
+/* Area toggles: native <details> handles the open state (works with JS off);
+   this only adds the slide, and does nothing when motion is reduced (2026-12-01). */
+(function () {
+  var areas = document.querySelectorAll('details.area');
+  if (!areas.length || !window.Element || !Element.prototype.animate) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  Array.prototype.forEach.call(areas, function (d) {
+    var head = d.querySelector('summary');
+    var body = d.querySelector('.abody');
+    if (!head || !body) return;
+    var anim = null;
+    head.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (anim && anim.playState === 'running') return;
+      if (!d.open) {
+        d.open = true;
+        var full = body.scrollHeight;
+        anim = body.animate(
+          [{ height: '0px', opacity: 0 }, { height: full + 'px', opacity: 1 }],
+          { duration: 280, easing: 'cubic-bezier(.2,.7,.3,1)' }
+        );
+        anim.onfinish = function () { anim = null; };
+      } else {
+        var now = body.offsetHeight;
+        anim = body.animate(
+          [{ height: now + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
+          { duration: 210, easing: 'cubic-bezier(.4,0,.6,1)' }
+        );
+        anim.onfinish = function () { d.open = false; anim = null; };
+      }
+    });
+  });
+})();
+</script>
+<script>
+/* Price tables: closed on a phone, open on a wide screen where the table reads
+   better (same behaviour as the English landing, 2026-12-01). No JS: closed. */
+(function () {
+  var blocks = document.querySelectorAll('details.parea');
+  if (!blocks.length || !window.matchMedia) return;
+  var wide = window.matchMedia('(min-width: 601px)');
+  function apply() {
+    Array.prototype.forEach.call(blocks, function (d) { d.open = wide.matches; });
+  }
+  apply();
+  if (wide.addEventListener) wide.addEventListener('change', apply);
+  else if (wide.addListener) wide.addListener(apply);
 })();
 </script>
 

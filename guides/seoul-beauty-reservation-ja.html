@@ -232,6 +232,74 @@
     .tbl table{font-size:12.5px;}
     .tbl th,.tbl td{padding:9px 9px;}
   }
+  /* ---------- area toggles + per-shop price tables (2026-12-01) ---------- */
+  .areas{display:grid; gap:10px; margin-top:20px;}
+  details.area{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; padding:0;}
+  details.area > summary{display:flex; align-items:center; gap:13px; cursor:pointer; list-style:none;
+    padding:15px 15px 15px 17px; min-height:62px;}
+  details.area > summary::-webkit-details-marker{display:none;}
+  details.area > summary::marker{content:"";}
+  details.area > summary::after{content:none;}
+  details.area > summary:active{background:var(--soft);}
+  details.area > summary:focus-visible{outline:2px solid var(--accent2); outline-offset:-3px;}
+  details.area .atxt{flex:1 1 auto; min-width:0; display:block;}
+  details.area .areahead{display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 9px;}
+  details.area .areahead h3{font-size:17.5px; line-height:1.28; margin:0;}
+  details.area .areahead .kr{font-size:12px; color:var(--sub); font-weight:600; margin:0;}
+  details.area .asum{display:block; font-size:12.5px; color:var(--sub); margin-top:4px; line-height:1.45;}
+  details.area .aicon{flex:0 0 auto; width:30px; height:30px; border-radius:50%; position:relative;
+    background:var(--soft); border:1px solid var(--line); transition:background .18s ease, border-color .18s ease;}
+  details.area .aicon::before, details.area .aicon::after{content:""; position:absolute; left:50%; top:50%;
+    width:12px; height:1.8px; border-radius:2px; background:var(--ink2); transform:translate(-50%,-50%);
+    transition:transform .22s ease, opacity .22s ease, background .18s ease;}
+  details.area .aicon::after{transform:translate(-50%,-50%) rotate(90deg);}
+  details.area[open] .aicon{background:var(--ink); border-color:var(--ink);}
+  details.area[open] .aicon::before{background:#fff;}
+  details.area[open] .aicon::after{transform:translate(-50%,-50%) rotate(90deg) scaleX(0); opacity:0;}
+  details.area .abody{padding:0 17px 17px; overflow:hidden;}
+  details.area[open] > summary{padding-bottom:11px;}
+  details.area .abody ul{margin:0; padding:0; list-style:none; font-size:14.5px;}
+  details.area .abody li{position:relative; padding-left:19px; margin-bottom:7px; color:var(--ink2);}
+  details.area .abody li::before{content:""; position:absolute; left:0; top:9px; width:7px; height:7px;
+    border-radius:50%; background:var(--accent); opacity:.55;}
+  details.area .abody li:last-child{margin-bottom:0;}
+  details.area .abody p{font-size:14.5px; color:var(--ink2);}
+  .areas + .card{margin-top:14px; background:var(--soft);}
+  .ptable{width:100%; border-collapse:collapse; font-size:13px; line-height:1.5;}
+  .ptable thead th{font-size:9.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--sub); text-align:left; padding:8px 10px; border-bottom:1px solid var(--line);}
+  .ptable tbody th, .ptable td{text-align:left; vertical-align:top; padding:10px 10px 11px;
+    border-bottom:1px solid var(--line); font-weight:400;}
+  .ptable tbody th{font-weight:800; color:var(--ink);}
+  .ptable td.type{color:var(--sub); font-size:11.5px;}
+  .ptable td.price{color:var(--ink2); font-variant-numeric:tabular-nums;}
+  .ptable td.price em{font-style:normal; color:var(--sub); font-size:11.5px;}
+  .ptable tr:last-child th, .ptable tr:last-child td{border-bottom:0;}
+  .fees{display:grid; gap:12px; margin-top:20px;}
+  .fee{background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px;}
+  .fee.ours{background:var(--ink); border-color:var(--ink); color:#fff;}
+  .fee .flabel{font-size:10px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--accent); line-height:1.5;}
+  .fee.ours .flabel{color:#f0c9ae;}
+  .fee .fnum{font-size:26px; font-weight:800; letter-spacing:-.02em; line-height:1.1; margin-top:7px;}
+  .fee .fnum s{font-size:14px; font-weight:600; color:var(--sub); margin-left:7px;}
+  .fee.ours .fnum s{color:#a9aeb8;}
+  .fee p{font-size:13px; color:var(--sub); margin-top:9px;}
+  .fee.ours p{color:#c9ced7;}
+  .pcap{font-size:11.5px; color:var(--sub); margin-top:16px;}
+  @media (max-width:600px){
+    .ptable, .ptable tbody, .ptable tr, .ptable tbody th, .ptable td{display:block; width:auto;}
+    .ptable thead{display:none;}
+    .ptable tr{background:var(--soft); border:1px solid var(--line); border-radius:10px;
+      padding:11px 13px 12px; margin:0 0 8px;}
+    .ptable tr:last-child{margin-bottom:0;}
+    .ptable tbody th, .ptable td{border:0; padding:0;}
+    .ptable tbody th{font-size:15px; line-height:1.35;}
+    .ptable td.type{font-size:9.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+      color:var(--accent); margin:3px 0 6px;}
+    .ptable td.price{font-size:13px;}
+  }
   /* mobile horizontal-overflow guards: nothing may widen the document */
   html,body{max-width:100%; overflow-x:hidden;}
   .wrap{width:100%;}
@@ -444,6 +512,126 @@
   </div>
 </section>
 
+<!-- i18n area+price toggles (2026-12-01) -->
+<section id="prices">
+  <div class="wrap">
+    <div class="kicker">店ごとのメニュー</div>
+    <h2>店が公開しているメニュー（エリア別）</h2>
+    <p class="sub">施術代は店の表示価格どおり、店のカウンターで直接払います。こちらは何も上乗せしません。地域名をタップすると、その地域の店のメニューが開きます。</p>
+
+    <div class="fees">
+      <div class="fee shop">
+        <div class="flabel">施術代 — 店で直接支払い（KRW）</div>
+        <div class="fnum">₩25,000 – ₩450,000</div>
+        <p>施術そのものの料金です。ウォンで、当日カードか現金で店に払います。長さ・スタイリストの階級・10%のVATで最終金額は動きます。決めるのは店で、こちらは触りません。</p>
+      </div>
+      <div class="fee ours">
+        <div class="flabel">K-Pass 予約手数料（$9.90）</div>
+        <div class="fnum">$9.90 <s>$15.00</s></div>
+        <p>予約リクエスト1件につき1回だけ。施術が₩28,000でも₩450,000でも同じ金額です。店の価格に上乗せはなく、店から手数料も受け取りません。ご希望の時間帯がすべて取れなかった場合は全額返金します。</p>
+      </div>
+    </div>
+
+    <p class="pcap">2026年11月時点で各店が公開していたメニュー価格（KRW）。4エリア・19店。地域名をタップすると開きます。</p>
+
+    <div class="areas">
+      <details class="area parea">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>弘大・新村・延南</h3><span class="kr">홍대 · 신촌 · 연남</span></span>
+            <span class="asum">5店 · ヘッドスパ、美容、エクステ · ₩30,000–390,000</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
+          <table class="ptable">
+            <thead>
+              <tr><th scope="col">店</th><th scope="col">業種</th><th scope="col">メニュー・店の価格</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Head Spa Seoul</th><td class="type">ヘッドスパ</td><td class="price">45分 ₩120,000 · 60分 ₩200,000–230,000 · 90分 ₩300,000 <em>(VAT別)</em></td></tr>
+              <tr><th scope="row">THE SEOL:HA</th><td class="type">ヘッドスパ＋あかすり</td><td class="price">45分 ₩158,000 · 60分 ₩216,000 · 75分 ₩285,000 · 100分 ₩362,000 <em>(VAT別・あかすりは価格非公開)</em></td></tr>
+              <tr><th scope="row">Salon de Moon</th><td class="type">美容（1席）</td><td class="price">カット ₩30,000〜 · パーマ ₩100,000〜 · ブリーチ ₩100,000</td></tr>
+              <tr><th scope="row">Ciel de Scalp</th><td class="type">頭皮ケア＋ヘッドスパ</td><td class="price">25分 ₩68,000 · 50分 ₩136,000 · 60分 ₩124,000〜</td></tr>
+              <tr><th scope="row">Cherish Hair Extensions</th><td class="type">エクステ</td><td class="price">18インチ ₩330,000〜 · 20インチ ₩360,000 · 22インチ ₩390,000 · 付け直し ₩150,000〜</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <details class="area parea">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>明洞・乙支路・鍾路</h3><span class="kr">명동 · 을지로 · 종로</span></span>
+            <span class="asum">5店 · あかすり、美容、ヘッドスパ · ₩25,000–240,000</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
+          <table class="ptable">
+            <thead>
+              <tr><th scope="col">店</th><th scope="col">業種</th><th scope="col">メニュー・店の価格</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">La:Hin</th><td class="type">韓国式あかすり（女性専用）</td><td class="price">クラシック60分 ₩99,000 · 海藻75分 ₩132,000 · アロマ75分 ₩154,000 · ハーブ90分 ₩165,000</td></tr>
+              <tr><th scope="row">Moon Hair Salon</th><td class="type">美容</td><td class="price">女性カット ₩35,000 · 男性カット ₩25,000 · カラー ₩100,000 · パーマ ₩120,000〜</td></tr>
+              <tr><th scope="row">Grabelle Hair Euljiro</th><td class="type">美容</td><td class="price">カット ₩25,000〜 · 全体カラー ₩120,000〜 · デザインパーマ ₩160,000 · デジタルパーマ ₩180,000</td></tr>
+              <tr><th scope="row">Lee Hye-kyung Esthetic</th><td class="type">ヘッドスパ</td><td class="price">ベーシック50分 ₩99,000 · アロマ60分 ₩129,000 · ナノ60分 ₩159,000 · ヘッドスパ＋フェイシャル100分 ₩240,000</td></tr>
+              <tr><th scope="row">Wellkin Jongno</th><td class="type">ヘッドスパ・頭皮</td><td class="price">ディープトックス ₩69,000 · 酸素スケーリング ₩69,000 · パワーデトックス ₩89,000 · オールインワン ₩129,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <details class="area parea">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>聖水・建大</h3><span class="kr">성수 · 건대</span></span>
+            <span class="asum">5店 · 美容、ヘッドスパ · ₩26,000–180,000</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
+          <table class="ptable">
+            <thead>
+              <tr><th scope="col">店</th><th scope="col">業種</th><th scope="col">メニュー・店の価格</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Seongsu Salon</th><td class="type">美容（1人サロン）</td><td class="price">女性カット ₩28,000 · 男性カット ₩26,000 · ベーシックパーマ ₩100,000 · 頭皮ケア ₩80,000</td></tr>
+              <tr><th scope="row">ONYAD Seongsu</th><td class="type">美容＋ヘッドスパ</td><td class="price">カット＋シャンプー＋ドライ ₩45,000 · カラー ₩170,000〜 · ヘッドスパ30分 ₩110,000／60分 ₩180,000</td></tr>
+              <tr><th scope="row">Mercdi</th><td class="type">美容（1席）</td><td class="price">デザインカット ₩40,000 <em>(パーマ・カラーは長さで見積もり)</em></td></tr>
+              <tr><th scope="row">Bbay by Heo Seul-ki, Seoul Forest</th><td class="type">美容＋ヘッドスパ</td><td class="price">デザイナーカット ₩35,000 · チームリーダー ₩45,000 · ディレクター ₩55,000 · プレミアムヘッドスパ ₩180,000</td></tr>
+              <tr><th scope="row">Hair the View Konkuk</th><td class="type">美容・頭皮</td><td class="price">クッションカット ₩35,000 · ビュースパカット ₩40,000 · アンチエイジングカット ₩48,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <details class="area parea">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>江南・狎鴎亭・漢南</h3><span class="kr">강남 · 압구정 · 한남</span></span>
+            <span class="asum">4店 · 美容、ヘッドスパ、あかすり · ₩38,000–450,000</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
+          <table class="ptable">
+            <thead>
+              <tr><th scope="col">店</th><th scope="col">業種</th><th scope="col">メニュー・店の価格</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">MY SPRING, HAIR</th><td class="type">美容（1対1・個室）</td><td class="price">カット ₩38,000〜 <em>(その他は当日見積もり)</em></td></tr>
+              <tr><th scope="row">AHEAD Head Spa</th><td class="type">ヘッドスパ</td><td class="price">リラックス60分 ₩190,000 · デュアル70分 ₩230,000 · リフティングデュアル70分 ₩250,000 · オールインワン80分 ₩290,000</td></tr>
+              <tr><th scope="row">Spa Heum</th><td class="type">韓国式あかすり（女性専用）</td><td class="price">85分 ₩132,000–165,000 · 100分 ₩198,000 · 150分 ₩297,000</td></tr>
+              <tr><th scope="row">Chahong Ardor, Cheongdam</th><td class="type">美容（プレミアム）</td><td class="price">固定価格 · シニアディレクターのカット＋パーマで約₩450,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+    <p class="fineprint" style="text-align:left">価格を公開していない項目（THE SEOL:HA のあかすり、Mercdi のパーマ・カラー、MY SPRING の大部分のメニュー）は、数字ではなく「非公開」と書いています。電話で店に確認し、予約が確定する前に必ずお伝えします。メニューと営業時間は変わるので、当日の内容は店に再確認します。</p>
+  </div>
+</section>
+
+
 <section>
   <div class="wrap">
     <div class="kicker">当日</div>
@@ -461,51 +649,82 @@
   </div>
 </section>
 
-<section>
+<section id="areas">
   <div class="wrap">
     <div class="kicker">エリア</div>
     <h2>エリア別の考え方</h2>
-    <div class="two">
-      <div class="card">
-        <h3>明洞</h3>
-        <div class="kr">명동</div>
-        <ul>
+    <p class="sub">地域名をタップすると、その地域の店の情報が開きます。料金は店が公開しているもの、施術代は店のカウンターで直接支払います。</p>
+
+    <div class="areas">
+      <details class="area">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>明洞</h3><span class="kr">명동</span></span>
+            <span class="asum">韓国式あかすり・美容 · ₩25,000〜</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
+          <ul>
           <li>日本語対応を掲げる店が多く、価格帯は②〜④。</li>
           <li>到着日や出発前日に組み込みやすい。</li>
           <li><b>まず電話する店:</b> La:Hin（세신샵 라힌）韓国式あかすり · 忠武路駅1・2番出口から3〜4分 · 毎日07:00–23:00（最終受付22:00）· <b>女性専用</b> · 02-6949-5677</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>聖水（ソンス）</h3>
-        <div class="kr">성수</div>
-        <ul>
+          </ul>
+        </div>
+      </details>
+      <details class="area">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>聖水（ソンス）</h3><span class="kr">성수</span></span>
+            <span class="asum">美容・ヘッドスパ · ₩26,000〜</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
+          <ul>
           <li>小規模ホステルと個人サロンが同じ街区に混在。</li>
           <li>予約はDM運用が現実的。</li>
           <li><b>まず電話する店:</b> 聖水（ソンス）サロン（성수살롱）一人サロン · トゥクソム駅5番出口から2〜4分 · 平日10:30–20:30／土10:30–18:30／日休み · 02-463-8988</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>弘大・延南・合井</h3>
-        <div class="kr">홍대 · 연남 · 합정</div>
-        <ul>
+          </ul>
+        </div>
+      </details>
+      <details class="area">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>弘大・延南・合井</h3><span class="kr">홍대 · 연남 · 합정</span></span>
+            <span class="asum">ヘッドスパ・美容 · ₩30,000〜</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
+          <ul>
           <li>1人サロンと1対1スパの密度が高い。</li>
           <li>週末は2〜3日前で埋まる印象です。</li>
           <li><b>まず電話する店:</b> ヘッドスパソウル（헤드스파서울）完全個室・英語対応 · 弘大入口駅1番出口から徒歩7〜8分 · 毎日10:00–21:00 · 0507-791-2377</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>江南・狎鴎亭・漢南</h3>
-        <div class="kr">강남 · 압구정 · 한남</div>
-        <ul>
+          </ul>
+        </div>
+      </details>
+      <details class="area">
+        <summary>
+          <span class="atxt">
+            <span class="areahead"><h3>江南・狎鴎亭・漢南</h3><span class="kr">강남 · 압구정 · 한남</span></span>
+            <span class="asum">美容・ヘッドスパ · ₩38,000〜</span>
+          </span>
+          <span class="aicon" aria-hidden="true"></span>
+        </summary>
+        <div class="abody">
+          <ul>
           <li>価格帯は最も高く、英語対応の店も多いエリア。駅からの距離は長め。</li>
           <li><b>まず電話する店:</b> MY SPRING, HAIR（나의봄헤어）1対1ヘア・英語対応 · 新沙駅から徒歩2〜3分 · 木・日休み · +82 70-4616-1450</li>
           <li><b>ここのヘッドスパ:</b> AHEAD（어헤드 헤드스파）英語・日本語通訳可 · 新沙駅方面 徒歩5〜10分 · 毎日10:00–20:00 · 010-8296-8456</li>
-        </ul>
-      </div>
-      <div class="card" style="background:var(--soft)">
-        <h3>行きたい店が決まっているなら</h3>
-        <p style="font-size:14.5px; color:var(--ink2)">窓口を先に特定するのが最短です。Instagramの投稿、ネイバーマップのピン、カカオマップのリンク、スクリーンショット、店名＋最寄り駅だけでも始められます。</p>
-      </div>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="card" style="background:var(--soft)">
+      <h3>行きたい店が決まっているなら</h3>
+      <p style="font-size:14.5px; color:var(--ink2)">窓口を先に特定するのが最短です。Instagramの投稿、ネイバーマップのピン、カカオマップのリンク、スクリーンショット、店名＋最寄り駅だけでも始められます。</p>
     </div>
   </div>
 </section>
@@ -652,6 +871,57 @@
   } catch (e) {
     bar.classList.remove('is-away');
   }
+})();
+</script>
+
+<script>
+/* Area toggles: native <details> handles the open state (works with JS off);
+   this only adds the slide, and does nothing when motion is reduced (2026-12-01). */
+(function () {
+  var areas = document.querySelectorAll('details.area');
+  if (!areas.length || !window.Element || !Element.prototype.animate) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  Array.prototype.forEach.call(areas, function (d) {
+    var head = d.querySelector('summary');
+    var body = d.querySelector('.abody');
+    if (!head || !body) return;
+    var anim = null;
+    head.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (anim && anim.playState === 'running') return;
+      if (!d.open) {
+        d.open = true;
+        var full = body.scrollHeight;
+        anim = body.animate(
+          [{ height: '0px', opacity: 0 }, { height: full + 'px', opacity: 1 }],
+          { duration: 280, easing: 'cubic-bezier(.2,.7,.3,1)' }
+        );
+        anim.onfinish = function () { anim = null; };
+      } else {
+        var now = body.offsetHeight;
+        anim = body.animate(
+          [{ height: now + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
+          { duration: 210, easing: 'cubic-bezier(.4,0,.6,1)' }
+        );
+        anim.onfinish = function () { d.open = false; anim = null; };
+      }
+    });
+  });
+})();
+</script>
+<script>
+/* Price tables: closed on a phone, open on a wide screen where the table reads
+   better (same behaviour as the English landing, 2026-12-01). No JS: closed. */
+(function () {
+  var blocks = document.querySelectorAll('details.parea');
+  if (!blocks.length || !window.matchMedia) return;
+  var wide = window.matchMedia('(min-width: 601px)');
+  function apply() {
+    Array.prototype.forEach.call(blocks, function (d) { d.open = wide.matches; });
+  }
+  apply();
+  if (wide.addEventListener) wide.addEventListener('change', apply);
+  else if (wide.addListener) wide.addListener(apply);
 })();
 </script>
 
