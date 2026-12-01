@@ -197,6 +197,47 @@
   .pricebox li b{color:#fff;}
   .pricebox .paynote{margin-top:18px; padding-top:16px; border-top:1px solid rgba(255,255,255,.16); font-size:12.5px; color:#b8bdc7;}
 
+  /* ---------- price reference (2026-12-01) ---------- */
+  .fees{display:grid; gap:12px; margin-top:20px;}
+  .fee{background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px;}
+  .fee.ours{background:var(--ink); border-color:var(--ink); color:#fff;}
+  .fee .flabel{font-size:10px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); line-height:1.5;}
+  .fee.ours .flabel{color:#f0c9ae;}
+  .fee .fnum{font-size:26px; font-weight:800; letter-spacing:-.02em; line-height:1.1; margin-top:7px;}
+  .fee .fnum s{font-size:14px; font-weight:600; color:var(--sub); margin-left:7px;}
+  .fee.ours .fnum s{color:#a9aeb8;}
+  .fee p{font-size:13px; color:var(--sub); margin-top:9px;}
+  .fee.ours p{color:#c9ced7;}
+
+  .ptable-wrap{margin-top:16px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:4px 0 0;}
+  .ptable{width:100%; border-collapse:collapse; font-size:13px; line-height:1.5;}
+  .ptable caption{caption-side:top; text-align:left; font-size:11.5px; color:var(--sub); padding:12px 14px 10px;}
+  .ptable thead th{font-size:9.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--sub); text-align:left; padding:8px 14px; border-bottom:1px solid var(--line);}
+  .ptable tbody th, .ptable td{text-align:left; vertical-align:top; padding:10px 14px; border-bottom:1px solid var(--line); font-weight:400;}
+  .ptable tbody th{font-weight:800; color:var(--ink);}
+  .ptable td.type{color:var(--sub); font-size:11.5px; white-space:nowrap;}
+  .ptable td.price{color:var(--ink2); font-variant-numeric:tabular-nums;}
+  .ptable td.price em{font-style:normal; color:var(--sub); font-size:11.5px;}
+  .ptable tr.area-row th{background:var(--soft); color:var(--accent); font-size:10px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; padding:9px 14px; border-bottom:1px solid var(--line);}
+  .ptable tbody th, .ptable td{padding-bottom:11px;}
+  .ptable tr:last-child th, .ptable tr:last-child td{border-bottom:0;}
+  .ptable-wrap .fineprint{text-align:left; padding:12px 14px 14px; margin:0;}
+
+  @media (max-width:600px){
+    .ptable-wrap{background:transparent; border:0; padding:0;}
+    .ptable caption{padding:0 0 10px;}
+    .ptable, .ptable tbody, .ptable tr, .ptable tbody th, .ptable td{display:block; width:auto;}
+    .ptable thead{display:none;}
+    .ptable tr{position:relative; background:#fff; border:1px solid var(--line); border-radius:12px; padding:11px 13px 12px; margin-bottom:8px;}
+    .ptable tbody th, .ptable td{border:0; padding:0;}
+    .ptable tbody th{font-size:15px; line-height:1.35;}
+    .ptable td.type{font-size:9.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); white-space:normal; margin:3px 0 6px;}
+    .ptable td.price{font-size:13px;}
+    .ptable tr.area-row{background:transparent; border:0; padding:14px 2px 4px; margin:0;}
+    .ptable tr.area-row th{background:transparent; padding:0; font-size:10.5px;}
+    .ptable-wrap .fineprint{padding:10px 2px 0;}
+  }
+
   /* ---------- straight answers ---------- */
   .qa{margin-top:20px; display:grid; gap:10px;}
   .qa-item{display:flex; gap:13px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 15px;}
@@ -512,6 +553,65 @@
 
     <div class="note"><b>Two things that catch people out.</b> <b>La:Hin</b> is women only. <b>Seongsu Salon</b> closes on Sundays, <b>ONYAD</b> on Tuesdays, and <b>MY SPRING, HAIR</b> on Thursdays and Sundays. Hours and prices above are what each shop published as of November 2026 — length, seniority and VAT can change the final amount, so we confirm the shop’s own quote with you before you pay the shop anything.</div>
     <p class="fineprint" style="text-align:left;margin-top:14px;">None of these are paid placements. If a shop you found yourself is in a different area, send it — we book that one instead.</p>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="wrap">
+    <div class="kicker">Price reference</div>
+    <h2>What the shops charge — and what we charge</h2>
+    <p class="sub">Two different amounts, and guests mix them up in both directions. The shop’s menu price is theirs, in won, paid at the counter. Ours is one small fixed fee, in dollars, paid once. Below them you can read the published menu of every shop we recommend by area before you decide anything.</p>
+
+    <div class="fees">
+      <div class="fee shop">
+        <div class="flabel">Shop menu price — paid directly at the salon (KRW)</div>
+        <div class="fnum">₩25,000 – ₩450,000</div>
+        <p>What the treatment itself costs, in Korean won, by card or cash at the venue. Length, stylist rank and 10% VAT can move the final amount. The salon quotes it — we don’t touch it.</p>
+      </div>
+      <div class="fee ours">
+        <div class="flabel">K-Pass booking fee ($9.90)</div>
+        <div class="fnum">$9.90 <s>$15.00</s></div>
+        <p>One fee per booking request, the same whether the treatment is ₩28,000 or ₩450,000. Nothing is added to the shop’s price and we take no commission from the venue. If none of your three times can be confirmed, it is refunded in full.</p>
+      </div>
+    </div>
+
+    <div class="ptable-wrap">
+      <table class="ptable">
+        <caption>Shop menu prices as published by the venue — November 2026, KRW</caption>
+        <thead>
+          <tr><th scope="col">Shop</th><th scope="col">Type</th><th scope="col">Programme &amp; shop price</th></tr>
+        </thead>
+        <tbody>
+          <tr class="area-row"><th colspan="3">Hongdae · Sinchon · Yeonnam</th></tr>
+          <tr><th scope="row">Head Spa Seoul</th><td class="type">Head spa</td><td class="price">45 min ₩120,000 · 60 min ₩200,000–230,000 · 90 min ₩300,000 <em>(VAT extra)</em></td></tr>
+          <tr><th scope="row">THE SEOL:HA</th><td class="type">Head spa + scrub</td><td class="price">45 min ₩158,000 · 60 min ₩216,000 · 75 min ₩285,000 · 100 min ₩362,000 <em>(VAT extra; scrub price not published)</em></td></tr>
+          <tr><th scope="row">Salon de Moon</th><td class="type">Hair · one chair</td><td class="price">Cut from ₩30,000 · perm from ₩100,000 · bleach ₩100,000</td></tr>
+          <tr><th scope="row">Ciel de Scalp</th><td class="type">Scalp &amp; head spa</td><td class="price">25 min ₩68,000 · 50 min ₩136,000 · 60 min from ₩124,000</td></tr>
+          <tr><th scope="row">Cherish Hair Extensions</th><td class="type">Hair extensions</td><td class="price">18 in from ₩330,000 · 20 in ₩360,000 · 22 in ₩390,000 · retouch from ₩150,000</td></tr>
+
+          <tr class="area-row"><th colspan="3">Myeongdong · Euljiro · Jongno</th></tr>
+          <tr><th scope="row">La:Hin</th><td class="type">Korean scrub · women only</td><td class="price">Classic 60 min ₩99,000 · seaweed 75 min ₩132,000 · aroma 75 min ₩154,000 · herbal 90 min ₩165,000</td></tr>
+          <tr><th scope="row">Moon Hair Salon</th><td class="type">Hair</td><td class="price">Women’s cut ₩35,000 · men’s cut ₩25,000 · colour ₩100,000 · perm from ₩120,000</td></tr>
+          <tr><th scope="row">Grabelle Hair Euljiro</th><td class="type">Hair</td><td class="price">Cut from ₩25,000 · full colour from ₩120,000 · design perm ₩160,000 · digital perm ₩180,000</td></tr>
+          <tr><th scope="row">Lee Hye-kyung Esthetic</th><td class="type">Head spa</td><td class="price">Basic 50 min ₩99,000 · aroma 60 min ₩129,000 · nano 60 min ₩159,000 · head spa + facial 100 min ₩240,000</td></tr>
+          <tr><th scope="row">Wellkin Jongno</th><td class="type">Head spa &amp; scalp</td><td class="price">Deep-tox ₩69,000 · oxygen scaling ₩69,000 · power detox ₩89,000 · all-in-one ₩129,000</td></tr>
+
+          <tr class="area-row"><th colspan="3">Seongsu · Konkuk</th></tr>
+          <tr><th scope="row">Seongsu Salon</th><td class="type">Hair · one stylist</td><td class="price">Women’s cut ₩28,000 · men’s cut ₩26,000 · basic perm ₩100,000 · scalp clinic ₩80,000</td></tr>
+          <tr><th scope="row">ONYAD Seongsu</th><td class="type">Hair + head spa</td><td class="price">Cut + shampoo + blow-dry ₩45,000 · colour from ₩170,000 · head spa 30 min ₩110,000 / 60 min ₩180,000</td></tr>
+          <tr><th scope="row">Mercdi</th><td class="type">Hair · one chair</td><td class="price">Design cut ₩40,000 <em>(perm and colour quoted by length)</em></td></tr>
+          <tr><th scope="row">Bbay by Heo Seul-ki, Seoul Forest</th><td class="type">Hair + head spa</td><td class="price">Designer cut ₩35,000 · team leader ₩45,000 · director ₩55,000 · premium head spa ₩180,000</td></tr>
+          <tr><th scope="row">Hair the View Konkuk</th><td class="type">Hair &amp; scalp</td><td class="price">Cushion cut ₩35,000 · view-spa cut ₩40,000 · anti-ageing cut ₩48,000</td></tr>
+
+          <tr class="area-row"><th colspan="3">Gangnam · Apgujeong · Hannam</th></tr>
+          <tr><th scope="row">MY SPRING, HAIR</th><td class="type">Hair · private 1:1</td><td class="price">Cut from ₩38,000 <em>(other items quoted on the day)</em></td></tr>
+          <tr><th scope="row">AHEAD Head Spa</th><td class="type">Head spa</td><td class="price">Relaxing 60 min ₩190,000 · dual 70 min ₩230,000 · lifting dual 70 min ₩250,000 · all-in-one 80 min ₩290,000</td></tr>
+          <tr><th scope="row">Spa Heum</th><td class="type">Korean scrub · women only</td><td class="price">85 min ₩132,000–165,000 · 100 min ₩198,000 · 150 min ₩297,000</td></tr>
+          <tr><th scope="row">Chahong Ardor, Cheongdam</th><td class="type">Hair · premium</td><td class="price">Fixed prices · cut + perm with a senior director around ₩450,000</td></tr>
+        </tbody>
+      </table>
+      <p class="fineprint">Where a shop publishes no price — the scrub at THE SEOL:HA, perm and colour at Mercdi, most of the MY SPRING menu — the row says so instead of a number. We ask the shop when we call and tell you before anything is booked. Figures were read from each venue’s own site, menu or official booking page in November 2026; menus and hours change, so we re-confirm your day on the phone. Salons are paid by you at the counter, never through us.</p>
+    </div>
   </div>
 </section>
 
