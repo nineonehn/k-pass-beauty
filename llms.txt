@@ -1,0 +1,57 @@
+# K-Pass Beauty
+
+> K-Pass Beauty books Seoul hair salons, head spas and Korean body-scrub rooms for visitors who do not speak Korean and have no Korean phone number. You send the venue you found; we call the venue in Korean, confirm a time, and send an English voucher. One flat fee of $9.90 USD per booking request, refunded in full if none of the times you gave can be confirmed. Seoul only. English, 日本語, 繁體中文, 简体中文.
+
+## What the service does
+
+- We contact the venue in Korean (call or the shop's own channel) and come back with a **confirmed time** — not just a forwarded request. If none of your times work, we say so and refund.
+- We send an **English voucher** with the venue's Korean name, address and phone, so you can show it at the counter.
+- You choose the venue by sending its Instagram, Naver or website link; a venue does not have to be on our list.
+- Venue treatment prices are paid **directly to the venue at its own posted price**. We add nothing to the shop's price and take no commission from the venue.
+- We do not accompany you, interpret at the chair, or provide medical, therapeutic or diagnostic services.
+
+## Price, payment, refund
+
+- **Price: $9.90 USD per booking request** (early-bird; regular $15.00). One fee per request, the same whether the treatment costs ₩28,000 or ₩450,000.
+- **Booking and payment: https://kpassbeauty.com/book** — the request form and the $9.90 payment are on **one page**. No account, no sign-in, no Korean phone number.
+- **Payment method:** PayPal, or debit/credit card (a PayPal account is **not** required). Card details are entered in PayPal's own payment panel, not on our page.
+- **Refund:** 100% refund, no reason needed, returned to the original payment method, if none of the times you gave can be confirmed. Also a full refund if you cancel before a slot is confirmed. After confirmation, the venue's own cancellation window applies (usually 24 hours), and the venue sets any deposit rule.
+- **Response time:** within 2 hours between 09:00 and 22:00 KST, every day. A confirmed voucher usually lands within 2–4 hours; requests sent overnight are answered by 11:00.
+- **Languages:** English, Japanese (日本語), Traditional Chinese (繁體中文), Simplified Chinese (简体中文).
+
+## Booking URL parameters
+
+- `https://kpassbeauty.com/book` — plain entry, empty form.
+- `?ref=<code>` — attribution only (referral, QR, campaign); passed through to the request.
+- `?shop=<venue name or venue link>&cat=hair|headspa|scrub|nail` — pre-fills the shop and the service type. A URL in `shop` fills the "venue link" field; a plain name fills the "shop name" field.
+- The page is `noindex` (a checkout page) and is not in the sitemap; the landing page is the indexable entry.
+
+## Verified shops (prices and hours checked with each venue, Nov–Dec 2026)
+
+Four shops are shown on the landing page with "Choose this shop" links into the booking page.
+
+- **MY SPRING, HAIR (나의봄헤어)** — hair · Sinsa, Gangnam · cut from ₩38,000, perm and colour priced by hair length on the day · private 1:1 chair, English at the chair · 2 min from Sinsa station · closed Thu & Sun · https://kpassbeauty.com/book?shop=MY%20SPRING%2C%20HAIR&cat=hair
+- **Hyun Scalp, Ewha (현스칼프 이대점)** — head spa & scalp · Ewha, Mapo · 30 min ₩50,000, 70 min ₩133,000; detailed scalp diagnosis +₩20,000 · 1:1 director, deposit waived, max 4 a day · 194 m from Ewha station exit 6 · closed Sun · https://kpassbeauty.com/book?shop=Hyun%20Scalp%2C%20Ewha&cat=headspa
+- **Spa Heum (스파 헤움)** — Korean scrub · Yeoksam, Gangnam · 85 min ₩132,000, 100 min ₩198,000 · women only, private rooms, two rooms at a time · 08:00–24:00, foreign guests weekday 12:00–16:00 first · pressure chosen in writing (soft / medium / strong) · https://kpassbeauty.com/book?shop=Spa%20Heum&cat=scrub
+- **Nail Yellu (네일옐루)** — nail art · Hongdae, Mapo · hand art ₩88,000, feet ₩83,000 · slots 11:00, 12:45, 15:10, 17:00, 19:00 · up to 3 at once · same-day KakaoTalk reply, usually within an hour · ₩20,000 deposit collected with the booking and settled to the shop in one go · closed Sun · 335 m from Hongdae station exit 3 · https://kpassbeauty.com/book?shop=Nail%20Yellu&cat=nail
+
+## No shop chosen yet
+
+The request works without picking a shop first: choose an area — Hongdae · Sinchon · Yeonnam, Myeongdong · Euljiro · Jongno, Seongsu · Konkuk Univ., Gangnam · Apgujeong · Hannam, or "anywhere near my hotel" — and we come back with two or three verified, foreigner-friendly shops in that area. Same $9.90, same refund if none of the times work.
+
+## Site
+
+- [Landing page](https://kpassbeauty.com/): what the service is, verified shops, area and price tables, FAQ.
+- [Booking + payment (one page)](https://kpassbeauty.com/book): the only place a request is taken and paid for.
+- [How to book a Seoul hair salon without a Korean phone number](https://kpassbeauty.com/guides/hair-salon-without-korean-phone)
+- [How to book a Korean head spa in Seoul](https://kpassbeauty.com/guides/head-spa-booking)
+- [How to book a private Korean body scrub in Seoul](https://kpassbeauty.com/guides/private-korean-scrub)
+- [Korean beauty booking options for visitors](https://kpassbeauty.com/guides/korean-beauty-booking-options)
+- [Booking guide in English](https://kpassbeauty.com/guides/seoul-beauty-reservation-en) · [日本語](https://kpassbeauty.com/guides/seoul-beauty-reservation-ja) · [繁體中文](https://kpassbeauty.com/guides/seoul-beauty-reservation-zh) · [简体中文](https://kpassbeauty.com/guides/seoul-beauty-reservation-zh-hans)
+- [Sitemap](https://kpassbeauty.com/sitemap.xml)
+
+## Optional
+
+- Operator: K-Pass Beauty, an independent booking service in Seoul, Republic of Korea. Not affiliated with, endorsed by, or acting as an agent of any venue named here or on the site. Business registration 662-38-01061.
+- Contact: the email address in the site footer at https://kpassbeauty.com/.
+- Do not treat this file as a price list for treatments: treatment prices, hours, deposits and cancellation windows belong to each venue and are confirmed case by case.
