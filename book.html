@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<!--
+  K-Pass Beauty — one-page checkout design preview (2026-12-06)
+  · Purpose: replace "Tally form → separate PayPal page" with input + payment on one page.
+  · Local design prototype only. No live deploy, no Tally/PayPal API call. Payments are simulated.
+  · Fields mirror the live EN Tally form (tally.so/r/vXr0r0): same questions, same options, same $9.90 fee,
+    same "full refund if none of your times can be confirmed" condition.
+  · Language: EN (default) / 日本語 / 繁體中文 / 简体中文.
+  · Dependencies: one web-font CDN (Pretendard) + PayPal JS SDK (loaded only on the payment step).
+  · Live wiring (2026-12-06): PayPal JS SDK buttons → Cloudflare Worker `kpass-booking`
+      create  POST /api/orders            (amount fixed server-side: $9.90 USD)
+      capture POST /api/orders/:id/capture (amount re-verified before a booking is marked paid)
+    MODE below decides sandbox vs live client id + API behaviour.
+  · Try: ?demo=1 · ?lang=ja|zh-Hant|zh-Hans · ?ref=cr_x (tracking) · ?debug=1 (show ref chip) · ?pp=live|sandbox
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF9F5">
+<title>Seoul beauty booking — one page · K-Pass Beauty</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --ink:#17181A; --ink2:#33373C; --sub:#6B6F66; --faint:#8A8F86;
+  --line:#E8E5DC; --line2:#F1EFE8; --paper:#FAF9F5; --card:#FFFFFF;
+  --sage:#2C5B4C; --sage-ink:#1F4A3C; --sage-soft:#EEF4F0; --sage-line:#DCE9E1;
+  --ok:#1F6B45; --ok-soft:#EAF3EC; --ok-line:#D6E7DB;
+  --err:#B3261E; --err-soft:#FDF1F0;
+  --r:24px;
+  --shadow:0 1px 2px rgba(23,24,26,.04), 0 18px 48px -24px rgba(23,24,26,.22);
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue","Apple SD Gothic Neo","Hiragino Sans","Yu Gothic","Noto Sans JP","PingFang TC","Microsoft JhengHei","PingFang SC","Noto Sans SC",Arial,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);
+  font-size:16px;line-height:1.55;letter-spacing:-.012em;font-kerning:normal;text-rendering:geometricPrecision;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom));
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(80% 50% at 85% -6%, rgba(233,238,231,.85) 0%, rgba(233,238,231,0) 60%),
+    radial-gradient(70% 45% at 0% 0%, rgba(242,235,226,.7) 0%, rgba(242,235,226,0) 55%);
+}
+h1,h2,h3,p{margin:0}
+button{font-family:inherit}
+a{color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- header ---------- */
+.site-head{position:sticky;top:0;z-index:60;background:rgba(250,249,245,.82);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid rgba(232,229,220,.75)}
+.head-in{max-width:1120px;margin:0 auto;padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:14.5px;font-weight:750;letter-spacing:-.01em;white-space:nowrap}
+.brand svg{width:27px;height:27px;flex:0 0 auto}
+.brand .city{color:var(--sub);font-weight:600}
+.brand .sep{color:#C9C6BC;font-weight:500}
+.head-right{display:flex;align-items:center;gap:14px}
+.preview-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:10.5px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.preview-pill i{width:6px;height:6px;border-radius:50%;background:#D9A53B;display:block}
+.head-note{font-size:12px;color:var(--sub);font-weight:600;white-space:nowrap}
+.lang{display:flex;gap:2px;padding:3px;background:#F1EFE8;border-radius:999px}
+.lang button{border:0;background:transparent;font-size:12px;font-weight:700;color:#6B6F66;padding:7px 11px;border-radius:999px;cursor:pointer;letter-spacing:-.01em;line-height:1.2;min-height:30px}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(23,24,26,.10)}
+.lang .lg-short{display:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:52px 32px 36px}
+.eyebrow{font-size:11.5px;font-weight:750;letter-spacing:.18em;color:var(--faint);text-transform:uppercase}
+.hero h1{font-size:clamp(30px,4.3vw,45px);line-height:1.10;letter-spacing:-.038em;font-weight:800;margin-top:15px;max-width:820px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--sage)}
+.hero h1 .l1,.hero h1 .l2{display:block}
+.hero .lead{margin-top:17px;font-size:17px;line-height:1.6;color:var(--ink2);max-width:660px}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--ink2)}
+.chip svg{width:13px;height:13px;color:var(--sage)}
+
+/* ---------- layout ---------- */
+.shell{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 32px 8px;display:grid;grid-template-columns:minmax(0,1fr) 356px;gap:28px;align-items:stretch}
+.summary-col{min-width:0}
+.form-col{min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.details{padding:6px 28px 26px}
+.steps{display:flex;align-items:center;gap:10px;padding:18px 0 4px}
+.step{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--faint);text-decoration:none}
+a.step:hover{color:var(--ink2)}
+.step b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#F1EFE8;color:var(--faint);font-size:11.5px;font-weight:800}
+.step.is-on{color:var(--ink)}
+.step.is-on b{background:var(--ink);color:#fff}
+.step-line{flex:1;height:1px;background:var(--line);max-width:60px}
+.sec{padding:26px 0;border-top:1px solid var(--line2)}
+.sec:first-of-type{border-top:0}
+.kicker{font-size:10.5px;font-weight:750;letter-spacing:.15em;color:var(--faint);text-transform:uppercase}
+.sec-title{font-size:20px;font-weight:750;letter-spacing:-.025em;margin-top:7px}
+.sec-sub{margin-top:7px;font-size:13.5px;line-height:1.55;color:var(--sub);max-width:560px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin-top:17px}
+.flabel,label.f{display:block;font-size:13.5px;font-weight:650;color:#3B4046;margin-bottom:8px;letter-spacing:-.012em}
+.req{color:var(--sage);font-style:normal;margin-left:1px}
+.hint{font-size:12px;line-height:1.5;color:var(--faint);margin-top:7px}
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],select,textarea{
+  width:100%;font-family:inherit;font-size:16px;color:var(--ink);background:#FDFCFA;
+  border:1px solid #E6E3DA;border-radius:13px;padding:0 14px;height:52px;letter-spacing:-.01em;
+  transition:border-color .15s,box-shadow .15s,background .15s;appearance:none;-webkit-appearance:none;
+}
+textarea{height:auto;min-height:86px;padding:13px 14px;line-height:1.5;resize:vertical}
+select{
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.5L6 6.5L11 1.5' stroke='%236B6F66' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat:no-repeat;background-position:right 15px center;padding-right:38px;cursor:pointer;
+}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--sage);box-shadow:0 0 0 4px rgba(44,91,76,.10);background:#fff}
+input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;background:#FFFCFB}
+.opts.is-invalid .opt span{border-color:#D9A9A4}
+.venue.is-invalid .vcard{border-color:#D9A9A4}
+.err{display:none;color:var(--err);font-size:12.5px;font-weight:600;margin-top:7px;line-height:1.4}
+.err.show{display:block}
+
+/* chips */
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.opt span{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 14px;border:1px solid #E4E1D8;border-radius:12px;background:#fff;font-size:14px;font-weight:600;color:#2C3035;line-height:1.3;cursor:pointer;transition:background .15s,color .15s,border-color .15s,box-shadow .15s}
+.opt input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 8px 18px -10px rgba(23,24,26,.55)}
+.opt input:focus-visible+span{outline:2px solid var(--sage);outline-offset:2px}
+
+/* venue cards */
+.venue{display:grid;gap:10px}
+.vcard{position:relative;display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border:1px solid #E8E5DC;border-radius:16px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+.vcard input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.vcard .dot{width:20px;height:20px;border-radius:50%;border:1.5px solid #C9C6BC;flex:0 0 auto;margin-top:1px;display:grid;place-items:center;background:#fff;transition:.15s}
+.vcard .dot::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff;opacity:0;transition:.15s}
+.vcard .vtxt{font-size:14px;font-weight:600;color:#2C3035;line-height:1.45}
+.vcard .vtxt small{display:block;font-size:12px;font-weight:600;color:var(--faint);margin-top:2px;letter-spacing:-.01em}
+.vcard input:checked~.dot{background:var(--sage);border-color:var(--sage)}
+.vcard input:checked~.dot::after{opacity:1}
+.vcard:has(input:checked){border-color:#BFD6C9;background:#F7FBF8;box-shadow:0 0 0 3px rgba(44,91,76,.07)}
+.vcard input:focus-visible~.dot{outline:2px solid var(--sage);outline-offset:2px}
+
+/* slots */
+.slot{margin-top:14px}
+.slot:first-of-type{margin-top:17px}
+.slot-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:10px}
+.slot-label{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.slot-label .f{margin:0}
+.opt-tag{font-size:11px;font-weight:700;color:var(--faint);letter-spacing:.02em}
+
+/* section 4 disclosure */
+.disclose{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer}
+.disclose .arrow{width:30px;height:30px;border-radius:50%;background:#F4F2EC;display:grid;place-items:center;flex:0 0 auto;transition:transform .2s,background .15s}
+.disclose .arrow svg{width:12px;height:12px;color:var(--ink2)}
+.disclose[aria-expanded="true"] .arrow{transform:rotate(45deg);background:var(--sage-soft)}
+.s4-body{display:none}
+.s4-body.open{display:block}
+
+/* checks */
+.check{display:flex;align-items:flex-start;gap:11px;padding:10px 0;font-size:13.5px;line-height:1.58;color:#3B4046;cursor:pointer}
+.check input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border:1.5px solid #C9C6BC;border-radius:6px;background:#fff;flex:0 0 auto;margin:1px 0 0;display:grid;place-items:center;cursor:pointer;transition:.15s}
+.check input:checked{background:var(--sage);border-color:var(--sage)}
+.check input:checked::after{content:"";width:10px;height:6px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.check input:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+.agree-top{margin-top:14px;padding:6px 14px;background:#F7F8F4;border:1px solid var(--line2);border-radius:14px}
+.agree-top .check{padding:8px 0}
+.agree-top .check span{font-weight:750;color:var(--ink)}
+.agree-list{padding-bottom:2px}
+
+/* ---------- payment ---------- */
+.pay-card{margin-top:22px;padding:26px 28px 24px;position:relative;overflow:hidden;scroll-margin-top:84px}
+.pay-card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#2C5B4C 0%,#6E9B87 55%,#DCE9E1 100%)}
+.pay-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+.pay-title{font-size:22px;font-weight:770;letter-spacing:-.025em;margin-top:7px}
+.pay-sub{margin-top:7px;font-size:13.5px;color:var(--sub);line-height:1.55;max-width:360px}
+.price{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right;flex:0 0 auto}
+.price .amount{font-size:44px;font-weight:800;letter-spacing:-.045em;line-height:1}
+.price .amount small{font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--faint);vertical-align:super;margin-left:3px}
+.price-meta{display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.price .regular{font-size:12.5px;color:var(--faint);text-decoration:line-through;font-weight:600}
+.price .note{font-size:11.5px;color:var(--faint)}
+.refund{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px 14px;border-radius:14px;background:var(--ok-soft);border:1px solid var(--ok-line);color:#1E5A3E}
+.refund svg{flex:0 0 auto;margin-top:1px}
+.refund b{display:block;font-size:13.5px;font-weight:750;line-height:1.4}
+.refund span{display:block;font-size:12px;color:#3E6B52;margin-top:2px;line-height:1.4}
+.fee-note{margin-top:12px;font-size:12.5px;color:var(--sub);line-height:1.5}
+.pay-btns{display:grid;grid-template-columns:1fr 148px;gap:10px;margin-top:18px}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:16px;height:58px;font-size:16.5px;font-weight:750;letter-spacing:-.02em;cursor:pointer;transition:transform .12s,box-shadow .15s,background .15s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--ink);color:#fff;box-shadow:0 12px 26px -12px rgba(23,24,26,.55)}
+.btn-primary:hover{background:#000;box-shadow:0 14px 30px -12px rgba(23,24,26,.6)}
+.btn-ghost{background:#fff;color:var(--ink);border:1px solid #DCD9D0;font-weight:750}
+.btn-ghost:hover{border-color:#C9C6BC;background:#FDFCFA}
+.btn-ghost .pp{color:#003087;font-weight:800;font-style:italic;letter-spacing:-.03em}
+.methods{margin-top:10px;font-size:12px;color:var(--faint);text-align:center;line-height:1.5}
+.flow3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:18px;padding-top:16px;border-top:1px dashed #E1E7E1}
+.flow3 div{padding:0 12px 0 0;font-size:11.5px;line-height:1.4;color:var(--sub)}
+.flow3 b{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--sage-soft);color:var(--sage-ink);font-size:10.5px;font-weight:800;margin-bottom:5px}
+.alert{display:none;margin-top:14px;padding:11px 13px;border-radius:12px;background:var(--err-soft);border:1px solid #F0D3D0;color:#8C1D18;font-size:12.5px;font-weight:650;line-height:1.45}
+.alert.show{display:block}
+.preview-note{margin-top:16px;font-size:11px;color:#A8ACA3;text-align:center}
+
+/* ---------- real checkout (PayPal SDK) ---------- */
+.pp-panel{margin-top:16px;padding-top:16px;border-top:1px dashed #E1E7E1;scroll-margin-top:90px}
+.pp-panel.reveal{animation:ppIn .28s ease-out both}
+@keyframes ppIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pp-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.pp-top b{font-size:14.5px;font-weight:750;letter-spacing:-.02em}
+.pp-edit{border:0;background:none;color:#2C5B4C;font-size:12.5px;font-weight:700;text-decoration:underline;cursor:pointer;padding:4px;font-family:inherit}
+#ppPaypal,#ppCardBox{min-height:48px}
+.pp-note{margin-top:10px;font-size:11.5px;color:var(--faint);text-align:center;line-height:1.5}
+.pp-status{margin-top:8px;font-size:12.5px;color:var(--sub);text-align:center}
+.pp-status.err{color:#B3261E}
+.pp-fallback{margin-top:14px;text-align:center}
+.pp-fallback p{font-size:12.5px;color:var(--sub);margin-bottom:10px;line-height:1.5}
+.pp-fallback .btn{height:48px;font-size:14px}
+.done{margin-top:4px;padding:8px 0 2px;text-align:center}
+.done-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ok-soft);color:#1E5A3E;border:1px solid var(--ok-line);margin:0 auto 12px}
+.done h3{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.done p{font-size:13px;color:var(--sub);line-height:1.6;margin-top:8px;max-width:520px;margin-left:auto;margin-right:auto}
+.done-ref{display:inline-flex;gap:8px;align-items:center;margin-top:14px;padding:9px 14px;border-radius:12px;background:#F4F2EC;border:1px solid #E6E2D8;font-size:12.5px}
+.done-ref span{color:var(--faint)}
+.done-ref b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:-.01em}
+.done-note{margin-top:14px;font-size:11.5px;color:#A8ACA3}
+.sec-fineprint{margin-top:16px;font-size:11px;color:#A8ACA3;text-align:center;line-height:1.5}
+.is-busy{opacity:.5;pointer-events:none}
+
+/* ---------- summary ---------- */
+.summary{position:sticky;top:88px;padding:24px}
+.sum-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sum-title{font-size:15.5px;font-weight:750;letter-spacing:-.02em}
+.sum-tag{font-size:10px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--sage);background:var(--sage-soft);padding:4px 8px;border-radius:999px}
+.sum-rows{margin:14px 0 0}
+.srow{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line2);font-size:13px}
+.srow:last-child{border-bottom:0}
+.srow dt{color:var(--sub);flex:0 0 auto}
+.srow dd{margin:0;font-weight:650;text-align:right;max-width:62%;overflow-wrap:anywhere;line-height:1.4}
+.srow dd.empty{color:#B9BCB4;font-weight:500}
+.sum-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:15px;border-top:1px solid var(--line)}
+.sum-total .lbl{font-size:13px;color:var(--sub);font-weight:650}
+.sum-total .amt{font-size:26px;font-weight:800;letter-spacing:-.04em}
+.sum-total .amt small{font-size:10.5px;font-weight:800;color:var(--faint);margin-left:3px;letter-spacing:.04em}
+.sum-badge{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:11.5px;line-height:1.45;color:#2F6A4C;font-weight:650}
+.sum-badge svg{flex:0 0 auto;margin-top:1px}
+.sum-bullets{liste-style:none;list-style:none;padding:0;margin:16px 0 0;display:grid;gap:7px}
+.sum-bullets li{font-size:11.5px;color:#4A4F46;line-height:1.45;padding-left:17px;position:relative}
+.sum-bullets li::before{content:"";position:absolute;left:2px;top:5px;width:8px;height:5px;border-left:1.5px solid var(--sage);border-bottom:1.5px solid var(--sage);transform:rotate(-45deg)}
+.sum-foot{margin-top:15px;font-size:11px;line-height:1.5;color:#9AA096}
+.sum-hint{margin-top:12px;font-size:12px;line-height:1.5;color:var(--faint)}
+.ref-chip{display:inline-flex;align-items:center;gap:5px;margin-top:13px;padding:4px 8px;border-radius:8px;background:#F1EFE8;font-size:10.5px;font-weight:700;color:#6B6F66;letter-spacing:.02em}
+.ref-chip b{color:#3B4046}
+
+/* ---------- sticky mobile bar ---------- */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:55;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));transform:translateY(115%);transition:transform .25s ease;display:none}
+.bar.show{transform:none}
+.bar-in{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1120px;margin:0 auto}
+.bar-txt{min-width:0}
+.bar-txt b{display:block;font-size:17px;font-weight:800;letter-spacing:-.03em}
+.bar-txt span{display:block;font-size:11px;color:var(--sub);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-btn{border:0;background:var(--ink);color:#fff;height:48px;padding:0 26px;border-radius:14px;font-size:15px;font-weight:750;letter-spacing:-.02em;cursor:pointer;flex:0 0 auto}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:100;display:none}
+.modal.open{display:block}
+.modal-bg{position:absolute;inset:0;background:rgba(23,24,26,.44);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.sheet{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(452px,calc(100vw - 32px));background:#fff;border-radius:24px;padding:28px;box-shadow:0 40px 90px -20px rgba(0,0,0,.45);max-height:calc(100vh - 40px);overflow:auto}
+.sheet .tag{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;background:var(--sage-soft);color:var(--sage-ink);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.sheet h3{font-size:21px;font-weight:770;letter-spacing:-.025em;margin-top:12px}
+.sheet p.body{margin-top:9px;font-size:13.5px;line-height:1.6;color:var(--sub)}
+.mrows{margin-top:16px;border:1px solid var(--line2);border-radius:14px;padding:6px 14px;background:#FDFCFA}
+.mrow{display:flex;justify-content:space-between;gap:14px;padding:9px 0;font-size:12.5px;border-bottom:1px solid var(--line2)}
+.mrow:last-child{border-bottom:0}
+.mrow dt{color:var(--sub)}
+.mrow dd{margin:0;font-weight:700;text-align:right;max-width:60%;overflow-wrap:anywhere}
+.mbtns{display:grid;gap:8px;margin-top:18px}
+.mbtns .btn{height:50px;font-size:15px;border-radius:14px}
+.mclose{display:none;width:100%;border:0;background:none;color:var(--faint);font-size:12px;font-weight:600;padding:10px 0 0;cursor:pointer}
+
+/* ---------- footer ---------- */
+.foot{position:relative;z-index:1;max-width:1120px;margin:34px auto 0;padding:22px 32px 44px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:11.5px;line-height:1.6;color:#9AA096}
+.foot .fnote{max-width:620px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1023px){
+  .shell{grid-template-columns:1fr;gap:0;padding:0 24px 8px}
+  .summary{display:none}
+  .pay-card{margin-top:18px}
+  .bar{display:block}
+}
+@media (max-width:640px){
+  body{font-size:15.5px;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+  .site-head .head-in{height:58px;padding:0 18px}
+  .head-note{display:none}
+  .preview-pill{display:none}
+  .brand{font-size:13.5px;gap:8px}
+  .brand svg{width:24px;height:24px}
+  .brand .city,.brand .sep{display:none}
+  .lang button{padding:6px 9px;font-size:11.5px}
+  .lang .lg-full{display:none}
+  .lang .lg-short{display:inline}
+  .hero{padding:32px 20px 24px}
+  .eyebrow{font-size:10px;letter-spacing:.16em}
+  .hero h1{font-size:29px;line-height:1.16;letter-spacing:-.035em;margin-top:12px}
+  .hero .lead{font-size:14.5px;line-height:1.62;margin-top:13px}
+  .hero .chips{gap:6px;margin-top:16px}
+  .chip{font-size:11.5px;padding:7px 10px}
+  .shell{padding:0 14px 8px}
+  .card{border-radius:20px}
+  .details{padding:2px 20px 20px}
+  .steps{padding:14px 0 2px}
+  .sec{padding:22px 0}
+  .sec-title{font-size:18.5px}
+  .sec-sub{font-size:12.5px}
+  .grid2{grid-template-columns:1fr;gap:0}
+  .slot-grid{grid-template-columns:1fr 1fr;gap:8px}
+  input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],select,textarea{height:50px;border-radius:12px;font-size:16px}
+  .pay-card{padding:22px 20px 20px}
+  .pay-head{display:block}
+  .price{text-align:left;margin-top:14px;display:flex;flex-direction:row;align-items:center;gap:14px}
+  .price .amount{font-size:40px}
+  .price-meta{align-items:flex-start;gap:0}
+  .pay-btns{grid-template-columns:1fr;gap:8px}
+  .btn-paypal{height:52px}
+  .btn{height:56px}
+  .flow3{grid-template-columns:1fr;gap:10px}
+  .flow3 div{display:flex;gap:9px;align-items:flex-start;padding:0}
+  .flow3 b{margin:0;flex:0 0 auto}
+  .foot{padding:20px 20px 36px;margin-top:24px}
+  .sheet{top:auto;bottom:0;left:0;transform:none;width:100%;border-radius:22px 22px 0 0;padding:24px 20px calc(24px + env(safe-area-inset-bottom));max-height:88vh}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+
+<!-- Google Analytics 4 — same property as the live landing (G-75QNHCLDK6) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75QNHCLDK6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-75QNHCLDK6', { anonymize_ip: true });
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="#top" aria-label="K-Pass Beauty Seoul">
+      <svg viewBox="0 0 1600 1600" aria-hidden="true"><circle cx="800" cy="800" r="768" fill="#2C5B4C"/><circle cx="800" cy="800" r="664" fill="none" stroke="#FAF9F5" stroke-width="38.4"/><path d="M1097.6 460.16V478.4Q1066.88 485.12 1031.84 505.28Q996.8 525.44 958.4 570.56L838.4 713.6L1062.08 1062.08Q1075.52 1084.16 1090.88 1097.6Q1106.24 1111.04 1131.2 1120.64V1139.84Q1097.6 1137.92 1056.32 1137.44Q1015.04 1136.96 981.44 1136.96Q961.28 1136.96 932.48 1137.44Q903.68 1137.92 859.52 1139.84V1120.64Q898.88 1118.72 907.04 1109.6Q915.2 1100.48 899.84 1077.44L760.64 851.84Q747.2 829.76 736.64 818.72Q726.08 807.68 715.52 802.88Q706.88 800 693.44 798.08V1038.08Q693.44 1072.64 698.72 1089.92Q704 1107.2 719.36 1112.96Q734.72 1118.72 765.44 1120.64V1139.84Q739.52 1137.92 700.16 1137.44Q660.8 1136.96 620.48 1136.96Q574.4 1136.96 533.6 1137.44Q492.8 1137.92 468.8 1139.84V1120.64Q499.52 1118.72 514.88 1112.96Q530.24 1107.2 535.52 1089.92Q540.8 1072.64 540.8 1038.08V561.92Q540.8 526.4 535.52 509.6Q530.24 492.8 514.4 486.56Q498.56 480.32 468.8 479.36V460.16Q492.8 461.12 533.6 462.08Q574.4 463.04 620.48 463.04Q660.8 463.04 700.16 462.08Q739.52 461.12 765.44 460.16V479.36Q734.72 480.32 718.88 486.56Q703.04 492.8 698.24 509.6Q693.44 526.4 693.44 561.92V777.92Q731.84 775.04 763.52 754.88Q796.16 732.8 835.52 687.68L892.16 619.52Q928.64 576.32 934.88 545.12Q941.12 513.92 922.4 496.64Q903.68 479.36 865.28 478.4V460.16Q889.28 461.12 910.88 461.6Q932.48 462.08 956 462.56Q979.52 463.04 1007.36 463.04Q1035.2 463.04 1057.76 462.08Q1080.32 461.12 1097.6 460.16Z" fill="#FAF9F5"/></svg>
+      <span>K-Pass Beauty</span><span class="sep">·</span><span class="city">Seoul</span>
+    </a>
+    <div class="head-right">
+      <span class="preview-pill"><i></i><span data-i18n="head_pill">Secure checkout · PayPal</span></span>
+      <span class="head-note" data-i18n="header_reply">Reply within 2 hours · 09:00–22:00 KST</span>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ja" aria-pressed="false"><span class="lg-full">日本語</span><span class="lg-short">日</span></button>
+        <button type="button" data-lang="zh-Hant" aria-pressed="false"><span class="lg-full">繁體中文</span><span class="lg-short">繁</span></button>
+        <button type="button" data-lang="zh-Hans" aria-pressed="false"><span class="lg-full">简体中文</span><span class="lg-short">简</span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <p class="eyebrow">SEOUL · HAIR · HEAD SPA · SCRUB</p>
+  <h1 data-i18n-html="h1"><span class="l1">Send the salon link.</span><span class="l2">We make the <em>Korean call</em>.</span></h1>
+  <p class="lead" data-i18n="lead">Fill in your request and pay the $9.90 booking fee on this page — no second form, no jumping to another site. If none of your times can be confirmed, you get every cent back.</p>
+  <div class="chips">
+    <span class="chip"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="chip1">No Korean number</span></span>
+    <span class="chip"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="chip2">Reply within 2 hours</span></span>
+    <span class="chip"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="chip3">Salon price paid at the venue</span></span>
+  </div>
+</section>
+
+<main class="shell">
+  <form class="form-col" id="booking" novalidate autocomplete="on">
+
+    <div class="card details">
+      <div class="steps">
+        <span class="step is-on"><b>1</b><span data-i18n="step1">Details</span></span>
+        <span class="step-line"></span>
+        <a class="step" href="#payment"><b>2</b><span data-i18n="step2">Payment</span></a>
+      </div>
+
+      <!-- 1 · contact -->
+      <section class="sec">
+        <p class="kicker" data-i18n="sec1_kicker">Contact</p>
+        <h2 class="sec-title" data-i18n="sec1_title">How we reach you</h2>
+        <p class="sec-sub" data-i18n="sec1_sub">Used only for this booking and our reply. Nothing else.</p>
+
+        <div class="field">
+          <label class="f" for="f-name"><span data-i18n="f_name">Full name (as in your passport)</span><i class="req" aria-hidden="true">*</i></label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required>
+          <p class="err" id="err-name" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label class="f" for="f-country"><span data-i18n="f_country">Country</span><i class="req" aria-hidden="true">*</i></label>
+          <select id="f-country" name="country" autocomplete="country" required></select>
+          <p class="err" id="err-country" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <p class="flabel" id="lbl-messenger"><span data-i18n="f_messenger">Preferred messaging app</span><i class="req" aria-hidden="true">*</i></p>
+          <div class="opts" role="radiogroup" aria-labelledby="lbl-messenger" id="grp-messenger">
+            <label class="opt"><input type="radio" name="messenger" value="WhatsApp"><span>WhatsApp</span></label>
+            <label class="opt"><input type="radio" name="messenger" value="LINE"><span>LINE</span></label>
+            <label class="opt"><input type="radio" name="messenger" value="KakaoTalk"><span>KakaoTalk</span></label>
+            <label class="opt"><input type="radio" name="messenger" value="Instagram DM"><span>Instagram DM</span></label>
+            <label class="opt"><input type="radio" name="messenger" value="WeChat"><span>WeChat</span></label>
+          </div>
+          <p class="err" id="err-messenger" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label class="f" for="f-msgid"><span data-i18n="f_id">Messenger ID or phone number</span><i class="req" aria-hidden="true">*</i></label>
+          <input id="f-msgid" name="messenger_id" type="text" autocomplete="tel" placeholder="e.g. +82 10 1234 5678 or @your_id" data-i18n-ph="ph_id">
+          <p class="err" id="err-msgid" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label class="f" for="f-email"><span data-i18n="f_email">Email address</span><i class="req" aria-hidden="true">*</i></label>
+          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+          <p class="hint" data-i18n="hint_email">We match your payment to this email. Paid with a different one? Reply with your PayPal receipt and we’ll attach it to your booking.</p>
+          <p class="err" id="err-email" role="alert"></p>
+        </div>
+      </section>
+
+      <!-- 2 · booking -->
+      <section class="sec">
+        <p class="kicker" data-i18n="sec2_kicker">The booking</p>
+        <h2 class="sec-title" data-i18n="sec2_title">What you’d like done</h2>
+
+        <div class="field">
+          <p class="flabel" id="lbl-service"><span data-i18n="f_service">Service category</span><i class="req" aria-hidden="true">*</i></p>
+          <div class="opts" role="radiogroup" aria-labelledby="lbl-service" id="grp-service">
+            <label class="opt"><input type="radio" name="service" value="hair"><span data-i18n="sv1">Hair salon</span></label>
+            <label class="opt"><input type="radio" name="service" value="personal"><span data-i18n="sv2">Personal color</span></label>
+            <label class="opt"><input type="radio" name="service" value="headspa"><span data-i18n="sv3">Head spa</span></label>
+            <label class="opt"><input type="radio" name="service" value="nail"><span data-i18n="sv4">Nail / lash</span></label>
+            <label class="opt"><input type="radio" name="service" value="scrub"><span data-i18n="sv5">Private Korean scrub</span></label>
+            <label class="opt"><input type="radio" name="service" value="wellness"><span data-i18n="sv6">K-wellness spa</span></label>
+          </div>
+          <p class="err" id="err-service" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <p class="flabel" id="lbl-venue"><span data-i18n="f_venue">Which venue should we book?</span><i class="req" aria-hidden="true">*</i></p>
+          <div class="venue" role="radiogroup" aria-labelledby="lbl-venue" id="grp-venue">
+            <label class="vcard"><input type="radio" name="venue" value="own" checked><span class="dot"></span><span class="vtxt" data-i18n="v_own">A salon or spa I found myself</span></label>
+            <label class="vcard"><input type="radio" name="venue" value="reco"><span class="dot"></span><span class="vtxt" data-i18n="v_reco">Not sure yet — recommend one for me</span></label>
+            <label class="vcard"><input type="radio" name="venue" value="mybom"><span class="dot"></span><span class="vtxt" data-i18n="v_mybom">MY SPRING, HAIR · Sinsa, Gangnam</span></label>
+          </div>
+          <p class="err" id="err-venue" role="alert"></p>
+        </div>
+
+        <div id="ownFields">
+          <div class="field">
+            <label class="f" for="f-salon"><span data-i18n="f_salon">Salon or spa name</span><i class="req" aria-hidden="true">*</i></label>
+            <input id="f-salon" name="salon" type="text" placeholder="e.g. Salon de Seoul, Cheongdam">
+            <p class="err" id="err-salon" role="alert"></p>
+          </div>
+          <div class="field">
+            <label class="f" for="f-link"><span data-i18n="f_link">Salon link (Instagram or Naver Map)</span></label>
+            <input id="f-link" name="salon_link" type="text" inputmode="url" placeholder="https://instagram.com/…">
+            <p class="hint" data-i18n="hint_own">An Instagram link is enough — we find the number and call them.</p>
+          </div>
+          <div class="field">
+            <label class="f" for="f-stylist"><span data-i18n="f_stylist">Preferred stylist / level</span></label>
+            <input id="f-stylist" name="stylist" type="text">
+          </div>
+        </div>
+
+        <div id="recoFields" hidden>
+          <div class="field">
+            <p class="flabel" id="lbl-area"><span data-i18n="f_area">Preferred area (if you’d like a recommendation)</span></p>
+            <div class="opts" role="radiogroup" aria-labelledby="lbl-area" id="grp-area">
+              <label class="opt"><input type="radio" name="area" value="hongdae"><span data-i18n="area1">Hongdae · Sinchon · Yeonnam</span></label>
+              <label class="opt"><input type="radio" name="area" value="myeongdong"><span data-i18n="area2">Myeongdong · Euljiro · Jongno</span></label>
+              <label class="opt"><input type="radio" name="area" value="seongsu"><span data-i18n="area3">Seongsu · Konkuk Univ.</span></label>
+              <label class="opt"><input type="radio" name="area" value="gangnam"><span data-i18n="area4">Gangnam · Apgujeong · Hannam</span></label>
+              <label class="opt"><input type="radio" name="area" value="near"><span data-i18n="area5">Anywhere convenient — near my hotel</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <p class="flabel" id="lbl-treatments"><span data-i18n="f_treatments">Desired treatments (pick any)</span><i class="req" aria-hidden="true">*</i></p>
+          <div class="opts" role="group" aria-labelledby="lbl-treatments" id="grp-treatments">
+            <label class="opt"><input type="checkbox" name="treatments" value="Haircut"><span data-i18n="t1">Haircut</span></label>
+            <label class="opt"><input type="checkbox" name="treatments" value="Perm"><span data-i18n="t2">Perm</span></label>
+            <label class="opt"><input type="checkbox" name="treatments" value="Color"><span data-i18n="t3">Color / bleach</span></label>
+            <label class="opt"><input type="checkbox" name="treatments" value="Head spa"><span data-i18n="t4">Head spa / scalp care</span></label>
+            <label class="opt"><input type="checkbox" name="treatments" value="Scrub"><span data-i18n="t5">Korean scrub (세신)</span></label>
+            <label class="opt"><input type="checkbox" name="treatments" value="Wellness"><span data-i18n="t6">K-wellness spa</span></label>
+            <label class="opt"><input type="checkbox" name="treatments" value="Nails"><span data-i18n="t7">Nails</span></label>
+            <label class="opt"><input type="checkbox" name="treatments" value="Lash"><span data-i18n="t8">Lash / brow</span></label>
+            <label class="opt"><input type="checkbox" name="treatments" value="Unsure"><span data-i18n="t9">Not sure — recommend for me</span></label>
+          </div>
+          <p class="err" id="err-treatments" role="alert"></p>
+        </div>
+      </section>
+
+      <!-- 3 · times -->
+      <section class="sec">
+        <p class="kicker" data-i18n="sec3_kicker">Times</p>
+        <h2 class="sec-title" data-i18n="sec3_title">Two times that work for you</h2>
+        <p class="sec-sub" data-i18n="sec3_sub">We try your first choice, then the second. The third is optional. All times are Korea time (KST).</p>
+
+        <div class="slot">
+          <div class="slot-label"><p class="f"><span data-i18n="f_slot1">1st choice</span><i class="req" aria-hidden="true">*</i></p><span class="opt-tag">KST</span></div>
+          <div class="slot-grid">
+            <div><label class="sr-only" for="f-d1" data-i18n="f_date">Date</label><input id="f-d1" name="date1" type="date" required></div>
+            <div><label class="sr-only" for="f-t1" data-i18n="f_time">Time</label><select id="f-t1" name="time1" required></select></div>
+          </div>
+          <p class="err" id="err-slot1" role="alert"></p>
+        </div>
+
+        <div class="slot">
+          <div class="slot-label"><p class="f"><span data-i18n="f_slot2">2nd choice</span><i class="req" aria-hidden="true">*</i></p><span class="opt-tag">KST</span></div>
+          <div class="slot-grid">
+            <div><label class="sr-only" for="f-d2" data-i18n="f_date">Date</label><input id="f-d2" name="date2" type="date" required></div>
+            <div><label class="sr-only" for="f-t2" data-i18n="f_time">Time</label><select id="f-t2" name="time2" required></select></div>
+          </div>
+          <p class="err" id="err-slot2" role="alert"></p>
+        </div>
+
+        <div class="slot">
+          <div class="slot-label"><p class="f"><span data-i18n="f_slot3">3rd choice</span> <span class="opt-tag" data-i18n="optional">optional</span></p><span class="opt-tag">KST</span></div>
+          <div class="slot-grid">
+            <div><label class="sr-only" for="f-d3" data-i18n="f_date">Date</label><input id="f-d3" name="date3" type="date"></div>
+            <div><label class="sr-only" for="f-t3" data-i18n="f_time">Time</label><select id="f-t3" name="time3"></select></div>
+          </div>
+          <p class="err" id="err-slot3" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label class="f" for="f-party"><span data-i18n="f_party">Party size (number of guests)</span><i class="req" aria-hidden="true">*</i></label>
+          <input id="f-party" name="party" type="number" min="1" max="12" step="1" value="1" inputmode="numeric" style="max-width:132px">
+          <p class="err" id="err-party" role="alert"></p>
+        </div>
+      </section>
+
+      <!-- 4 · wellness -->
+      <section class="sec">
+        <button type="button" class="disclose" id="s4toggle" aria-expanded="false" aria-controls="s4body">
+          <span>
+            <span class="kicker" data-i18n="sec4_kicker">Spa &amp; scrub</span>
+            <span class="sec-title" style="display:block" data-i18n="sec4_title">For scrubs and spas</span>
+            <span class="sec-sub" style="display:block" data-i18n="sec4_sub">Hair and nails can skip this.</span>
+          </span>
+          <span class="arrow"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        </button>
+
+        <div class="s4-body" id="s4body">
+          <div class="field">
+            <p class="flabel" id="lbl-pressure"><span data-i18n="f_pressure">Scrub or massage pressure</span></p>
+            <div class="opts" role="radiogroup" aria-labelledby="lbl-pressure" id="grp-pressure">
+              <label class="opt"><input type="radio" name="pressure" value="soft"><span data-i18n="p1">Soft — no pain at all</span></label>
+              <label class="opt"><input type="radio" name="pressure" value="medium"><span data-i18n="p2">Medium — firm but comfortable</span></label>
+              <label class="opt"><input type="radio" name="pressure" value="strong"><span data-i18n="p3">Strong — as strong as it gets</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <p class="flabel" id="lbl-tattoo"><span data-i18n="f_tattoo">Do you have tattoos?</span></p>
+            <div class="opts" role="radiogroup" aria-labelledby="lbl-tattoo" id="grp-tattoo">
+              <label class="opt"><input type="radio" name="tattoo" value="no"><span data-i18n="tat1">No tattoos</span></label>
+              <label class="opt"><input type="radio" name="tattoo" value="small"><span data-i18n="tat2">Yes — small, covered</span></label>
+              <label class="opt"><input type="radio" name="tattoo" value="visible"><span data-i18n="tat3">Yes — visible</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <p class="flabel" id="lbl-period"><span data-i18n="f_period">Will you be on your period?</span></p>
+            <div class="opts" role="radiogroup" aria-labelledby="lbl-period" id="grp-period">
+              <label class="opt"><input type="radio" name="period" value="no"><span data-i18n="per1">No</span></label>
+              <label class="opt"><input type="radio" name="period" value="maybe"><span data-i18n="per2">Might be</span></label>
+              <label class="opt"><input type="radio" name="period" value="yes"><span data-i18n="per3">Yes</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label class="f" for="f-allergy"><span data-i18n="f_allergy">Sensitive skin, pregnancy or allergies</span></label>
+            <textarea id="f-allergy" name="allergy" data-i18n-ph="ph_allergy" placeholder="e.g. pregnant, sensitive skin, sesame allergy"></textarea>
+          </div>
+          <div class="field">
+            <label class="check"><input type="checkbox" id="c-wellness"><span data-i18n="consent_wellness">For scrubs and spas: I understand venues set their own rules for tattoos and menstruation, and K-Pass Beauty confirms these before the booking.</span></label>
+            <p class="err" id="err-wellness" role="alert"></p>
+            <p class="hint" data-i18n="hint_wellness">Required only when you book a scrub or spa.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 · agreement -->
+      <section class="sec">
+        <p class="kicker" data-i18n="sec5_kicker">Agreement</p>
+        <h2 class="sec-title" data-i18n="sec5_title">Before you pay</h2>
+        <p class="sec-sub" data-i18n="sec5_sub">These are the terms you agree to when you send the request.</p>
+
+        <div class="agree-top">
+          <label class="check"><input type="checkbox" id="c-all"><span data-i18n="agree_all">Agree to all</span></label>
+        </div>
+        <div class="agree-list">
+          <label class="check"><input type="checkbox" name="agree" value="1"><span data-i18n="ag1">I understand the $9.90 is an early-bird booking fee.</span></label>
+          <label class="check"><input type="checkbox" name="agree" value="2"><span data-i18n="ag2">I understand that if none of the times I gave can be confirmed, I get a 100% refund.</span></label>
+          <label class="check"><input type="checkbox" name="agree" value="3"><span data-i18n="ag3">I understand that once a booking is confirmed, a no-show or a cancellation within 24 hours may forfeit any deposit.</span></label>
+          <label class="check"><input type="checkbox" name="agree" value="4"><span data-i18n="ag4">For booking and visit confirmation, I agree that K-Pass Beauty may share my name, contact, party size, treatment and preferred times with the venue I’m booking.</span></label>
+          <label class="check"><input type="checkbox" name="agree" value="5"><span data-i18n="ag5">I agree that K-Pass Beauty may use my booking data in de-identified, aggregated form to improve the service and build area and category booking guides.</span></label>
+        </div>
+        <p class="err" id="err-agree" role="alert"></p>
+      </section>
+    </div>
+
+    <!-- 2 · payment, same page -->
+    <section class="card pay-card" id="payment">
+      <div class="pay-head">
+        <div>
+          <p class="kicker" data-i18n="pay_kicker">Payment</p>
+          <h2 class="pay-title" data-i18n="pay_title">Pay the booking fee</h2>
+          <p class="pay-sub" data-i18n="pay_sub">This is a request, not a confirmed booking yet. Paying sends it to us on this page — no second form.</p>
+        </div>
+        <div class="price">
+          <div class="amount"><span>$9.90</span><small>USD</small></div>
+          <div class="price-meta">
+            <span class="regular" data-i18n="regular">Regular $15.00</span>
+            <span class="note" data-i18n="price_note">Early-bird fee</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="refund">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.2l6.2 2.4v4.2c0 3.9-2.6 7.2-6.2 8.9-3.6-1.7-6.2-5-6.2-8.9V4.6L10 2.2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.2 10l2 2 3.6-4.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <b data-i18n="refund_title">Full refund if we can’t get you in</b>
+          <span data-i18n="refund_sub">None of your times work? 100% back, no reason needed. Returned to your original payment method.</span>
+        </div>
+      </div>
+
+      <p class="fee-note" data-i18n="pay_fee_note">The $9.90 is our booking fee. The treatment is paid at the salon’s listed price when you visit — we never add to it.</p>
+
+      <div class="alert" id="formAlert" role="alert"></div>
+
+      <div class="pay-btns" id="payBtns">
+        <button type="submit" class="btn btn-primary" id="payCard" name="method" value="card">
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="4.5" width="16" height="11" rx="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M2 8.2h16" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span data-i18n="pay_card">Pay $9.90 with card</span>
+        </button>
+        <button type="submit" class="btn btn-ghost btn-paypal" id="payPal" name="method" value="paypal">
+          <span class="pp">PayPal</span>
+        </button>
+      </div>
+      <p class="methods" data-i18n="methods">Card, Apple Pay or PayPal. No PayPal account needed.</p>
+
+      <!-- real checkout (PayPal JS SDK) — revealed after the form passes validation -->
+      <div class="pp-panel" id="ppPanel" hidden>
+        <div class="pp-top">
+          <b id="ppTitle" data-i18n="pp_title">Pay $9.90 — PayPal or card</b>
+          <button type="button" class="pp-edit" id="ppBack" data-i18n="pp_back">Edit details</button>
+        </div>
+        <div id="ppPaypal"></div>
+        <div id="ppCardBox" hidden></div>
+        <p class="pp-note" data-i18n="pp_note">Secure checkout by PayPal. Card payments need no PayPal account.</p>
+        <p class="pp-status" id="ppStatus" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="pp-fallback" id="payFallback" hidden>
+        <p data-i18n="fb_msg">Secure card checkout couldn't load on this connection.</p>
+        <a class="btn btn-ghost" id="payFallbackLink" href="https://tally.so/r/vXr0r0" target="_blank" rel="noopener" data-i18n="fb_btn">Send the request here instead</a>
+      </div>
+
+      <!-- paid state (replaces the checkout block) -->
+      <div class="done" id="donePanel" hidden>
+        <div class="done-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3 data-i18n="done_title">Request sent — $9.90 paid</h3>
+        <p data-i18n="done_body">We have your request. We call the shop in Korean and reply within 2 hours (09:00–22:00 KST) with a confirmed time and your English voucher.</p>
+        <div class="done-ref"><span data-i18n="done_ref">Booking reference</span><b id="doneRef">—</b></div>
+        <p class="done-note" data-i18n="done_note">Keep this page or your PayPal receipt. If none of your times can be confirmed, you get 100% back.</p>
+      </div>
+
+      <div class="flow3">
+        <div><b>1</b><span data-i18n="flow1">Pay on this page</span></div>
+        <div><b>2</b><span data-i18n="flow2">We call the shop in Korean</span></div>
+        <div><b>3</b><span data-i18n="flow3">Confirmed time + voucher in 2h</span></div>
+      </div>
+      <p class="sec-fineprint" data-i18n="preview_note">Payment is processed by PayPal. Booking fee $9.90 USD, refunded in full if none of your times can be confirmed.</p>
+    </section>
+
+    <input type="hidden" name="ref" id="f-ref" value="">
+
+    <div class="bar" id="bar" aria-hidden="true">
+      <div class="bar-in">
+        <div class="bar-txt"><b>$9.90</b><span data-i18n="bar_sub">Early bird · full refund if we can’t get you in</span></div>
+        <button type="submit" class="bar-btn" id="barPay" data-i18n="bar_btn">Pay</button>
+      </div>
+    </div>
+  </form>
+
+  <aside class="summary-col">
+    <div class="card summary">
+      <div class="sum-head">
+        <span class="sum-title" data-i18n="sum_title">Your request</span>
+      </div>
+      <dl class="sum-rows">
+        <div class="srow"><dt data-i18n="sum_name">Name</dt><dd id="sumName" class="empty">—</dd></div>
+        <div class="srow"><dt data-i18n="sum_venue">Venue</dt><dd id="sumVenue" class="empty">—</dd></div>
+        <div class="srow"><dt data-i18n="sum_service">Service</dt><dd id="sumService" class="empty">—</dd></div>
+        <div class="srow"><dt data-i18n="sum_slot1">1st choice</dt><dd id="sumS1" class="empty">—</dd></div>
+        <div class="srow"><dt data-i18n="sum_slot2">2nd choice</dt><dd id="sumS2" class="empty">—</dd></div>
+        <div class="srow"><dt data-i18n="sum_party">Guests</dt><dd id="sumParty">1</dd></div>
+        <div class="srow"><dt data-i18n="sum_contact">Contact</dt><dd id="sumContact" class="empty">—</dd></div>
+      </dl>
+      <p class="sum-hint" id="sumHint" data-i18n="sum_hint">Fill in your details — this updates as you go.</p>
+      <div class="sum-total">
+        <span class="lbl" data-i18n="sum_total">Total today</span>
+        <span class="amt">$9.90<small>USD</small></span>
+      </div>
+      <div class="sum-badge">
+        <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-i18n="sum_badge">100% refund if none of your times work</span>
+      </div>
+      <ul class="sum-bullets">
+        <li data-i18n="sum_b1">No Korean number needed</li>
+        <li data-i18n="sum_b2">English voucher to show at the counter</li>
+        <li data-i18n="sum_b3">Reply within 2 hours, 09:00–22:00 KST</li>
+      </ul>
+      <div class="ref-chip" id="sumRef" hidden><span>REF</span> <b id="refVal"></b></div>
+      <p class="sum-foot" data-i18n="sum_foot">You pay the salon’s listed price at the venue. No markups.</p>
+    </div>
+  </aside>
+</main>
+
+<footer class="foot">
+  <p class="fnote" data-i18n="foot_note">K-Pass Beauty is a booking desk, not a salon. Treatment results belong to the venue. We don’t handle medical or dermatology appointments.</p>
+  <p>© 2026 K-Pass Beauty · Bogeomarket · Business No. 662-38-01061 · Seoul</p>
+</footer>
+
+
+<script>
+(function(){
+'use strict';
+
+/* LIVE since 2026-12-06 — must stay in step with the kpass-booking worker's PAYPAL_ENV=live */
+const PAY_MODE = "live";
+
+/* ---------------- i18n ---------------- */
+const I18N = {
+  en:{
+    head_pill:"Secure checkout · PayPal",
+    header_reply:"Reply within 2 hours · 09:00–22:00 KST",
+    h1:"<span class=\"l1\">Send the salon link.</span><span class=\"l2\">We make the <em>Korean call</em>.</span>",
+    lead:"Fill in your request and pay the $9.90 booking fee on this page — no second form, no jumping to another site. If none of your times can be confirmed, you get every cent back.",
+    chip1:"No Korean number", chip2:"Reply within 2 hours", chip3:"Salon price paid at the venue",
+    step1:"Details", step2:"Payment",
+    sec1_kicker:"Contact", sec1_title:"How we reach you",
+    sec1_sub:"Used only for this booking and our reply. Nothing else.",
+    f_name:"Full name (as in your passport)", f_country:"Country", ph_country:"Select your country",
+    f_messenger:"Preferred messaging app", f_id:"Messenger ID or phone number",
+    ph_id:"e.g. +82 10 1234 5678 or @your_id", f_email:"Email address",
+    hint_email:"We match your payment to this email. Paid with a different one? Reply with your PayPal receipt and we’ll attach it to your booking.",
+    sec2_kicker:"The booking", sec2_title:"What you’d like done",
+    f_service:"Service category",
+    sv1:"Hair salon", sv2:"Personal color", sv3:"Head spa", sv4:"Nail / lash",
+    sv5:"Private Korean scrub", sv6:"K-wellness spa",
+    f_venue:"Which venue should we book?",
+    v_own:"A salon or spa I found myself", v_reco:"Not sure yet — recommend one for me",
+    v_mybom:"MY SPRING, HAIR · Sinsa, Gangnam · private 1:1 · English spoken · closed Thu & Sun",
+    f_salon:"Salon or spa name", f_link:"Salon link (Instagram or Naver Map)",
+    hint_own:"An Instagram link is enough — we find the number and call them.",
+    f_stylist:"Preferred stylist / level",
+    f_area:"Preferred area (if you’d like a recommendation)",
+    area1:"Hongdae · Sinchon · Yeonnam", area2:"Myeongdong · Euljiro · Jongno",
+    area3:"Seongsu · Konkuk Univ.", area4:"Gangnam · Apgujeong · Hannam",
+    area5:"Anywhere convenient — near my hotel",
+    f_treatments:"Desired treatments (pick any)",
+    t1:"Haircut", t2:"Perm", t3:"Color / bleach", t4:"Head spa / scalp care",
+    t5:"Korean scrub (세신)", t6:"K-wellness spa", t7:"Nails", t8:"Lash / brow",
+    t9:"Not sure — recommend for me",
+    sec3_kicker:"Times", sec3_title:"Two times that work for you",
+    sec3_sub:"We try your first choice, then the second. The third is optional. All times are Korea time (KST).",
+    f_slot1:"1st choice", f_slot2:"2nd choice", f_slot3:"3rd choice", optional:"optional",
+    f_date:"Date", f_time:"Time", ph_time:"Select time", time_unsure:"Not sure — recommend a time",
+    time_flex:"Flexible",
+    f_party:"Party size (number of guests)",
+    sec4_kicker:"Spa & scrub", sec4_title:"For scrubs and spas", sec4_sub:"Hair and nails can skip this.",
+    btn_more:"Add details",
+    f_pressure:"Scrub or massage pressure",
+    p1:"Soft — no pain at all", p2:"Medium — firm but comfortable", p3:"Strong — as strong as it gets",
+    f_tattoo:"Do you have tattoos?", tat1:"No tattoos", tat2:"Yes — small, covered", tat3:"Yes — visible",
+    f_period:"Will you be on your period?", per1:"No", per2:"Might be", per3:"Yes",
+    f_allergy:"Sensitive skin, pregnancy or allergies",
+    ph_allergy:"e.g. pregnant, sensitive skin, sesame allergy",
+    consent_wellness:"For scrubs and spas: I understand venues set their own rules for tattoos and menstruation, and K-Pass Beauty confirms these before the booking.",
+    hint_wellness:"Required only when you book a scrub or spa.",
+    sec5_kicker:"Agreement", sec5_title:"Before you pay",
+    sec5_sub:"These are the terms you agree to when you send the request.",
+    agree_all:"Agree to all",
+    ag1:"I understand the $9.90 is an early-bird booking fee.",
+    ag2:"I understand that if none of the times I gave can be confirmed, I get a 100% refund.",
+    ag3:"I understand that once a booking is confirmed, a no-show or a cancellation within 24 hours may forfeit any deposit.",
+    ag4:"For booking and visit confirmation, I agree that K-Pass Beauty may share my name, contact, party size, treatment and preferred times with the venue I’m booking.",
+    ag5:"I agree that K-Pass Beauty may use my booking data in de-identified, aggregated form to improve the service and build area and category booking guides.",
+    pay_kicker:"Payment", pay_title:"Pay the booking fee",
+    pay_sub:"This is a request, not a confirmed booking yet. Paying sends it to us on this page — no second form.",
+    regular:"Regular $15.00", price_note:"Early-bird fee",
+    refund_title:"Full refund if we can’t get you in",
+    refund_sub:"None of your times work? 100% back, no reason needed. Returned to your original payment method.",
+    pay_fee_note:"The $9.90 is our booking fee. The treatment is paid at the salon’s listed price when you visit — we never add to it.",
+    pay_card:"Pay $9.90 with card",
+    methods:"Card, Apple Pay or PayPal. No PayPal account needed.",
+    flow1:"Pay on this page", flow2:"We call the shop in Korean", flow3:"Confirmed time + voucher in 2h",
+    preview_note:"Payment is processed by PayPal · booking fee $9.90 USD. Full refund if none of your times can be confirmed.",
+    pp_title:"Pay $9.90 — PayPal or card",
+    pp_title_card:"Pay $9.90 by card",
+    pp_back:"Edit details",
+    pp_loading:"Opening secure checkout…",
+    pp_opening:"Reserving your slot…",
+    pp_capturing:"Confirming your payment…",
+    pp_note:"Secure checkout by PayPal. Card payments need no PayPal account.",
+    pp_cancel:"Checkout closed. Nothing was charged.",
+    pp_error:"The payment couldn't start. Nothing was charged — please try again.",
+    pp_order_failed:"We couldn't start the checkout. Please try again in a moment.",
+    pp_capture_failed:"The payment went through but we couldn't confirm it here. Email us your PayPal receipt and we'll attach it to your booking.",
+    fb_msg:"Secure card checkout couldn't load on this connection.",
+    fb_btn:"Send the request here instead",
+    done_title:"Request sent — $9.90 paid",
+    done_body:"We have your request. We call the shop in Korean and reply within 2 hours (09:00–22:00 KST) with a confirmed time and your English voucher.",
+    done_ref:"Booking reference",
+    done_note:"Keep this page or your PayPal receipt. If none of your times can be confirmed, you get 100% back.",
+    sum_title:"Your request", sum_tag:"Live", sum_name:"Name", sum_venue:"Venue", sum_service:"Service",
+    sum_slot1:"1st choice", sum_slot2:"2nd choice", sum_party:"Guests", sum_contact:"Contact",
+    sum_hint:"Fill in your details — this updates as you go.",
+    sum_total:"Total today", sum_badge:"100% refund if none of your times work",
+    sum_b1:"No Korean number needed", sum_b2:"English voucher to show at the counter",
+    sum_b3:"Reply within 2 hours, 09:00–22:00 KST",
+    sum_foot:"You pay the salon’s listed price at the venue. No markups.",
+    sum_venue_own:"Salon I found", sum_venue_reco:"Recommendation", sum_venue_mybom:"MY SPRING, HAIR",
+    bar_sub:"Early bird · full refund if we can’t get you in", bar_btn:"Pay",
+    err_required:"Please fill this in", err_email:"Enter a valid email address",
+    err_pick:"Please choose one", err_treat:"Pick at least one treatment",
+    err_agree:"Please agree to all five", err_party:"Enter 1 or more",
+    err_slot:"Add both a date and a time", err_banner:"Some details are missing — check the highlighted fields.",
+    m_title:"Checkout opens here",
+    m_body:"In the live version, card or PayPal checkout opens right here, on this page. Your request and the $9.90 reach us together — no second form, no link to wait for.",
+    m_fee:"Booking fee", m_method:"Payment method", m_match:"Matched by", m_refund:"If no time works",
+    m_refund_val:"100% refund", m_card:"Card / Apple Pay", m_back:"Back to the form", m_demo:"Continue (preview)",
+    m_done_title:"Request ready — payment simulated",
+    m_done_body:"In the live version your request would now be with us and the $9.90 paid. We reply within 2 hours (09:00–22:00 KST) with a confirmed time, or refund you in full if none of your times work.",
+    m_close:"Close preview",
+    foot_note:"K-Pass Beauty is a booking desk, not a salon. Treatment results belong to the venue. We don’t handle medical or dermatology appointments."
+  },
+  ja:{
+    head_pill:"安全な決済 · PayPal",
+    header_reply:"2時間以内に返信・09:00–22:00 KST",
+    h1:"<span class=\"l1\">サロンのリンクを送るだけ。</span><span class=\"l2\">韓国語の電話は<em>こちらで</em>。</span>",
+    lead:"ご希望の内容を入力し、この画面で予約代行料 $9.90 をお支払いください。別フォームへの移動はありません。ご希望の日時がすべて確定できない場合は全額返金します。",
+    chip1:"韓国番号不要", chip2:"2時間以内に返信", chip3:"施術代は店舗でお支払い",
+    step1:"ご予約内容", step2:"お支払い",
+    sec1_kicker:"ご連絡先", sec1_title:"ご連絡先",
+    sec1_sub:"このご予約とご返信にのみ使用します。",
+    f_name:"氏名（パスポートと同じ表記）", f_country:"国・地域", ph_country:"選択してください",
+    f_messenger:"ご希望の連絡アプリ", f_id:"メッセージアプリのIDまたは電話番号",
+    ph_id:"例：+82 10 1234 5678 または @your_id", f_email:"メールアドレス",
+    hint_email:"お支払いの照合はこのメールアドレスで行います。別のメールでお支払いの場合は、PayPalの領収書を添えてご返信ください。",
+    sec2_kicker:"ご予約内容", sec2_title:"ご希望の内容",
+    f_service:"ご希望のサービス",
+    sv1:"美容室", sv2:"パーソナルカラー診断", sv3:"ヘッドスパ", sv4:"ネイル・まつげ",
+    sv5:"個室の韓国式あかすり", sv6:"韓国ウェルネススパ",
+    f_venue:"ご希望の店舗はありますか？",
+    v_own:"自分で見つけた店舗がある", v_reco:"まだ決めていないので、おすすめを知りたい",
+    v_mybom:"MY SPRING, HAIR・江南 新沙／1対1／英語対応／木・日定休",
+    f_salon:"店名", f_link:"店舗リンク（Instagram または NAVERマップ）",
+    hint_own:"Instagramのリンクだけで大丈夫です。こちらで番号を調べて電話します。",
+    f_stylist:"希望するスタイリスト・ランク",
+    f_area:"ご希望のエリア（おすすめをご希望の場合）",
+    area1:"弘大・新村・延南", area2:"明洞・乙支路・鍾路",
+    area3:"聖水・建大", area4:"江南・狎鴎亭・漢南",
+    area5:"ホテル周辺でおまかせ",
+    f_treatments:"希望メニュー（複数選択可）",
+    t1:"カット", t2:"パーマ", t3:"カラー・ブリーチ", t4:"ヘッドスパ・頭皮ケア",
+    t5:"韓国式あかすり", t6:"韓国ウェルネススパ", t7:"ネイル", t8:"まつげ・眉毛",
+    t9:"決めていない・おすすめで",
+    sec3_kicker:"ご希望日時", sec3_title:"ご都合のよい日時を2つ",
+    sec3_sub:"第1希望、第2希望の順に店舗へ確認します。第3希望は任意です。時間はすべて韓国時間（KST）です。",
+    f_slot1:"第1希望", f_slot2:"第2希望", f_slot3:"第3希望", optional:"任意",
+    f_date:"日付", f_time:"時間", ph_time:"時間を選択", time_unsure:"未定・おすすめの時間で",
+    time_flex:"おまかせ",
+    f_party:"ご利用人数",
+    sec4_kicker:"あかすり・スパ", sec4_title:"あかすり・スパの場合", sec4_sub:"ヘア・ネイルのみの場合は不要です。",
+    btn_more:"入力する",
+    f_pressure:"あかすり・マッサージの力加減",
+    p1:"弱め（痛みを避けたい）", p2:"普通（心地よい程度）", p3:"強め",
+    f_tattoo:"タトゥーはありますか？", tat1:"なし", tat2:"あり（小さく、水着で隠せる）", tat3:"あり（見える位置）",
+    f_period:"ご利用日に生理中の可能性はありますか？", per1:"いいえ", per2:"可能性があります", per3:"はい",
+    f_allergy:"敏感肌・妊娠中・アレルギー",
+    ph_allergy:"例：妊娠中、敏感肌、ごまアレルギー",
+    consent_wellness:"あかすり・スパをご利用の場合：全身のあかすりの利用条件と、タトゥーや生理中のお客様の受け入れ条件が施設によって異なることを理解しました。K-Pass Beauty が予約確定前に確認します。",
+    hint_wellness:"あかすり・スパを選んだ場合のみ必須です。",
+    sec5_kicker:"同意事項", sec5_title:"お支払いの前に",
+    sec5_sub:"リクエスト送信時に同意いただく事項です。",
+    agree_all:"すべてに同意",
+    ag1:"9.90米ドルは早期割引の予約代行料で、施術代ではないことを理解しました。",
+    ag2:"ご希望の日時のいずれも確定できない場合、支払済みの予約代行料が全額返金されることを理解しました。",
+    ag3:"予約確定後の無断キャンセルや24時間以内のキャンセルでは、店舗の規定により予約金が返金されない場合があることを理解しました。",
+    ag4:"予約の手配と来店確認のため、K-Pass Beauty が私の氏名・連絡先（電話またはメッセンジャー）・人数・希望メニューと日時を、予約する店舗に提供することに同意します。",
+    ag5:"氏名・連絡先など個人を特定できる情報を含まない形で統計化し、サービス改善およびエリア・業種別の予約案内データとして利用することに同意します。",
+    pay_kicker:"お支払い", pay_title:"予約代行料のお支払い",
+    pay_sub:"この時点では予約は未確定です。お支払いで、この画面からリクエストが届きます。別フォームはありません。",
+    regular:"通常 $15.00", price_note:"早期割引料金",
+    refund_title:"確定できなければ全額返金",
+    refund_sub:"ご希望の日時がすべて不可の場合、理由の記入なしで100%返金します。お支払い方法へ返金します。",
+    pay_fee_note:"$9.90 は予約代行料です。施術代は来店時に店舗の表示価格をお支払いください。上乗せはありません。",
+    pay_card:"カードで $9.90 を支払う",
+    methods:"カード・Apple Pay・PayPal。PayPalアカウントは不要です。",
+    flow1:"この画面で支払い", flow2:"韓国語で店舗へ電話", flow3:"2時間以内に確定日時とバウチャー",
+    preview_note:"お支払いは PayPal で処理されます（予約手数料 $9.90 USD）。ご希望の日時がすべて確定できない場合は全額返金します。",
+    pp_title:"$9.90 を支払う — PayPal またはカード",
+    pp_title_card:"$9.90 をカードで支払う",
+    pp_back:"入力内容を修正",
+    pp_loading:"安全な決済画面を開いています…",
+    pp_opening:"枠を確保しています…",
+    pp_capturing:"お支払いを確認しています…",
+    pp_note:"PayPal の安全な決済画面です。カード払いは PayPal アカウント不要です。",
+    pp_cancel:"決済を中止しました。請求は発生していません。",
+    pp_error:"決済を開始できませんでした。請求は発生していません。もう一度お試しください。",
+    pp_order_failed:"決済を開始できませんでした。少し時間をおいて再度お試しください。",
+    pp_capture_failed:"お支払いは完了しましたが、こちらで確認できませんでした。PayPal のレシートをメールでお送りください。",
+    fb_msg:"この接続ではカード決済画面を読み込めませんでした。",
+    fb_btn:"こちらから申請する",
+    done_title:"申請を送信しました — $9.90 支払い済み",
+    done_body:"ご依頼を受け付けました。韓国語で店舗に電話し、2時間以内（09:00–22:00 KST）に確定日時と英語のバウチャーをお送りします。",
+    done_ref:"予約番号",
+    done_note:"このページまたは PayPal のレシートを保存してください。ご希望の日時がすべて確定できない場合は全額返金します。",
+    sum_title:"ご依頼内容", sum_tag:"入力中", sum_name:"氏名", sum_venue:"店舗", sum_service:"サービス",
+    sum_slot1:"第1希望", sum_slot2:"第2希望", sum_party:"人数", sum_contact:"連絡先",
+    sum_hint:"入力すると、ここに反映されます。",
+    sum_total:"本日のお支払い", sum_badge:"ご希望の日時がすべて不可の場合は全額返金",
+    sum_b1:"韓国番号は不要", sum_b2:"カウンターで見せる英語のバウチャー",
+    sum_b3:"2時間以内に返信・09:00–22:00 KST",
+    sum_foot:"施術代は店舗の表示価格をそのままお支払いください。上乗せはありません。",
+    sum_venue_own:"自分で見つけた店", sum_venue_reco:"おすすめ", sum_venue_mybom:"MY SPRING, HAIR",
+    bar_sub:"早期割引・確定できなければ全額返金", bar_btn:"支払う",
+    err_required:"入力してください", err_email:"メールアドレスの形式をご確認ください",
+    err_pick:"選択してください", err_treat:"1つ以上選択してください",
+    err_agree:"5項目すべてに同意してください", err_party:"1以上を入力してください",
+    err_slot:"日付と時間の両方を入力してください", err_banner:"未入力の項目があります。ハイライトされた箇所をご確認ください。",
+    m_title:"ここで決済画面が開きます",
+    m_body:"本番では、この場所でカードまたは PayPal の決済画面が開きます。同じページのままです。ご依頼と $9.90 が同時に届くので、別フォームの入力も、リンク待ちもありません。",
+    m_fee:"予約代行料", m_method:"お支払い方法", m_match:"照合メール", m_refund:"全滅の場合",
+    m_refund_val:"全額返金", m_card:"カード / Apple Pay", m_back:"入力に戻る", m_demo:"続ける（プレビュー）",
+    m_done_title:"リクエスト準備完了 — 決済はシミュレーション",
+    m_done_body:"本番では、この時点でご依頼が届き、$9.90 のお支払いが完了します。2時間以内（09:00–22:00 KST）に確定した日時をご連絡し、ご希望の日時がすべて確定できない場合は全額返金します。",
+    m_close:"プレビューを閉じる",
+    foot_note:"K-Pass Beauty は予約代行であり、サロンではありません。施術の結果は店舗に帰属します。医療・皮膚科の予約はお受けしていません。"
+  },
+  "zh-Hant":{
+    head_pill:"安全付款 · PayPal",
+    header_reply:"2 小時內回覆・09:00–22:00 KST",
+    h1:"<span class=\"l1\">把店家連結傳過來。</span><span class=\"l2\"><em>韓文電話</em>由我們來打。</span>",
+    lead:"在同一頁填寫需求並支付 $9.90 預約代辦費，不必跳轉到其他表單。若您提供的時段皆無法確認，將全額退還。",
+    chip1:"不需韓國號碼", chip2:"2 小時內回覆", chip3:"療程費於店家現場支付",
+    step1:"預約內容", step2:"付款",
+    sec1_kicker:"聯絡資訊", sec1_title:"怎麼聯絡您",
+    sec1_sub:"僅用於本次預約與回覆。",
+    f_name:"姓名（與護照上的拼寫一致）", f_country:"國家／地區", ph_country:"請選擇",
+    f_messenger:"偏好的聯絡方式", f_id:"通訊軟體 ID 或電話號碼",
+    ph_id:"例如：+82 10 1234 5678 或 @your_id", f_email:"電子郵件地址",
+    hint_email:"我們以此電子郵件核對付款。若用其他信箱付款，請回覆並附上 PayPal 收據，我們會為您併入預約。",
+    sec2_kicker:"預約內容", sec2_title:"想做的項目",
+    f_service:"想預約的服務",
+    sv1:"美髮沙龍", sv2:"個人色彩診斷", sv3:"頭皮 SPA", sv4:"美甲／美睫",
+    sv5:"私人韓式搓澡", sv6:"韓式養生 SPA",
+    f_venue:"想預約哪一家店？",
+    v_own:"已有想去的店", v_reco:"還沒決定，希望得到推薦",
+    v_mybom:"MY SPRING, HAIR（江南新沙／一對一／可用英文溝通／週四、週日公休）",
+    f_salon:"店名", f_link:"店家連結（Instagram 或 NAVER 地圖）",
+    hint_own:"只要 Instagram 連結就好，我們會找到電話並致電。",
+    f_stylist:"指定設計師／職級",
+    f_area:"希望地區（需要推薦時）",
+    area1:"弘大・新村・延南", area2:"明洞・乙支路・鍾路",
+    area3:"聖水・建大", area4:"江南・狎鷗亭・漢南",
+    area5:"飯店附近都可以",
+    f_treatments:"想做的療程（可多選）",
+    t1:"剪髮", t2:"燙髮", t3:"染髮／漂髮", t4:"頭皮 SPA／頭皮護理",
+    t5:"韓式搓澡", t6:"韓國養生 SPA", t7:"美甲", t8:"睫毛／眉毛",
+    t9:"不確定・請推薦",
+    sec3_kicker:"希望時段", sec3_title:"請提供兩個可行時段",
+    sec3_sub:"我們會依序向店家確認第一、第二志願，第三志願為選填。時間皆為韓國時間（KST）。",
+    f_slot1:"第一志願", f_slot2:"第二志願", f_slot3:"第三志願", optional:"選填",
+    f_date:"日期", f_time:"時間", ph_time:"選擇時間", time_unsure:"不確定・請推薦時間",
+    time_flex:"彈性",
+    f_party:"預約人數",
+    sec4_kicker:"搓澡與 SPA", sec4_title:"搓澡與 SPA 適用", sec4_sub:"僅做美髮、美甲可略過。",
+    btn_more:"填寫",
+    f_pressure:"搓澡／按摩的力道偏好",
+    p1:"輕柔（希望不痛）", p2:"適中（有力但舒適）", p3:"偏重",
+    f_tattoo:"是否有刺青？", tat1:"沒有", tat2:"有，小型且可用泳衣遮蓋", tat3:"有，位於可見位置",
+    f_period:"預約當天是否可能適逢生理期？", per1:"否", per2:"有可能", per3:"是",
+    f_allergy:"敏感肌、懷孕或過敏",
+    ph_allergy:"例如：懷孕、敏感肌、芝麻過敏",
+    consent_wellness:"搓澡與 SPA：我了解全身搓澡的服務條件，以及部分店家會限制接待有刺青或生理期的客人。K-Pass Beauty 會在預約確認前查詢。",
+    hint_wellness:"僅在選擇搓澡或 SPA 時為必填。",
+    sec5_kicker:"同意事項", sec5_title:"付款前請確認",
+    sec5_sub:"送出申請時，即表示同意以下事項。",
+    agree_all:"全部同意",
+    ag1:"我了解 USD 9.90 是早鳥預約代辦費，不含療程費。",
+    ag2:"我了解我提供的候選時段皆無法確認時，已付的代辦費將全額退還。",
+    ag3:"我了解預約確認後若未到店或在 24 小時內取消，店家可能依其規定不退訂金。",
+    ag4:"為代為預約及到店確認，我同意 K-Pass Beauty 將我的姓名、聯絡方式（電話或通訊軟體）、預約人數、療程項目與希望時間提供給該預約店家。",
+    ag5:"我同意 K-Pass Beauty 將我的預約資料以無法辨識個人身分的去識別化、統計化形式（不含姓名、聯絡方式等），用於改善服務及製作地區、業種的預約指引資料。",
+    pay_kicker:"付款", pay_title:"支付預約代辦費",
+    pay_sub:"此時尚未確認預約。付款後，申請會從這一頁送出，不必再填其他表單。",
+    regular:"原價 $15.00", price_note:"早鳥價",
+    refund_title:"無法確認時全額退還",
+    refund_sub:"時段皆無法安排？100% 退還，無需說明理由，退回原付款方式。",
+    pay_fee_note:"$9.90 是預約代辦費。療程費於到店時依店家標價支付，我們不會加價。",
+    pay_card:"以信用卡支付 $9.90",
+    methods:"信用卡、Apple Pay 或 PayPal，無需 PayPal 帳號。",
+    flow1:"在此頁付款", flow2:"我們致電店家（韓文）", flow3:"2 小時內取得確認時段與憑證",
+    preview_note:"付款由 PayPal 處理（預約費 $9.90 USD）。若您希望的時段皆無法確認，將全額退款。",
+    pp_title:"支付 $9.90 — PayPal 或信用卡",
+    pp_title_card:"以信用卡支付 $9.90",
+    pp_back:"修改資料",
+    pp_loading:"正在開啟安全付款頁面…",
+    pp_opening:"正在保留您的時段…",
+    pp_capturing:"正在確認付款…",
+    pp_note:"由 PayPal 提供安全付款。使用信用卡不需 PayPal 帳戶。",
+    pp_cancel:"已取消付款，未產生任何扣款。",
+    pp_error:"無法開始付款，未產生任何扣款，請再試一次。",
+    pp_order_failed:"無法開始結帳，請稍後再試一次。",
+    pp_capture_failed:"付款已完成，但我們無法在此確認。請將 PayPal 收據寄給我們，我們會為您附上。",
+    fb_msg:"此連線無法載入信用卡付款頁面。",
+    fb_btn:"改由此處送出申請",
+    done_title:"申請已送出 — 已支付 $9.90",
+    done_body:"我們已收到您的申請。我們會以韓語致電店家，並在 2 小時內（09:00–22:00 KST）回覆確認時段與英文憑證。",
+    done_ref:"預約編號",
+    done_note:"請保留此頁面或 PayPal 收據。若您希望的時段皆無法確認，將全額退款。",
+    sum_title:"您的申請", sum_tag:"即時", sum_name:"姓名", sum_venue:"店家", sum_service:"服務",
+    sum_slot1:"第一志願", sum_slot2:"第二志願", sum_party:"人數", sum_contact:"聯絡方式",
+    sum_hint:"填寫後會顯示在這裡。",
+    sum_total:"今日支付", sum_badge:"時段皆無法確認時全額退還",
+    sum_b1:"不需韓國號碼", sum_b2:"可在櫃檯出示的英文憑證",
+    sum_b3:"2 小時內回覆・09:00–22:00 KST",
+    sum_foot:"療程費依店家標價現場支付，我們不會加價。",
+    sum_venue_own:"自行提供的店家", sum_venue_reco:"推薦", sum_venue_mybom:"MY SPRING, HAIR",
+    bar_sub:"早鳥價・無法確認時全額退還", bar_btn:"付款",
+    err_required:"請填寫", err_email:"請輸入有效的電子郵件",
+    err_pick:"請選擇", err_treat:"請至少選一項",
+    err_agree:"請同意全部五項", err_party:"請輸入 1 以上",
+    err_slot:"請同時填寫日期與時間", err_banner:"有未填寫的項目，請確認標示處。",
+    m_title:"付款頁面在此開啟",
+    m_body:"正式版本會在此開啟信用卡或 PayPal 付款，不會離開這個頁面。申請與 $9.90 會同時送達，不必再填其他表單，也不用等待連結。",
+    m_fee:"預約代辦費", m_method:"付款方式", m_match:"核對信箱", m_refund:"皆無法安排時",
+    m_refund_val:"全額退還", m_card:"信用卡 / Apple Pay", m_back:"回到表單", m_demo:"繼續（預覽）",
+    m_done_title:"申請就緒 — 付款為模擬",
+    m_done_body:"正式版本此時已收到您的申請並完成 $9.90 付款。我們會在 2 小時內（09:00–22:00 KST）回覆確認時段；若您的時段皆無法確認，將全額退還。",
+    m_close:"關閉預覽",
+    foot_note:"K-Pass Beauty 為預約代辦，並非沙龍本身。療程結果由店家負責。我們不代辦醫療或皮膚科預約。"
+  },
+  "zh-Hans":{
+    head_pill:"安全支付 · PayPal",
+    header_reply:"2 小时内回复・09:00–22:00 KST",
+    h1:"<span class=\"l1\">把店铺链接发给我们。</span><span class=\"l2\"><em>韩语电话</em>由我们来打。</span>",
+    lead:"在同一页填写需求并支付 $9.90 预约代办费，无需跳转其他表单。若您提供的时段均无法确认，将全额退款。",
+    chip1:"无需韩国号码", chip2:"2 小时内回复", chip3:"项目费到店支付",
+    step1:"预约内容", step2:"支付",
+    sec1_kicker:"联系信息", sec1_title:"如何联系您",
+    sec1_sub:"仅用于本次预约和回复。",
+    f_name:"姓名（与护照上的拼写一致）", f_country:"国家/地区", ph_country:"请选择",
+    f_messenger:"偏好的联系方式", f_id:"通讯软件 ID 或电话号码",
+    ph_id:"例如：+82 10 1234 5678 或 @your_id", f_email:"电子邮箱地址",
+    hint_email:"我们以此邮箱核对付款。若用其他邮箱付款，请回复并附上 PayPal 收据，我们会为您并入预约。",
+    sec2_kicker:"预约内容", sec2_title:"想做的项目",
+    f_service:"想预约的服务",
+    sv1:"美发沙龙", sv2:"个人色彩诊断", sv3:"头皮 SPA", sv4:"美甲/美睫",
+    sv5:"私人韩式搓澡", sv6:"韩式养生 SPA",
+    f_venue:"想预约哪一家店？",
+    v_own:"已有想去的店", v_reco:"还没决定，希望得到推荐",
+    v_mybom:"MY SPRING, HAIR（江南新沙／一对一／可用英文沟通／周四、周日公休）",
+    f_salon:"店名", f_link:"店铺链接（Instagram 或 NAVER 地图）",
+    hint_own:"只要 Instagram 链接就好，我们会找到电话并致电。",
+    f_stylist:"指定设计师/级别",
+    f_area:"希望地区（需要推荐时）",
+    area1:"弘大・新村・延南", area2:"明洞・乙支路・钟路",
+    area3:"圣水・建大", area4:"江南・狎鸥亭・汉南",
+    area5:"酒店附近都可以",
+    f_treatments:"想做的项目（可多选）",
+    t1:"剪发", t2:"烫发", t3:"染发/漂发", t4:"头皮 SPA/头皮护理",
+    t5:"韩式搓澡", t6:"韩国养生 SPA", t7:"美甲", t8:"睫毛/眉毛",
+    t9:"不确定・请推荐",
+    sec3_kicker:"希望时段", sec3_title:"请提供两个可行时段",
+    sec3_sub:"我们会按顺序向店家确认第一、第二志愿，第三志愿为选填。时间均为韩国时间（KST）。",
+    f_slot1:"第一志愿", f_slot2:"第二志愿", f_slot3:"第三志愿", optional:"选填",
+    f_date:"日期", f_time:"时间", ph_time:"选择时间", time_unsure:"不确定・请推荐时间",
+    time_flex:"弹性",
+    f_party:"预约人数",
+    sec4_kicker:"搓澡与 SPA", sec4_title:"搓澡与 SPA 适用", sec4_sub:"仅做美发、美甲可跳过。",
+    btn_more:"填写",
+    f_pressure:"搓澡/按摩的力度偏好",
+    p1:"轻柔（希望不痛）", p2:"适中（有力但舒适）", p3:"偏重",
+    f_tattoo:"是否有纹身？", tat1:"没有", tat2:"有，小型且可用泳衣遮盖", tat3:"有，位于可见位置",
+    f_period:"预约当天是否可能正值生理期？", per1:"否", per2:"有可能", per3:"是",
+    f_allergy:"敏感肌、怀孕或过敏",
+    ph_allergy:"例如：怀孕、敏感肌、芝麻过敏",
+    consent_wellness:"搓澡与 SPA：我了解全身搓澡的服务条件，以及部分店家会限制接待有纹身或生理期的客人。K-Pass Beauty 会在预约确认前查询。",
+    hint_wellness:"仅在选择搓澡或 SPA 时为必填。",
+    sec5_kicker:"同意事项", sec5_title:"支付前请确认",
+    sec5_sub:"提交申请时，即表示同意以下事项。",
+    agree_all:"全部同意",
+    ag1:"我了解 USD 9.90 是早鸟预约代办费，不含项目费。",
+    ag2:"我了解我提供的候选时段均无法确认时，已付的代办费将全额退还。",
+    ag3:"我了解预约确认后若未到店或在 24 小时内取消，店家可能依其规定不退订金。",
+    ag4:"为代为预约及到店确认，我同意 K-Pass Beauty 将我的姓名、联系方式（电话或通讯软件）、预约人数、项目与希望时间提供给该预约店家。",
+    ag5:"我同意 K-Pass Beauty 将我的预约资料以无法辨识个人身份的匿名化、统计化形式（不含姓名、联系方式等），用于改善服务及制作地区、业种的预约指引资料。",
+    pay_kicker:"支付", pay_title:"支付预约代办费",
+    pay_sub:"此时尚未确认预约。支付后，申请会从这一页提交，无需再填其他表单。",
+    regular:"原价 $15.00", price_note:"早鸟价",
+    refund_title:"无法确认时全额退款",
+    refund_sub:"时段均无法安排？100% 退还，无需说明理由，退回原支付方式。",
+    pay_fee_note:"$9.90 是预约代办费。项目费于到店时按店家标价支付，我们不会加价。",
+    pay_card:"用银行卡支付 $9.90",
+    methods:"银行卡、Apple Pay 或 PayPal，无需 PayPal 账户。",
+    flow1:"在此页支付", flow2:"我们致电店家（韩语）", flow3:"2 小时内取得确认时段与凭证",
+    preview_note:"付款由 PayPal 处理（预约费 $9.90 USD）。若您希望的时段均无法确认，将全额退款。",
+    pp_title:"支付 $9.90 — PayPal 或信用卡",
+    pp_title_card:"用信用卡支付 $9.90",
+    pp_back:"修改信息",
+    pp_loading:"正在打开安全支付页面…",
+    pp_opening:"正在保留您的时段…",
+    pp_capturing:"正在确认付款…",
+    pp_note:"由 PayPal 提供安全付款。使用信用卡无需 PayPal 账户。",
+    pp_cancel:"已取消付款，未产生任何扣款。",
+    pp_error:"无法开始付款，未产生任何扣款，请重试。",
+    pp_order_failed:"无法开始结账，请稍后再试。",
+    pp_capture_failed:"付款已完成，但我们无法在此确认。请把 PayPal 收据发给我们，我们会为您附上。",
+    fb_msg:"此网络无法加载信用卡付款页面。",
+    fb_btn:"改从这里提交申请",
+    done_title:"申请已提交 — 已支付 $9.90",
+    done_body:"我们已收到您的申请。我们会用韩语致电店家，并在 2 小时内（09:00–22:00 KST）回复确认时段和英文凭证。",
+    done_ref:"预约编号",
+    done_note:"请保留此页面或 PayPal 收据。若您希望的时段均无法确认，将全额退款。",
+    sum_title:"您的申请", sum_tag:"实时", sum_name:"姓名", sum_venue:"店家", sum_service:"服务",
+    sum_slot1:"第一志愿", sum_slot2:"第二志愿", sum_party:"人数", sum_contact:"联系方式",
+    sum_hint:"填写后会显示在这里。",
+    sum_total:"今日支付", sum_badge:"时段均无法确认时全额退款",
+    sum_b1:"无需韩国号码", sum_b2:"可在柜台出示的英文凭证",
+    sum_b3:"2 小时内回复・09:00–22:00 KST",
+    sum_foot:"项目费按店家标价现场支付，我们不会加价。",
+    sum_venue_own:"自行提供的店铺", sum_venue_reco:"推荐", sum_venue_mybom:"MY SPRING, HAIR",
+    bar_sub:"早鸟价・无法确认时全额退款", bar_btn:"支付",
+    err_required:"请填写", err_email:"请输入有效的电子邮箱",
+    err_pick:"请选择", err_treat:"请至少选一项",
+    err_agree:"请同意全部五项", err_party:"请输入 1 以上",
+    err_slot:"请同时填写日期和时间", err_banner:"有未填写的项目，请确认标示处。",
+    m_title:"支付页面在此打开",
+    m_body:"正式版本会在此打开银行卡或 PayPal 支付，不会离开这个页面。申请与 $9.90 会同时送达，无需再填其他表单，也不用等待链接。",
+    m_fee:"预约代办费", m_method:"支付方式", m_match:"核对邮箱", m_refund:"均无法安排时",
+    m_refund_val:"全额退款", m_card:"银行卡 / Apple Pay", m_back:"回到表单", m_demo:"继续（预览）",
+    m_done_title:"申请就绪 — 支付为模拟",
+    m_done_body:"正式版本此时已收到您的申请并完成 $9.90 支付。我们会在 2 小时内（09:00–22:00 KST）回复确认时段；若您的时段均无法确认，将全额退款。",
+    m_close:"关闭预览",
+    foot_note:"K-Pass Beauty 为预约代办，并非沙龙本身。项目结果由店家负责。我们不代办医疗或皮肤科预约。"
+  }
+};
+
+const COUNTRIES = ["Japan","Taiwan","Hong Kong","China","Singapore","Malaysia","Philippines","Thailand","Vietnam","Indonesia","United States","Canada","United Kingdom","Australia","New Zealand","France","Germany","Netherlands","Spain","Italy","United Arab Emirates","India","Brazil","Mexico"];
+const TIMES = [];
+for(let h=10;h<=20;h++){TIMES.push(String(h).padStart(2,"0")+":00");TIMES.push(String(h).padStart(2,"0")+":30");}
+
+let LANG = "en";
+const $ = (id)=>document.getElementById(id);
+const t = (k)=> (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k;
+
+/* ---------------- language ---------------- */
+function applyLang(code){
+  LANG = I18N[code] ? code : "en";
+  document.documentElement.lang = LANG;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-html]").forEach(el=>{ el.innerHTML = t(el.dataset.i18nHtml); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{ el.placeholder = t(el.dataset.i18nPh); });
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.lang===LANG)));
+  buildCountry(); buildTimes();
+  if(touched){ validate(); }
+  updateSummary();
+}
+document.querySelectorAll(".lang button").forEach(btn=>{
+  btn.addEventListener("click", ()=>applyLang(btn.dataset.lang));
+});
+
+/* ---------------- selects ---------------- */
+function buildCountry(){
+  const sel = $("f-country"); const prev = sel.value;
+  sel.innerHTML = "";
+  const o = document.createElement("option");
+  o.value = ""; o.textContent = t("ph_country"); sel.appendChild(o);
+  COUNTRIES.forEach(c=>{
+    const op = document.createElement("option"); op.value = c; op.textContent = c; sel.appendChild(op);
+  });
+  sel.value = prev;
+}
+function buildTimes(){
+  document.querySelectorAll("select[id^='f-t']").forEach(sel=>{
+    const prev = sel.value;
+    sel.innerHTML = "";
+    const o = document.createElement("option"); o.value=""; o.textContent = t("ph_time"); sel.appendChild(o);
+    TIMES.forEach(v=>{ const op=document.createElement("option"); op.value=v; op.textContent=v; sel.appendChild(op); });
+    const un = document.createElement("option"); un.value="unsure"; un.textContent=t("time_unsure"); sel.appendChild(un);
+    sel.value = prev;
+  });
+}
+
+/* ---------------- dates ---------------- */
+const pad = (n)=>String(n).padStart(2,"0");
+const iso = (d)=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today = new Date();
+["f-d1","f-d2","f-d3"].forEach(id=>{ $(id).min = iso(today); });
+
+/* ---------------- summary ---------------- */
+function radioVal(name){ const el=document.querySelector(`input[name="${name}"]:checked`); return el?el.value:""; }
+function shortDate(v){
+  if(!v) return "";
+  const p=v.split("-"); if(p.length!==3) return v;
+  return Number(p[1])+"/"+Number(p[2]);
+}
+function slotText(d,tv){
+  if(!d && !tv) return "";
+  const dt = shortDate(d);
+  const tt = tv==="unsure" ? t("time_flex") : tv;
+  if(dt && tt) return dt+" · "+tt;
+  return dt || tt;
+}
+function venueText(v){
+  if(v==="own") return t("sum_venue_own");
+  if(v==="reco") return t("sum_venue_reco");
+  if(v==="mybom") return t("sum_venue_mybom");
+  return "";
+}
+function serviceText(){
+  const el = document.querySelector('input[name="service"]:checked');
+  if(!el) return "";
+  const span = el.parentElement.querySelector("span");
+  return span ? span.textContent.trim() : el.value;
+}
+function contactText(){
+  const app = radioVal("messenger");
+  const id = $("f-msgid").value.trim();
+  if(!app && !id) return "";
+  return [app,id].filter(Boolean).join(" · ");
+}
+function setCell(id,val){
+  const el = $(id);
+  el.textContent = val || "—";
+  el.classList.toggle("empty", !val);
+}
+function updateSummary(){
+  const name = $("f-name").value.trim();
+  const salon = $("f-salon").value.trim();
+  const v = radioVal("venue");
+  let venue = venueText(v);
+  if(v==="own") venue = salon;
+  const contact = contactText();
+  setCell("sumName", name);
+  setCell("sumVenue", venue);
+  setCell("sumService", serviceText());
+  setCell("sumS1", slotText($("f-d1").value,$("f-t1").value));
+  setCell("sumS2", slotText($("f-d2").value,$("f-t2").value));
+  setCell("sumParty", $("f-party").value || "1");
+  setCell("sumContact", contact);
+  const any = name || salon || serviceText() || $("f-d1").value || contact;
+  $("sumHint").hidden = !!any;
+}
+
+/* ---------------- conditional blocks ---------------- */
+function syncVenue(){
+  const v = radioVal("venue");
+  $("ownFields").hidden = v !== "own";
+  $("recoFields").hidden = v !== "reco";
+  updateSummary();
+}
+document.querySelectorAll('input[name="venue"]').forEach(r=>r.addEventListener("change", syncVenue));
+
+const spaServices = ["scrub","wellness"];
+function needsWellness(){
+  if(spaServices.includes(radioVal("service"))) return true;
+  const tr = Array.from(document.querySelectorAll('input[name="treatments"]:checked')).map(c=>c.value);
+  return tr.includes("Scrub") || tr.includes("Wellness");
+}
+function syncWellness(){
+  if(needsWellness()){
+    $("s4body").classList.add("open");
+    $("s4toggle").setAttribute("aria-expanded","true");
+  }
+}
+document.querySelectorAll('input[name="service"]').forEach(r=>r.addEventListener("change", ()=>{syncWellness();updateSummary();}));
+document.querySelectorAll('input[name="treatments"]').forEach(c=>c.addEventListener("change", ()=>{syncWellness();updateSummary();}));
+
+$("s4toggle").addEventListener("click", ()=>{
+  const open = $("s4body").classList.toggle("open");
+  $("s4toggle").setAttribute("aria-expanded", String(open));
+});
+
+/* ---------------- agree all ---------------- */
+const allBox = $("c-all");
+const agreeBoxes = Array.from(document.querySelectorAll('input[name="agree"]'));
+allBox.addEventListener("change", ()=>{
+  agreeBoxes.forEach(b=>{ b.checked = allBox.checked; });
+  clearError("agree");
+});
+agreeBoxes.forEach(b=>b.addEventListener("change", ()=>{
+  const n = agreeBoxes.filter(x=>x.checked).length;
+  allBox.checked = n===agreeBoxes.length;
+  allBox.indeterminate = n>0 && n<agreeBoxes.length;
+  clearError("agree");
+}));
+
+/* ---------------- ref tracking ---------------- */
+const params = new URLSearchParams(location.search);
+let ref = params.get("ref") || "";
+try{
+  if(ref){ sessionStorage.setItem("kpass_preview_ref", ref); }
+  else { ref = sessionStorage.getItem("kpass_preview_ref") || ""; }
+}catch(e){}
+if(ref){
+  $("f-ref").value = ref;
+  if(params.get("debug")==="1"){
+    $("sumRef").hidden = false;
+    $("refVal").textContent = ref;
+  }
+}
+
+/* ---------------- validation ---------------- */
+function mark(el,on){ if(el) el.classList.toggle("is-invalid", !!on); }
+function setError(key,msgKey,target){
+  const box = $("err-"+key);
+  if(box){ box.textContent = msgKey?t(msgKey):""; box.classList.toggle("show", !!msgKey); }
+  if(target){
+    if(target.classList.contains("opts")||target.classList.contains("venue")) target.classList.toggle("is-invalid", !!msgKey);
+    else mark(target, !!msgKey);
+  }
+}
+function clearError(key){
+  const box = $("err-"+key);
+  if(box){ box.textContent=""; box.classList.remove("show"); }
+  document.querySelectorAll(".is-invalid").forEach(el=>{
+    if(el.id && el.id.replace("err-","")===key) el.classList.remove("is-invalid");
+  });
+}
+function clearAllErrors(){
+  document.querySelectorAll(".err").forEach(b=>{b.textContent="";b.classList.remove("show");});
+  document.querySelectorAll(".is-invalid").forEach(el=>el.classList.remove("is-invalid"));
+  $("formAlert").classList.remove("show");
+}
+function firstInvalidField(){
+  const err = document.querySelector(".err.show");
+  if(!err) return null;
+  const key = err.id.replace("err-","");
+  const map = {name:"f-name",country:"f-country",messenger:"grp-messenger",msgid:"f-msgid",email:"f-email",
+    service:"grp-service",venue:"grp-venue",salon:"f-salon",treatments:"grp-treatments",slot1:"f-d1",
+    slot2:"f-d2",slot3:"f-d3",party:"f-party",wellness:"c-wellness",agree:"c-all",pressure:"grp-pressure",tattoo:"grp-tattoo"};
+  return $(map[key]) || err;
+}
+
+function validate(){
+  clearAllErrors();
+  let bad = 0;
+  const reqText = (id,key)=>{ const el=$(id); if(!el.value.trim()){ setError(key,"err_required",el); bad++; return false;} return true; };
+
+  reqText("f-name","name");
+  reqText("f-country","country");
+  if(!radioVal("messenger")){ setError("messenger","err_pick",$("grp-messenger")); bad++; }
+  reqText("f-msgid","msgid");
+  const email = $("f-email").value.trim();
+  if(!email){ setError("email","err_required",$("f-email")); bad++; }
+  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ setError("email","err_email",$("f-email")); bad++; }
+
+  if(!radioVal("service")){ setError("service","err_pick",$("grp-service")); bad++; }
+  if(!radioVal("venue")){ setError("venue","err_pick",$("grp-venue")); bad++; }
+  if(radioVal("venue")==="own"){ reqText("f-salon","salon"); }
+  if(!document.querySelector('input[name="treatments"]:checked')){ setError("treatments","err_treat",$("grp-treatments")); bad++; }
+
+  const slotCheck = (dId,tId,key)=>{
+    const d=$(dId).value, tv=$(tId).value;
+    if(!d && !tv && key==="slot3") return;
+    if(!d || !tv){ setError(key,"err_slot",$(dId)); bad++; }
+  };
+  slotCheck("f-d1","f-t1","slot1");
+  slotCheck("f-d2","f-t2","slot2");
+  slotCheck("f-d3","f-t3","slot3");
+
+  const party = Number($("f-party").value);
+  if(!$("f-party").value || !(party>=1)){ setError("party","err_party",$("f-party")); bad++; }
+
+  if(needsWellness()){
+    if(!radioVal("pressure")){ setError("pressure","err_pick",$("grp-pressure")); bad++; }
+    if(!radioVal("tattoo")){ setError("tattoo","err_pick",$("grp-tattoo")); bad++; }
+    if(!$("c-wellness").checked){ setError("wellness","err_required",$("c-wellness")); bad++; }
+  }
+  if(agreeBoxes.some(b=>!b.checked)){ setError("agree","err_agree",$("c-all")); bad++; }
+
+  return bad;
+}
+
+/* live clearing once the user has tried to submit */
+let touched = false;
+$("booking").addEventListener("input", ()=>{ if(touched){ validate(); updateSummary(); } else { updateSummary(); } });
+$("booking").addEventListener("change", ()=>{ if(touched){ validate(); } updateSummary(); });
+
+/* =========================================================================
+   Real checkout — PayPal JS SDK + Cloudflare Worker (kpass-booking)
+   • MODE decides which PayPal app and which worker environment are used.
+     Flip to "live" only after the owner approves the live cutover, and flip
+     the worker's PAYPAL_ENV with it (deploy/deploy_worker.py --env live).
+   ========================================================================= */
+const MODE = params.get("pp") === "live" ? "live" : params.get("pp") === "sandbox" ? "sandbox" : PAY_MODE;
+const PP_CLIENT = {
+  live:    "BAAMXhlMpVtwKKC20aqk798pNpxQ_j0IEUES_JSGL5voVhbd69lIWYqUKJRgOtBPK55-w_PJWmCC6ko-8A",
+  sandbox: "AbodWCL3r7vDVGLPgLkwDK7ySxfZL1r96k16E56wbhRxk9BO6WvgaBXWAgIFZOmUzrnj0YltNGnTJavV"
+};
+const API_BASE = (params.get("api") || "https://api.kpassbeauty.com").replace(/\/+$/, "");
+const PP_LOCALE = { en: "en_US", ja: "ja_JP", "zh-Hant": "zh_TW", "zh-Hans": "zh_CN" };
+const FEE = 9.9, CURRENCY = "USD";
+
+const pay = { ready: false, cardRendered: false, orderId: null, bookingRef: null, paid: false };
+
+function track(event, payload) {
+  try { if (typeof gtag === "function") gtag("event", event, payload); } catch (e) {}
+}
+function items() {
+  return [{ item_id: "kpass_booking_fee", item_name: "K-Pass Beauty booking fee", price: FEE, quantity: 1 }];
+}
+function setStatus(msg, isErr) {
+  const el = $("ppStatus");
+  el.textContent = msg || "";
+  el.classList.toggle("err", !!isErr);
+}
+
+function collectBooking() {
+  const v = (id) => ($(id) ? $(id).value.trim() : "");
+  return {
+    name: v("f-name"),
+    country: v("f-country"),
+    messenger: radioVal("messenger"),
+    messenger_id: v("f-msgid"),
+    email: v("f-email"),
+    service: radioVal("service"),
+    venue: radioVal("venue"),
+    salon: v("f-salon"),
+    salon_link: v("f-link"),
+    stylist: v("f-stylist"),
+    area: radioVal("area"),
+    treatments: Array.from(document.querySelectorAll('input[name="treatments"]:checked')).map((c) => c.value),
+    date1: v("f-d1"), time1: v("f-t1"),
+    date2: v("f-d2"), time2: v("f-t2"),
+    date3: v("f-d3"), time3: v("f-t3"),
+    party: Number(v("f-party")) || 0,
+    pressure: radioVal("pressure"),
+    tattoo: radioVal("tattoo"),
+    period: radioVal("period"),
+    allergy: v("f-allergy"),
+    wellness_consent: $("c-wellness").checked,
+    agree: Array.from(document.querySelectorAll('input[name="agree"]:checked')).map((c) => Number(c.value)),
+    ref: v("f-ref"),
+    lang: LANG
+  };
+}
+
+function showFormErrors() {
+  const alertBox = $("formAlert");
+  alertBox.textContent = t("err_banner");
+  alertBox.classList.add("show");
+  const target = firstInvalidField();
+  if (target) {
+    const y = target.getBoundingClientRect().top + window.scrollY - 120;
+    window.scrollTo({ top: y, behavior: "smooth" });
+    if (target.focus) setTimeout(() => target.focus({ preventScroll: true }), 320);
+  }
+}
+
+/* ---- PayPal SDK ---- */
+function loadSdk() {
+  if (window.paypal && window.paypal.Buttons) return Promise.resolve(window.paypal);
+  return new Promise((resolve, reject) => {
+    const q = new URLSearchParams({
+      "client-id": PP_CLIENT[MODE],
+      currency: CURRENCY,
+      intent: "capture",
+      components: "buttons",
+      "enable-funding": "card",
+      "disable-funding": "credit,venmo",
+      locale: PP_LOCALE[LANG] || "en_US"
+    });
+    const s = document.createElement("script");
+    s.src = "https://www.paypal.com/sdk/js?" + q.toString();
+    s.async = true;
+    s.onload = () => (window.paypal ? resolve(window.paypal) : reject(new Error("sdk_missing")));
+    s.onerror = () => reject(new Error("sdk_blocked"));
+    document.head.appendChild(s);
+    setTimeout(() => { if (!window.paypal) reject(new Error("sdk_timeout")); }, 15000);
+  });
+}
+
+function buttonConfig() {
+  return {
+    style: { layout: "vertical", shape: "rect", color: "gold", label: "paypal", height: 50, tagline: false },
+    onClick: (data, actions) => {
+      touched = true;
+      clearAllErrors();
+      if (validate() > 0) { showFormErrors(); return actions.reject(); }
+      $("formAlert").classList.remove("show");
+      return actions.resolve();
+    },
+    createOrder: async () => {
+      setStatus(t("pp_opening"));
+      let res, data;
+      try {
+        res = await fetch(API_BASE + "/api/orders", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ booking: collectBooking() })
+        });
+        data = await res.json();
+      } catch (e) {
+        setStatus(t("pp_order_failed"), true);
+        throw new Error("network");
+      }
+      if (!res.ok || !data || !data.ok) {
+        console.error("[kpass] order create failed", data);
+        setStatus(t("pp_order_failed"), true);
+        throw new Error((data && data.error) || "order_failed");
+      }
+      pay.orderId = data.orderId;
+      pay.bookingRef = data.bookingRef;
+      setStatus("");
+      return data.orderId;
+    },
+    onApprove: async (data) => {
+      setStatus(t("pp_capturing"));
+      try {
+        const res = await fetch(API_BASE + "/api/orders/" + encodeURIComponent(data.orderID) + "/capture", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: "{}"
+        });
+        const out = await res.json();
+        if (!res.ok || !out || !out.ok) throw new Error((out && out.error) || "capture_failed");
+        onPaid(out);
+      } catch (e) {
+        console.error("[kpass] capture failed", e);
+        setStatus(t("pp_capture_failed"), true);
+      }
+    },
+    onCancel: () => setStatus(t("pp_cancel")),
+    onError: (err) => {
+      console.error("[paypal]", err);
+      setStatus(t("pp_error"), true);
+    }
+  };
+}
+
+async function ensurePayPal() {
+  if (pay.ready) return window.paypal;
+  const pp = await loadSdk();
+  const cfg = buttonConfig();
+  await pp.Buttons(cfg).render("#ppPaypal");
+  try {
+    const cardCfg = Object.assign({}, cfg, { fundingSource: pp.FUNDING.CARD });
+    const cardBtn = pp.Buttons(cardCfg);
+    if (!cardBtn.isEligible || cardBtn.isEligible()) {
+      await cardBtn.render("#ppCardBox");
+      pay.cardRendered = true;
+    }
+  } catch (e) {
+    pay.cardRendered = false;
+  }
+  pay.ready = true;
+  return pp;
+}
+
+/* ---- panel ---- */
+async function startCheckout(method) {
+  touched = true;
+  if (validate() > 0) { showFormErrors(); return; }
+  $("formAlert").classList.remove("show");
+  $("payBtns").classList.add("is-busy");
+  setStatus(t("pp_loading"));
+  $("ppPanel").hidden = false;
+  try {
+    await ensurePayPal();
+  } catch (e) {
+    console.error("[kpass] sdk failed", e);
+    $("ppPanel").hidden = true;
+    $("payFallback").hidden = false;
+    $("payBtns").classList.remove("is-busy");
+    $("payBtns").hidden = false;
+    return;
+  }
+  $("payBtns").classList.remove("is-busy");
+  $("payBtns").hidden = true;
+  document.querySelector(".methods").hidden = true;
+  const useCard = method === "card" && pay.cardRendered;
+  $("ppPaypal").hidden = useCard;
+  $("ppCardBox").hidden = !useCard;
+  $("ppTitle").textContent = useCard ? t("pp_title_card") : t("pp_title");
+  setStatus("");
+  const panelEl = $("ppPanel");
+  panelEl.classList.remove("reveal");
+  void panelEl.offsetWidth;
+  panelEl.classList.add("reveal");
+  panelEl.scrollIntoView({ behavior: "smooth", block: "center" });
+  track("begin_checkout", { currency: CURRENCY, value: FEE, items: items(), payment_method: method, pp_mode: MODE });
+}
+
+function onPaid(result) {
+  if (pay.paid) return;
+  pay.paid = true;
+  const ref = result.bookingRef || pay.bookingRef || "—";
+  $("doneRef").textContent = ref;
+  $("ppPanel").hidden = true;
+  $("payBtns").hidden = true;
+  document.querySelectorAll(".methods,.sec-fineprint,.pp-fallback").forEach((el) => { el.hidden = true; });
+  $("donePanel").hidden = false;
+  $("payment").scrollIntoView({ behavior: "smooth", block: "center" });
+  $("formAlert").classList.remove("show");
+  bar.classList.remove("show");
+  track("purchase", {
+    transaction_id: ref,
+    value: Number(result.amount || FEE),
+    currency: result.currency || CURRENCY,
+    items: items(),
+    pp_mode: MODE
+  });
+}
+
+$("ppBack").addEventListener("click", () => {
+  $("ppPanel").hidden = true;
+  setStatus("");
+  $("payBtns").hidden = false;
+  document.querySelector(".methods").hidden = false;
+  $("booking").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+/* ---------------- submit (both buttons + mobile bar) ---------------- */
+$("booking").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const method = (e.submitter && e.submitter.value) || "card";
+  startCheckout(method);
+});
+
+
+/* ---------------- sticky bar ---------------- */
+const bar = $("bar");
+const payCard = $("payment");
+let barTick = false;
+function updateBar(){
+  barTick = false;
+  const r = payCard.getBoundingClientRect();
+  const below = r.top > window.innerHeight - 60;
+  const panelOpen = !$("ppPanel").hidden && !pay.paid;
+  bar.classList.toggle("show", below && window.scrollY > 360 && !panelOpen && !pay.paid);
+}
+function queueBar(){ if(!barTick){ barTick = true; requestAnimationFrame(updateBar); } }
+window.addEventListener("scroll", queueBar, {passive:true});
+window.addEventListener("resize", queueBar);
+window.addEventListener("load", updateBar);
+updateBar();
+
+/* ---------------- demo prefill (?demo=1) ---------------- */
+function fillDemo(){
+  const set = (id,v)=>{ $(id).value = v; };
+  set("f-name","Mina Tanaka");
+  $("f-country").value = "Japan";
+  document.querySelector('input[name="messenger"][value="LINE"]').checked = true;
+  set("f-msgid","@mina.tokyo");
+  set("f-email","mina.tanaka@example.com");
+  document.querySelector('input[name="service"][value="scrub"]').checked = true;
+  document.querySelector('input[name="venue"][value="own"]').checked = true;
+  set("f-salon","Salon de Seoul 청담");
+  set("f-link","https://instagram.com/salon_de_seoul");
+  set("f-stylist","Any — director level");
+  document.querySelector('input[name="treatments"][value="Scrub"]').checked = true;
+  document.querySelector('input[name="treatments"][value="Head spa"]').checked = true;
+  const d1 = new Date(today); d1.setDate(d1.getDate()+6);
+  const d2 = new Date(today); d2.setDate(d2.getDate()+8);
+  set("f-d1", iso(d1)); $("f-t1").value="14:00";
+  set("f-d2", iso(d2)); $("f-t2").value="11:00";
+  set("f-party","2");
+  document.querySelector('input[name="pressure"][value="medium"]').checked = true;
+  document.querySelector('input[name="tattoo"][value="no"]').checked = true;
+  document.querySelector('input[name="period"][value="no"]').checked = true;
+  set("f-allergy","None");
+  $("c-wellness").checked = true;
+  agreeBoxes.forEach(b=>b.checked=true);
+  allBox.checked = true;
+  $("s4body").classList.add("open");
+  $("s4toggle").setAttribute("aria-expanded","true");
+  syncVenue();
+  updateSummary();
+}
+
+/* ---------------- boot ---------------- */
+applyLang(params.get("lang") || "en");
+syncVenue();
+if(params.get("demo")==="1") fillDemo();
+updateSummary();
+
+/* expose a tiny hook for automated checks */
+window.__preview = {validate, collectBooking, startCheckout, onPaid, updateSummary, pay, get lang(){return LANG;}, get mode(){return MODE;}, get api(){return API_BASE;}};
+})();
+</script>
+</body>
+</html>
