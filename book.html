@@ -342,13 +342,13 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
   gtag('js', new Date());
   gtag('config', 'G-75QNHCLDK6', { anonymize_ip: true });
 </script>
-</head>
+<style id="kpb-brand-emblem">.brand .brandmark{display:block; flex:0 0 auto; border-radius:50%; object-fit:cover; border:1px solid rgba(34,32,29,.10); background:#F8F3E9;}</style></head>
 <body>
 
 <header class="site-head">
   <div class="head-in">
     <a class="brand" href="#top" aria-label="K-Pass Beauty Seoul">
-      <svg viewBox="0 0 1600 1600" aria-hidden="true"><circle cx="800" cy="800" r="768" fill="#2C5B4C"/><circle cx="800" cy="800" r="664" fill="none" stroke="#FAF9F5" stroke-width="38.4"/><path d="M1097.6 460.16V478.4Q1066.88 485.12 1031.84 505.28Q996.8 525.44 958.4 570.56L838.4 713.6L1062.08 1062.08Q1075.52 1084.16 1090.88 1097.6Q1106.24 1111.04 1131.2 1120.64V1139.84Q1097.6 1137.92 1056.32 1137.44Q1015.04 1136.96 981.44 1136.96Q961.28 1136.96 932.48 1137.44Q903.68 1137.92 859.52 1139.84V1120.64Q898.88 1118.72 907.04 1109.6Q915.2 1100.48 899.84 1077.44L760.64 851.84Q747.2 829.76 736.64 818.72Q726.08 807.68 715.52 802.88Q706.88 800 693.44 798.08V1038.08Q693.44 1072.64 698.72 1089.92Q704 1107.2 719.36 1112.96Q734.72 1118.72 765.44 1120.64V1139.84Q739.52 1137.92 700.16 1137.44Q660.8 1136.96 620.48 1136.96Q574.4 1136.96 533.6 1137.44Q492.8 1137.92 468.8 1139.84V1120.64Q499.52 1118.72 514.88 1112.96Q530.24 1107.2 535.52 1089.92Q540.8 1072.64 540.8 1038.08V561.92Q540.8 526.4 535.52 509.6Q530.24 492.8 514.4 486.56Q498.56 480.32 468.8 479.36V460.16Q492.8 461.12 533.6 462.08Q574.4 463.04 620.48 463.04Q660.8 463.04 700.16 462.08Q739.52 461.12 765.44 460.16V479.36Q734.72 480.32 718.88 486.56Q703.04 492.8 698.24 509.6Q693.44 526.4 693.44 561.92V777.92Q731.84 775.04 763.52 754.88Q796.16 732.8 835.52 687.68L892.16 619.52Q928.64 576.32 934.88 545.12Q941.12 513.92 922.4 496.64Q903.68 479.36 865.28 478.4V460.16Q889.28 461.12 910.88 461.6Q932.48 462.08 956 462.56Q979.52 463.04 1007.36 463.04Q1035.2 463.04 1057.76 462.08Q1080.32 461.12 1097.6 460.16Z" fill="#FAF9F5"/></svg>
+      <img class="brandmark" src="assets/brand-emblem-96.png" srcset="assets/brand-emblem-96.png 1x, assets/brand-emblem-192.png 2x" width="27" height="27" alt="" decoding="async">
       <span>K-Pass Beauty</span><span class="sep">·</span><span class="city">Seoul</span>
     </a>
     <div class="head-right">
@@ -1327,6 +1327,31 @@ if(ref){
     $("refVal").textContent = ref;
   }
 }
+
+/* ---------------- entry prefill: ?shop= & ?cat= (2026-12-06) ----------------
+   랜딩의 아이콘 진입 모듈이 /book?shop=…&cat=… 로 넘긴 값을 첫 화면에 채워 둔다.
+   값이 없으면 아무것도 하지 않는다. 실패해도 폼·결제는 그대로 동작한다. */
+try{
+  var preShop = (params.get("shop") || "").trim().slice(0, 200);
+  var preCat = (params.get("cat") || "").trim();
+  if(preShop){
+    var elLink = $("f-link"), elSalon = $("f-salon");
+    if(/^(https?:\/\/)|instagram\.|naver\.|kakao|\.com\b/i.test(preShop)){
+      if(elLink && !elLink.value) elLink.value = preShop;
+    }else if(elSalon && !elSalon.value){
+      elSalon.value = preShop;
+    }
+  }
+  var catMap = { hair:"hair", headspa:"headspa", scrub:"scrub", nail:"nail", lash:"nail", esthetic:"" };
+  var mapped = catMap.hasOwnProperty(preCat) ? catMap[preCat] : "";
+  if(mapped){
+    var radio = document.querySelector('input[name="service"][value="' + mapped + '"]');
+    if(radio){
+      radio.checked = true;
+      clearError("service");
+    }
+  }
+}catch(e){}
 
 /* ---------------- validation ---------------- */
 function mark(el,on){ if(el) el.classList.toggle("is-invalid", !!on); }
