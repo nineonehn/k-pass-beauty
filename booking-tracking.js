@@ -21,7 +21,7 @@
 
   function carryRef(link) {
     if (!ref) return;
-    var url = new URL(link.href);
+    var url = new URL(link.href, location.href);
     if (url.searchParams.has('ref')) return;
     url.searchParams.set('ref', ref);
     link.href = url.href;
@@ -29,20 +29,35 @@
 
   document.querySelectorAll('a[data-keep-ref]').forEach(carryRef);
 
-  var bookingPathnames = ['/r/vXr0r0', '/r/rDPE2X', '/r/kbEZKZ', '/r/NqoMbl'];
-  document.querySelectorAll('a[href^="https://tally.so/r/vXr0r0"], a[href^="https://tally.so/r/rDPE2X"], a[href^="https://tally.so/r/kbEZKZ"], a[href^="https://tally.so/r/NqoMbl"]').forEach(function (link) {
-    var bookingUrl = new URL(link.href);
-    if (bookingUrl.origin !== 'https://tally.so' || bookingPathnames.indexOf(bookingUrl.pathname) === -1) return;
+  function bindBookingClick(link) {
     carryRef(link);
     link.addEventListener('click', function () {
       track('booking_click', {
         ref_code: ref || 'direct',
+        page: location.pathname,
+        cta: link.getAttribute('data-cta') || '',
         link_text: link.textContent.replace(/\s+/g, ' ').trim().slice(0, 60),
         link_url: link.href,
         transport_type: 'beacon'
       });
     });
+  }
+
+  // One-page checkout at /book (2026-12-06). The landing page tracks its own
+  // [data-cta] buttons inline, so those are skipped here to avoid double counts.
+  document.querySelectorAll('a[href="/book"], a[href^="/book?"]').forEach(function (link) {
+    if (link.hasAttribute('data-cta')) return;
+    bindBookingClick(link);
+  });
+
+  // Tally kept only as the checkout fallback (if the PayPal SDK fails to load).
+  var bookingPathnames = ['/r/vXr0r0', '/r/rDPE2X', '/r/kbEZKZ', '/r/NqoMbl'];
+  document.querySelectorAll('a[href^="https://tally.so/r/"]').forEach(function (link) {
+    var bookingUrl = new URL(link.href, location.href);
+    if (bookingUrl.origin !== 'https://tally.so' || bookingPathnames.indexOf(bookingUrl.pathname) === -1) return;
+    bindBookingClick(link);
   });
 
   if (ref) track('referral_visit', { ref_code: ref });
 })();
+
