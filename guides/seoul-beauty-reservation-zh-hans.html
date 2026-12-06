@@ -433,7 +433,132 @@
     .hero h1{font-size:clamp(23px,7.2vw,34px);}
   }
 </style>
-<style id="kpb-brand-emblem">.brand .brandmark{display:block; flex:0 0 auto; border-radius:50%; object-fit:cover; border:1px solid rgba(34,32,29,.10); background:#F8F3E9;}</style></head><body>
+<style id="kpb-brand-emblem">.brand .brandmark{display:block; flex:0 0 auto; border-radius:50%; object-fit:cover; border:1px solid rgba(34,32,29,.10); background:#F8F3E9;}</style><style id="kpb-icon-hybrid">
+  /* ===== 아이콘 절충형 진입 모듈 (2026-12-06) =====
+     상단 히어로 아래 진입부만 담당한다. 하단 섹션(지역·가격·FAQ)은 손대지 않음.
+     색은 v2 테마 변수(--accent 세이지)를 그대로 쓰고, 새 이름은 이 블록 안에서만 산다. */
+  .brand .brandmark{width:24px; height:24px; border-radius:50%; object-fit:cover; display:block; flex:0 0 auto;
+    border:1px solid var(--line); background:#F8F3E9; box-shadow:0 1px 2px rgba(34,32,29,.08);}
+  @media (min-width:600px){ .brand .brandmark{width:30px; height:30px;} }
+  html[lang="ja"] .brand .brandmark,
+  html[lang="zh-Hant"] .brand .brandmark,
+  html[lang="zh-Hans"] .brand .brandmark{width:18px; height:18px;}
+
+  .cats{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; margin:18px 0 0;}
+  .cats .cat{
+    appearance:none; -webkit-appearance:none; border:1px solid var(--line); background:#fff; border-radius:14px;
+    padding:11px 4px 9px; display:flex; flex-direction:column; align-items:center; gap:7px; cursor:pointer;
+    color:var(--ink2); font-family:inherit; transition:background .16s, border-color .16s, box-shadow .16s, transform .12s;
+    box-shadow:0 1px 1px rgba(34,32,29,.03); min-height:74px;
+  }
+  .cats .cat i{display:flex;}
+  .cats .cat svg{width:23px; height:23px; color:#5C6455; transition:color .16s;}
+  .cats .cat span{font-size:10.5px; font-weight:700; letter-spacing:-.02em; line-height:1.15; text-align:center; word-break:keep-all;}
+  .cats .cat:hover{border-color:#D9D5CB; transform:translateY(-1px);}
+  .cats .cat[aria-selected="true"]{background:#EFF3ED; border-color:#D6E0D3; color:#2F3F33; box-shadow:inset 0 0 0 1px rgba(78,96,80,.16);}
+  .cats .cat[aria-selected="true"] svg{color:var(--accent);}
+  .cats .cat:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+
+  /* section 기본값(padding 38px·border-top)은 이 두 블록에서 끈다 — 모듈은 카드다. */
+  .entry, .shops{padding:0; border-top:0;}
+  .entry{background:var(--card); border:1px solid var(--line); border-radius:20px; margin-top:14px; overflow:hidden;
+    box-shadow:0 1px 2px rgba(34,32,29,.04), 0 18px 40px -30px rgba(34,32,29,.30);}
+  .entry-in{padding:14px 16px 18px;}
+  .seg{display:flex; gap:4px; padding:4px; background:#F2EDE1; border-radius:13px; width:100%;}
+  .seg button{flex:1; appearance:none; -webkit-appearance:none; border:0; background:transparent; border-radius:10px;
+    min-height:40px; padding:8px 6px; font-family:inherit; font-size:12.5px; font-weight:700; letter-spacing:-.012em;
+    color:#6E6759; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;
+    transition:background .16s, color .16s, box-shadow .16s;}
+  .seg button svg{width:15px; height:15px; flex:0 0 auto;}
+  .seg button[aria-selected="true"]{background:#fff; color:var(--ink); box-shadow:0 1px 2px rgba(34,32,29,.12);}
+  .seg .n{display:inline-flex; align-items:center; justify-content:center; min-width:18px; height:18px; padding:0 5px;
+    border-radius:999px; background:#EFF3ED; color:#2F3F33; font-size:10.5px; font-weight:800; letter-spacing:0;}
+
+  .entry .panel{padding-top:16px;}
+  .entry .kicker{font-size:10px; font-weight:750; letter-spacing:.16em; color:var(--sub); text-transform:uppercase; margin-bottom:0;}
+  .entry .plabel{display:block; font-size:14px; font-weight:700; color:var(--ink2); margin:9px 0 8px; letter-spacing:-.015em;}
+  .entry .fieldrow{display:grid; grid-template-columns:minmax(0,1fr); gap:9px;}
+  .entry .ibox{position:relative; display:flex; align-items:center;}
+  .entry .ibox .lead-ic{position:absolute; left:14px; width:17px; height:17px; color:#A39C8D; pointer-events:none;}
+  .entry .ibox input{width:100%; height:54px; border:1px solid var(--line); background:#FDFCF8; border-radius:13px;
+    font-family:inherit; font-size:15px; letter-spacing:-.012em; color:var(--ink); padding:0 12px 0 40px;
+    transition:border-color .15s, box-shadow .15s, background .15s;}
+  .entry .ibox input::placeholder{color:#A9A292;}
+  .entry .ibox input:focus{outline:0; border-color:var(--accent); background:#fff; box-shadow:0 0 0 4px rgba(78,96,80,.10);}
+  .entry .paste{position:absolute; right:6px; height:40px; padding:0 13px; border:0; border-radius:10px; background:#F2EDE1;
+    color:#4F4A3E; font-family:inherit; font-size:12.5px; font-weight:750; cursor:pointer; letter-spacing:-.01em;}
+  .entry .paste:hover{background:#EAE3D4;}
+  .entry .hint{margin-top:8px; font-size:12.5px; line-height:1.5; color:var(--sub);}
+  .entry .cta{width:100%; height:54px; border-radius:14px; background:var(--ink); color:#fff; text-decoration:none;
+    font-size:16px; font-weight:750; letter-spacing:-.02em; display:flex; align-items:center; justify-content:center; gap:9px;
+    box-shadow:0 12px 26px -16px rgba(34,32,29,.7); transition:background .15s, transform .12s;}
+  .entry .cta:hover{background:#000;}
+  .entry .cta:active{transform:translateY(1px);}
+  .entry .cta .pill{font-size:11px; font-weight:800; letter-spacing:.02em; padding:4px 8px; border-radius:999px; background:rgba(255,255,255,.16);}
+  .entry .detect{display:inline-flex; align-items:center; gap:7px; margin-top:11px; padding:6px 11px 6px 9px; border-radius:999px;
+    background:#EFF3ED; border:1px solid #D6E0D3; font-size:12px; font-weight:700; color:#2F3F33;}
+  .entry .detect svg{width:13px; height:13px; flex:0 0 auto;}
+  .entry .detect em{font-style:normal; color:#4B7A64; font-weight:650;}
+  .entry .detect[hidden]{display:none;}
+  .entry .catline{display:flex; align-items:center; gap:7px; margin-top:14px; font-size:12.5px; color:var(--sub);}
+  .entry .catline svg{width:15px; height:15px; color:var(--accent); flex:0 0 auto;}
+  .entry .catline b{color:var(--ink2); font-weight:700;}
+  .entry .trust{display:flex; flex-wrap:wrap; gap:5px 14px; margin-top:12px; font-size:12px; color:var(--sub);}
+  .entry .trust span{display:inline-flex; align-items:center; gap:5px;}
+  .entry .trust svg{width:13px; height:13px; color:#5F7A5E; flex:0 0 auto;}
+  .entry .mod-fine{text-align:left; margin-top:10px; font-size:12px;}
+  .entry .shopintrol{padding-top:14px; font-size:13.5px; color:var(--sub); line-height:1.55;}
+  .entry .shopintrol b{color:var(--ink2); font-weight:700;}
+
+  .shops{margin-top:24px;}
+  .shops-head{padding:0 2px;}
+  .shops-head h2{font-size:18px; font-weight:800; letter-spacing:-.028em; margin:0;}
+  .shops-head p{font-size:12px; color:var(--sub); line-height:1.45; margin-top:5px; max-width:44em;}
+  .cards{display:grid; grid-template-columns:1fr; gap:10px; margin-top:12px; align-items:start;}
+  .vcard{position:relative; background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 14px 12px;
+    display:flex; flex-direction:column; gap:8px; box-shadow:0 1px 2px rgba(34,32,29,.04); transition:border-color .16s, box-shadow .16s;}
+  .vcard.is-match{border-color:#D6E0D3; box-shadow:0 0 0 3px rgba(78,96,80,.07);}
+  .vtop{display:flex; align-items:center; gap:10px;}
+  .vth{width:36px; height:36px; border-radius:11px; background:#EFF3ED; border:1px solid #D6E0D3; display:grid; place-items:center; flex:0 0 auto;}
+  .vth svg{width:20px; height:20px; color:var(--accent);}
+  .vname{font-size:13.5px; font-weight:800; letter-spacing:-.02em; line-height:1.25;}
+  .vkr{display:block; font-size:11px; font-weight:600; color:var(--sub); margin-top:2px; letter-spacing:-.01em;}
+  .vmeta{font-size:11.5px; font-weight:650; color:var(--sub); line-height:1.4;}
+  .vprice{font-size:12.5px; font-weight:750; color:var(--ink2); letter-spacing:-.012em;}
+  .vprice small{font-weight:600; color:var(--sub); font-size:11px;}
+  .vbadges{display:flex; flex-wrap:wrap; gap:4px;}
+  .bd{font-size:10.5px; font-weight:700; letter-spacing:-.005em; padding:3px 7px; border-radius:6px; background:#F2EDE1; color:#5E5849; white-space:nowrap;}
+  .bd.sage{background:#EFF3ED; color:#2F4A3A;}
+  .bd.clay{background:#FBF0E7; color:#9A5227;}
+  .vmore{display:none; font-size:11.5px; line-height:1.5; color:var(--sub); border-top:1px solid #F1EDE4; padding-top:9px;}
+  .vpick{display:flex; align-items:center; justify-content:center; gap:6px; height:38px; border-radius:10px;
+    background:#F5F1E7; color:var(--ink); text-decoration:none; font-size:12px; font-weight:750;}
+  .vpick:hover{background:#EDE7D9;}
+  .vpick svg{width:13px; height:13px;}
+  body[data-mode="link"] .bd.d{display:none;}
+  body[data-mode="shops"] .vmore{display:block;}
+  .altline{margin:12px 2px 0; font-size:12.5px; color:var(--sub);}
+  .altline button{appearance:none; border:0; background:none; padding:0; font-family:inherit; font-size:12.5px;
+    font-weight:750; color:var(--accent); cursor:pointer; text-decoration:underline; text-underline-offset:2px;}
+
+  @media (max-width:430px){
+    .seg button svg{display:none;}
+    .seg button{font-size:12px;}
+  }
+  @media (min-width:560px){
+    .cats{gap:8px;}
+    .cats .cat{padding:13px 6px 11px; min-height:82px;}
+    .cats .cat svg{width:26px; height:26px;}
+    .cats .cat span{font-size:11.5px;}
+    .entry{margin-top:16px;}
+    .entry-in{padding:16px 20px 20px;}
+    .seg{max-width:420px;}
+    .entry .fieldrow{grid-template-columns:minmax(0,1fr) 196px; align-items:start; gap:10px;}
+    .cards{grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;}
+    .shops-head h2{font-size:19px;}
+  }
+</style>
+</head><body>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"韩国头皮SPA、美发沙龙怎么预约？没有韩国手机号也能订到（首尔・2026）","description":"首尔头皮SPA和美发店预约卡壳的四个地方、付款前该确认的12件事、实际价格的四档区间，以及不会韩语、没有韩国号码时把时段订下来的方法。","inLanguage":"zh-Hans","datePublished":"2026-11-28","dateModified":"2026-11-28","mainEntityOfPage":{"@type":"WebPage","@id":"https://kpassbeauty.com/guides/seoul-beauty-reservation-zh-hans"},"author":{"@type":"Organization","name":"K-Pass Beauty","url":"https://kpassbeauty.com/"},"publisher":{"@type":"Organization","name":"K-Pass Beauty","url":"https://kpassbeauty.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"除了代订费，还要另外付定金吗？","acceptedAnswer":{"@type":"Answer","text":"店家若要定金，我们会先确认怎么处理，并在安排前告诉你。定金和9.90美元代订费分开计算，按店家规则办理。"}},{"@type":"Question","name":"可以挑有中文或英文服务人员的店吗？","acceptedAnswer":{"@type":"Answer","text":"不少店打着语言服务的招牌，但当天现场是哪位发型师或护理师值班并不固定。我们只转述店家确认过的内容；真正可靠的是给前台看的韩语确认卡，即使现场没人听得懂你的语言也能沟通。"}},{"@type":"Question","name":"当天在店里临时出了状况怎么办？","acceptedAnswer":{"@type":"Answer","text":"发消息给我们，我们会在你还站在现场的时候打电话给店家。"}},{"@type":"Question","name":"两个人可以同一间包间吗？","acceptedAnswer":{"@type":"Answer","text":"包间形式各家不同，头皮SPA多为一人一间。把需求写进委托里，我们会就这个条件向店家确认。"}},{"@type":"Question","name":"取消或不到场会怎样？","acceptedAnswer":{"@type":"Answer","text":"有些店家会没收定金，并拒绝之后的预约。行程有变，请尽早告诉我们。"}}]}]}
 </script>
@@ -442,7 +567,7 @@
   <div class="wrap">
     <div class="brandrow">
       <a class="brand" href="#top" data-keep-ref><img class="brandmark" src="../assets/brand-emblem-96.png" srcset="../assets/brand-emblem-96.png 1x, ../assets/brand-emblem-192.png 2x" width="24" height="24" alt="" decoding="async"> K-Pass Beauty · Seoul</a>
-      <nav class="langbar" aria-label="Language"><a href="seoul-beauty-reservation-en.html" hreflang="en" data-keep-ref>English</a><a href="seoul-beauty-reservation-ja.html" hreflang="ja" data-keep-ref>日本語</a><a href="seoul-beauty-reservation-zh.html" hreflang="zh-Hant" data-keep-ref>繁體中文</a><a href="seoul-beauty-reservation-zh-hans.html" hreflang="zh-Hans" data-keep-ref aria-current="page">简体中文</a></nav>
+      <nav class="langbar" aria-label="Language"><a href="/" hreflang="en" data-keep-ref>English</a><a href="seoul-beauty-reservation-ja.html" hreflang="ja" data-keep-ref>日本語</a><a href="seoul-beauty-reservation-zh.html" hreflang="zh-Hant" data-keep-ref>繁體中文</a><a href="seoul-beauty-reservation-zh-hans.html" hreflang="zh-Hans" data-keep-ref aria-current="page">简体中文</a></nav>
     </div>
 
     <div class="hero hero--strip">
@@ -463,15 +588,121 @@
       <span class="chip">店家未定也可选地区</span>
       <span class="chip">可微信联系 · 代订费 US$9.90</span>
     </div>
-    <a class="btn" href="/book?lang=zh-Hans" data-keep-ref>提交预约需求 · <span class="price">$9.90</span> 固定费用</a>
-    <p class="fineprint">原价 $15.00 · 提供的时段都订不到，全额退款</p>
-
-    <div class="tiles">
-      <a class="tile" href="/book?lang=zh-Hans" data-keep-ref aria-label="Head spa booking"><img src="../assets/tile-headspa.jpg" width="600" height="800" alt="头皮SPA洗头的手部特写。" loading="lazy" decoding="async"><span class="tw"><span class="tlabel">Head spa</span><span class="tsub">头皮SPA</span></span></a>
-      <a class="tile" href="/book?lang=zh-Hans" data-keep-ref aria-label="Nail art booking"><img src="../assets/tile-nail.jpg" width="600" height="800" alt="做好美甲的手。" loading="lazy" decoding="async"><span class="tw"><span class="tlabel">Nail art</span><span class="tsub">美甲</span></span></a>
-      <a class="tile" href="/book?lang=zh-Hans" data-keep-ref aria-label="Skin &amp; scalp booking"><img src="../assets/tile-skin.jpg" width="600" height="800" alt="毛巾和草本碗。" loading="lazy" decoding="async"><span class="tw"><span class="tlabel">Skin &amp; scalp</span><span class="tsub">皮肤护理</span></span></a>
+    <div class="cats" role="tablist" aria-label="服务类别">
+      <button type="button" class="cat" role="tab" aria-selected="true" data-cat="hair" data-label="美发沙龙"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.4" cy="17.6" r="2.7"/><circle cx="17.6" cy="17.6" r="2.7"/><path d="M8.4 15.5 18.2 4.6"/><path d="M15.6 15.5 5.8 4.6"/></svg></i><span>美发</span></button>
+      <button type="button" class="cat" role="tab" aria-selected="false" data-cat="headspa" data-label="头皮SPA"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.9c2.7 3.4 4.5 6 4.5 8.5a4.5 4.5 0 0 1-9 0c0-2.5 1.8-5.1 4.5-8.5Z"/><path d="M6.4 18.6c1.3-1.2 2.5-1.2 3.8 0s2.5 1.2 3.8 0 2.5-1.2 3.8 0"/><path d="M8.6 21.4c1-.9 1.9-.9 2.9 0s1.9.9 2.9 0"/></svg></i><span>头皮SPA</span></button>
+      <button type="button" class="cat" role="tab" aria-selected="false" data-cat="scrub" data-label="韩式搓澡"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.6"/><circle cx="9.5" cy="10.3" r=".85" fill="currentColor" stroke="none"/><circle cx="14.5" cy="10.3" r=".85" fill="currentColor" stroke="none"/><circle cx="12" cy="12.5" r=".85" fill="currentColor" stroke="none"/><circle cx="9.5" cy="14.7" r=".85" fill="currentColor" stroke="none"/><circle cx="14.5" cy="14.7" r=".85" fill="currentColor" stroke="none"/></svg></i><span>搓澡</span></button>
+      <button type="button" class="cat" role="tab" aria-selected="false" data-cat="nail" data-label="美甲"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.2" y="9" width="7.6" height="11.4" rx="2.6"/><path d="M10.3 9V7.1h3.4V9"/><rect x="10.4" y="2.8" width="3.2" height="4.3" rx="1.2"/></svg></i><span>美甲</span></button>
+      <button type="button" class="cat" role="tab" aria-selected="false" data-cat="lash" data-label="睫毛・眉毛"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 13.6c2.3-3.2 5.3-4.9 9.2-4.9s6.9 1.7 9.2 4.9"/><path d="M5.6 16.2c1.8 1.5 3.8 2.3 6.4 2.3s4.6-.8 6.4-2.3"/><circle cx="12" cy="12.3" r="2.3"/><path d="M5.4 6.6 4.3 4.2"/><path d="M9.4 5.3 9 2.9"/><path d="M14.6 5.3 15 2.9"/><path d="M18.6 6.6 19.7 4.2"/></svg></i><span>睫毛眉</span></button>
+      <button type="button" class="cat" role="tab" aria-selected="false" data-cat="esthetic" data-label="护肤・做脸"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.1" y="5.6" width="9.8" height="2.8" rx="1.3"/><path d="M5.9 10.2h12.2v7.1a2.8 2.8 0 0 1-2.8 2.8H8.7a2.8 2.8 0 0 1-2.8-2.8z"/><path d="m18.6 3.5.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z"/></svg></i><span>护肤</span></button>
     </div>
-    <p class="tilenote">图片为形象示意。把你存下的店家链接交给我们，韩语电话由我们来打。</p>
+
+    <section class="entry" aria-label="开始预约">
+      <div class="entry-in">
+        <div class="seg" role="tablist" aria-label="开始方式">
+          <button type="button" role="tab" aria-selected="true" data-tab="link">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.4 11.6a3.4 3.4 0 0 0 4.8 0l2.4-2.4a3.4 3.4 0 0 0-4.8-4.8l-1.1 1.1"/><path d="M11.6 8.4a3.4 3.4 0 0 0-4.8 0l-2.4 2.4a3.4 3.4 0 0 0 4.8 4.8l1.1-1.1"/></svg>
+            发送店家链接
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="shops">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.4 8.2 4.8 4h10.4l1.4 4.2"/><path d="M3.4 8.2h13.2v1.1a2.2 2.2 0 0 1-4.4 0 2.2 2.2 0 0 1-4.4 0 2.2 2.2 0 0 1-4.4 0V8.2Z"/><path d="M4.6 11v5.4h10.8V11"/></svg>
+            已确认店家 <span class="n">4</span>
+          </button>
+        </div>
+
+        <div class="panel" id="panelLink">
+          <p class="kicker">第 1 步 · 你已经找到的店家</p>
+          <label class="plabel" for="f-shoplink">Instagram、Naver 地图或 KakaoTalk 链接</label>
+          <div class="fieldrow">
+            <div class="ibox">
+              <svg class="lead-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.4 11.6a3.4 3.4 0 0 0 4.8 0l2.4-2.4a3.4 3.4 0 0 0-4.8-4.8l-1.1 1.1"/><path d="M11.6 8.4a3.4 3.4 0 0 0-4.8 0l-2.4 2.4a3.4 3.4 0 0 0 4.8 4.8l1.1-1.1"/></svg>
+              <input id="f-shoplink" type="text" inputmode="url" autocomplete="off" placeholder="instagram.com/mybom_sujung" aria-describedby="shopHint">
+              <button type="button" class="paste" id="btnPaste">粘贴</button>
+            </div>
+            <a class="cta" id="entryCta" href="/book?lang=zh-Hans" data-keep-ref data-cta="entry_continue">继续 <span class="pill">$9.90</span></a>
+          </div>
+          <p class="hint" id="shopHint">只要 @账号、地图标记，或店名加区域就够。我们会找到电话，读懂韩文菜单。</p>
+          <p class="detect" id="detect" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.6l3.9 3.9L16 5.6"/></svg><span></span></p>
+          <div class="catline">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h14M3 10h14M3 13.5h9"/></svg>
+            <span>类别： <b id="catNow">美发沙龙</b> · 用上方图标切换</span>
+          </div>
+          <div class="trust">
+            <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.6l3.9 3.9L16 5.6"/></svg>订不到时段全额退款</span>
+            <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.6l3.9 3.9L16 5.6"/></svg>疗程费按店家原价</span>
+            <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.6l3.9 3.9L16 5.6"/></svg>信用卡或 PayPal</span>
+          </div>
+          <p class="fineprint mod-fine">原价 $15.00 · 订不到时段全额退款</p>
+        </div>
+
+        <div class="panel" id="panelShops" hidden>
+          <p class="kicker">第 1 步 · 我们亲自打电话确认的店家</p>
+          <p class="shopintrol">选一家，我们就替你提交需求 — <b>疗程费仍在柜台按店家原价支付</b>。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="shops" id="verified-shops" aria-label="已确认店家">
+      <div class="shops-head">
+        <h2>我们亲自确认的店家</h2>
+        <p>4 家 · 价格与营业时间已于 2026 年 11–12 月向店家确认</p>
+      </div>
+      <div class="cards">
+        <article class="vcard" data-cat="hair">
+          <div class="vtop">
+            <span class="vth" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.4" cy="17.6" r="2.7"/><circle cx="17.6" cy="17.6" r="2.7"/><path d="M8.4 15.5 18.2 4.6"/><path d="M15.6 15.5 5.8 4.6"/></svg></span>
+            <div style="min-width:0">
+              <p class="vname">MY SPRING, HAIR<span class="vkr">나의봄헤어</span></p>
+            </div>
+          </div>
+          <p class="vmeta">美发 · 江南新沙</p>
+          <p class="vprice">剪发 ₩38,000 起</p>
+          <div class="vbadges"><span class="bd clay">编辑精选</span><span class="bd sage">座位上可用英语</span><span class="bd d">一对一私人</span><span class="bd d">周四、周日公休</span></div>
+          <p class="vmore">一张椅子、一位设计师。新沙站步行 2 分钟，剪发需求由你直接说明。烫发与染发按当天发长计价。我们在江南的固定店家。</p>
+          <a class="vpick" href="/book?lang=zh-Hans&amp;shop=MY%20SPRING%2C%20HAIR&amp;cat=hair" data-keep-ref data-cta="shop_mybom">选择这家店 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
+        </article>
+        <article class="vcard" data-cat="headspa">
+          <div class="vtop">
+            <span class="vth" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.9c2.7 3.4 4.5 6 4.5 8.5a4.5 4.5 0 0 1-9 0c0-2.5 1.8-5.1 4.5-8.5Z"/><path d="M6.4 18.6c1.3-1.2 2.5-1.2 3.8 0s2.5 1.2 3.8 0 2.5-1.2 3.8 0"/><path d="M8.6 21.4c1-.9 1.9-.9 2.9 0s1.9.9 2.9 0"/></svg></span>
+            <div style="min-width:0">
+              <p class="vname">Hyun Scalp, Ewha<span class="vkr">현스칼프 이대점</span></p>
+            </div>
+          </div>
+          <p class="vmeta">头皮SPA与头皮护理 · 麻浦梨大</p>
+          <p class="vprice">30 分钟 ₩50,000 <small>· 70 分钟 ₩133,000</small></p>
+          <div class="vbadges"><span class="bd sage">免订金</span><span class="bd">院长一对一</span><span class="bd d">每日最多 4 位</span><span class="bd d">周日公休</span></div>
+          <p class="vmore">梨大站 6 号出口 194m。头皮检测含在咨询内，详细检查另加 ₩20,000。院长会看你填的问诊表，我们在你抵达前先翻好。</p>
+          <a class="vpick" href="/book?lang=zh-Hans&amp;shop=Hyun%20Scalp%2C%20Ewha&amp;cat=headspa" data-keep-ref data-cta="shop_hyunscalp">选择这家店 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
+        </article>
+        <article class="vcard" data-cat="scrub">
+          <div class="vtop">
+            <span class="vth" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.6"/><circle cx="9.5" cy="10.3" r=".85" fill="currentColor" stroke="none"/><circle cx="14.5" cy="10.3" r=".85" fill="currentColor" stroke="none"/><circle cx="12" cy="12.5" r=".85" fill="currentColor" stroke="none"/><circle cx="9.5" cy="14.7" r=".85" fill="currentColor" stroke="none"/><circle cx="14.5" cy="14.7" r=".85" fill="currentColor" stroke="none"/></svg></span>
+            <div style="min-width:0">
+              <p class="vname">Spa Heum<span class="vkr">스파 헤움</span></p>
+            </div>
+          </div>
+          <p class="vmeta">韩式搓澡 · 江南驿三</p>
+          <p class="vprice">85 分钟 ₩132,000 <small>· 100 分钟 ₩198,000</small></p>
+          <div class="vbadges"><span class="bd">女性限定</span><span class="bd">08:00–24:00</span><span class="bd d">同时 2 间</span></div>
+          <p class="vmore">只有独立包间。外国旅客优先安排平日 12:00–16:00。力度可选轻、中、强，我们用韩语转达。</p>
+          <a class="vpick" href="/book?lang=zh-Hans&amp;shop=Spa%20Heum&amp;cat=scrub" data-keep-ref data-cta="shop_heum">选择这家店 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
+        </article>
+        <article class="vcard" data-cat="nail">
+          <div class="vtop">
+            <span class="vth" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.2" y="9" width="7.6" height="11.4" rx="2.6"/><path d="M10.3 9V7.1h3.4V9"/><rect x="10.4" y="2.8" width="3.2" height="4.3" rx="1.2"/></svg></span>
+            <div style="min-width:0">
+              <p class="vname">Nail Yellu<span class="vkr">네일옐루</span></p>
+            </div>
+          </div>
+          <p class="vmeta">美甲彩绘 · 麻浦弘大</p>
+          <p class="vprice">手部彩绘 ₩88,000 <small>· 足部 ₩83,000</small></p>
+          <div class="vbadges"><span class="bd sage">KakaoTalk 当天回复</span><span class="bd">最多 3 人同时</span><span class="bd d">周日公休</span></div>
+          <p class="vmore">弘大入口站 3 号出口 335m。时段 11:00、12:45、15:10、17:00、19:00。店家会在 KakaoTalk 确认，通常一小时内。预约时收 ₩20,000 订金，一次结算给店家。</p>
+          <a class="vpick" href="/book?lang=zh-Hans&amp;shop=Nail%20Yellu&amp;cat=nail" data-keep-ref data-cta="shop_nailyellu">选择这家店 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
+        </article>
+      </div>
+      <p class="altline">找不到你的店家？ <button type="button" id="backToLink">发送你保存的链接</button> — 这才是最常见的情况。</p>
+    </section>
   </div>
 </header>
 
@@ -998,14 +1229,14 @@
 /* 首屏按钮滚出画面后才显示底部固定条（2026-11-29） */
 (function () {
   var bar = document.querySelector('.sticky');
-  var heroBtn = document.querySelector('header .btn');
+  var heroBtn = document.querySelector('.entry, header .btn');
   if (!bar || !heroBtn || !('IntersectionObserver' in window)) return;
   try {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         bar.classList.toggle('is-away', entry.isIntersecting);
       });
-    }, { threshold: 0.75 });
+    }, { threshold: 0.35 });
     io.observe(heroBtn);
   } catch (e) {
     bar.classList.remove('is-away');
@@ -1064,5 +1295,128 @@
 })();
 </script>
 
+<script>
+/* 아이콘 절충형 진입 모듈 — 简体中文 (2026-12-06, 영문 index.html 과 동일 동작)
+   · 카테고리 칩 = 분류 선택(필터 아님). 선택한 분류는 /book?cat= 과 화면 문장에 함께 실린다.
+   · 링크를 넣으면 출처·핸들을 자동 인식해 칩으로 보여주고, Continue 링크가 /book?lang=zh-Hans&shop=…&cat=…&ref=… 로 바뀐다.
+   · 어떤 클릭도 막지 않는다. 스크립트가 없어도 Continue는 /book?lang=zh-Hans 으로 그대로 간다. */
+(function () {
+  'use strict';
+  try {
+    var LANG = 'zh-Hans';
+    var SRC_SHOP = '店家', SRC_NAVER = 'Naver 地图', SRC_KAKAO = 'KakaoTalk', SRC_WEB = '网站';
+    var DEFAULT_CAT = '美发沙龙';
+    var body = document.body;
+    var $ = function (id) { return document.getElementById(id); };
+    var link = $('f-shoplink'), cta = $('entryCta'), detect = $('detect'),
+        catNow = $('catNow'), tabLink = null, tabShops = null;
+    if (!link || !cta || !detect || !catNow) return;
+
+    var cats = Array.prototype.slice.call(document.querySelectorAll('.cats .cat'));
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.vcard'));
+    var seg = Array.prototype.slice.call(document.querySelectorAll('.seg button'));
+    tabLink = seg[0]; tabShops = seg[1];
+    var curCat = 'hair', curLabel = DEFAULT_CAT;
+
+    var ref = '';
+    try { ref = (new URLSearchParams(location.search).get('ref') || '').trim().slice(0, 60); } catch (e) {}
+    if (!ref) { try { ref = (sessionStorage.getItem('kpb_ref') || '').trim().slice(0, 60); } catch (e) {} }
+
+    function bookHref() {
+      var q = ['lang=' + LANG];
+      var v = (link.value || '').trim();
+      if (v) q.push('shop=' + encodeURIComponent(v.slice(0, 200)));
+      if (curCat) q.push('cat=' + encodeURIComponent(curCat));
+      if (ref) q.push('ref=' + encodeURIComponent(ref));
+      return '/book?' + q.join('&');
+    }
+    function syncCta() { cta.setAttribute('href', bookHref()); }
+
+    function setMode(mode) {
+      body.setAttribute('data-mode', mode);
+      seg.forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-tab') === mode ? 'true' : 'false'); });
+      var pl = $('panelLink'), ps = $('panelShops');
+      if (pl) pl.hidden = mode !== 'link';
+      if (ps) ps.hidden = mode !== 'shops';
+    }
+    seg.forEach(function (b) {
+      b.addEventListener('click', function () { setMode(b.getAttribute('data-tab')); });
+    });
+
+    function setCat(cat, label) {
+      curCat = cat; curLabel = label;
+      cats.forEach(function (c) { c.setAttribute('aria-selected', c.getAttribute('data-cat') === cat ? 'true' : 'false'); });
+      catNow.textContent = label.replace(/&amp;/g, '&');
+      cards.forEach(function (k) { k.classList.toggle('is-match', k.getAttribute('data-cat') === cat); });
+      syncDetect(); syncCta();
+    }
+    cats.forEach(function (c) {
+      c.addEventListener('click', function () { setCat(c.getAttribute('data-cat'), c.getAttribute('data-label') || DEFAULT_CAT); });
+    });
+
+    function esc(s) {
+      return s.replace(/[&<>"']/g, function (ch) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+      });
+    }
+    function parseLink(v) {
+      var s = (v || '').trim();
+      if (!s) return null;
+      var src = SRC_SHOP, handle = s;
+      var ig = s.match(/instagram\.com\/([A-Za-z0-9._]+)/i);
+      var nv = s.match(/map\.naver\.com\/[^/]+\/([A-Za-z0-9%._-]+)/i);
+      if (ig) { src = 'Instagram'; handle = '@' + ig[1]; }
+      else if (/instagram|insta\.gr/i.test(s)) { src = 'Instagram'; }
+      else if (/naver|place\.naver/i.test(s)) { src = SRC_NAVER; if (nv) handle = decodeURIComponent(nv[1]).replace(/-/g, ' '); }
+      else if (/kakao|pf\.kakao/i.test(s)) { src = SRC_KAKAO; }
+      else if (/^https?:\/\//i.test(s)) { src = SRC_WEB; }
+      handle = handle.replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/+$/, '');
+      if (handle.length > 32) handle = handle.slice(0, 31) + '…';
+      return { src: src, handle: handle };
+    }
+    function syncDetect() {
+      var p = parseLink(link.value);
+      var span = detect.querySelector('span');
+      if (!p || !span) { detect.hidden = true; return; }
+      span.innerHTML = p.src + ' · <em>' + esc(p.handle) + '</em> → ' + esc(catNow.textContent);
+      detect.hidden = false;
+    }
+    link.addEventListener('input', function () { syncDetect(); syncCta(); });
+
+    var paste = $('btnPaste');
+    if (paste) paste.addEventListener('click', function () {
+      var sample = 'instagram.com/mybom_sujung';
+      if (navigator.clipboard && navigator.clipboard.readText) {
+        navigator.clipboard.readText().then(function (t) {
+          link.value = (t || '').trim() || sample; syncDetect(); syncCta();
+        }).catch(function () { /* 붙여넣기 거부 — 손으로 입력하면 된다 */ });
+      } else { link.focus(); }
+    });
+
+    var back = $('backToLink');
+    if (back) back.addEventListener('click', function () {
+      setMode('link');
+      try { link.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { link.focus(); }
+      link.focus();
+    });
+
+    body.setAttribute('data-mode', 'link');
+    setCat('hair', DEFAULT_CAT);
+  } catch (e) { /* 모듈이 없거나 막혀도 페이지·결제 링크는 그대로 동작한다 */ }
+})();
+</script>
+<script>
+/* booking CTA → /book (GA4) — 가이드 3개 언어, 2026-12-06 (영문 랜딩과 같은 규칙) */
+(function(){
+  var ref=''; try{ref=(new URLSearchParams(location.search).get('ref')||'').trim().slice(0,60);}catch(e){}
+  document.querySelectorAll('a[data-cta][href="/book"], a[data-cta][href^="/book?"]').forEach(function(a){
+    a.addEventListener('click', function(){
+      if (typeof window.gtag !== 'function') return;
+      window.gtag('event','booking_click',{ref_code:ref||'direct', cta:a.getAttribute('data-cta'),
+        link_text:a.textContent.replace(/\s+/g,' ').trim().slice(0,60), link_url:a.href, transport_type:'beacon'});
+    });
+  });
+})();
+</script>
 </body>
 </html>
