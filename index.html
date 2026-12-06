@@ -347,7 +347,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&display=swap">
-<link rel="preload" as="image" href="assets/hero-salon.jpg" imagesrcset="assets/hero-salon-900.jpg 900w, assets/hero-salon.jpg 1536w" imagesizes="100vw">
+<link rel="preload" as="image" href="assets/hero-salon.jpg" imagesrcset="assets/hero-salon-900.jpg 900w, assets/hero-salon.jpg 1536w" imagesizes="(min-width: 1284px) 661px, (min-width: 900px) 52vw, 100vw">
 <style id="kpb-v2">
   /* ===== K-Pass Beauty brand theme v2 (2026-12-02) =====
      A4 안내문(소노체 v2)과 같은 종이·세이지 톤: 아이보리 #FAF7F0 / 차콜 #22201D /
@@ -617,6 +617,7 @@
     .shops-head h2{font-size:19px;}
   }
 </style>
+<link rel="stylesheet" href="assets/kpass-design-v3.css">
 </head>
 <body>
 
@@ -631,7 +632,7 @@
   </div>
 
   <div class="hero">
-    <img class="hero-img" src="assets/hero-salon.jpg" srcset="assets/hero-salon-900.jpg 900w, assets/hero-salon.jpg 1536w" sizes="100vw" width="1536" height="1024" alt="A stylist blow-drying a client's hair in a quiet Seoul salon with sage-green walls and a city window." fetchpriority="high" decoding="async">
+    <img class="hero-img" src="assets/hero-salon.jpg" srcset="assets/hero-salon-900.jpg 900w, assets/hero-salon.jpg 1536w" sizes="(min-width: 1284px) 661px, (min-width: 900px) 52vw, 100vw" width="1536" height="1024" alt="A stylist blow-drying a client's hair in a quiet Seoul salon with sage-green walls and a city window." fetchpriority="high" decoding="async">
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="wrap hero-inner">
       <div class="hero-tags"><span>K-Pass Beauty</span><span>Seoul</span></div>
@@ -676,7 +677,7 @@
           <div class="fieldrow">
             <div class="ibox">
               <svg class="lead-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.4 11.6a3.4 3.4 0 0 0 4.8 0l2.4-2.4a3.4 3.4 0 0 0-4.8-4.8l-1.1 1.1"/><path d="M11.6 8.4a3.4 3.4 0 0 0-4.8 0l-2.4 2.4a3.4 3.4 0 0 0 4.8 4.8l1.1-1.1"/></svg>
-              <input id="f-shoplink" type="text" inputmode="url" autocomplete="off" placeholder="instagram.com/mybom_sujung" aria-describedby="shopHint">
+              <input id="f-shoplink" type="text" inputmode="url" autocomplete="off" placeholder="@salonname" aria-describedby="shopHint">
               <button type="button" class="paste" id="btnPaste">Paste</button>
             </div>
             <a class="cta" id="entryCta" href="/book" data-keep-ref data-cta="entry_continue">Continue <span class="pill">$9.90</span></a>
@@ -763,6 +764,13 @@
       </div>
       <p class="altline">Your shop isn't here? <button type="button" id="backToLink">Send the link you saved</button> — that is the normal case.</p>
     </section>
+
+    <div class="tiles">
+      <a class="tile" href="/book?cat=headspa" data-keep-ref data-cta="tile_headspa" aria-label="Book a head spa in Seoul"><img src="assets/tile-headspa.jpg" width="600" height="800" alt="Hands washing a client's hair at a head spa basin." loading="lazy" decoding="async"><span class="tw"><span class="tlabel">Head spa</span><span class="tsub">헤드스파</span></span></a>
+      <a class="tile" href="/book?cat=nail" data-keep-ref data-cta="tile_nail" aria-label="Book nail art in Seoul"><img src="assets/tile-nail.jpg" width="600" height="800" alt="A hand with a neat nude gel manicure resting on linen." loading="lazy" decoding="async"><span class="tw"><span class="tlabel">Nail art</span><span class="tsub">네일</span></span></a>
+      <a class="tile" href="/book?cat=esthetic" data-keep-ref data-cta="tile_esthetic" aria-label="Book skin and scalp care in Seoul"><img src="assets/tile-skin.jpg" width="600" height="800" alt="Rolled cotton towels, a herbal bowl and sage on a stone tray." loading="lazy" decoding="async"><span class="tw"><span class="tlabel">Skin &amp; scalp</span><span class="tsub">스킨·스칼프</span></span></a>
+    </div>
+    <p class="tilenote">Illustrative images, not a specific venue. Hair, head spa, nails, scrub or skin — send the salon link you saved and we make the Korean call.</p>
   </div>
 </header>
 
@@ -1428,19 +1436,18 @@
 })();
 </script>
 <script>
-/* Bottom bar steps aside while the entry module's own button is on screen
-   (2026-11-29, 기준을 진입 모듈로 옮김 2026-12-06).
+/* Bottom bar steps aside once the entry button clears the bottom dock.
    No effect when IntersectionObserver is missing: the bar simply stays visible. */
 (function () {
   var bar = document.querySelector('.sticky');
-  var heroBtn = document.querySelector('.entry, header .btn');
+  var heroBtn = document.querySelector('#entryCta, header .btn');
   if (!bar || !heroBtn || !('IntersectionObserver' in window)) return;
   try {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        bar.classList.toggle('is-away', entry.isIntersecting);
+        bar.classList.toggle('is-away', entry.intersectionRatio >= 0.75);
       });
-    }, { threshold: 0.35 });
+    }, { threshold: 0.75, rootMargin: '0px 0px -110px 0px' });
     io.observe(heroBtn);
   } catch (e) {
     bar.classList.remove('is-away');
