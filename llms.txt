@@ -32,7 +32,7 @@ Four shops are shown on the landing page with "Choose this shop" links into the 
 
 - **MY SPRING, HAIR (나의봄헤어)** — hair · Sinsa, Gangnam · cut from ₩38,000, perm and colour priced by hair length on the day · private 1:1 chair, English at the chair · 2 min from Sinsa station · closed Thu & Sun · https://kpassbeauty.com/book?shop=MY%20SPRING%2C%20HAIR&cat=hair
 - **Hyun Scalp, Ewha (현스칼프 이대점)** — head spa & scalp · Ewha, Mapo · 30 min ₩50,000, 70 min ₩133,000; detailed scalp diagnosis +₩20,000 · 1:1 director, deposit waived, max 4 a day · 194 m from Ewha station exit 6 · closed Sun · https://kpassbeauty.com/book?shop=Hyun%20Scalp%2C%20Ewha&cat=headspa
-- **Spa Heum (스파 헤움)** — Korean scrub · Yeoksam, Gangnam · 85 min ₩132,000, 100 min ₩198,000 · women only, private rooms · shop hours 08:00–24:00 · foreign guests are booked in the weekday 12:00–17:00 window first, 2 guests per time slot (a 3rd only when a slot is spare) · deposit ₩50,000, 100% refund if cancelled by the day before (strict for 08:00–12:00) · pressure chosen in writing (soft / medium / strong) · https://kpassbeauty.com/book?shop=Spa%20Heum&cat=scrub
+- **Spa Heum (스파 헤움)** — Korean scrub & head spa · Yeoksam, Gangnam (Rose 1 Tower B1, 311 Eonju-ro; about 10 min on foot from Hanti station exit 7) · 85 min ₩132,000, 100 min ₩198,000 · women only, one-person private rooms · shop hours 08:00–24:00 · foreign guests are booked in the weekday 12:00–17:00 window first, 2 guests per time slot (a 3rd only when a slot is spare) · deposit ₩50,000, 100% refund if cancelled by the day before (strict for 08:00–12:00) · pressure chosen in writing (soft / medium / strong) · https://kpassbeauty.com/book?shop=Spa%20Heum&cat=scrub
 - **Nail Yellu (네일옐루)** — nail art · Hongdae, Mapo · hand art ₩88,000, feet ₩83,000 · slots 11:00, 12:45, 15:10, 17:00, 19:00 · up to 3 at once · same-day KakaoTalk reply, usually within an hour · ₩20,000 deposit collected with the booking and settled to the shop in one go · closed Sun · 335 m from Hongdae station exit 3 · https://kpassbeauty.com/book?shop=Nail%20Yellu&cat=nail
 
 ## No shop chosen yet
@@ -48,6 +48,7 @@ The request works without picking a shop first: choose an area — Hongdae · Si
 - [How to book a private Korean body scrub in Seoul](https://kpassbeauty.com/guides/private-korean-scrub)
 - [Korean beauty booking options for visitors](https://kpassbeauty.com/guides/korean-beauty-booking-options)
 - [Booking guide in English](https://kpassbeauty.com/guides/seoul-beauty-reservation-en) · [日本語](https://kpassbeauty.com/guides/seoul-beauty-reservation-ja) · [繁體中文](https://kpassbeauty.com/guides/seoul-beauty-reservation-zh) · [简体中文](https://kpassbeauty.com/guides/seoul-beauty-reservation-zh-hans)
+- Spa Heum, Yeoksam — venue guide: [English](https://kpassbeauty.com/guides/spa-heum-gangnam-en/) · [日本語](https://kpassbeauty.com/guides/spa-heum-gangnam-ja/) · [繁體中文](https://kpassbeauty.com/guides/spa-heum-gangnam-zh/)
 - [Sitemap](https://kpassbeauty.com/sitemap.xml)
 
 ## Optional
