@@ -459,6 +459,7 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
             <label class="vcard"><input type="radio" name="venue" value="reco"><span class="dot"></span><span class="vtxt" data-i18n="v_reco">Not sure yet — recommend one for me</span></label>
             <label class="vcard"><input type="radio" name="venue" value="mybom"><span class="dot"></span><span class="vtxt" data-i18n="v_mybom">MY SPRING, HAIR · Sinsa, Gangnam</span></label>
             <label class="vcard"><input type="radio" name="venue" value="heum"><span class="dot"></span><span class="vtxt" data-i18n="v_heum">Spa Heum · Korean scrub · Yeoksam, Gangnam</span></label>
+            <label class="vcard"><input type="radio" name="venue" value="blossom"><span class="dot"></span><span class="vtxt" data-i18n="v_blossom">Personal Blossom · Personal color · Yangjae, Gangnam</span></label>
           </div>
           <p class="err" id="err-venue" role="alert"></p>
         </div>
@@ -781,6 +782,7 @@ const I18N = {
     v_own:"A salon or spa I found myself", v_reco:"Not sure yet — recommend one for me",
     v_mybom:"MY SPRING, HAIR · Sinsa, Gangnam · private 1:1 · English spoken · closed Thu & Sun",
     v_heum:"Spa Heum · Korean scrub · Yeoksam, Gangnam · women only · private rooms · 12:00–17:00 weekdays first",
+    v_blossom:"Personal Blossom · Personal color · Yangjae, Gangnam · 1:1 80 min · 2 guests 2 h · Mon–Sat 09:20–20:00",
     f_salon:"Salon or spa name", f_link:"Salon link (Instagram or Naver Map)",
     hint_own:"An Instagram link is enough — we find the number and call them.",
     f_stylist:"Preferred stylist / level",
@@ -855,7 +857,7 @@ const I18N = {
     sum_b1:"No Korean number needed", sum_b2:"English voucher to show at the counter",
     sum_b3:"Reply within 2 hours, 09:00–22:00 KST",
     sum_foot:"You pay the salon’s listed price at the venue. No markups.",
-    sum_venue_own:"Salon I found", sum_venue_reco:"Recommendation", sum_venue_mybom:"MY SPRING, HAIR", sum_venue_heum:"Spa Heum",
+    sum_venue_own:"Salon I found", sum_venue_reco:"Recommendation", sum_venue_mybom:"MY SPRING, HAIR", sum_venue_heum:"Spa Heum", sum_venue_blossom:"Personal Blossom",
     bar_sub:"Early bird · full refund if we can’t get you in", bar_btn:"Pay",
     err_required:"Please fill this in", err_email:"Enter a valid email address",
     err_pick:"Please choose one", err_treat:"Pick at least one treatment",
@@ -891,6 +893,7 @@ const I18N = {
     v_own:"自分で見つけた店舗がある", v_reco:"まだ決めていないので、おすすめを知りたい",
     v_mybom:"MY SPRING, HAIR・江南 新沙／1対1／英語対応／木・日定休",
     v_heum:"Spa Heum（スパ・ヘウム）・韓国式あかすり・江南 駅三／女性専用／個室／平日 12:00–17:00 優先",
+    v_blossom:"Personal Blossom（퍼스널블라썸）・パーソナルカラー・江南 良才／1対1 80分・2名 2時間／月〜土 09:20–20:00",
     f_salon:"店名", f_link:"店舗リンク（Instagram または NAVERマップ）",
     hint_own:"Instagramのリンクだけで大丈夫です。こちらで番号を調べて電話します。",
     f_stylist:"希望するスタイリスト・ランク",
@@ -965,7 +968,7 @@ const I18N = {
     sum_b1:"韓国番号は不要", sum_b2:"カウンターで見せる英語のバウチャー",
     sum_b3:"2時間以内に返信・09:00–22:00 KST",
     sum_foot:"施術代は店舗の表示価格をそのままお支払いください。上乗せはありません。",
-    sum_venue_own:"自分で見つけた店", sum_venue_reco:"おすすめ", sum_venue_mybom:"MY SPRING, HAIR", sum_venue_heum:"Spa Heum",
+    sum_venue_own:"自分で見つけた店", sum_venue_reco:"おすすめ", sum_venue_mybom:"MY SPRING, HAIR", sum_venue_heum:"Spa Heum", sum_venue_blossom:"Personal Blossom",
     bar_sub:"早期割引・確定できなければ全額返金", bar_btn:"支払う",
     err_required:"入力してください", err_email:"メールアドレスの形式をご確認ください",
     err_pick:"選択してください", err_treat:"1つ以上選択してください",
@@ -1001,6 +1004,7 @@ const I18N = {
     v_own:"已有想去的店", v_reco:"還沒決定，希望得到推薦",
     v_mybom:"MY SPRING, HAIR（江南新沙／一對一／可用英文溝通／週四、週日公休）",
     v_heum:"Spa Heum（스파 헤움）・韓式搓澡・江南 驛三／女性專用／獨立包廂／平日 12:00–17:00 優先",
+    v_blossom:"Personal Blossom（퍼스널블라썸）・個人色彩・江南 良才／一對一 80 分鐘・2 人 2 小時／週一至週六 09:20–20:00",
     f_salon:"店名", f_link:"店家連結（Instagram 或 NAVER 地圖）",
     hint_own:"只要 Instagram 連結就好，我們會找到電話並致電。",
     f_stylist:"指定設計師／職級",
@@ -1075,7 +1079,7 @@ const I18N = {
     sum_b1:"不需韓國號碼", sum_b2:"可在櫃檯出示的英文憑證",
     sum_b3:"2 小時內回覆・09:00–22:00 KST",
     sum_foot:"療程費依店家標價現場支付，我們不會加價。",
-    sum_venue_own:"自行提供的店家", sum_venue_reco:"推薦", sum_venue_mybom:"MY SPRING, HAIR", sum_venue_heum:"Spa Heum",
+    sum_venue_own:"自行提供的店家", sum_venue_reco:"推薦", sum_venue_mybom:"MY SPRING, HAIR", sum_venue_heum:"Spa Heum", sum_venue_blossom:"Personal Blossom",
     bar_sub:"早鳥價・無法確認時全額退還", bar_btn:"付款",
     err_required:"請填寫", err_email:"請輸入有效的電子郵件",
     err_pick:"請選擇", err_treat:"請至少選一項",
@@ -1111,6 +1115,7 @@ const I18N = {
     v_own:"已有想去的店", v_reco:"还没决定，希望得到推荐",
     v_mybom:"MY SPRING, HAIR（江南新沙／一对一／可用英文沟通／周四、周日公休）",
     v_heum:"Spa Heum（스파 헤움）・韩式搓澡・江南 驿三／女性专用／独立包间／平日 12:00–17:00 优先",
+    v_blossom:"Personal Blossom（퍼스널블라썸）・个人色彩・江南 良才／一对一 80 分钟・2 人 2 小时／周一至周六 09:20–20:00",
     f_salon:"店名", f_link:"店铺链接（Instagram 或 NAVER 地图）",
     hint_own:"只要 Instagram 链接就好，我们会找到电话并致电。",
     f_stylist:"指定设计师/级别",
@@ -1185,7 +1190,7 @@ const I18N = {
     sum_b1:"无需韩国号码", sum_b2:"可在柜台出示的英文凭证",
     sum_b3:"2 小时内回复・09:00–22:00 KST",
     sum_foot:"项目费按店家标价现场支付，我们不会加价。",
-    sum_venue_own:"自行提供的店铺", sum_venue_reco:"推荐", sum_venue_mybom:"MY SPRING, HAIR", sum_venue_heum:"Spa Heum",
+    sum_venue_own:"自行提供的店铺", sum_venue_reco:"推荐", sum_venue_mybom:"MY SPRING, HAIR", sum_venue_heum:"Spa Heum", sum_venue_blossom:"Personal Blossom",
     bar_sub:"早鸟价・无法确认时全额退款", bar_btn:"支付",
     err_required:"请填写", err_email:"请输入有效的电子邮箱",
     err_pick:"请选择", err_treat:"请至少选一项",
@@ -1273,6 +1278,7 @@ function venueText(v){
   if(v==="reco") return t("sum_venue_reco");
   if(v==="mybom") return t("sum_venue_mybom");
   if(v==="heum") return t("sum_venue_heum");
+  if(v==="blossom") return t("sum_venue_blossom");
   return "";
 }
 function serviceText(){
@@ -1311,16 +1317,18 @@ function updateSummary(){
 }
 
 /* ---------------- conditional blocks ---------------- */
-/* 검증 매장(Spa Heum)은 매장명이 고정값이라 ownFields를 띄우지 않고, 결제 페이로드에서만
-   venue=own + salon="Spa Heum"으로 보낸다(기존 워커 계약·살롱 연동 경로 그대로 유지). */
-const PRESET_SALON = { heum: "Spa Heum" };
+/* 검증 매장(Spa Heum·Personal Blossom)은 매장명이 고정값이라 ownFields를 띄우지 않고,
+   결제 페이로드에서는 venue=own + salon=고정 매장명으로 보낸다(기존 워커 계약·살롱 연동 경로 그대로 유지).
+   카드 선택 시 서비스 분류만 비어 있으면 프리셋한다(heum → scrub, blossom → personal). */
+const PRESET_SALON = { heum: "Spa Heum", blossom: "Personal Blossom" };
+const PRESET_SERVICE = { heum: "scrub", blossom: "personal" };
 function syncVenue(){
   const v = radioVal("venue");
   $("ownFields").hidden = v !== "own";
   $("recoFields").hidden = v !== "reco";
   if(PRESET_SALON[v]){
     if(!radioVal("service")){
-      const svc = document.querySelector('input[name="service"][value="scrub"]');
+      const svc = document.querySelector('input[name="service"][value="' + (PRESET_SERVICE[v] || "") + '"]');
       if(svc){ svc.checked = true; clearError("service"); }
     }
     if(typeof syncWellness === "function") syncWellness();
@@ -1386,7 +1394,9 @@ try{
   var preShop = (params.get("shop") || "").trim().slice(0, 200);
   var preCat = (params.get("cat") || "").trim();
   if(preShop){
-    var PRE_SHOP_VENUE = { "spa heum":"heum", "spaheum":"heum", "스파 헤움":"heum", "스파헤움":"heum" };
+    var PRE_SHOP_VENUE = { "spa heum":"heum", "spaheum":"heum", "스파 헤움":"heum", "스파헤움":"heum",
+      "personal blossom":"blossom", "personalblossom":"blossom", "personal-blossom":"blossom",
+      "퍼스널 블라썸":"blossom", "퍼스널블라썸":"blossom" };
     var preVenue = PRE_SHOP_VENUE[preShop.toLowerCase().replace(/\s+/g, " ").trim()] || "";
     var preRadio = preVenue ? document.querySelector('input[name="venue"][value="' + preVenue + '"]') : null;
     if(preRadio){
@@ -1401,7 +1411,8 @@ try{
       }
     }
   }
-  var catMap = { hair:"hair", headspa:"headspa", scrub:"scrub", nail:"nail", lash:"nail", esthetic:"" };
+  var catMap = { hair:"hair", headspa:"headspa", scrub:"scrub", nail:"nail", lash:"nail", esthetic:"",
+    color:"personal", personal:"personal", personalcolor:"personal" };
   var mapped = catMap.hasOwnProperty(preCat) ? catMap[preCat] : "";
   if(mapped){
     var radio = document.querySelector('input[name="service"][value="' + mapped + '"]');
