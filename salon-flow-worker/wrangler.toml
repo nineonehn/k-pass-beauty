@@ -1,0 +1,20 @@
+# kpass-salon-flow — Cloudflare Worker (Cloudflare API 배포용)
+
+name = "kpass-salon-flow"
+main = "src/index.js"
+compatibility_date = "2026-12-02"
+workers_dev = true
+
+# KV는 Cloudflare API/대시보드에서 만든 뒤 id를 채운다.
+# (이 저장소의 deploy_salon_worker.py가 자동 생성·연결한다)
+[[kv_namespaces]]
+binding = "KV"
+id = "5d9460f3b8c24f41889cfee48a0913ee"
+
+[vars]
+# 비밀값은 코드·이 파일에 넣지 않는다.
+#   npx wrangler secret put LINK_SECRET
+#   npx wrangler secret put OPS_TOKEN
+
+[observability]
+enabled = true
