@@ -155,6 +155,11 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
 .disclose[aria-expanded="true"] .arrow{transform:rotate(45deg);background:var(--sage-soft)}
 .s4-body{display:none}
 .s4-body.open{display:block}
+.vnote{margin:2px 0 4px;padding:13px 15px;border-radius:14px;background:#F7F8F4;border:1px solid var(--line2)}
+.vnote b{display:block;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--sage-ink)}
+.vnote ul{margin:7px 0 0;padding-left:17px}
+.vnote li{font-size:12.5px;line-height:1.55;color:#3B4046}
+.vnote li+li{margin-top:4px}
 
 /* checks */
 .check{display:flex;align-items:flex-start;gap:11px;padding:10px 0;font-size:13.5px;line-height:1.58;color:#3B4046;cursor:pointer}
@@ -556,6 +561,14 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
         </button>
 
         <div class="s4-body" id="s4body">
+          <div class="vnote">
+            <b data-i18n="heum_t">Spa Heum</b>
+            <ul>
+              <li data-i18n="heum_1">Spa Heum: pregnancy under 14 weeks cannot be treated</li>
+              <li data-i18n="heum_2">oil or aroma allergy may be declined</li>
+              <li data-i18n="heum_3">guests who are elderly, have difficulty standing, or have hypertension need a female companion.</li>
+            </ul>
+          </div>
           <div class="field">
             <p class="flabel" id="lbl-pressure"><span data-i18n="f_pressure">Scrub or massage pressure</span></p>
             <div class="opts" role="radiogroup" aria-labelledby="lbl-pressure" id="grp-pressure">
@@ -607,6 +620,7 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
           <label class="check"><input type="checkbox" name="agree" value="3"><span data-i18n="ag3">I understand that once a booking is confirmed, a no-show or a cancellation within 24 hours may forfeit any deposit.</span></label>
           <label class="check"><input type="checkbox" name="agree" value="4"><span data-i18n="ag4">For booking and visit confirmation, I agree that K-Pass Beauty may share my name, contact, party size, treatment and preferred times with the venue I’m booking.</span></label>
           <label class="check"><input type="checkbox" name="agree" value="5"><span data-i18n="ag5">I agree that K-Pass Beauty may use my booking data in de-identified, aggregated form to improve the service and build area and category booking guides.</span></label>
+          <label class="check"><input type="checkbox" name="agree" value="6"><span data-i18n="ag6">For Spa Heum, the venue requires cancellation by the day before your visit for a 100% deposit refund — for morning slots (08:00–12:00) the day-before rule is strict.</span></label>
         </div>
         <p class="err" id="err-agree" role="alert"></p>
       </section>
@@ -792,6 +806,10 @@ const I18N = {
     ph_allergy:"e.g. pregnant, sensitive skin, sesame allergy",
     consent_wellness:"For scrubs and spas: I understand venues set their own rules for tattoos and menstruation, and K-Pass Beauty confirms these before the booking.",
     hint_wellness:"Required only when you book a scrub or spa.",
+    heum_t:"Spa Heum",
+    heum_1:"Spa Heum: pregnancy under 14 weeks cannot be treated",
+    heum_2:"oil or aroma allergy may be declined",
+    heum_3:"guests who are elderly, have difficulty standing, or have hypertension need a female companion.",
     sec5_kicker:"Agreement", sec5_title:"Before you pay",
     sec5_sub:"These are the terms you agree to when you send the request.",
     agree_all:"Agree to all",
@@ -800,6 +818,7 @@ const I18N = {
     ag3:"I understand that once a booking is confirmed, a no-show or a cancellation within 24 hours may forfeit any deposit.",
     ag4:"For booking and visit confirmation, I agree that K-Pass Beauty may share my name, contact, party size, treatment and preferred times with the venue I’m booking.",
     ag5:"I agree that K-Pass Beauty may use my booking data in de-identified, aggregated form to improve the service and build area and category booking guides.",
+    ag6:"For Spa Heum, the venue requires cancellation by the day before your visit for a 100% deposit refund — for morning slots (08:00–12:00) the day-before rule is strict.",
     pay_kicker:"Payment", pay_title:"Pay the booking fee",
     pay_sub:"This is a request, not a confirmed booking yet. Paying sends it to us on this page — no second form.",
     regular:"Regular $15.00", price_note:"Early-bird fee",
@@ -838,7 +857,7 @@ const I18N = {
     bar_sub:"Early bird · full refund if we can’t get you in", bar_btn:"Pay",
     err_required:"Please fill this in", err_email:"Enter a valid email address",
     err_pick:"Please choose one", err_treat:"Pick at least one treatment",
-    err_agree:"Please agree to all five", err_party:"Enter 1 or more",
+    err_agree:"Please agree to all six", err_party:"Enter 1 or more",
     err_slot:"Add both a date and a time", err_banner:"Some details are missing — check the highlighted fields.",
     m_title:"Checkout opens here",
     m_body:"In the live version, card or PayPal checkout opens right here, on this page. Your request and the $9.90 reach us together — no second form, no link to wait for.",
@@ -896,6 +915,10 @@ const I18N = {
     ph_allergy:"例：妊娠中、敏感肌、ごまアレルギー",
     consent_wellness:"あかすり・スパをご利用の場合：全身のあかすりの利用条件と、タトゥーや生理中のお客様の受け入れ条件が施設によって異なることを理解しました。K-Pass Beauty が予約確定前に確認します。",
     hint_wellness:"あかすり・スパを選んだ場合のみ必須です。",
+    heum_t:"Spa Heum（スパ・ヘウム）",
+    heum_1:"Spa Heum：妊娠14週未満の方は施術を受けられません",
+    heum_2:"オイル・アロマのアレルギーがある場合、お断りすることがあります",
+    heum_3:"高齢の方、立ち姿勢が困難な方、高血圧の方は女性の付き添いが必要です。",
     sec5_kicker:"同意事項", sec5_title:"お支払いの前に",
     sec5_sub:"リクエスト送信時に同意いただく事項です。",
     agree_all:"すべてに同意",
@@ -904,6 +927,7 @@ const I18N = {
     ag3:"予約確定後の無断キャンセルや24時間以内のキャンセルでは、店舗の規定により予約金が返金されない場合があることを理解しました。",
     ag4:"予約の手配と来店確認のため、K-Pass Beauty が私の氏名・連絡先（電話またはメッセンジャー）・人数・希望メニューと日時を、予約する店舗に提供することに同意します。",
     ag5:"氏名・連絡先など個人を特定できる情報を含まない形で統計化し、サービス改善およびエリア・業種別の予約案内データとして利用することに同意します。",
+    ag6:"Spa Heum の場合、来店日の前日までのキャンセルであれば予約金を全額返金します。午前（08:00–12:00）の枠は前日ルールが厳格に適用されます。",
     pay_kicker:"お支払い", pay_title:"予約代行料のお支払い",
     pay_sub:"この時点では予約は未確定です。お支払いで、この画面からリクエストが届きます。別フォームはありません。",
     regular:"通常 $15.00", price_note:"早期割引料金",
@@ -942,7 +966,7 @@ const I18N = {
     bar_sub:"早期割引・確定できなければ全額返金", bar_btn:"支払う",
     err_required:"入力してください", err_email:"メールアドレスの形式をご確認ください",
     err_pick:"選択してください", err_treat:"1つ以上選択してください",
-    err_agree:"5項目すべてに同意してください", err_party:"1以上を入力してください",
+    err_agree:"6項目すべてに同意してください", err_party:"1以上を入力してください",
     err_slot:"日付と時間の両方を入力してください", err_banner:"未入力の項目があります。ハイライトされた箇所をご確認ください。",
     m_title:"ここで決済画面が開きます",
     m_body:"本番では、この場所でカードまたは PayPal の決済画面が開きます。同じページのままです。ご依頼と $9.90 が同時に届くので、別フォームの入力も、リンク待ちもありません。",
@@ -1000,6 +1024,10 @@ const I18N = {
     ph_allergy:"例如：懷孕、敏感肌、芝麻過敏",
     consent_wellness:"搓澡與 SPA：我了解全身搓澡的服務條件，以及部分店家會限制接待有刺青或生理期的客人。K-Pass Beauty 會在預約確認前查詢。",
     hint_wellness:"僅在選擇搓澡或 SPA 時為必填。",
+    heum_t:"Spa Heum（스파 헤움）",
+    heum_1:"Spa Heum：懷孕未滿 14 週無法接受療程",
+    heum_2:"對精油或香氛過敏者，店家可能婉拒服務",
+    heum_3:"年長者、站立困難或有高血壓者，需由女性親友陪同。",
     sec5_kicker:"同意事項", sec5_title:"付款前請確認",
     sec5_sub:"送出申請時，即表示同意以下事項。",
     agree_all:"全部同意",
@@ -1008,6 +1036,7 @@ const I18N = {
     ag3:"我了解預約確認後若未到店或在 24 小時內取消，店家可能依其規定不退訂金。",
     ag4:"為代為預約及到店確認，我同意 K-Pass Beauty 將我的姓名、聯絡方式（電話或通訊軟體）、預約人數、療程項目與希望時間提供給該預約店家。",
     ag5:"我同意 K-Pass Beauty 將我的預約資料以無法辨識個人身分的去識別化、統計化形式（不含姓名、聯絡方式等），用於改善服務及製作地區、業種的預約指引資料。",
+    ag6:"Spa Heum 規定：於到店日前一天之前取消，訂金全額退還。上午時段（08:00–12:00）嚴格適用前一天取消規定。",
     pay_kicker:"付款", pay_title:"支付預約代辦費",
     pay_sub:"此時尚未確認預約。付款後，申請會從這一頁送出，不必再填其他表單。",
     regular:"原價 $15.00", price_note:"早鳥價",
@@ -1046,7 +1075,7 @@ const I18N = {
     bar_sub:"早鳥價・無法確認時全額退還", bar_btn:"付款",
     err_required:"請填寫", err_email:"請輸入有效的電子郵件",
     err_pick:"請選擇", err_treat:"請至少選一項",
-    err_agree:"請同意全部五項", err_party:"請輸入 1 以上",
+    err_agree:"請同意全部六項", err_party:"請輸入 1 以上",
     err_slot:"請同時填寫日期與時間", err_banner:"有未填寫的項目，請確認標示處。",
     m_title:"付款頁面在此開啟",
     m_body:"正式版本會在此開啟信用卡或 PayPal 付款，不會離開這個頁面。申請與 $9.90 會同時送達，不必再填其他表單，也不用等待連結。",
@@ -1104,6 +1133,10 @@ const I18N = {
     ph_allergy:"例如：怀孕、敏感肌、芝麻过敏",
     consent_wellness:"搓澡与 SPA：我了解全身搓澡的服务条件，以及部分店家会限制接待有纹身或生理期的客人。K-Pass Beauty 会在预约确认前查询。",
     hint_wellness:"仅在选择搓澡或 SPA 时为必填。",
+    heum_t:"Spa Heum（스파 헤움）",
+    heum_1:"Spa Heum：怀孕未满 14 周无法接受疗程",
+    heum_2:"对精油或香氛过敏者，店家可能婉拒服务",
+    heum_3:"年长者、站立困难或有高血压者，需由女性亲友陪同。",
     sec5_kicker:"同意事项", sec5_title:"支付前请确认",
     sec5_sub:"提交申请时，即表示同意以下事项。",
     agree_all:"全部同意",
@@ -1112,6 +1145,7 @@ const I18N = {
     ag3:"我了解预约确认后若未到店或在 24 小时内取消，店家可能依其规定不退订金。",
     ag4:"为代为预约及到店确认，我同意 K-Pass Beauty 将我的姓名、联系方式（电话或通讯软件）、预约人数、项目与希望时间提供给该预约店家。",
     ag5:"我同意 K-Pass Beauty 将我的预约资料以无法辨识个人身份的匿名化、统计化形式（不含姓名、联系方式等），用于改善服务及制作地区、业种的预约指引资料。",
+    ag6:"Spa Heum 规定：于到店日前一天之前取消，订金全额退还。上午时段（08:00–12:00）严格执行前一天取消规定。",
     pay_kicker:"支付", pay_title:"支付预约代办费",
     pay_sub:"此时尚未确认预约。支付后，申请会从这一页提交，无需再填其他表单。",
     regular:"原价 $15.00", price_note:"早鸟价",
@@ -1150,7 +1184,7 @@ const I18N = {
     bar_sub:"早鸟价・无法确认时全额退款", bar_btn:"支付",
     err_required:"请填写", err_email:"请输入有效的电子邮箱",
     err_pick:"请选择", err_treat:"请至少选一项",
-    err_agree:"请同意全部五项", err_party:"请输入 1 以上",
+    err_agree:"请同意全部六项", err_party:"请输入 1 以上",
     err_slot:"请同时填写日期和时间", err_banner:"有未填写的项目，请确认标示处。",
     m_title:"支付页面在此打开",
     m_body:"正式版本会在此打开银行卡或 PayPal 支付，不会离开这个页面。申请与 $9.90 会同时送达，无需再填其他表单，也不用等待链接。",
