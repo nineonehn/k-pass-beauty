@@ -58,5 +58,23 @@
     bindBookingClick(link);
   });
 
+  // Old hosts (nineonehn.github.io/k-pass-beauty — the address printed in the hostel QR codes)
+  // cannot serve root-absolute links: /book and / point at the bare host and 404. Send those
+  // clicks to the canonical domain so a partner referral never lands on a dead page.
+  // No-op on kpassbeauty.com.
+  var CANONICAL_ORIGIN = 'https://kpassbeauty.com';
+  var onCanonicalHost = /^(www\.)?kpassbeauty\.com$/i.test(location.hostname);
+
+  function toCanonicalHost(link) {
+    if (onCanonicalHost) return;
+    var url;
+    try { url = new URL(link.href, location.href); } catch (error) { return; }
+    if (url.origin !== location.origin) return;
+    if (url.pathname !== '/' && url.pathname.indexOf('/book') !== 0) return;
+    link.href = CANONICAL_ORIGIN + url.pathname + url.search + url.hash;
+  }
+
+  document.querySelectorAll('a[href]').forEach(toCanonicalHost);
+
   if (ref) track('referral_visit', { ref_code: ref });
 })();
