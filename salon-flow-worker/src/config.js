@@ -40,8 +40,8 @@ export const SALONS = {
         en: "Foreign guests are booked in the weekday 12:00–17:00 window first.",
         ko: "외국인 게스트는 평일 12:00–17:00 창구를 우선 배정합니다.",
       },
-      // 통화(12/05)는 17:00, 라이브 llms.txt는 16:00 → 매장 확정 필요(설정값만 바꾸면 반영)
-      pendingConfirmation: "12/05 통화 17:00 vs llms.txt 16:00 — 매장 최종 확인 필요",
+      // 12/05 통화·라이브 llms.txt 모두 17:00 (2026-12-07 정합화). 남은 확인: 오전(08:00~12:00) 대행 가능 여부.
+      pendingConfirmation: "12/05 통화·llms.txt 17:00 일치 — 남은 확인은 오전(08:00~12:00) 대행 가능 여부",
     },
     referral: false,                     // 남성 고객 안내(여성 전용 매장)
     womenOnly: true,
@@ -74,7 +74,20 @@ export const SALONS = {
         ko: "오전(08:00–12:00) 예약은 전날 취소 규정을 엄수합니다.",
       },
     },
-    deposit: { amount: 50000, currency: "KRW", note: "매장 예약금(수납 주체 미확정)" },
+    // 2026-12-05 통화 확정: 예약금은 K-Pass(기복님)가 카드로 수납하고 월말에 매장과 정산한다.
+    // 초기 1개월 카드수수료는 기복님 부담. (VAT 포함 여부만 매장 이사님 확인 대기 — 금액은 총액 기준)
+    deposit: {
+      amount: 50000,
+      currency: "KRW",
+      collectedBy: "kpass",              // 고객에게서 기복님이 카드로 수납(매장 직접 수납 아님)
+      settlement: "month_end",           // 월말 정산(세금계산서 발행) → 매장
+      cardFee: { initialMonths: 1, paidBy: "kpass" },
+      vatIncluded: null,                 // 미확정 — 매장 이사님 확인 후 true/false
+      note: {
+        ko: "고객 예약금 5만 원은 기복님이 카드로 수납하고 월말에 매장과 정산합니다. 초기 1개월 카드수수료는 기복님 부담입니다.",
+        en: "The ₩50,000 deposit is collected by K-Pass on card and settled with the venue at month end; card fees for the first month are borne by K-Pass.",
+      },
+    },
     fee: { amount: 990, currency: "USD" },   // K-Pass 대행료
   },
 

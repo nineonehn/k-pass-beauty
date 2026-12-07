@@ -139,7 +139,7 @@ export default {
         return json({
           ok: true,
           service: "kpass-salon-flow",
-          version: "1.0.0",
+          version: "1.0.1",
           kv: typeof env.KV?.get === "function",
           salons: Object.keys(SALONS),
           now: new Date(nowMs()).toISOString(),
@@ -151,6 +151,8 @@ export default {
           salons: Object.values(SALONS).map((s) => ({
             id: s.id, name: s.name, hours: s.hours, capacity: s.capacity, policy: s.policy,
             screening: Object.keys(s.screening), foreignWindow: s.foreignWindow,
+            // 예약금·대행료 조건(정산 확인용). 읽기 전용 노출 — 상태 머신과 무관.
+            deposit: s.deposit, fee: s.fee,
           })),
         });
       }

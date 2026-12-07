@@ -92,6 +92,8 @@ new_salon: {
 스파 헤움 설정에는 12/05 통화 확정값을 넣었다: 운영 08:00–24:00, 타임당 2명(빈 타임 3명)·하루 12명,
 외국인 평일 12:00–17:00 창구 우선, 전날까지 취소 100%(오전 08:00–12:00 엄수),
 사전확인 3항(임신 14주 미만 / 오일·아로마 / 고령·고혈압·기립 — 여성 보호자).
+예약금은 5만 원·기복님 카드 수납·월말 정산·초기 1개월 카드수수료 기복님 부담(`deposit`), 대행료는 $9.90(`fee`).
+`/api/salons`가 두 값을 그대로 내려주므로 배포 후 조건 확인은 API 한 번으로 끝난다.
 
 ## 6. API
 
@@ -106,7 +108,7 @@ new_salon: {
 | GET | `/shop/<token>` · POST `/mark` `/submit` `/none` | 서명 링크 | 매장 가능/불가 |
 | GET | `/c/<token>` · POST `/retry` `/refund` | 서명 링크 | 고객 재제안/환불 |
 | GET | `/op` | 운영 쿠키 | 운영자 대시보드(경고·링크·결제/환불 버튼) |
-| GET | `/api/health` · `/api/salons` | 없음 | 상태·매장 설정 |
+| GET | `/api/health` · `/api/salons` | 없음 | 상태·매장 설정(`deposit`·`fee` 포함) |
 
 - 접수 본문: `{salon, party, slots:["YYYY-MM-DDTHH:MM", …], flags:[], lang:"en"|"ko", contact:{channel,value}, test:false}`
 - `test: true`면 ID가 `TEST-…`로 시작하고 `/api/admin/purge`로 한 번에 지워진다.
@@ -139,6 +141,7 @@ python3 deploy/deploy_salon_worker.py --dry    # 미리보기
 | 라이브 E2E `python3 test/live_e2e.py` | **20/20 PASS** — 접수→1순위 불가/2순위 확정, 전체 불가→2차 재제안→확정, 2차 불가→`refund_due`→`refunded`, 즉시 환불, 지난·중복 시각 거부, 서명 위조 404, 무토큰 401 |
 | 테스트 데이터 | 전부 `test:true`/`TEST-`, 검증 후 `/api/admin/purge`로 삭제 |
 | 스크린샷 | `work/kpass_beauty_sns/proof/worker_salon_flow_1207.png`(매장), `..._customer.png`(고객) |
+| 12/07 재배포(1.0.1) | `deposit.note` 정산 조건 교체 · `/api/salons`에 `deposit`·`fee` 노출 · `/api/health` 200(`version:"1.0.1"`) · `/op` 200 · `/api/cases` `{"ok":true,"cases":[]}` 유지 · 시크릿 값 미회전(파일 값 재등록) |
 
 ## 10. 알아 둘 제약 (KV)
 
@@ -156,4 +159,7 @@ python3 deploy/deploy_salon_worker.py --dry    # 미리보기
    (현재는 kpass-booking Worker가 D1에 저장 → 이 Worker로 중계하는 한 줄이 필요)
 2. 매장에는 `links.shop`을 카톡으로, 고객에게는 `links.customer`를 보낸다(운영자가 복사, 자동 발송 없음).
 3. `/op`에서 결제 대사(`Mark deposit checked`) → 매장 응답 대기 → 환불 대기 건은 사람이 PayPal에서 환불 후 `환불 완료 기록`.
-4. 미확정 사실: 외국인 창구 17:00(라이브 문구는 16:00), 매장 예약금 5만 원 수납 주체, 파일럿 개시 서면 승인.
+4. 미확정 사실: **파일럿 개시 서면 승인**(매장 이사님), **예약금 VAT 포함 여부**(총액 5만 원 기준 — 포함/별도에 따라 정산 금액이 달라짐).
+   외국인 창구(평일 12:00–17:00)와 예약금 수납 주체는 12/05 통화·12/07 정합화로 확정: 예약금 5만 원은
+   **기복님이 카드로 수납하고 월말에 매장과 정산**(세금계산서), **초기 1개월 카드수수료는 기복님 부담**
+   (`SALONS.spa_heum.deposit` = `collectedBy:"kpass"` · `settlement:"month_end"` · `cardFee{initialMonths:1,paidBy:"kpass"}`).

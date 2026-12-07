@@ -133,7 +133,7 @@ def verify(dry: bool):
     base = f"https://{SCRIPT}.{SUBDOMAIN}.workers.dev"
     for i in range(10):
         try:
-            r = requests.get(base + "/api/health", timeout=20)
+            r = requests.get(base + "/api/health", timeout=20, headers={"User-Agent": "curl/8.5.0"})
             if r.status_code == 200:
                 print(f"   health {r.status_code} {r.text[:200]}")
                 return base
