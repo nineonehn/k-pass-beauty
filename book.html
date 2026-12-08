@@ -230,6 +230,19 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
 .sec-fineprint{margin-top:16px;font-size:11px;color:#A8ACA3;text-align:center;line-height:1.5}
 .is-busy{opacity:.5;pointer-events:none}
 
+/* ---------- thank-you cross-sell (2026-12-08) ---------- */
+.done .upsell{margin-top:22px;padding-top:18px;border-top:1px solid var(--line2);text-align:left}
+.done .up-kicker{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin:0}
+.done .up-title{font-size:15px;font-weight:800;letter-spacing:-.02em;margin:6px 0 0;color:var(--ink)}
+.up-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.up-card{display:block;text-decoration:none;color:inherit;padding:13px 14px;border:1px solid #E4E1D8;border-radius:14px;background:#FDFCFA;transition:border-color .15s,box-shadow .15s,transform .15s}
+.up-card:hover{border-color:#BFD6C9;box-shadow:0 10px 22px -16px rgba(23,24,26,.5);transform:translateY(-1px)}
+.up-card b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.up-card span{display:block;margin-top:3px;font-size:11.5px;line-height:1.45;color:var(--sub)}
+.up-card em{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:11.5px;font-weight:750;color:var(--sage);font-style:normal}
+.up-note{margin:10px 0 0;font-size:10.5px;color:#A8ACA3;line-height:1.45}
+@media (max-width:430px){.up-grid{grid-template-columns:1fr}}
+
 /* ---------- summary ---------- */
 .summary{position:sticky;top:88px;padding:24px}
 .sum-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -505,6 +518,9 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
             <label class="opt"><input type="checkbox" name="treatments" value="Wellness"><span data-i18n="t6">K-wellness spa</span></label>
             <label class="opt"><input type="checkbox" name="treatments" value="Nails"><span data-i18n="t7">Nails</span></label>
             <label class="opt"><input type="checkbox" name="treatments" value="Lash"><span data-i18n="t8">Lash / brow</span></label>
+            <label class="opt"><input type="checkbox" name="treatments" value="Personal Color (1:1 · 80m)"><span data-i18n="t10">Personal color 1:1 · 80 min</span></label>
+            <label class="opt"><input type="checkbox" name="treatments" value="Personal Color (2P · 2h)"><span data-i18n="t11">Personal color 2 guests · 2 h</span></label>
+            <label class="opt"><input type="checkbox" name="treatments" value="Personal Color (3P · 3h)"><span data-i18n="t12">Personal color 3 guests · 3 h</span></label>
             <label class="opt"><input type="checkbox" name="treatments" value="Unsure"><span data-i18n="t9">Not sure — recommend for me</span></label>
           </div>
           <p class="err" id="err-treatments" role="alert"></p>
@@ -692,6 +708,14 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
         <p data-i18n="done_body">We have your request. We call the shop in Korean and reply within 2 hours (09:00–22:00 KST) with a confirmed time and your English voucher.</p>
         <div class="done-ref"><span data-i18n="done_ref">Booking reference</span><b id="doneRef">—</b></div>
         <p class="done-note" data-i18n="done_note">Keep this page or your PayPal receipt. If none of your times can be confirmed, you get 100% back.</p>
+
+        <!-- cross-sell: 2 cards for categories other than the one just booked (2026-12-08) -->
+        <div class="upsell" id="upsellBox" hidden>
+          <p class="up-kicker" data-i18n="up_kicker">While we call the shop</p>
+          <p class="up-title" data-i18n="up_title">Add a second stop</p>
+          <div class="up-grid" id="upsellGrid"></div>
+          <p class="up-note" data-i18n="up_note">Same $9.90 booking fee · full refund if we can’t get you in</p>
+        </div>
       </div>
 
       <div class="flow3">
@@ -794,6 +818,7 @@ const I18N = {
     t1:"Haircut", t2:"Perm", t3:"Color / bleach", t4:"Head spa / scalp care",
     t5:"Korean scrub (세신)", t6:"K-wellness spa", t7:"Nails", t8:"Lash / brow",
     t9:"Not sure — recommend for me",
+    t10:"Personal color 1:1 · 80 min", t11:"Personal color 2 guests · 2 h", t12:"Personal color 3 guests · 3 h",
     sec3_kicker:"Times", sec3_title:"Two times that work for you",
     sec3_sub:"We try your first choice, then the second. The third is optional. All times are Korea time (KST).",
     f_slot1:"1st choice", f_slot2:"2nd choice", f_slot3:"3rd choice", optional:"optional",
@@ -850,6 +875,13 @@ const I18N = {
     done_body:"We have your request. We call the shop in Korean and reply within 2 hours (09:00–22:00 KST) with a confirmed time and your English voucher.",
     done_ref:"Booking reference",
     done_note:"Keep this page or your PayPal receipt. If none of your times can be confirmed, you get 100% back.",
+    up_kicker:"While we call the shop", up_title:"Add a second stop", up_cta:"See times",
+    up_note:"Same $9.90 booking fee · full refund if we can’t get you in",
+    up_blossom:"Personal color · Yangjae · translator on site · 1:1 80 min or 2 guests 2 h",
+    up_heum:"Korean scrub · Yeoksam · women only · private rooms",
+    up_mybom:"Hair · Sinsa · one chair, English at the chair",
+    up_headspa:"Head spa · Ewha · 1:1 director · max 4 a day",
+    up_nail:"Nail art · Hongdae · up to 3 at once",
     sum_title:"Your request", sum_tag:"Live", sum_name:"Name", sum_venue:"Venue", sum_service:"Service",
     sum_slot1:"1st choice", sum_slot2:"2nd choice", sum_party:"Guests", sum_contact:"Contact",
     sum_hint:"Fill in your details — this updates as you go.",
@@ -905,6 +937,7 @@ const I18N = {
     t1:"カット", t2:"パーマ", t3:"カラー・ブリーチ", t4:"ヘッドスパ・頭皮ケア",
     t5:"韓国式あかすり", t6:"韓国ウェルネススパ", t7:"ネイル", t8:"まつげ・眉毛",
     t9:"決めていない・おすすめで",
+    t10:"パーソナルカラー 1対1・80分", t11:"パーソナルカラー 2名・2時間", t12:"パーソナルカラー 3名・3時間",
     sec3_kicker:"ご希望日時", sec3_title:"ご都合のよい日時を2つ",
     sec3_sub:"第1希望、第2希望の順に店舗へ確認します。第3希望は任意です。時間はすべて韓国時間（KST）です。",
     f_slot1:"第1希望", f_slot2:"第2希望", f_slot3:"第3希望", optional:"任意",
@@ -961,6 +994,13 @@ const I18N = {
     done_body:"ご依頼を受け付けました。韓国語で店舗に電話し、2時間以内（09:00–22:00 KST）に確定日時と英語のバウチャーをお送りします。",
     done_ref:"予約番号",
     done_note:"このページまたは PayPal のレシートを保存してください。ご希望の日時がすべて確定できない場合は全額返金します。",
+    up_kicker:"お店に電話している間に", up_title:"もう一軒いかがですか", up_cta:"空きを見る",
+    up_note:"予約代行料は同じ $9.90・日程が取れなければ全額返金",
+    up_blossom:"パーソナルカラー・良才／現場通訳・1対1 80分または2名2時間",
+    up_heum:"韓国式あかすり・駅三／女性専用・個室",
+    up_mybom:"ヘア・新沙／1チェア・英語でオーダー",
+    up_headspa:"ヘッドスパ・梨大／1対1指名・1日4名まで",
+    up_nail:"ネイル・弘大／同時3名まで",
     sum_title:"ご依頼内容", sum_tag:"入力中", sum_name:"氏名", sum_venue:"店舗", sum_service:"サービス",
     sum_slot1:"第1希望", sum_slot2:"第2希望", sum_party:"人数", sum_contact:"連絡先",
     sum_hint:"入力すると、ここに反映されます。",
@@ -1016,6 +1056,7 @@ const I18N = {
     t1:"剪髮", t2:"燙髮", t3:"染髮／漂髮", t4:"頭皮 SPA／頭皮護理",
     t5:"韓式搓澡", t6:"韓國養生 SPA", t7:"美甲", t8:"睫毛／眉毛",
     t9:"不確定・請推薦",
+    t10:"個人色彩 一對一・80 分鐘", t11:"個人色彩 2 人・2 小時", t12:"個人色彩 3 人・3 小時",
     sec3_kicker:"希望時段", sec3_title:"請提供兩個可行時段",
     sec3_sub:"我們會依序向店家確認第一、第二志願，第三志願為選填。時間皆為韓國時間（KST）。",
     f_slot1:"第一志願", f_slot2:"第二志願", f_slot3:"第三志願", optional:"選填",
@@ -1072,6 +1113,13 @@ const I18N = {
     done_body:"我們已收到您的申請。我們會以韓語致電店家，並在 2 小時內（09:00–22:00 KST）回覆確認時段與英文憑證。",
     done_ref:"預約編號",
     done_note:"請保留此頁面或 PayPal 收據。若您希望的時段皆無法確認，將全額退款。",
+    up_kicker:"我們正在致電店家", up_title:"再加一個行程", up_cta:"查看時段",
+    up_note:"預約代辦費同為 $9.90・時段無法安排全額退款",
+    up_blossom:"個人色彩・良才／現場口譯・一對一 80 分鐘或 2 人 2 小時",
+    up_heum:"韓式搓澡・驛三／女性專用・獨立包廂",
+    up_mybom:"髮型・新沙／一座位・可用英語溝通",
+    up_headspa:"頭皮護理・梨大／一對一院長・每日限 4 位",
+    up_nail:"美甲・弘大／同時最多 3 位",
     sum_title:"您的申請", sum_tag:"即時", sum_name:"姓名", sum_venue:"店家", sum_service:"服務",
     sum_slot1:"第一志願", sum_slot2:"第二志願", sum_party:"人數", sum_contact:"聯絡方式",
     sum_hint:"填寫後會顯示在這裡。",
@@ -1127,6 +1175,7 @@ const I18N = {
     t1:"剪发", t2:"烫发", t3:"染发/漂发", t4:"头皮 SPA/头皮护理",
     t5:"韩式搓澡", t6:"韩国养生 SPA", t7:"美甲", t8:"睫毛/眉毛",
     t9:"不确定・请推荐",
+    t10:"个人色彩 一对一・80 分钟", t11:"个人色彩 2 人・2 小时", t12:"个人色彩 3 人・3 小时",
     sec3_kicker:"希望时段", sec3_title:"请提供两个可行时段",
     sec3_sub:"我们会按顺序向店家确认第一、第二志愿，第三志愿为选填。时间均为韩国时间（KST）。",
     f_slot1:"第一志愿", f_slot2:"第二志愿", f_slot3:"第三志愿", optional:"选填",
@@ -1183,6 +1232,13 @@ const I18N = {
     done_body:"我们已收到您的申请。我们会用韩语致电店家，并在 2 小时内（09:00–22:00 KST）回复确认时段和英文凭证。",
     done_ref:"预约编号",
     done_note:"请保留此页面或 PayPal 收据。若您希望的时段均无法确认，将全额退款。",
+    up_kicker:"我们正在致电店家", up_title:"再加一个行程", up_cta:"查看时段",
+    up_note:"预约代办费同为 $9.90・时段无法安排全额退款",
+    up_blossom:"个人色彩・良才／现场口译・一对一 80 分钟或 2 人 2 小时",
+    up_heum:"韩式搓澡・驿三／女性专用・独立包厢",
+    up_mybom:"发型・新沙／一个座位・可用英语沟通",
+    up_headspa:"头皮护理・梨大／一对一院长・每日限 4 位",
+    up_nail:"美甲・弘大／同时最多 3 位",
     sum_title:"您的申请", sum_tag:"实时", sum_name:"姓名", sum_venue:"店家", sum_service:"服务",
     sum_slot1:"第一志愿", sum_slot2:"第二志愿", sum_party:"人数", sum_contact:"联系方式",
     sum_hint:"填写后会显示在这里。",
@@ -1225,6 +1281,7 @@ function applyLang(code){
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.lang===LANG)));
   buildCountry(); buildTimes();
   if(touched){ validate(); }
+  renderUpsell();
   updateSummary();
 }
 document.querySelectorAll(".lang button").forEach(btn=>{
@@ -1332,10 +1389,48 @@ function syncVenue(){
       if(svc){ svc.checked = true; clearError("service"); }
     }
     if(typeof syncWellness === "function") syncWellness();
+    if(typeof syncPersonalTreatment === "function") syncPersonalTreatment();
   }
   updateSummary();
 }
 document.querySelectorAll('input[name="venue"]').forEach(r=>r.addEventListener("change", syncVenue));
+
+/* ---------------- personal color courses (2026-12-08) ----------------
+   퍼스널블라썸 코스는 1:1 80분 · 2인 2시간 · 3인 3시간 세 가지다(매장 네이버예약 공개값).
+   매장 카드나 'Personal color' 분류를 고르면 인원에 맞는 코스를 첫 선택으로 채워,
+   'Not sure'로 흘러가지 않게 한다. 손님이 이미 고른 시술이 있으면 건드리지 않는다. */
+const PC_VALUES = ["Personal Color (1:1 · 80m)", "Personal Color (2P · 2h)", "Personal Color (3P · 3h)"];
+function pcValueFor(party){
+  const p = Math.max(1, Number(party) || 1);
+  if(p >= 3) return PC_VALUES[2];
+  if(p === 2) return PC_VALUES[1];
+  return PC_VALUES[0];
+}
+function treatmentBoxes(){ return Array.from(document.querySelectorAll('input[name="treatments"]')); }
+function wantsPersonal(){
+  return radioVal("service") === "personal" || radioVal("venue") === "blossom";
+}
+function syncPersonalTreatment(){
+  if(!wantsPersonal()) return;
+  const boxes = treatmentBoxes();
+  if(!boxes.length) return;
+  if(boxes.some(b => b.checked)) return;              // 이미 고른 시술이 있으면 그대로
+  const want = boxes.filter(b => b.value === pcValueFor($("f-party").value))[0];
+  if(want) want.checked = true;
+}
+function alignPersonalToParty(){
+  if(!wantsPersonal()) return;
+  const boxes = treatmentBoxes();
+  const pcChecked = boxes.filter(b => b.checked && PC_VALUES.indexOf(b.value) >= 0);
+  if(pcChecked.length !== 1) return;                  // 없거나 여러 개면 손님 선택 존중
+  const want = pcValueFor($("f-party").value);
+  if(pcChecked[0].value === want) return;
+  const target = boxes.filter(b => b.value === want)[0];
+  if(!target) return;
+  pcChecked[0].checked = false;
+  target.checked = true;
+}
+if($("f-party")) $("f-party").addEventListener("input", ()=>{ alignPersonalToParty(); updateSummary(); });
 
 const spaServices = ["scrub","wellness"];
 function needsWellness(){
@@ -1349,7 +1444,7 @@ function syncWellness(){
     $("s4toggle").setAttribute("aria-expanded","true");
   }
 }
-document.querySelectorAll('input[name="service"]').forEach(r=>r.addEventListener("change", ()=>{syncWellness();updateSummary();}));
+document.querySelectorAll('input[name="service"]').forEach(r=>r.addEventListener("change", ()=>{syncWellness();syncPersonalTreatment();updateSummary();}));
 document.querySelectorAll('input[name="treatments"]').forEach(c=>c.addEventListener("change", ()=>{syncWellness();updateSummary();}));
 
 $("s4toggle").addEventListener("click", ()=>{
@@ -1371,13 +1466,25 @@ agreeBoxes.forEach(b=>b.addEventListener("change", ()=>{
   clearError("agree");
 }));
 
-/* ---------------- ref tracking ---------------- */
+/* ---------------- ref tracking ----------------
+   `upsell_thankyou`는 '결제 완료 화면에서 넘어온 크로스셀 유입'을 세는 내부 코드다.
+   결제 페이로드의 ref는 파트너 귀속(정산)에 쓰이므로, 이미 파트너 코드를 들고 온 방문이면
+   그 코드를 덮어쓰지 않는다. 파트너 코드 없이 들어온 경우에만 첫 접점 코드가 된다. */
+const SOURCE_REFS = ["upsell_thankyou"];
 const params = new URLSearchParams(location.search);
 let ref = params.get("ref") || "";
+let refSource = "";
 try{
-  if(ref){ sessionStorage.setItem("kpass_preview_ref", ref); }
-  else { ref = sessionStorage.getItem("kpass_preview_ref") || ""; }
+  if(ref && SOURCE_REFS.indexOf(ref) >= 0){
+    refSource = ref;
+    ref = sessionStorage.getItem("kpass_preview_ref") || ref;
+  } else if(ref){
+    sessionStorage.setItem("kpass_preview_ref", ref);
+  } else {
+    ref = sessionStorage.getItem("kpass_preview_ref") || "";
+  }
 }catch(e){}
+if(refSource) track("upsell_visit", { upsell_source: refSource, upsell_to: params.get("cat") || "" });
 if(ref){
   $("f-ref").value = ref;
   if(params.get("debug")==="1"){
@@ -1707,6 +1814,68 @@ async function startCheckout(method) {
   track("begin_checkout", { currency: CURRENCY, value: FEE, items: items(), payment_method: method, pp_mode: MODE });
 }
 
+/* ---------------- thank-you cross-sell (2026-12-08) ----------------
+   결제가 끝난 화면에서 '방금 예약한 분야가 아닌' 곳 2장을 띄운다.
+   카드 링크는 모두 /book?shop=…&cat=…&ref=upsell_thankyou 로 들어가고,
+   ref 처리부가 upsell_thankyou를 '내부 유입 코드'로 보고 파트너 코드를 덮어쓰지 않는다. */
+const UPSELL_POOL = ["blossom", "heum", "mybom", "headspa", "nail"];
+const UPSELL_CARD = {
+  blossom: { cat: "color",   href: "/book?shop=Personal%20Blossom&cat=color",     name: "Personal Blossom", key: "up_blossom" },
+  heum:    { cat: "scrub",   href: "/book?shop=Spa%20Heum&cat=scrub",            name: "Spa Heum",         key: "up_heum" },
+  mybom:   { cat: "hair",    href: "/book?shop=MY%20SPRING%2C%20HAIR&cat=hair",   name: "MY SPRING, HAIR",  key: "up_mybom" },
+  headspa: { cat: "headspa", href: "/book?shop=Hyun%20Scalp%2C%20Ewha&cat=headspa", name: "Hyun Scalp",     key: "up_headspa" },
+  nail:    { cat: "nail",    href: "/book?shop=Nail%20Yellu&cat=nail",           name: "Nail Yellu",       key: "up_nail" }
+};
+let lastBooked = [];
+
+function bookedCategories(){
+  const out = [];
+  const add = (v) => { if(v && out.indexOf(v) < 0) out.push(v); };
+  add(radioVal("service"));
+  const v = radioVal("venue");
+  if(v === "blossom") add("personal");
+  if(v === "heum") add("scrub");
+  if(v === "mybom") add("hair");
+  let tr = [];
+  try { tr = Array.from(document.querySelectorAll('input[name="treatments"]:checked')).map(c => c.value); } catch(e) {}
+  if(tr.some(x => PC_VALUES.indexOf(x) >= 0)) add("personal");
+  if(tr.indexOf("Scrub") >= 0) add("scrub");
+  if(tr.indexOf("Wellness") >= 0) add("wellness");
+  if(tr.indexOf("Head spa") >= 0) add("headspa");
+  if(tr.indexOf("Nails") >= 0 || tr.indexOf("Lash") >= 0) add("nail");
+  if(tr.indexOf("Haircut") >= 0 || tr.indexOf("Perm") >= 0 || tr.indexOf("Color") >= 0) add("hair");
+  return out;
+}
+function upsellPicks(booked){
+  const skip = booked || [];
+  return UPSELL_POOL.filter(id => {
+    const c = UPSELL_CARD[id].cat;
+    const as = c === "color" ? "personal" : c;
+    return skip.indexOf(as) < 0 && skip.indexOf(c) < 0;
+  }).slice(0, 2);
+}
+function renderUpsell(){
+  const box = $("upsellBox"), grid = $("upsellGrid");
+  if(!box || !grid || typeof document.createElement !== "function") return;
+  if(!lastBooked.length) return;
+  const picks = upsellPicks(lastBooked);
+  grid.textContent = "";
+  picks.forEach(id => {
+    const c = UPSELL_CARD[id];
+    const a = document.createElement("a");
+    a.className = "up-card";
+    a.href = c.href + "&ref=upsell_thankyou";
+    a.setAttribute("data-cta", "upsell_" + id);
+    const b = document.createElement("b"); b.textContent = c.name;
+    const s = document.createElement("span"); s.textContent = t(c.key);
+    const e = document.createElement("em"); e.textContent = t("up_cta") + " →";
+    a.appendChild(b); a.appendChild(s); a.appendChild(e);
+    a.addEventListener("click", () => track("upsell_click", { upsell_target: id, upsell_cat: c.cat }));
+    grid.appendChild(a);
+  });
+  box.hidden = picks.length === 0;
+}
+
 function onPaid(result) {
   if (pay.paid) return;
   pay.paid = true;
@@ -1726,6 +1895,10 @@ function onPaid(result) {
     items: items(),
     pp_mode: MODE
   });
+  /* thank-you cross-sell — 방금 예약한 분야를 빼고 2장 */
+  lastBooked = bookedCategories();
+  renderUpsell();
+  track("upsell_thankyou", { booked: lastBooked.join(","), shown: upsellPicks(lastBooked).join(",") });
 }
 
 $("ppBack").addEventListener("click", () => {
@@ -1801,7 +1974,7 @@ if(params.get("demo")==="1") fillDemo();
 updateSummary();
 
 /* expose a tiny hook for automated checks */
-window.__preview = {validate, collectBooking, startCheckout, onPaid, updateSummary, pay, get lang(){return LANG;}, get mode(){return MODE;}, get api(){return API_BASE;}};
+window.__preview = {validate, collectBooking, startCheckout, onPaid, updateSummary, upsellPicks, bookedCategories, renderUpsell, pay, get lang(){return LANG;}, get mode(){return MODE;}, get api(){return API_BASE;}};
 })();
 </script>
 </body>
