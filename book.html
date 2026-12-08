@@ -405,7 +405,7 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
 <section class="hero" id="top">
   <p class="eyebrow">SEOUL · HAIR · HEAD SPA · SCRUB</p>
   <h1 data-i18n-html="h1"><span class="l1">Send the salon link.</span><span class="l2">We make the <em>Korean call</em>.</span></h1>
-  <p class="lead" data-i18n="lead">Fill in your request and pay the $9.90 booking fee on this page — no second form, no jumping to another site. If none of your times can be confirmed, you get every cent back.</p>
+  <p class="lead" data-i18n="lead">Fill in your request and pay the booking fee on this page — no second form, no jumping to another site. If none of your times can be confirmed, you get every cent back.</p>
   <div class="chips">
     <span class="chip"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="chip1">No Korean number</span></span>
     <span class="chip"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="chip2">Reply within 2 hours</span></span>
@@ -552,6 +552,7 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
         <p class="kicker" data-i18n="sec3_kicker">Times</p>
         <h2 class="sec-title" data-i18n="sec3_title">Two times that work for you</h2>
         <p class="sec-sub" data-i18n="sec3_sub">We try your first choice, then the second. The third is optional. All times are Korea time (KST).</p>
+        <p class="notice heum-window" id="heumWindow" hidden data-i18n="heum_window">Spa Heum takes foreign guests on weekdays (Mon–Fri), 12:00–17:00 start times — 17:00 means the treatment starts at 17:00.</p>
 
         <div class="slot">
           <div class="slot-label"><p class="f"><span data-i18n="f_slot1">1st choice</span><i class="req" aria-hidden="true">*</i></p><span class="opt-tag">KST</span></div>
@@ -605,6 +606,8 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
               <li data-i18n="heum_1">Spa Heum: pregnancy under 14 weeks cannot be treated</li>
               <li data-i18n="heum_2">oil or aroma allergy may be declined</li>
               <li data-i18n="heum_3">guests who are elderly, have difficulty standing, or have hypertension need a female companion.</li>
+              <li data-i18n="heum_4">arriving 15+ minutes late shortens the course and the powder-room time; more than 40 minutes late and the course cannot be given.</li>
+              <li data-i18n="heum_5">booking during your period is fine — the venue has no restriction.</li>
             </ul>
           </div>
           <div class="field">
@@ -653,7 +656,7 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
           <label class="check"><input type="checkbox" id="c-all"><span data-i18n="agree_all">Agree to all</span></label>
         </div>
         <div class="agree-list">
-          <label class="check"><input type="checkbox" name="agree" value="1"><span data-i18n="ag1">I understand the $9.90 is an early-bird booking fee.</span></label>
+          <label class="check"><input type="checkbox" name="agree" value="1"><span data-i18n="ag1">I understand the booking fee shown above is an early-bird booking fee.</span></label>
           <label class="check"><input type="checkbox" name="agree" value="2"><span data-i18n="ag2">I understand that if none of the times I gave can be confirmed, I get a 100% refund.</span></label>
           <label class="check"><input type="checkbox" name="agree" value="3"><span data-i18n="ag3">I understand that once a booking is confirmed, a no-show or a cancellation within 24 hours may forfeit any deposit.</span></label>
           <label class="check"><input type="checkbox" name="agree" value="4"><span data-i18n="ag4">For booking and visit confirmation, I agree that K-Pass Beauty may share my name, contact, party size, treatment and preferred times with the venue I’m booking.</span></label>
@@ -684,7 +687,7 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
       <!-- split amount: only for Spa Heum (booking fee + venue deposit) -->
       <div class="pay-break" id="payBreak" hidden>
         <div class="pb-row"><span data-i18n="dep_fee">Booking fee</span><b id="pbFee">$9.90</b></div>
-        <div class="pb-row"><span data-i18n="dep_deposit">Spa Heum deposit (₩50,000)</span><b id="pbDep">$38.00</b></div>
+        <div class="pb-row"><span data-i18n="dep_deposit">Spa Heum deposit (₩50,000, VAT incl.)</span><b id="pbDep">$38.00</b></div>
         <div class="pb-row pb-total"><span data-i18n="dep_total">Total today</span><b id="pbTotal">$47.90</b></div>
       </div>
 
@@ -733,8 +736,8 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
       </div>
 
       <div class="pp-fallback" id="payFallback" hidden>
-        <p data-i18n="fb_msg">Secure card checkout couldn't load on this connection.</p>
-        <a class="btn btn-ghost" id="payFallbackLink" href="https://tally.so/r/vXr0r0" target="_blank" rel="noopener" data-i18n="fb_btn">Send the request here instead</a>
+        <p id="payFallbackMsg" data-i18n="fb_msg">Secure card checkout couldn't load on this connection.</p>
+        <a class="btn btn-ghost" id="payFallbackLink" href="https://tally.so/r/vXr0r0" target="_blank" rel="noopener">Send the request here instead</a>
       </div>
 
       <!-- paid state (replaces the checkout block) -->
@@ -744,7 +747,7 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
         <p data-i18n="done_body">We have your request. We call the shop in Korean and reply within 2 hours (09:00–22:00 KST) with a confirmed time and your English voucher.</p>
         <div class="done-break" id="doneBreak" hidden>
           <div><span data-i18n="dep_fee">Booking fee</span><b id="dbFee">$9.90</b></div>
-          <div><span data-i18n="dep_deposit">Spa Heum deposit (₩50,000)</span><b id="dbDep">$38.00</b></div>
+          <div><span data-i18n="dep_deposit">Spa Heum deposit (₩50,000, VAT incl.)</span><b id="dbDep">$38.00</b></div>
           <p data-i18n="done_dep_note">The ₩50,000 deposit is deducted when you pay for your treatment at Spa Heum.</p>
         </div>
         <div class="done-ref"><span data-i18n="done_ref">Booking reference</span><b id="doneRef">—</b></div>
@@ -755,7 +758,7 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
           <p class="up-kicker" data-i18n="up_kicker">While we call the shop</p>
           <p class="up-title" data-i18n="up_title">Add a second stop</p>
           <div class="up-grid" id="upsellGrid"></div>
-          <p class="up-note" data-i18n="up_note">Same $9.90 booking fee · full refund if we can’t get you in</p>
+          <p class="up-note" data-i18n="up_note">Same booking fee · full refund if we can’t get you in</p>
         </div>
       </div>
 
@@ -764,7 +767,7 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
         <div><b>2</b><span data-i18n="flow2">We call the shop in Korean</span></div>
         <div><b>3</b><span data-i18n="flow3">Confirmed time + voucher in 2h</span></div>
       </div>
-      <p class="sec-fineprint" data-i18n="preview_note">Payment is processed by PayPal. Booking fee $9.90 USD, refunded in full if none of your times can be confirmed.</p>
+      <p class="sec-fineprint" data-i18n="preview_note">Payment is processed by PayPal. The booking fee shown above, refunded in full if none of your times can be confirmed.</p>
     </section>
 
     <input type="hidden" name="ref" id="f-ref" value="">
@@ -793,8 +796,8 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
       </dl>
       <p class="sum-hint" id="sumHint" data-i18n="sum_hint">Fill in your details — this updates as you go.</p>
       <div class="sum-break" id="sumBreak" hidden>
-        <div class="sb-row"><span data-i18n="dep_fee">Booking fee</span><b>$9.90</b></div>
-        <div class="sb-row"><span data-i18n="dep_deposit">Spa Heum deposit (₩50,000)</span><b id="sbDep">$38.00</b></div>
+        <div class="sb-row"><span data-i18n="dep_fee">Booking fee</span><b id="sbFee">$9.90</b></div>
+        <div class="sb-row"><span data-i18n="dep_deposit">Spa Heum deposit (₩50,000, VAT incl.)</span><b id="sbDep">$38.00</b></div>
       </div>
       <div class="sum-total">
         <span class="lbl" data-i18n="sum_total">Total today</span>
@@ -835,7 +838,7 @@ const I18N = {
     head_pill:"Secure checkout · PayPal",
     header_reply:"Reply within 2 hours · 09:00–22:00 KST",
     h1:"<span class=\"l1\">Send the salon link.</span><span class=\"l2\">We make the <em>Korean call</em>.</span>",
-    lead:"Fill in your request and pay the $9.90 booking fee on this page — no second form, no jumping to another site. If none of your times can be confirmed, you get every cent back.",
+    lead:"Fill in your request and pay the booking fee on this page — no second form, no jumping to another site. If none of your times can be confirmed, you get every cent back.",
     chip1:"No Korean number", chip2:"Reply within 2 hours", chip3:"Salon price paid at the venue",
     step1:"Details", step2:"Payment",
     sec1_kicker:"Contact", sec1_title:"How we reach you",
@@ -851,7 +854,7 @@ const I18N = {
     f_venue:"Which venue should we book?",
     v_own:"A salon or spa I found myself", v_reco:"Not sure yet — recommend one for me",
     v_mybom:"MY SPRING, HAIR · Sinsa, Gangnam · private 1:1 · English spoken · closed Thu & Sun",
-    v_heum:"Spa Heum · Korean scrub · Yeoksam, Gangnam · women only · private rooms · 12:00–17:00 weekdays first",
+    v_heum:"Spa Heum · Korean scrub · Yeoksam, Gangnam · women only · private rooms · weekday 12:00–17:00 start times",
     v_blossom:"Personal Blossom · Personal color · Yangjae, Gangnam · 1:1 80 min · 2 guests 2 h · Mon–Sat 09:20–20:00",
     f_salon:"Salon or spa name", f_link:"Salon link (Instagram or Naver Map)",
     hint_own:"An Instagram link is enough — we find the number and call them.",
@@ -885,10 +888,18 @@ const I18N = {
     heum_1:"Spa Heum: pregnancy under 14 weeks cannot be treated",
     heum_2:"oil or aroma allergy may be declined",
     heum_3:"guests who are elderly, have difficulty standing, or have hypertension need a female companion.",
+    heum_4:"arriving 15+ minutes late shortens the course and the powder-room time; more than 40 minutes late and the course cannot be given.",
+    heum_5:"booking during your period is fine — the venue has no restriction.",
+    heum_window:"Spa Heum takes foreign guests on weekdays (Mon–Fri), 12:00–17:00 start times. 17:00 means the treatment starts at 17:00 — not the last entry. Choose a weekday and a time in that window.",
+    err_heum_weekday:"Spa Heum takes weekday bookings only — choose Mon–Fri.",
+    err_heum_time:"Spa Heum times are 12:00–17:00 treatment start times. Choose a time in that window.",
+    regular_open:"Regular $9.90", price_note_open:"Open special · 50% off",
+    pay_fee_note_open:"The $4.90 open special is our booking fee (regular $9.90). The treatment is paid at the salon’s listed price when you visit — we never add to it.",
+    bar_sub_open:"Open special · full refund if we can’t get you in",
     sec5_kicker:"Agreement", sec5_title:"Before you pay",
     sec5_sub:"These are the terms you agree to when you send the request.",
     agree_all:"Agree to all",
-    ag1:"I understand the $9.90 is an early-bird booking fee.",
+    ag1:"I understand the booking fee shown above is an early-bird booking fee.",
     ag2:"I understand that if none of the times I gave can be confirmed, I get a 100% refund.",
     ag3:"I understand that once a booking is confirmed, a no-show or a cancellation within 24 hours may forfeit any deposit.",
     ag4:"For booking and visit confirmation, I agree that K-Pass Beauty may share my name, contact, party size, treatment and preferred times with the venue I’m booking.",
@@ -903,7 +914,7 @@ const I18N = {
     pay_card:"Pay $9.90 with card",
     methods:"Card, Apple Pay or PayPal. No PayPal account needed.",
     flow1:"Pay on this page", flow2:"We call the shop in Korean", flow3:"Confirmed time + voucher in 2h",
-    preview_note:"Payment is processed by PayPal · booking fee $9.90 USD. Full refund if none of your times can be confirmed.",
+    preview_note:"Payment is processed by PayPal · the booking fee shown above. Full refund if none of your times can be confirmed.",
     pp_title:"Pay $9.90 — PayPal or card",
     pp_title_card:"Pay $9.90 by card",
     pp_back:"Edit details",
@@ -917,12 +928,14 @@ const I18N = {
     pp_capture_failed:"The payment went through but we couldn't confirm it here. Email us your PayPal receipt and we'll attach it to your booking.",
     fb_msg:"Secure card checkout couldn't load on this connection.",
     fb_btn:"Send the request here instead",
+    fb_msg_heum:"Secure card checkout couldn’t load on this connection. Send the booking request by email and we’ll take it from there.",
+    fb_btn_heum:"Send booking request via email",
     done_title:"Request sent — $9.90 paid",
     done_body:"We have your request. We call the shop in Korean and reply within 2 hours (09:00–22:00 KST) with a confirmed time and your English voucher.",
     done_ref:"Booking reference",
     done_note:"Keep this page or your PayPal receipt. If none of your times can be confirmed, you get 100% back.",
     up_kicker:"While we call the shop", up_title:"Add a second stop", up_cta:"See times",
-    up_note:"Same $9.90 booking fee · full refund if we can’t get you in",
+    up_note:"Same booking fee · full refund if we can’t get you in",
     up_blossom:"Personal color · Yangjae · translator on site · 1:1 80 min or 2 guests 2 h",
     up_heum:"Korean scrub · Yeoksam · women only · private rooms",
     up_mybom:"Hair · Sinsa · one chair, English at the chair",
@@ -935,7 +948,7 @@ const I18N = {
     sum_b1:"No Korean number needed", sum_b2:"English voucher to show at the counter",
     sum_b3:"Reply within 2 hours, 09:00–22:00 KST",
     sum_foot:"You pay the salon’s listed price at the venue. No markups.",
-    dep_fee:"Booking fee", dep_deposit:"Spa Heum deposit (₩50,000)", dep_total:"Total today",
+    dep_fee:"Booking fee", dep_deposit:"Spa Heum deposit (₩50,000, VAT incl.)", dep_total:"Total today",
     dep_title:"Spa Heum asks for a ₩50,000 deposit",
     dep_body:"You pay it here, once, together with the booking fee. When you pay for your treatment at the venue, the ₩50,000 deposit is deducted — you only pay the rest. If none of your times can be confirmed, the booking fee and the deposit are both refunded in full.",
     dep_short:"The ₩50,000 deposit is deducted from your treatment at the venue.",
@@ -966,7 +979,7 @@ const I18N = {
     head_pill:"安全な決済 · PayPal",
     header_reply:"2時間以内に返信・09:00–22:00 KST",
     h1:"<span class=\"l1\">サロンのリンクを送るだけ。</span><span class=\"l2\">韓国語の電話は<em>こちらで</em>。</span>",
-    lead:"ご希望の内容を入力し、この画面で予約代行料 $9.90 をお支払いください。別フォームへの移動はありません。ご希望の日時がすべて確定できない場合は全額返金します。",
+    lead:"ご希望の内容を入力し、この画面で予約代行料をお支払いください。別フォームへの移動はありません。ご希望の日時がすべて確定できない場合は全額返金します。",
     chip1:"韓国番号不要", chip2:"2時間以内に返信", chip3:"施術代は店舗でお支払い",
     step1:"ご予約内容", step2:"お支払い",
     sec1_kicker:"ご連絡先", sec1_title:"ご連絡先",
@@ -982,7 +995,7 @@ const I18N = {
     f_venue:"ご希望の店舗はありますか？",
     v_own:"自分で見つけた店舗がある", v_reco:"まだ決めていないので、おすすめを知りたい",
     v_mybom:"MY SPRING, HAIR・江南 新沙／1対1／英語対応／木・日定休",
-    v_heum:"Spa Heum（スパ・ヘウム）・韓国式あかすり・江南 駅三／女性専用／個室／平日 12:00–17:00 優先",
+    v_heum:"Spa Heum（スパ・ヘウム）・韓国式あかすり・江南 駅三／女性専用／個室／平日 12:00–17:00は施術開始時刻",
     v_blossom:"Personal Blossom（퍼스널블라썸）・パーソナルカラー・江南 良才／1対1 80分・2名 2時間／月〜土 09:20–20:00",
     f_salon:"店名", f_link:"店舗リンク（Instagram または NAVERマップ）",
     hint_own:"Instagramのリンクだけで大丈夫です。こちらで番号を調べて電話します。",
@@ -1016,10 +1029,18 @@ const I18N = {
     heum_1:"Spa Heum：妊娠14週未満の方は施術を受けられません",
     heum_2:"オイル・アロマのアレルギーがある場合、お断りすることがあります",
     heum_3:"高齢の方、立ち姿勢が困難な方、高血圧の方は女性の付き添いが必要です。",
+    heum_4:"15分以上遅れるとコースとパウダールームの時間が短くなります。予約時刻から40分を過ぎると、コースの施術自体ができません。",
+    heum_5:"生理中でも予約できます。店舗の制限はありません。",
+    heum_window:"Spa Heum は平日（月〜金）12:00〜17:00 の施術開始枠のみ承ります。17:00 は最終入場ではなく、17:00 開始の枠です。平日のこの時間帯からお選びください。",
+    err_heum_weekday:"Spa Heum は平日のみの受付です。月〜金からお選びください。",
+    err_heum_time:"Spa Heum の受付は 12:00〜17:00 の施術開始枠です。この時間帯からお選びください。",
+    regular_open:"通常 $9.90", price_note_open:"オープン記念・50%オフ",
+    pay_fee_note_open:"$4.90 はオープン記念の予約代行料です（通常 $9.90）。施術代は来店時に店舗の表示価格をお支払いください。上乗せはありません。",
+    bar_sub_open:"オープン記念・確定できなければ全額返金",
     sec5_kicker:"同意事項", sec5_title:"お支払いの前に",
     sec5_sub:"リクエスト送信時に同意いただく事項です。",
     agree_all:"すべてに同意",
-    ag1:"9.90米ドルは早期割引の予約代行料で、施術代ではないことを理解しました。",
+    ag1:"上記の予約代行料は早期割引の料金で、施術代ではないことを理解しました。",
     ag2:"ご希望の日時のいずれも確定できない場合、支払済みの予約代行料が全額返金されることを理解しました。",
     ag3:"予約確定後の無断キャンセルや24時間以内のキャンセルでは、店舗の規定により予約金が返金されない場合があることを理解しました。",
     ag4:"予約の手配と来店確認のため、K-Pass Beauty が私の氏名・連絡先（電話またはメッセンジャー）・人数・希望メニューと日時を、予約する店舗に提供することに同意します。",
@@ -1034,7 +1055,7 @@ const I18N = {
     pay_card:"カードで $9.90 を支払う",
     methods:"カード・Apple Pay・PayPal。PayPalアカウントは不要です。",
     flow1:"この画面で支払い", flow2:"韓国語で店舗へ電話", flow3:"2時間以内に確定日時とバウチャー",
-    preview_note:"お支払いは PayPal で処理されます（予約手数料 $9.90 USD）。ご希望の日時がすべて確定できない場合は全額返金します。",
+    preview_note:"お支払いは PayPal で処理されます（予約手数料は上記の金額）。ご希望の日時がすべて確定できない場合は全額返金します。",
     pp_title:"$9.90 を支払う — PayPal またはカード",
     pp_title_card:"$9.90 をカードで支払う",
     pp_back:"入力内容を修正",
@@ -1048,12 +1069,14 @@ const I18N = {
     pp_capture_failed:"お支払いは完了しましたが、こちらで確認できませんでした。PayPal のレシートをメールでお送りください。",
     fb_msg:"この接続ではカード決済画面を読み込めませんでした。",
     fb_btn:"こちらから申請する",
+    fb_msg_heum:"この接続ではカード決済画面を読み込めませんでした。メールで予約リクエストをお送りください。手配はこちらで進めます。",
+    fb_btn_heum:"メールで予約リクエストを送る",
     done_title:"申請を送信しました — $9.90 支払い済み",
     done_body:"ご依頼を受け付けました。韓国語で店舗に電話し、2時間以内（09:00–22:00 KST）に確定日時と英語のバウチャーをお送りします。",
     done_ref:"予約番号",
     done_note:"このページまたは PayPal のレシートを保存してください。ご希望の日時がすべて確定できない場合は全額返金します。",
     up_kicker:"お店に電話している間に", up_title:"もう一軒いかがですか", up_cta:"空きを見る",
-    up_note:"予約代行料は同じ $9.90・日程が取れなければ全額返金",
+    up_note:"予約代行料は同じ料金・日程が取れなければ全額返金",
     up_blossom:"パーソナルカラー・良才／現場通訳・1対1 80分または2名2時間",
     up_heum:"韓国式あかすり・駅三／女性専用・個室",
     up_mybom:"ヘア・新沙／1チェア・英語でオーダー",
@@ -1066,7 +1089,7 @@ const I18N = {
     sum_b1:"韓国番号は不要", sum_b2:"カウンターで見せる英語のバウチャー",
     sum_b3:"2時間以内に返信・09:00–22:00 KST",
     sum_foot:"施術代は店舗の表示価格をそのままお支払いください。上乗せはありません。",
-    dep_fee:"予約代行料", dep_deposit:"Spa Heum 予約金（₩50,000）", dep_total:"本日の合計",
+    dep_fee:"予約代行料", dep_deposit:"Spa Heum 予約金（₩50,000・税込）", dep_total:"本日の合計",
     dep_title:"Spa Heum は予約金 ₩50,000 が必要です",
     dep_body:"予約代行料と一緒に、この画面で一度にお支払いください。来店時に施術代を支払う際、₩50,000 の予約金が差し引かれ、残りの金額のみのお支払いになります。ご希望の日時がすべて確定できない場合は、予約代行料と予約金の全額を返金します。",
     dep_short:"₩50,000 の予約金は来店時の施術代から差し引かれます。",
@@ -1097,7 +1120,7 @@ const I18N = {
     head_pill:"安全付款 · PayPal",
     header_reply:"2 小時內回覆・09:00–22:00 KST",
     h1:"<span class=\"l1\">把店家連結傳過來。</span><span class=\"l2\"><em>韓文電話</em>由我們來打。</span>",
-    lead:"在同一頁填寫需求並支付 $9.90 預約代辦費，不必跳轉到其他表單。若您提供的時段皆無法確認，將全額退還。",
+    lead:"在同一頁填寫需求並支付預約代辦費，不必跳轉到其他表單。若您提供的時段皆無法確認，將全額退還。",
     chip1:"不需韓國號碼", chip2:"2 小時內回覆", chip3:"療程費於店家現場支付",
     step1:"預約內容", step2:"付款",
     sec1_kicker:"聯絡資訊", sec1_title:"怎麼聯絡您",
@@ -1113,7 +1136,7 @@ const I18N = {
     f_venue:"想預約哪一家店？",
     v_own:"已有想去的店", v_reco:"還沒決定，希望得到推薦",
     v_mybom:"MY SPRING, HAIR（江南新沙／一對一／可用英文溝通／週四、週日公休）",
-    v_heum:"Spa Heum（스파 헤움）・韓式搓澡・江南 驛三／女性專用／獨立包廂／平日 12:00–17:00 優先",
+    v_heum:"Spa Heum（스파 헤움）・韓式搓澡・江南 驛三／女性專用／獨立包廂／平日 12:00–17:00 為療程開始時間",
     v_blossom:"Personal Blossom（퍼스널블라썸）・個人色彩・江南 良才／一對一 80 分鐘・2 人 2 小時／週一至週六 09:20–20:00",
     f_salon:"店名", f_link:"店家連結（Instagram 或 NAVER 地圖）",
     hint_own:"只要 Instagram 連結就好，我們會找到電話並致電。",
@@ -1147,10 +1170,18 @@ const I18N = {
     heum_1:"Spa Heum：懷孕未滿 14 週無法接受療程",
     heum_2:"對精油或香氛過敏者，店家可能婉拒服務",
     heum_3:"年長者、站立困難或有高血壓者，需由女性親友陪同。",
+    heum_4:"遲到 15 分鐘以上，療程與梳妝室時間會縮短；超過預約時間 40 分鐘，則無法進行療程。",
+    heum_5:"生理期間也可以預約，店家沒有限制。",
+    heum_window:"Spa Heum 僅接受平日（週一至週五）12:00–17:00 的療程開始時段。17:00 為 17:00 開始，並非最後入場。請選擇平日的此時段。",
+    err_heum_weekday:"Spa Heum 僅接受平日預約，請選擇週一至週五。",
+    err_heum_time:"Spa Heum 的時段為 12:00–17:00 的療程開始時間，請選擇此時段。",
+    regular_open:"原價 $9.90", price_note_open:"開幕優惠・半價",
+    pay_fee_note_open:"$4.90 是開幕優惠的預約代辦費（原價 $9.90）。療程費於到店時依店家標價支付，我們不會加價。",
+    bar_sub_open:"開幕優惠・無法確認時全額退還",
     sec5_kicker:"同意事項", sec5_title:"付款前請確認",
     sec5_sub:"送出申請時，即表示同意以下事項。",
     agree_all:"全部同意",
-    ag1:"我了解 USD 9.90 是早鳥預約代辦費，不含療程費。",
+    ag1:"我了解上方顯示的預約代辦費為早鳥價，不含療程費。",
     ag2:"我了解我提供的候選時段皆無法確認時，已付的代辦費將全額退還。",
     ag3:"我了解預約確認後若未到店或在 24 小時內取消，店家可能依其規定不退訂金。",
     ag4:"為代為預約及到店確認，我同意 K-Pass Beauty 將我的姓名、聯絡方式（電話或通訊軟體）、預約人數、療程項目與希望時間提供給該預約店家。",
@@ -1165,7 +1196,7 @@ const I18N = {
     pay_card:"以信用卡支付 $9.90",
     methods:"信用卡、Apple Pay 或 PayPal，無需 PayPal 帳號。",
     flow1:"在此頁付款", flow2:"我們致電店家（韓文）", flow3:"2 小時內取得確認時段與憑證",
-    preview_note:"付款由 PayPal 處理（預約費 $9.90 USD）。若您希望的時段皆無法確認，將全額退款。",
+    preview_note:"付款由 PayPal 處理（預約費為上方金額）。若您希望的時段皆無法確認，將全額退款。",
     pp_title:"支付 $9.90 — PayPal 或信用卡",
     pp_title_card:"以信用卡支付 $9.90",
     pp_back:"修改資料",
@@ -1179,12 +1210,14 @@ const I18N = {
     pp_capture_failed:"付款已完成，但我們無法在此確認。請將 PayPal 收據寄給我們，我們會為您附上。",
     fb_msg:"此連線無法載入信用卡付款頁面。",
     fb_btn:"改由此處送出申請",
+    fb_msg_heum:"此連線無法載入信用卡付款頁面。請以電子郵件送出預約申請，我們會接著為您處理。",
+    fb_btn_heum:"以電子郵件送出預約申請",
     done_title:"申請已送出 — 已支付 $9.90",
     done_body:"我們已收到您的申請。我們會以韓語致電店家，並在 2 小時內（09:00–22:00 KST）回覆確認時段與英文憑證。",
     done_ref:"預約編號",
     done_note:"請保留此頁面或 PayPal 收據。若您希望的時段皆無法確認，將全額退款。",
     up_kicker:"我們正在致電店家", up_title:"再加一個行程", up_cta:"查看時段",
-    up_note:"預約代辦費同為 $9.90・時段無法安排全額退款",
+    up_note:"預約代辦費同為相同金額・時段無法安排全額退款",
     up_blossom:"個人色彩・良才／現場口譯・一對一 80 分鐘或 2 人 2 小時",
     up_heum:"韓式搓澡・驛三／女性專用・獨立包廂",
     up_mybom:"髮型・新沙／一座位・可用英語溝通",
@@ -1197,7 +1230,7 @@ const I18N = {
     sum_b1:"不需韓國號碼", sum_b2:"可在櫃檯出示的英文憑證",
     sum_b3:"2 小時內回覆・09:00–22:00 KST",
     sum_foot:"療程費依店家標價現場支付，我們不會加價。",
-    dep_fee:"預約代辦費", dep_deposit:"Spa Heum 訂金（₩50,000）", dep_total:"今日合計",
+    dep_fee:"預約代辦費", dep_deposit:"Spa Heum 訂金（₩50,000・含稅）", dep_total:"今日合計",
     dep_title:"Spa Heum 需先支付 ₩50,000 訂金",
     dep_body:"請在本頁與預約代辦費一併一次付清。到店支付療程費時，會扣除 ₩50,000 訂金，只需支付剩餘金額。若您提供的時段皆無法確認，預約代辦費與訂金將全額退還。",
     dep_short:"₩50,000 訂金將於到店支付療程費時扣除。",
@@ -1228,7 +1261,7 @@ const I18N = {
     head_pill:"安全支付 · PayPal",
     header_reply:"2 小时内回复・09:00–22:00 KST",
     h1:"<span class=\"l1\">把店铺链接发给我们。</span><span class=\"l2\"><em>韩语电话</em>由我们来打。</span>",
-    lead:"在同一页填写需求并支付 $9.90 预约代办费，无需跳转其他表单。若您提供的时段均无法确认，将全额退款。",
+    lead:"在同一页填写需求并支付预约代办费，无需跳转其他表单。若您提供的时段均无法确认，将全额退款。",
     chip1:"无需韩国号码", chip2:"2 小时内回复", chip3:"项目费到店支付",
     step1:"预约内容", step2:"支付",
     sec1_kicker:"联系信息", sec1_title:"如何联系您",
@@ -1244,7 +1277,7 @@ const I18N = {
     f_venue:"想预约哪一家店？",
     v_own:"已有想去的店", v_reco:"还没决定，希望得到推荐",
     v_mybom:"MY SPRING, HAIR（江南新沙／一对一／可用英文沟通／周四、周日公休）",
-    v_heum:"Spa Heum（스파 헤움）・韩式搓澡・江南 驿三／女性专用／独立包间／平日 12:00–17:00 优先",
+    v_heum:"Spa Heum（스파 헤움）・韩式搓澡・江南 驿三／女性专用／独立包间／平日 12:00–17:00 为疗程开始时间",
     v_blossom:"Personal Blossom（퍼스널블라썸）・个人色彩・江南 良才／一对一 80 分钟・2 人 2 小时／周一至周六 09:20–20:00",
     f_salon:"店名", f_link:"店铺链接（Instagram 或 NAVER 地图）",
     hint_own:"只要 Instagram 链接就好，我们会找到电话并致电。",
@@ -1278,10 +1311,18 @@ const I18N = {
     heum_1:"Spa Heum：怀孕未满 14 周无法接受疗程",
     heum_2:"对精油或香氛过敏者，店家可能婉拒服务",
     heum_3:"年长者、站立困难或有高血压者，需由女性亲友陪同。",
+    heum_4:"迟到 15 分钟以上，疗程与化妆室时间会缩短；超过预约时间 40 分钟，则无法进行疗程。",
+    heum_5:"生理期间也可以预约，店家没有限制。",
+    heum_window:"Spa Heum 仅接受平日（周一至周五）12:00–17:00 的疗程开始时段。17:00 为 17:00 开始，并非最后入场。请选择平日的此时间段。",
+    err_heum_weekday:"Spa Heum 仅接受平日预约，请选择周一至周五。",
+    err_heum_time:"Spa Heum 的时段为 12:00–17:00 的疗程开始时间，请选择此时间段。",
+    regular_open:"原价 $9.90", price_note_open:"开业优惠・半价",
+    pay_fee_note_open:"$4.90 是开业优惠的预约代办费（原价 $9.90）。项目费于到店时按店家标价支付，我们不会加价。",
+    bar_sub_open:"开业优惠・无法确认时全额退款",
     sec5_kicker:"同意事项", sec5_title:"支付前请确认",
     sec5_sub:"提交申请时，即表示同意以下事项。",
     agree_all:"全部同意",
-    ag1:"我了解 USD 9.90 是早鸟预约代办费，不含项目费。",
+    ag1:"我了解上方显示的预约代办费为早鸟价，不含项目费。",
     ag2:"我了解我提供的候选时段均无法确认时，已付的代办费将全额退还。",
     ag3:"我了解预约确认后若未到店或在 24 小时内取消，店家可能依其规定不退订金。",
     ag4:"为代为预约及到店确认，我同意 K-Pass Beauty 将我的姓名、联系方式（电话或通讯软件）、预约人数、项目与希望时间提供给该预约店家。",
@@ -1296,7 +1337,7 @@ const I18N = {
     pay_card:"用银行卡支付 $9.90",
     methods:"银行卡、Apple Pay 或 PayPal，无需 PayPal 账户。",
     flow1:"在此页支付", flow2:"我们致电店家（韩语）", flow3:"2 小时内取得确认时段与凭证",
-    preview_note:"付款由 PayPal 处理（预约费 $9.90 USD）。若您希望的时段均无法确认，将全额退款。",
+    preview_note:"付款由 PayPal 处理（预约费为上方金额）。若您希望的时段均无法确认，将全额退款。",
     pp_title:"支付 $9.90 — PayPal 或信用卡",
     pp_title_card:"用信用卡支付 $9.90",
     pp_back:"修改信息",
@@ -1310,12 +1351,14 @@ const I18N = {
     pp_capture_failed:"付款已完成，但我们无法在此确认。请把 PayPal 收据发给我们，我们会为您附上。",
     fb_msg:"此网络无法加载信用卡付款页面。",
     fb_btn:"改从这里提交申请",
+    fb_msg_heum:"此网络无法加载信用卡支付页面。请通过电子邮件发送预约申请，我们会继续为您处理。",
+    fb_btn_heum:"通过电子邮件发送预约申请",
     done_title:"申请已提交 — 已支付 $9.90",
     done_body:"我们已收到您的申请。我们会用韩语致电店家，并在 2 小时内（09:00–22:00 KST）回复确认时段和英文凭证。",
     done_ref:"预约编号",
     done_note:"请保留此页面或 PayPal 收据。若您希望的时段均无法确认，将全额退款。",
     up_kicker:"我们正在致电店家", up_title:"再加一个行程", up_cta:"查看时段",
-    up_note:"预约代办费同为 $9.90・时段无法安排全额退款",
+    up_note:"预约代办费同为相同金额・时段无法安排全额退款",
     up_blossom:"个人色彩・良才／现场口译・一对一 80 分钟或 2 人 2 小时",
     up_heum:"韩式搓澡・驿三／女性专用・独立包厢",
     up_mybom:"发型・新沙／一个座位・可用英语沟通",
@@ -1328,7 +1371,7 @@ const I18N = {
     sum_b1:"无需韩国号码", sum_b2:"可在柜台出示的英文凭证",
     sum_b3:"2 小时内回复・09:00–22:00 KST",
     sum_foot:"项目费按店家标价现场支付，我们不会加价。",
-    dep_fee:"预约代办费", dep_deposit:"Spa Heum 定金（₩50,000）", dep_total:"今日合计",
+    dep_fee:"预约代办费", dep_deposit:"Spa Heum 定金（₩50,000・含税）", dep_total:"今日合计",
     dep_title:"Spa Heum 需先支付 ₩50,000 定金",
     dep_body:"请在本页与预约代办费一并一次付清。到店支付项目费用时，会扣除 ₩50,000 定金，只需支付剩余金额。若您提供的时段均无法确认，预约代办费与定金将全额退还。",
     dep_short:"₩50,000 定金将于到店支付项目费时扣除。",
@@ -1370,7 +1413,14 @@ const tf = (k, vars)=>{ let s = t(k); if(vars){ Object.keys(vars).forEach(functi
    일반 매장 $9.90 · 스파 헤움 $9.90 + 예약금 $38.00(₩50,000).
    5만 원 환산: ₩50,000 ÷ 1,312.8원/$ = $38.09 → $38.00 고정(12/05 예약금 PayPal 링크와 동일).
    금액의 최종 판정은 워커(kpass-booking)가 한다 — 여기 숫자는 안내·표시용이고, 서버가 같은 규칙을 다시 계산한다. */
-const FEE_USD = 9.9, DEPOSIT_USD = 38.0, DEPOSIT_KRW = 50000, KRW_TXT = "₩50,000";
+const FEE_USD = 9.9, OPEN_FEE_USD = 4.9, DEPOSIT_USD = 38.0, DEPOSIT_KRW = 50000, KRW_TXT = "₩50,000";
+/* 오픈 특가(2026-12-08 15:45 기복님 확정): 스파 헤움·나의봄헤어 대행료 1개월 한정 $4.90(정가 $9.90).
+   종료일 2027-01-08 23:59:59 KST(2027-01-08T14:59:59Z) — 그 시각이 지나면 두 매장도 자동으로 $9.90.
+   서버(kpass-booking)는 env OPEN_FEE_UNTIL로 같은 시각을 보고 금액을 정한다(최종 금액은 서버). */
+const OPEN_FEE_UNTIL = "2027-01-08T14:59:59Z";
+const OPEN_FEE_UNTIL_MS = Date.parse(OPEN_FEE_UNTIL);
+function openFeeOn(){ return Date.now() < OPEN_FEE_UNTIL_MS; }
+const MYSPRING_RE = /my\s*spring|나의\s*봄|나의봄|my-spring/i;
 const usd = (v)=> "$" + Number(v).toFixed(2);
 const HEUM_RE = /spa\s*[-_ ]?heum|spaheum|스파\s*헤움/i;
 
@@ -1404,13 +1454,18 @@ function buildCountry(){
   sel.value = prev;
 }
 function buildTimes(){
+  const heum = isHeumBooking();
+  const list = heum ? HEUM_TIME_VALUES : TIMES;
   document.querySelectorAll("select[id^='f-t']").forEach(sel=>{
     const prev = sel.value;
     sel.innerHTML = "";
-    const o = document.createElement("option"); o.value=""; o.textContent = t("ph_time"); sel.appendChild(o);
-    TIMES.forEach(v=>{ const op=document.createElement("option"); op.value=v; op.textContent=v; sel.appendChild(op); });
-    const un = document.createElement("option"); un.value="unsure"; un.textContent=t("time_unsure"); sel.appendChild(un);
-    sel.value = prev;
+    const o = document.createElement("option");
+    o.value = ""; o.textContent = t("ph_time"); sel.appendChild(o);
+    list.forEach(v=>{ const op=document.createElement("option"); op.value=v; op.textContent=v; sel.appendChild(op); });
+    if(!heum){
+      const un = document.createElement("option"); un.value="unsure"; un.textContent=t("time_unsure"); sel.appendChild(un);
+    }
+    sel.value = list.indexOf(prev) >= 0 ? prev : "";
   });
 }
 
@@ -1497,39 +1552,95 @@ function isHeumBooking(){
   const link = $("f-link") ? $("f-link").value.trim() : "";
   return HEUM_RE.test(salon + " " + link);
 }
-function payTotal(heum){ return FEE_USD + (heum ? DEPOSIT_USD : 0); }
+/* 나의봄헤어(MY SPRING, HAIR) — 매장 카드(venue=mybom) 또는 '내가 찾은 매장'에 이름/링크로 적은 경우. */
+function isMySpringBooking(){
+  const v = radioVal("venue");
+  if(v === "mybom") return true;
+  if(v !== "own") return false;
+  const salon = $("f-salon") ? $("f-salon").value.trim() : "";
+  const link = $("f-link") ? $("f-link").value.trim() : "";
+  return MYSPRING_RE.test(salon + " " + link);
+}
+function feeUsd(){
+  return isOpenPrice() ? OPEN_FEE_USD : FEE_USD;
+}
+function payTotal(heum){ return feeUsd() + (heum ? DEPOSIT_USD : 0); }
+/* 오픈 특가 대상 매장이면서 종료 시각(2027-01-08 23:59:59 KST) 전일 때만 $4.90. */
+function isOpenPrice(){ return (isHeumBooking() || isMySpringBooking()) && openFeeOn(); }
 function ppTitleFor(useCard){
   const total = usd(payTotal(isHeumBooking()));
-  if(useCard) return isHeumBooking() ? tf("pp_title_card_heum", {total: total}) : t("pp_title_card");
-  return isHeumBooking() ? tf("pp_title_heum", {total: total}) : t("pp_title");
+  /* 스파 헤움은 특가 종료 후에도 합산액($9.90+$38.00)이 정가와 다르므로 실제 금액을 쓴다. */
+  const useTotal = isHeumBooking() || isOpenPrice();
+  if(useCard) return useTotal ? tf("pp_title_card_heum", {total: total}) : t("pp_title_card");
+  return useTotal ? tf("pp_title_heum", {total: total}) : t("pp_title");
 }
 function syncFee(){
   const heum = isHeumBooking();
+  const open = isOpenPrice();                     // 오픈 특가 대상(스파 헤움·나의봄헤어) + 종료 전
+  const fee = feeUsd();
   const total = usd(payTotal(heum));
   const set = (id, txt)=>{ const el = $(id); if(el) el.textContent = txt; };
   const show = (id, on)=>{ const el = $(id); if(el) el.hidden = !on; };
   set("priceAmount", total);
-  set("pbFee", usd(FEE_USD)); set("pbDep", usd(DEPOSIT_USD)); set("pbTotal", total);
-  set("dbFee", usd(FEE_USD)); set("dbDep", usd(DEPOSIT_USD)); set("sbDep", usd(DEPOSIT_USD));
+  set("pbFee", usd(fee)); set("pbDep", usd(DEPOSIT_USD)); set("pbTotal", total);
+  set("dbFee", usd(fee)); set("dbDep", usd(DEPOSIT_USD)); set("sbFee", usd(fee)); set("sbDep", usd(DEPOSIT_USD));
   set("sumAmount", total); set("barAmount", total);
-  set("priceNote", heum ? tf("price_note_heum", {fee: usd(FEE_USD), dep: usd(DEPOSIT_USD)}) : t("price_note"));
-  set("feeNote", heum ? tf("pay_fee_note_heum", {fee: usd(FEE_USD), dep: usd(DEPOSIT_USD)}) : t("pay_fee_note"));
-  set("barSub", heum ? t("bar_sub_heum") : t("bar_sub"));
-  set("payCardLbl", heum ? tf("pay_card_heum", {total: total}) : t("pay_card"));
-  set("doneTitle", heum ? tf("done_title_heum", {total: total}) : t("done_title"));
+  set("priceNote", heum ? tf("price_note_heum", {fee: usd(fee), dep: usd(DEPOSIT_USD)})
+                        : open ? t("price_note_open") : t("price_note"));
+  set("feeNote", heum ? tf("pay_fee_note_heum", {fee: usd(fee), dep: usd(DEPOSIT_USD)})
+                      : open ? t("pay_fee_note_open") : t("pay_fee_note"));
+  set("barSub", heum ? t("bar_sub_heum") : open ? t("bar_sub_open") : t("bar_sub"));
+  set("payCardLbl", (heum || open) ? tf("pay_card_heum", {total: total}) : t("pay_card"));
+  set("doneTitle", (heum || open) ? tf("done_title_heum", {total: total}) : t("done_title"));
   set("ppTitle", ppTitleFor(false));
-  show("priceRegular", !heum);
+  /* 정가 취소선 — 일반 매장은 $15.00, 오픈 특가 중인 나의봄헤어는 $9.90.
+     스파 헤움은 분할 표를 쓰므로 숨기고, 특가가 끝난 나의봄헤어는 표시가가 곧 정가라 취소선을 지운다. */
+  const mybom = isMySpringBooking();
+  set("priceRegular", mybom ? t("regular_open") : t("regular"));
+  show("priceRegular", !heum && (mybom ? open : true));
   show("payBreak", heum);
   show("depBox", heum);
   show("sumBreak", heum);
   show("sumDep", heum);
   show("doneBreak", heum);
+  updateFallbackLink();   /* 매장·ref·언어가 바뀌면 폴백 링크도 같이 따라간다(표시 전 항상 최신) */
+}
+
+/* 스파 헤움 시간대 — 평일(월~금) 12:00~17:00 만. 매장 요청(12/08 리허설 피드백). */
+const HEUM_TIME_VALUES = (function(){
+  const out = [];
+  for(let h = 12; h <= 16; h++){ out.push(String(h).padStart(2,"0") + ":00", String(h).padStart(2,"0") + ":30"); }
+  out.push("17:00");
+  return out;
+})();
+function isWeekendValue(v){
+  if(!v) return false;
+  const d = new Date(v + "T00:00:00");
+  const wd = d.getDay();
+  return wd === 0 || wd === 6;
 }
 
 function syncVenue(){
   const v = radioVal("venue");
   $("ownFields").hidden = v !== "own";
   $("recoFields").hidden = v !== "reco";
+  const heumNow = isHeumBooking();
+  const win = $("heumWindow");
+  if(win) win.hidden = !heumNow;
+  /* 스파 헤움 기본 코스: 아래 'Desired treatments'도 비어 있으면 Scrub을 채운다.
+     퍼스널컬러 코스가 남아 있으면 헤움과 맞지 않으므로 함께 정리한다. */
+  if(v === "heum"){
+    const boxes = treatmentBoxes();
+    const checked = boxes.filter(b => b.checked);
+    const nonPc = checked.filter(b => PC_VALUES.indexOf(b.value) < 0);
+    if(!nonPc.length){
+      checked.forEach(b => { if(PC_VALUES.indexOf(b.value) >= 0) b.checked = false; });
+      const scrub = boxes.filter(b => b.value === "Scrub")[0];
+      if(scrub) scrub.checked = true;
+      clearError("treatments");
+    }
+  }
+  if(typeof buildTimes === "function") buildTimes();
   if(PRESET_SALON[v]){
     if(!radioVal("service")){
       const svc = document.querySelector('input[name="service"][value="' + (PRESET_SERVICE[v] || "") + '"]');
@@ -1649,6 +1760,7 @@ try{
   var preCat = (params.get("cat") || "").trim();
   if(preShop){
     var PRE_SHOP_VENUE = { "spa heum":"heum", "spaheum":"heum", "스파 헤움":"heum", "스파헤움":"heum",
+      "my spring, hair":"mybom", "my spring":"mybom", "myspring":"mybom", "나의봄헤어":"mybom", "나의 봄 헤어":"mybom",
       "personal blossom":"blossom", "personalblossom":"blossom", "personal-blossom":"blossom",
       "퍼스널 블라썸":"blossom", "퍼스널블라썸":"blossom" };
     var preVenue = PRE_SHOP_VENUE[preShop.toLowerCase().replace(/\s+/g, " ").trim()] || "";
@@ -1737,6 +1849,17 @@ function validate(){
   slotCheck("f-d2","f-t2","slot2");
   slotCheck("f-d3","f-t3","slot3");
 
+  /* 스파 헤움은 평일 12:00~17:00 만 — 주말·창구 밖 시간은 결제 전에 막는다. */
+  if(isHeumBooking()){
+    [["f-d1","slot1"],["f-d2","slot2"],["f-d3","slot3"]].forEach(([dId,key])=>{
+      if(isWeekendValue($(dId).value)){ setError(key,"err_heum_weekday",$(dId)); bad++; }
+    });
+    [["f-t1","slot1"],["f-t2","slot2"],["f-t3","slot3"]].forEach(([tId,key])=>{
+      const tv = $(tId).value;
+      if(tv && HEUM_TIME_VALUES.indexOf(tv) < 0){ setError(key,"err_heum_time",$(tId)); bad++; }
+    });
+  }
+
   const party = Number($("f-party").value);
   if(!$("f-party").value || !(party>=1)){ setError("party","err_party",$("f-party")); bad++; }
 
@@ -1749,6 +1872,17 @@ function validate(){
 
   return bad;
 }
+
+/* 스파 헤움: 주말 날짜를 고르면 그 자리에서 안내(제출 전에도) */
+[["f-d1","slot1"],["f-d2","slot2"],["f-d3","slot3"]].forEach(([dId,key])=>{
+  const el = $(dId);
+  if(!el) return;
+  el.addEventListener("change", ()=>{
+    if(!isHeumBooking()){ clearError(key); return; }
+    if(isWeekendValue(el.value)) setError(key,"err_heum_weekday",el);
+    else clearError(key);
+  });
+});
 
 /* live clearing once the user has tried to submit */
 let touched = false;
@@ -1776,7 +1910,7 @@ function track(event, payload) {
   try { if (typeof gtag === "function") gtag("event", event, payload); } catch (e) {}
 }
 function items() {
-  const out = [{ item_id: "kpass_booking_fee", item_name: "K-Pass Beauty booking fee", price: FEE_USD, quantity: 1 }];
+  const out = [{ item_id: "kpass_booking_fee", item_name: "K-Pass Beauty booking fee", price: feeUsd(), quantity: 1 }];
   if (isHeumBooking()) {
     out.push({ item_id: "spa_heum_deposit", item_name: "Spa Heum venue deposit (50,000 KRW)", price: DEPOSIT_USD, quantity: 1 });
   }
@@ -1932,6 +2066,53 @@ async function ensurePayPal() {
   return pp;
 }
 
+/* ---------------- 결제 폴백 링크 (2026-12-08) ----------------
+   PayPal SDK를 못 불러와 #payFallback을 띄울 때만 쓰인다(정상 PayPal 경로에는 관여 0).
+   · 스파 헤움: Tally 폼에는 예약금 $38이 없어 금액이 어긋난다 → 메일 요청서(mailto)로 보낸다.
+   · 일반 매장: 언어별 Tally 폼 + f-ref가 있으면 ?ref= 부착. */
+const TALLY_FORM = { en: "vXr0r0", ja: "rDPE2X", "zh-Hant": "kbEZKZ", "zh-Hans": "NqoMbl" };
+function tallyFormId(){
+  if(LANG === "ja") return TALLY_FORM.ja;
+  if(/^zh/i.test(LANG)) return /hant|tw/i.test(LANG) ? TALLY_FORM["zh-Hant"] : TALLY_FORM["zh-Hans"];
+  return TALLY_FORM.en;
+}
+function fallbackTallyUrl(){
+  const ref = $("f-ref") ? String($("f-ref").value || "").trim() : "";
+  return "https://tally.so/r/" + tallyFormId() + (ref ? "?ref=" + encodeURIComponent(ref) : "");
+}
+function fallbackMailto(){
+  const v = (id)=>{ const el = $(id); return el ? String(el.value || "").trim() : ""; };
+  const courses = Array.from(document.querySelectorAll('input[name="treatments"]:checked')).map(c=>c.value).filter(Boolean);
+  const slots = [["f-d1","f-t1"],["f-d2","f-t2"],["f-d3","f-t3"]]
+    .map(([d,tt])=>[v(d), v(tt)]).filter(([d,tt])=>d || tt)
+    .map(([d,tt])=>(d || "-") + " " + (tt || "-"));
+  const messenger = radioVal("messenger");
+  const body = [
+    "Shop: Spa Heum",
+    "Course: " + (courses.length ? courses.join(", ") : "(not sure yet)"),
+    "Date/Time: " + (slots.length ? slots.join(" / ") : "(not sure yet)"),
+    "Guests: " + (v("f-party") || "1"),
+    "Name: " + v("f-name"),
+    "Nationality: " + v("f-country"),
+    "Messenger/ID: " + (messenger ? messenger + " " : "") + v("f-msgid"),
+    "Email: " + v("f-email"),
+    "Ref: " + (v("f-ref") || "-")
+  ].join("\n");
+  return "mailto:hello@kpassbeauty.com"
+    + "?subject=" + encodeURIComponent("[K-Pass Beauty] Spa Heum Booking Request")
+    + "&body=" + encodeURIComponent(body);
+}
+function updateFallbackLink(){
+  const link = $("payFallbackLink"), msg = $("payFallbackMsg");
+  if(!link || !msg) return;
+  const heum = isHeumBooking();
+  link.href = heum ? fallbackMailto() : fallbackTallyUrl();
+  const btnKey = heum ? "fb_btn_heum" : "fb_btn";
+  const msgKey = heum ? "fb_msg_heum" : "fb_msg";
+  if(link.dataset.i18n !== btnKey){ link.dataset.i18n = btnKey; link.textContent = t(btnKey); }
+  if(msg.dataset.i18n !== msgKey){ msg.dataset.i18n = msgKey; msg.textContent = t(msgKey); }
+}
+
 /* ---- panel ---- */
 async function startCheckout(method) {
   touched = true;
@@ -1946,6 +2127,7 @@ async function startCheckout(method) {
   } catch (e) {
     console.error("[kpass] sdk failed", e);
     $("ppPanel").hidden = true;
+    updateFallbackLink();
     $("payFallback").hidden = false;
     $("payBtns").classList.remove("is-busy");
     $("payBtns").hidden = false;
@@ -2044,7 +2226,7 @@ function onPaid(result) {
   bar.classList.remove("show");
   track("purchase", {
     transaction_id: ref,
-    value: Number(result.amount || FEE),
+    value: Number(result.amount || payTotal(isHeumBooking())),
     currency: result.currency || CURRENCY,
     items: items(),
     pp_mode: MODE
