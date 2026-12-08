@@ -183,11 +183,31 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
 .price .amount small{font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--faint);vertical-align:super;margin-left:3px}
 .price-meta{display:flex;flex-direction:column;align-items:flex-end;gap:1px}
 .price .regular{font-size:12.5px;color:var(--faint);text-decoration:line-through;font-weight:600}
-.price .note{font-size:11.5px;color:var(--faint)}
+.price .note{font-size:11.5px;color:var(--faint);white-space:nowrap}
 .refund{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px 14px;border-radius:14px;background:var(--ok-soft);border:1px solid var(--ok-line);color:#1E5A3E}
 .refund svg{flex:0 0 auto;margin-top:1px}
 .refund b{display:block;font-size:13.5px;font-weight:750;line-height:1.4}
 .refund span{display:block;font-size:12px;color:#3E6B52;margin-top:2px;line-height:1.4}
+
+/* ---------- Spa Heum deposit split (2026-12-08) ---------- */
+.pay-break{margin-top:16px;padding:12px 15px;border:1px solid #E6E3DA;border-radius:14px;background:#FDFCFA}
+.pb-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:5px 0;font-size:13px;color:var(--sub)}
+.pb-row b{font-weight:750;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pb-row.pb-total{margin-top:4px;padding-top:9px;border-top:1px solid var(--line);font-size:14px;font-weight:700;color:var(--ink)}
+.pb-row.pb-total b{font-size:19px;font-weight:800;letter-spacing:-.03em}
+.dep-note{display:flex;gap:11px;align-items:flex-start;margin-top:12px;padding:14px 15px;border-radius:14px;border:1.5px solid #E7C98F;background:#FFF9EC;color:#6B4B10}
+.dep-note svg{flex:0 0 auto;margin-top:1px;color:#A97B1E}
+.dep-note b{display:block;font-size:14px;font-weight:800;line-height:1.4;color:#5C3F08}
+.dep-note span{display:block;margin-top:5px;font-size:12.5px;line-height:1.55;color:#7A5A17}
+.sum-break{margin-top:12px;padding-top:2px}
+.sum-break .sb-row{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:12px;color:var(--sub)}
+.sum-break .sb-row b{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.sum-dep{margin-top:8px;font-size:11px;line-height:1.45;color:#A97B1E}
+.done-break{display:inline-block;text-align:left;margin-top:14px;padding:12px 15px;border:1px solid #E6E3DA;border-radius:12px;background:#FDFCFA;font-size:12.5px;min-width:min(340px,100%)}
+.done-break div{display:flex;justify-content:space-between;gap:14px;padding:3px 0}
+.done-break span{color:var(--sub)}
+.done-break b{font-variant-numeric:tabular-nums}
+.done-break p{margin:8px 0 0;font-size:11px;line-height:1.45;color:#A97B1E;max-width:none}
 .fee-note{margin-top:12px;font-size:12.5px;color:var(--sub);line-height:1.5}
 .pay-btns{display:grid;grid-template-columns:1fr 148px;gap:10px;margin-top:18px}
 .btn{display:flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:16px;height:58px;font-size:16.5px;font-weight:750;letter-spacing:-.02em;cursor:pointer;transition:transform .12s,box-shadow .15s,background .15s}
@@ -653,11 +673,27 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
           <p class="pay-sub" data-i18n="pay_sub">This is a request, not a confirmed booking yet. Paying sends it to us on this page — no second form.</p>
         </div>
         <div class="price">
-          <div class="amount"><span>$9.90</span><small>USD</small></div>
+          <div class="amount"><span id="priceAmount">$9.90</span><small>USD</small></div>
           <div class="price-meta">
-            <span class="regular" data-i18n="regular">Regular $15.00</span>
-            <span class="note" data-i18n="price_note">Early-bird fee</span>
+            <span class="regular" id="priceRegular" data-i18n="regular">Regular $15.00</span>
+            <span class="note" id="priceNote" data-i18n="price_note">Early-bird fee</span>
           </div>
+        </div>
+      </div>
+
+      <!-- split amount: only for Spa Heum (booking fee + venue deposit) -->
+      <div class="pay-break" id="payBreak" hidden>
+        <div class="pb-row"><span data-i18n="dep_fee">Booking fee</span><b id="pbFee">$9.90</b></div>
+        <div class="pb-row"><span data-i18n="dep_deposit">Spa Heum deposit (₩50,000)</span><b id="pbDep">$38.00</b></div>
+        <div class="pb-row pb-total"><span data-i18n="dep_total">Total today</span><b id="pbTotal">$47.90</b></div>
+      </div>
+
+      <!-- what the deposit means at the venue — shown only for Spa Heum -->
+      <div class="dep-note" id="depBox" hidden>
+        <svg width="19" height="19" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.6" stroke="currentColor" stroke-width="1.6"/><path d="M10 6.2v4.4M10 13.4v.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <div>
+          <b data-i18n="dep_title">Spa Heum asks for a ₩50,000 deposit</b>
+          <span data-i18n="dep_body">You pay it here, once, together with the booking fee. When you pay for your treatment at the venue, the ₩50,000 deposit is deducted — you only pay the rest. If none of your times can be confirmed, the booking fee and the deposit are both refunded in full.</span>
         </div>
       </div>
 
@@ -669,14 +705,14 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
         </div>
       </div>
 
-      <p class="fee-note" data-i18n="pay_fee_note">The $9.90 is our booking fee. The treatment is paid at the salon’s listed price when you visit — we never add to it.</p>
+      <p class="fee-note" id="feeNote" data-i18n="pay_fee_note">The $9.90 is our booking fee. The treatment is paid at the salon’s listed price when you visit — we never add to it.</p>
 
       <div class="alert" id="formAlert" role="alert"></div>
 
       <div class="pay-btns" id="payBtns">
         <button type="submit" class="btn btn-primary" id="payCard" name="method" value="card">
           <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="4.5" width="16" height="11" rx="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M2 8.2h16" stroke="currentColor" stroke-width="1.6"/></svg>
-          <span data-i18n="pay_card">Pay $9.90 with card</span>
+          <span id="payCardLbl" data-i18n="pay_card">Pay $9.90 with card</span>
         </button>
         <button type="submit" class="btn btn-ghost btn-paypal" id="payPal" name="method" value="paypal">
           <span class="pp">PayPal</span>
@@ -704,8 +740,13 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
       <!-- paid state (replaces the checkout block) -->
       <div class="done" id="donePanel" hidden>
         <div class="done-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <h3 data-i18n="done_title">Request sent — $9.90 paid</h3>
+        <h3 id="doneTitle" data-i18n="done_title">Request sent — $9.90 paid</h3>
         <p data-i18n="done_body">We have your request. We call the shop in Korean and reply within 2 hours (09:00–22:00 KST) with a confirmed time and your English voucher.</p>
+        <div class="done-break" id="doneBreak" hidden>
+          <div><span data-i18n="dep_fee">Booking fee</span><b id="dbFee">$9.90</b></div>
+          <div><span data-i18n="dep_deposit">Spa Heum deposit (₩50,000)</span><b id="dbDep">$38.00</b></div>
+          <p data-i18n="done_dep_note">The ₩50,000 deposit is deducted when you pay for your treatment at Spa Heum.</p>
+        </div>
         <div class="done-ref"><span data-i18n="done_ref">Booking reference</span><b id="doneRef">—</b></div>
         <p class="done-note" data-i18n="done_note">Keep this page or your PayPal receipt. If none of your times can be confirmed, you get 100% back.</p>
 
@@ -730,7 +771,7 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
 
     <div class="bar" id="bar" aria-hidden="true">
       <div class="bar-in">
-        <div class="bar-txt"><b>$9.90</b><span data-i18n="bar_sub">Early bird · full refund if we can’t get you in</span></div>
+        <div class="bar-txt"><b id="barAmount">$9.90</b><span id="barSub" data-i18n="bar_sub">Early bird · full refund if we can’t get you in</span></div>
         <button type="submit" class="bar-btn" id="barPay" data-i18n="bar_btn">Pay</button>
       </div>
     </div>
@@ -751,10 +792,15 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
         <div class="srow"><dt data-i18n="sum_contact">Contact</dt><dd id="sumContact" class="empty">—</dd></div>
       </dl>
       <p class="sum-hint" id="sumHint" data-i18n="sum_hint">Fill in your details — this updates as you go.</p>
+      <div class="sum-break" id="sumBreak" hidden>
+        <div class="sb-row"><span data-i18n="dep_fee">Booking fee</span><b>$9.90</b></div>
+        <div class="sb-row"><span data-i18n="dep_deposit">Spa Heum deposit (₩50,000)</span><b id="sbDep">$38.00</b></div>
+      </div>
       <div class="sum-total">
         <span class="lbl" data-i18n="sum_total">Total today</span>
-        <span class="amt">$9.90<small>USD</small></span>
+        <span class="amt"><span id="sumAmount">$9.90</span><small>USD</small></span>
       </div>
+      <p class="sum-dep" id="sumDep" hidden data-i18n="dep_short">The ₩50,000 deposit is deducted from your treatment at the venue.</p>
       <div class="sum-badge">
         <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span data-i18n="sum_badge">100% refund if none of your times work</span>
@@ -889,6 +935,18 @@ const I18N = {
     sum_b1:"No Korean number needed", sum_b2:"English voucher to show at the counter",
     sum_b3:"Reply within 2 hours, 09:00–22:00 KST",
     sum_foot:"You pay the salon’s listed price at the venue. No markups.",
+    dep_fee:"Booking fee", dep_deposit:"Spa Heum deposit (₩50,000)", dep_total:"Total today",
+    dep_title:"Spa Heum asks for a ₩50,000 deposit",
+    dep_body:"You pay it here, once, together with the booking fee. When you pay for your treatment at the venue, the ₩50,000 deposit is deducted — you only pay the rest. If none of your times can be confirmed, the booking fee and the deposit are both refunded in full.",
+    dep_short:"The ₩50,000 deposit is deducted from your treatment at the venue.",
+    done_dep_note:"The ₩50,000 deposit is deducted when you pay for your treatment at Spa Heum.",
+    price_note_heum:"incl. {dep} deposit",
+    pay_fee_note_heum:"{fee} is our booking fee and {dep} is Spa Heum’s ₩50,000 deposit. The deposit is deducted from your treatment when you pay at the venue.",
+    pay_card_heum:"Pay {total} with card",
+    pp_title_heum:"Pay {total} — PayPal or card",
+    pp_title_card_heum:"Pay {total} by card",
+    done_title_heum:"Request sent — {total} paid",
+    bar_sub_heum:"Includes the ₩50,000 Spa Heum deposit",
     sum_venue_own:"Salon I found", sum_venue_reco:"Recommendation", sum_venue_mybom:"MY SPRING, HAIR", sum_venue_heum:"Spa Heum", sum_venue_blossom:"Personal Blossom",
     bar_sub:"Early bird · full refund if we can’t get you in", bar_btn:"Pay",
     err_required:"Please fill this in", err_email:"Enter a valid email address",
@@ -1008,6 +1066,18 @@ const I18N = {
     sum_b1:"韓国番号は不要", sum_b2:"カウンターで見せる英語のバウチャー",
     sum_b3:"2時間以内に返信・09:00–22:00 KST",
     sum_foot:"施術代は店舗の表示価格をそのままお支払いください。上乗せはありません。",
+    dep_fee:"予約代行料", dep_deposit:"Spa Heum 予約金（₩50,000）", dep_total:"本日の合計",
+    dep_title:"Spa Heum は予約金 ₩50,000 が必要です",
+    dep_body:"予約代行料と一緒に、この画面で一度にお支払いください。来店時に施術代を支払う際、₩50,000 の予約金が差し引かれ、残りの金額のみのお支払いになります。ご希望の日時がすべて確定できない場合は、予約代行料と予約金の全額を返金します。",
+    dep_short:"₩50,000 の予約金は来店時の施術代から差し引かれます。",
+    done_dep_note:"₩50,000 の予約金は、Spa Heum での施術代のお支払い時に差し引かれます。",
+    price_note_heum:"{dep} の予約金を含む",
+    pay_fee_note_heum:"{fee} は予約代行料、{dep} は Spa Heum の予約金（₩50,000）です。予約金は来店時の施術代から差し引かれます。",
+    pay_card_heum:"カードで {total} を支払う",
+    pp_title_heum:"{total} を支払う — PayPal またはカード",
+    pp_title_card_heum:"{total} をカードで支払う",
+    done_title_heum:"申請を送信しました — {total} 支払い済み",
+    bar_sub_heum:"Spa Heum 予約金 ₩50,000 を含む",
     sum_venue_own:"自分で見つけた店", sum_venue_reco:"おすすめ", sum_venue_mybom:"MY SPRING, HAIR", sum_venue_heum:"Spa Heum", sum_venue_blossom:"Personal Blossom",
     bar_sub:"早期割引・確定できなければ全額返金", bar_btn:"支払う",
     err_required:"入力してください", err_email:"メールアドレスの形式をご確認ください",
@@ -1127,6 +1197,18 @@ const I18N = {
     sum_b1:"不需韓國號碼", sum_b2:"可在櫃檯出示的英文憑證",
     sum_b3:"2 小時內回覆・09:00–22:00 KST",
     sum_foot:"療程費依店家標價現場支付，我們不會加價。",
+    dep_fee:"預約代辦費", dep_deposit:"Spa Heum 訂金（₩50,000）", dep_total:"今日合計",
+    dep_title:"Spa Heum 需先支付 ₩50,000 訂金",
+    dep_body:"請在本頁與預約代辦費一併一次付清。到店支付療程費時，會扣除 ₩50,000 訂金，只需支付剩餘金額。若您提供的時段皆無法確認，預約代辦費與訂金將全額退還。",
+    dep_short:"₩50,000 訂金將於到店支付療程費時扣除。",
+    done_dep_note:"₩50,000 訂金將於 Spa Heum 支付療程費時扣除。",
+    price_note_heum:"含 {dep} 訂金",
+    pay_fee_note_heum:"{fee} 為預約代辦費，{dep} 為 Spa Heum 的訂金（₩50,000）。訂金將於到店支付療程費時扣除。",
+    pay_card_heum:"以信用卡支付 {total}",
+    pp_title_heum:"支付 {total} — PayPal 或信用卡",
+    pp_title_card_heum:"以信用卡支付 {total}",
+    done_title_heum:"申請已送出 — 已支付 {total}",
+    bar_sub_heum:"含 Spa Heum 訂金 ₩50,000",
     sum_venue_own:"自行提供的店家", sum_venue_reco:"推薦", sum_venue_mybom:"MY SPRING, HAIR", sum_venue_heum:"Spa Heum", sum_venue_blossom:"Personal Blossom",
     bar_sub:"早鳥價・無法確認時全額退還", bar_btn:"付款",
     err_required:"請填寫", err_email:"請輸入有效的電子郵件",
@@ -1246,6 +1328,18 @@ const I18N = {
     sum_b1:"无需韩国号码", sum_b2:"可在柜台出示的英文凭证",
     sum_b3:"2 小时内回复・09:00–22:00 KST",
     sum_foot:"项目费按店家标价现场支付，我们不会加价。",
+    dep_fee:"预约代办费", dep_deposit:"Spa Heum 定金（₩50,000）", dep_total:"今日合计",
+    dep_title:"Spa Heum 需先支付 ₩50,000 定金",
+    dep_body:"请在本页与预约代办费一并一次付清。到店支付项目费用时，会扣除 ₩50,000 定金，只需支付剩余金额。若您提供的时段均无法确认，预约代办费与定金将全额退还。",
+    dep_short:"₩50,000 定金将于到店支付项目费时扣除。",
+    done_dep_note:"₩50,000 定金将于 Spa Heum 支付项目费时扣除。",
+    price_note_heum:"含 {dep} 定金",
+    pay_fee_note_heum:"{fee} 为预约代办费，{dep} 为 Spa Heum 的定金（₩50,000）。定金将于到店支付项目费时扣除。",
+    pay_card_heum:"用银行卡支付 {total}",
+    pp_title_heum:"支付 {total} — PayPal 或信用卡",
+    pp_title_card_heum:"用银行卡支付 {total}",
+    done_title_heum:"申请已提交 — 已支付 {total}",
+    bar_sub_heum:"含 Spa Heum 定金 ₩50,000",
     sum_venue_own:"自行提供的店铺", sum_venue_reco:"推荐", sum_venue_mybom:"MY SPRING, HAIR", sum_venue_heum:"Spa Heum", sum_venue_blossom:"Personal Blossom",
     bar_sub:"早鸟价・无法确认时全额退款", bar_btn:"支付",
     err_required:"请填写", err_email:"请输入有效的电子邮箱",
@@ -1270,6 +1364,15 @@ for(let h=10;h<=20;h++){TIMES.push(String(h).padStart(2,"0")+":00");TIMES.push(S
 let LANG = "en";
 const $ = (id)=>document.getElementById(id);
 const t = (k)=> (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k;
+const tf = (k, vars)=>{ let s = t(k); if(vars){ Object.keys(vars).forEach(function(x){ s = s.split("{"+x+"}").join(vars[x]); }); } return s; };
+
+/* ---------------- money (2026-12-08) ----------------
+   일반 매장 $9.90 · 스파 헤움 $9.90 + 예약금 $38.00(₩50,000).
+   5만 원 환산: ₩50,000 ÷ 1,312.8원/$ = $38.09 → $38.00 고정(12/05 예약금 PayPal 링크와 동일).
+   금액의 최종 판정은 워커(kpass-booking)가 한다 — 여기 숫자는 안내·표시용이고, 서버가 같은 규칙을 다시 계산한다. */
+const FEE_USD = 9.9, DEPOSIT_USD = 38.0, DEPOSIT_KRW = 50000, KRW_TXT = "₩50,000";
+const usd = (v)=> "$" + Number(v).toFixed(2);
+const HEUM_RE = /spa\s*[-_ ]?heum|spaheum|스파\s*헤움/i;
 
 /* ---------------- language ---------------- */
 function applyLang(code){
@@ -1283,6 +1386,7 @@ function applyLang(code){
   if(touched){ validate(); }
   renderUpsell();
   updateSummary();
+  syncFee();
 }
 document.querySelectorAll(".lang button").forEach(btn=>{
   btn.addEventListener("click", ()=>applyLang(btn.dataset.lang));
@@ -1371,6 +1475,7 @@ function updateSummary(){
   setCell("sumContact", contact);
   const any = name || salon || serviceText() || $("f-d1").value || contact;
   $("sumHint").hidden = !!any;
+  syncFee();
 }
 
 /* ---------------- conditional blocks ---------------- */
@@ -1379,6 +1484,48 @@ function updateSummary(){
    카드 선택 시 서비스 분류만 비어 있으면 프리셋한다(heum → scrub, blossom → personal). */
 const PRESET_SALON = { heum: "Spa Heum", blossom: "Personal Blossom" };
 const PRESET_SERVICE = { heum: "scrub", blossom: "personal" };
+
+/* ---------------- Spa Heum deposit (2026-12-08) --------------
+   이중 감지: 스파 헤움 카드(venue=heum)를 골랐거나, '내가 찾은 매장'(own)에
+   매장명·링크로 Spa Heum / spa-heum / 스파 헤움 을 직접 적은 경우 모두 같은 분기.
+   서버(kpass-booking)도 같은 규칙으로 금액을 다시 정한다. */
+function isHeumBooking(){
+  const v = radioVal("venue");
+  if(v === "heum") return true;
+  if(v !== "own") return false;
+  const salon = $("f-salon") ? $("f-salon").value.trim() : "";
+  const link = $("f-link") ? $("f-link").value.trim() : "";
+  return HEUM_RE.test(salon + " " + link);
+}
+function payTotal(heum){ return FEE_USD + (heum ? DEPOSIT_USD : 0); }
+function ppTitleFor(useCard){
+  const total = usd(payTotal(isHeumBooking()));
+  if(useCard) return isHeumBooking() ? tf("pp_title_card_heum", {total: total}) : t("pp_title_card");
+  return isHeumBooking() ? tf("pp_title_heum", {total: total}) : t("pp_title");
+}
+function syncFee(){
+  const heum = isHeumBooking();
+  const total = usd(payTotal(heum));
+  const set = (id, txt)=>{ const el = $(id); if(el) el.textContent = txt; };
+  const show = (id, on)=>{ const el = $(id); if(el) el.hidden = !on; };
+  set("priceAmount", total);
+  set("pbFee", usd(FEE_USD)); set("pbDep", usd(DEPOSIT_USD)); set("pbTotal", total);
+  set("dbFee", usd(FEE_USD)); set("dbDep", usd(DEPOSIT_USD)); set("sbDep", usd(DEPOSIT_USD));
+  set("sumAmount", total); set("barAmount", total);
+  set("priceNote", heum ? tf("price_note_heum", {fee: usd(FEE_USD), dep: usd(DEPOSIT_USD)}) : t("price_note"));
+  set("feeNote", heum ? tf("pay_fee_note_heum", {fee: usd(FEE_USD), dep: usd(DEPOSIT_USD)}) : t("pay_fee_note"));
+  set("barSub", heum ? t("bar_sub_heum") : t("bar_sub"));
+  set("payCardLbl", heum ? tf("pay_card_heum", {total: total}) : t("pay_card"));
+  set("doneTitle", heum ? tf("done_title_heum", {total: total}) : t("done_title"));
+  set("ppTitle", ppTitleFor(false));
+  show("priceRegular", !heum);
+  show("payBreak", heum);
+  show("depBox", heum);
+  show("sumBreak", heum);
+  show("sumDep", heum);
+  show("doneBreak", heum);
+}
+
 function syncVenue(){
   const v = radioVal("venue");
   $("ownFields").hidden = v !== "own";
@@ -1621,7 +1768,7 @@ const PP_CLIENT = {
 };
 const API_BASE = (params.get("api") || "https://api.kpassbeauty.com").replace(/\/+$/, "");
 const PP_LOCALE = { en: "en_US", ja: "ja_JP", "zh-Hant": "zh_TW", "zh-Hans": "zh_CN" };
-const FEE = 9.9, CURRENCY = "USD";
+const FEE = FEE_USD, CURRENCY = "USD";
 
 const pay = { ready: false, cardRendered: false, orderId: null, bookingRef: null, paid: false };
 
@@ -1629,7 +1776,11 @@ function track(event, payload) {
   try { if (typeof gtag === "function") gtag("event", event, payload); } catch (e) {}
 }
 function items() {
-  return [{ item_id: "kpass_booking_fee", item_name: "K-Pass Beauty booking fee", price: FEE, quantity: 1 }];
+  const out = [{ item_id: "kpass_booking_fee", item_name: "K-Pass Beauty booking fee", price: FEE_USD, quantity: 1 }];
+  if (isHeumBooking()) {
+    out.push({ item_id: "spa_heum_deposit", item_name: "Spa Heum venue deposit (50,000 KRW)", price: DEPOSIT_USD, quantity: 1 });
+  }
+  return out;
 }
 function setStatus(msg, isErr) {
   const el = $("ppStatus");
@@ -1646,9 +1797,10 @@ function collectBooking() {
     messenger_id: v("f-msgid"),
     email: v("f-email"),
     service: radioVal("service"),
-    /* 검증 매장 프리셋(heum)은 워커 계약(own·reco·mybom)을 건드리지 않도록 own + 고정 매장명으로 보낸다. */
-    venue: PRESET_SALON[radioVal("venue")] ? "own" : radioVal("venue"),
-    salon: PRESET_SALON[radioVal("venue")] ? PRESET_SALON[radioVal("venue")] : v("f-salon"),
+    /* 검증 매장: 스파 헤움은 venue=heum으로 보내(서버가 예약금 분기를 판별),
+       퍼스널블라썸은 아직 워커 계약(own·reco·mybom·heum)에 없어 own + 고정 매장명으로 보낸다. */
+    venue: radioVal("venue") === "heum" ? "heum" : (PRESET_SALON[radioVal("venue")] ? "own" : radioVal("venue")),
+    salon: radioVal("venue") === "heum" ? "Spa Heum" : (PRESET_SALON[radioVal("venue")] ? PRESET_SALON[radioVal("venue")] : v("f-salon")),
     salon_link: v("f-link"),
     stylist: v("f-stylist"),
     area: radioVal("area"),
@@ -1787,6 +1939,7 @@ async function startCheckout(method) {
   $("formAlert").classList.remove("show");
   $("payBtns").classList.add("is-busy");
   setStatus(t("pp_loading"));
+  syncFee();
   $("ppPanel").hidden = false;
   try {
     await ensurePayPal();
@@ -1804,14 +1957,14 @@ async function startCheckout(method) {
   const useCard = method === "card" && pay.cardRendered;
   $("ppPaypal").hidden = useCard;
   $("ppCardBox").hidden = !useCard;
-  $("ppTitle").textContent = useCard ? t("pp_title_card") : t("pp_title");
+  $("ppTitle").textContent = ppTitleFor(useCard);
   setStatus("");
   const panelEl = $("ppPanel");
   panelEl.classList.remove("reveal");
   void panelEl.offsetWidth;
   panelEl.classList.add("reveal");
   panelEl.scrollIntoView({ behavior: "smooth", block: "center" });
-  track("begin_checkout", { currency: CURRENCY, value: FEE, items: items(), payment_method: method, pp_mode: MODE });
+  track("begin_checkout", { currency: CURRENCY, value: payTotal(isHeumBooking()), items: items(), payment_method: method, pp_mode: MODE });
 }
 
 /* ---------------- thank-you cross-sell (2026-12-08) ----------------
@@ -1885,6 +2038,7 @@ function onPaid(result) {
   $("payBtns").hidden = true;
   document.querySelectorAll(".methods,.sec-fineprint,.pp-fallback").forEach((el) => { el.hidden = true; });
   $("donePanel").hidden = false;
+  syncFee();
   $("payment").scrollIntoView({ behavior: "smooth", block: "center" });
   $("formAlert").classList.remove("show");
   bar.classList.remove("show");
