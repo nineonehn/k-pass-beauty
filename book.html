@@ -676,19 +676,19 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
           <p class="pay-sub" data-i18n="pay_sub">This is a request, not a confirmed booking yet. Paying sends it to us on this page — no second form.</p>
         </div>
         <div class="price">
-          <div class="amount"><span id="priceAmount">$9.90</span><small>USD</small></div>
+          <div class="amount"><span id="priceAmount">$42.90</span><small>USD</small></div>
           <div class="price-meta">
-            <span class="regular" id="priceRegular" data-i18n="regular">Regular $15.00</span>
-            <span class="note" id="priceNote" data-i18n="price_note">Early-bird fee</span>
+            <span class="regular" id="priceRegular" data-i18n="regular">Regular $9.90</span>
+            <span class="note" id="priceNote" data-i18n="price_note">Open special · 50% off</span>
           </div>
         </div>
       </div>
 
       <!-- split amount: only for Spa Heum (booking fee + venue deposit) -->
       <div class="pay-break" id="payBreak" hidden>
-        <div class="pb-row"><span data-i18n="dep_fee">Booking fee</span><b id="pbFee">$9.90</b></div>
+        <div class="pb-row"><span data-i18n="dep_fee">Booking fee</span><b id="pbFee">$4.90</b></div>
         <div class="pb-row"><span data-i18n="dep_deposit">Spa Heum deposit (₩50,000, VAT incl.)</span><b id="pbDep">$38.00</b></div>
-        <div class="pb-row pb-total"><span data-i18n="dep_total">Total today</span><b id="pbTotal">$47.90</b></div>
+        <div class="pb-row pb-total"><span data-i18n="dep_total">Total today</span><b id="pbTotal">$42.90</b></div>
       </div>
 
       <!-- what the deposit means at the venue — shown only for Spa Heum -->
@@ -708,14 +708,14 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
         </div>
       </div>
 
-      <p class="fee-note" id="feeNote" data-i18n="pay_fee_note">The $9.90 is our booking fee. The treatment is paid at the salon’s listed price when you visit — we never add to it.</p>
+      <p class="fee-note" id="feeNote" data-i18n="pay_fee_note">The $4.90 open special is our booking fee (regular $9.90). The treatment is paid at the salon’s listed price when you visit — we never add to it.</p>
 
       <div class="alert" id="formAlert" role="alert"></div>
 
       <div class="pay-btns" id="payBtns">
         <button type="submit" class="btn btn-primary" id="payCard" name="method" value="card">
           <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="4.5" width="16" height="11" rx="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M2 8.2h16" stroke="currentColor" stroke-width="1.6"/></svg>
-          <span id="payCardLbl" data-i18n="pay_card">Pay $9.90 with card</span>
+          <span id="payCardLbl" data-i18n="pay_card">Pay $42.90 with card</span>
         </button>
         <button type="submit" class="btn btn-ghost btn-paypal" id="payPal" name="method" value="paypal">
           <span class="pp">PayPal</span>
@@ -726,7 +726,7 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
       <!-- real checkout (PayPal JS SDK) — revealed after the form passes validation -->
       <div class="pp-panel" id="ppPanel" hidden>
         <div class="pp-top">
-          <b id="ppTitle" data-i18n="pp_title">Pay $9.90 — PayPal or card</b>
+          <b id="ppTitle" data-i18n="pp_title">Pay $42.90 — PayPal or card</b>
           <button type="button" class="pp-edit" id="ppBack" data-i18n="pp_back">Edit details</button>
         </div>
         <div id="ppPaypal"></div>
@@ -743,10 +743,10 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
       <!-- paid state (replaces the checkout block) -->
       <div class="done" id="donePanel" hidden>
         <div class="done-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <h3 id="doneTitle" data-i18n="done_title">Request sent — $9.90 paid</h3>
+        <h3 id="doneTitle" data-i18n="done_title">Request sent — $42.90 paid</h3>
         <p data-i18n="done_body">We have your request. We call the shop in Korean and reply within 2 hours (09:00–22:00 KST) with a confirmed time and your English voucher.</p>
         <div class="done-break" id="doneBreak" hidden>
-          <div><span data-i18n="dep_fee">Booking fee</span><b id="dbFee">$9.90</b></div>
+          <div><span data-i18n="dep_fee">Booking fee</span><b id="dbFee">$4.90</b></div>
           <div><span data-i18n="dep_deposit">Spa Heum deposit (₩50,000, VAT incl.)</span><b id="dbDep">$38.00</b></div>
           <p data-i18n="done_dep_note">The ₩50,000 deposit is deducted when you pay for your treatment at Spa Heum.</p>
         </div>
@@ -774,7 +774,7 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
 
     <div class="bar" id="bar" aria-hidden="true">
       <div class="bar-in">
-        <div class="bar-txt"><b id="barAmount">$9.90</b><span id="barSub" data-i18n="bar_sub">Early bird · full refund if we can’t get you in</span></div>
+        <div class="bar-txt"><b id="barAmount">$42.90</b><span id="barSub" data-i18n="bar_sub">Early bird · full refund if we can’t get you in</span></div>
         <button type="submit" class="bar-btn" id="barPay" data-i18n="bar_btn">Pay</button>
       </div>
     </div>
@@ -796,12 +796,12 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
       </dl>
       <p class="sum-hint" id="sumHint" data-i18n="sum_hint">Fill in your details — this updates as you go.</p>
       <div class="sum-break" id="sumBreak" hidden>
-        <div class="sb-row"><span data-i18n="dep_fee">Booking fee</span><b id="sbFee">$9.90</b></div>
+        <div class="sb-row"><span data-i18n="dep_fee">Booking fee</span><b id="sbFee">$4.90</b></div>
         <div class="sb-row"><span data-i18n="dep_deposit">Spa Heum deposit (₩50,000, VAT incl.)</span><b id="sbDep">$38.00</b></div>
       </div>
       <div class="sum-total">
         <span class="lbl" data-i18n="sum_total">Total today</span>
-        <span class="amt"><span id="sumAmount">$9.90</span><small>USD</small></span>
+        <span class="amt"><span id="sumAmount">$42.90</span><small>USD</small></span>
       </div>
       <p class="sum-dep" id="sumDep" hidden data-i18n="dep_short">The ₩50,000 deposit is deducted from your treatment at the venue.</p>
       <div class="sum-badge">
@@ -907,7 +907,7 @@ const I18N = {
     ag6:"For Spa Heum, the venue requires cancellation by the day before your visit for a 100% deposit refund — for morning slots (08:00–12:00) the day-before rule is strict.",
     pay_kicker:"Payment", pay_title:"Pay the booking fee",
     pay_sub:"This is a request, not a confirmed booking yet. Paying sends it to us on this page — no second form.",
-    regular:"Regular $15.00", price_note:"Early-bird fee",
+    regular:"Regular $9.90", price_note:"Early-bird fee",
     refund_title:"Full refund if we can’t get you in",
     refund_sub:"None of your times work? 100% back, no reason needed. Returned to your original payment method.",
     pay_fee_note:"The $9.90 is our booking fee. The treatment is paid at the salon’s listed price when you visit — we never add to it.",
@@ -1048,7 +1048,7 @@ const I18N = {
     ag6:"Spa Heum の場合、来店日の前日までのキャンセルであれば予約金を全額返金します。午前（08:00–12:00）の枠は前日ルールが厳格に適用されます。",
     pay_kicker:"お支払い", pay_title:"予約代行料のお支払い",
     pay_sub:"この時点では予約は未確定です。お支払いで、この画面からリクエストが届きます。別フォームはありません。",
-    regular:"通常 $15.00", price_note:"早期割引料金",
+    regular:"通常 $9.90", price_note:"早期割引料金",
     refund_title:"確定できなければ全額返金",
     refund_sub:"ご希望の日時がすべて不可の場合、理由の記入なしで100%返金します。お支払い方法へ返金します。",
     pay_fee_note:"$9.90 は予約代行料です。施術代は来店時に店舗の表示価格をお支払いください。上乗せはありません。",
@@ -1189,7 +1189,7 @@ const I18N = {
     ag6:"Spa Heum 規定：於到店日前一天之前取消，訂金全額退還。上午時段（08:00–12:00）嚴格適用前一天取消規定。",
     pay_kicker:"付款", pay_title:"支付預約代辦費",
     pay_sub:"此時尚未確認預約。付款後，申請會從這一頁送出，不必再填其他表單。",
-    regular:"原價 $15.00", price_note:"早鳥價",
+    regular:"原價 $9.90", price_note:"早鳥價",
     refund_title:"無法確認時全額退還",
     refund_sub:"時段皆無法安排？100% 退還，無需說明理由，退回原付款方式。",
     pay_fee_note:"$9.90 是預約代辦費。療程費於到店時依店家標價支付，我們不會加價。",
@@ -1330,7 +1330,7 @@ const I18N = {
     ag6:"Spa Heum 规定：于到店日前一天之前取消，订金全额退还。上午时段（08:00–12:00）严格执行前一天取消规定。",
     pay_kicker:"支付", pay_title:"支付预约代办费",
     pay_sub:"此时尚未确认预约。支付后，申请会从这一页提交，无需再填其他表单。",
-    regular:"原价 $15.00", price_note:"早鸟价",
+    regular:"原价 $9.90", price_note:"早鸟价",
     refund_title:"无法确认时全额退款",
     refund_sub:"时段均无法安排？100% 退还，无需说明理由，退回原支付方式。",
     pay_fee_note:"$9.90 是预约代办费。项目费于到店时按店家标价支付，我们不会加价。",
@@ -1593,11 +1593,11 @@ function syncFee(){
   set("payCardLbl", (heum || open) ? tf("pay_card_heum", {total: total}) : t("pay_card"));
   set("doneTitle", (heum || open) ? tf("done_title_heum", {total: total}) : t("done_title"));
   set("ppTitle", ppTitleFor(false));
-  /* 정가 취소선 — 일반 매장은 $15.00, 오픈 특가 중인 나의봄헤어는 $9.90.
-     스파 헤움은 분할 표를 쓰므로 숨기고, 특가가 끝난 나의봄헤어는 표시가가 곧 정가라 취소선을 지운다. */
+  /* 정가 취소선 — 실제로 할인이 붙은 경우에만(나의봄헤어 오픈 특가 $4.90 표시 · 정가 $9.90 취소선).
+     스파 헤움은 분할 표를 쓰므로 숨기고, 정가와 표시가가 같으면(일반 매장 $9.90) 취소선을 지운다. */
   const mybom = isMySpringBooking();
   set("priceRegular", mybom ? t("regular_open") : t("regular"));
-  show("priceRegular", !heum && (mybom ? open : true));
+  show("priceRegular", !heum && open);
   show("payBreak", heum);
   show("depBox", heum);
   show("sumBreak", heum);
