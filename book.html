@@ -236,6 +236,9 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
 .pp-note{margin-top:10px;font-size:11.5px;color:var(--faint);text-align:center;line-height:1.5}
 .pp-status{margin-top:8px;font-size:12.5px;color:var(--sub);text-align:center}
 .pp-status.err{color:#B3261E}
+.pp-status:empty{display:none}
+.pl-help{margin-top:16px;text-align:center}
+.pl-help .btn{height:48px;font-size:14px}
 .pp-fallback{margin-top:14px;text-align:center}
 .pp-fallback p{font-size:12.5px;color:var(--sub);margin-bottom:10px;line-height:1.5}
 .pp-fallback .btn{height:48px;font-size:14px}
@@ -382,8 +385,7 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
 .ptop-cell b s{color:var(--faint);font-weight:600;font-size:13px;margin-left:5px}
 .ptop-cell .s{display:block;margin-top:5px;font-size:11.5px;line-height:1.45;color:var(--sub)}
 .ptop-cell.zero b{color:var(--sage)}
-body.pay-mode .form-col,body.pay-mode .summary-col,body.pay-mode .bar,body.pay-mode .hero{display:none!important}
-body.pay-mode .ptop{margin-top:8px}
+body.pay-mode .form-col,body.pay-mode .summary-col,body.pay-mode .bar,body.pay-mode .hero,body.pay-mode .ptop,body.pay-mode .preview-pill{display:none!important}
 #dbDueNow{color:var(--ok)!important}
 body.pay-mode .shell{grid-template-columns:minmax(0,1fr);max-width:760px}
 body.pay-mode #payLinkCard{display:block}
@@ -574,18 +576,14 @@ body.pay-mode #payLinkCard{display:block}
         <div class="field">
           <p class="flabel" id="lbl-treatments"><span data-i18n="f_treatments">Desired treatments (pick any)</span><i class="req" aria-hidden="true">*</i></p>
           <div class="opts" role="group" aria-labelledby="lbl-treatments" id="grp-treatments">
-            <label class="opt"><input type="checkbox" name="treatments" value="Haircut"><span data-i18n="t1">Haircut</span></label>
-            <label class="opt"><input type="checkbox" name="treatments" value="Perm"><span data-i18n="t2">Perm</span></label>
-            <label class="opt"><input type="checkbox" name="treatments" value="Color"><span data-i18n="t3">Color / bleach</span></label>
-            <label class="opt"><input type="checkbox" name="treatments" value="Head spa"><span data-i18n="t4">Head spa / scalp care</span></label>
-            <label class="opt"><input type="checkbox" name="treatments" value="Scrub"><span data-i18n="t5">Korean scrub (세신)</span></label>
-            <label class="opt"><input type="checkbox" name="treatments" value="Wellness"><span data-i18n="t6">K-wellness spa</span></label>
-            <label class="opt"><input type="checkbox" name="treatments" value="Nails"><span data-i18n="t7">Nails</span></label>
-            <label class="opt"><input type="checkbox" name="treatments" value="Lash"><span data-i18n="t8">Lash / brow</span></label>
-            <label class="opt"><input type="checkbox" name="treatments" value="Personal Color (1:1 · 80m)"><span data-i18n="t10">Personal color 1:1 · 80 min</span></label>
-            <label class="opt"><input type="checkbox" name="treatments" value="Personal Color (2P · 2h)"><span data-i18n="t11">Personal color 2 guests · 2 h</span></label>
-            <label class="opt"><input type="checkbox" name="treatments" value="Personal Color (3P · 3h)"><span data-i18n="t12">Personal color 3 guests · 3 h</span></label>
-            <label class="opt"><input type="checkbox" name="treatments" value="Unsure"><span data-i18n="t9">Not sure — recommend for me</span></label>
+            <label class="opt" data-svc="hair" data-primary="1"><input type="checkbox" name="treatments" value="Haircut"><span data-i18n="t1">Haircut</span></label>
+            <label class="opt" data-svc="hair"><input type="checkbox" name="treatments" value="Color"><span data-i18n="t3">Color / perm</span></label>
+            <label class="opt" data-svc="headspa" data-primary="1"><input type="checkbox" name="treatments" value="Head spa"><span data-i18n="t4">Head spa / scalp care</span></label>
+            <label class="opt" data-svc="scrub" data-primary="1"><input type="checkbox" name="treatments" value="Scrub"><span data-i18n="t5">Korean scrub (세신)</span></label>
+            <label class="opt" data-svc="personal" data-primary="1"><input type="checkbox" name="treatments" value="PersonalColor"><span data-i18n="t13">Personal color</span></label>
+            <label class="opt" data-svc="nail" data-primary="1"><input type="checkbox" name="treatments" value="Nails"><span data-i18n="t7">Nails / lash</span></label>
+            <label class="opt" data-svc="wellness" data-primary="1"><input type="checkbox" name="treatments" value="Wellness"><span data-i18n="t6">K-wellness spa</span></label>
+            <label class="opt" data-svc="any"><input type="checkbox" name="treatments" value="Unsure"><span data-i18n="t9">Not sure — recommend for me</span></label>
           </div>
           <p class="err" id="err-treatments" role="alert"></p>
         </div>
@@ -810,7 +808,7 @@ body.pay-mode #payLinkCard{display:block}
       <div class="pp-top">
         <b id="plTitle" data-i18n="pl_title">Your time is confirmed — pay to lock it in</b>
       </div>
-      <p class="pay-sub" data-i18n="pl_sub">Nothing has been charged yet. The slot is being held for you; the payment finishes the booking.</p>
+      <p class="pay-sub" id="plSub" data-i18n="pl_sub">Nothing has been charged yet. The slot is being held for you; the payment finishes the booking.</p>
 
       <dl class="sum-rows" id="plRows" style="margin-top:16px">
         <div class="srow"><dt data-i18n="pl_slot">Confirmed time</dt><dd id="plSlot">—</dd></div>
@@ -820,7 +818,7 @@ body.pay-mode #payLinkCard{display:block}
         <div class="srow"><dt data-i18n="done_ref">Booking reference</dt><dd id="plRef">—</dd></div>
       </dl>
 
-      <div class="pay-head" style="margin-top:18px">
+      <div class="pay-head" id="plPayHead" style="margin-top:18px">
         <div>
           <p class="kicker" data-i18n="pl_due_k">Due now</p>
           <p class="pay-sub" id="plPayBy" data-i18n="pl_payby">Please pay within 48 hours so the slot stays yours.</p>
@@ -843,6 +841,9 @@ body.pay-mode #payLinkCard{display:block}
         <div id="plCardBox" hidden></div>
       </div>
       <p class="pp-status" id="plStatus" role="status" aria-live="polite"></p>
+      <div class="pl-help" id="plHelp" hidden>
+        <a class="btn btn-ghost" id="plHelpLink" href="mailto:hello@kpassbeauty.com"><span data-i18n="pl_help_btn">Email us</span></a>
+      </div>
       <div class="pp-fallback" id="plFallback" hidden>
         <p id="plFallbackMsg" data-i18n="pl_fallback_msg">Secure checkout couldn’t load on this connection.</p>
         <a class="btn btn-ghost" id="plFallbackLink" href="mailto:hello@kpassbeauty.com" data-i18n="pl_fallback_btn">Email us instead</a>
@@ -940,9 +941,9 @@ const I18N = {
     area3:"Seongsu · Konkuk Univ.", area4:"Gangnam · Apgujeong · Hannam",
     area5:"Anywhere convenient — near my hotel",
     f_treatments:"Desired treatments (pick any)",
-    t1:"Haircut", t2:"Perm", t3:"Color / bleach", t4:"Head spa / scalp care",
-    t5:"Korean scrub (세신)", t6:"K-wellness spa", t7:"Nails", t8:"Lash / brow",
-    t9:"Not sure — recommend for me",
+    t1:"Haircut", t3:"Color / perm", t4:"Head spa / scalp care",
+    t5:"Korean scrub (세신)", t6:"K-wellness spa", t7:"Nails / lash", t9:"Not sure — recommend for me",
+    t13:"Personal color — course set by party size",
     t10:"Personal color 1:1 · 80 min", t11:"Personal color 2 guests · 2 h", t12:"Personal color 3 guests · 3 h",
     sec3_kicker:"Times", sec3_title:"Two times that work for you",
     sec3_sub:"We try your first choice, then the second. The third is optional. All times are Korea time (KST).",
@@ -1081,9 +1082,9 @@ const I18N = {
     area3:"聖水・建大", area4:"江南・狎鴎亭・漢南",
     area5:"ホテル周辺でおまかせ",
     f_treatments:"希望メニュー（複数選択可）",
-    t1:"カット", t2:"パーマ", t3:"カラー・ブリーチ", t4:"ヘッドスパ・頭皮ケア",
-    t5:"韓国式あかすり", t6:"韓国ウェルネススパ", t7:"ネイル", t8:"まつげ・眉毛",
-    t9:"決めていない・おすすめで",
+    t1:"カット", t3:"カラー・パーマ", t4:"ヘッドスパ・頭皮ケア",
+    t5:"韓国式あかすり", t6:"韓国ウェルネススパ", t7:"ネイル・まつげ", t9:"決めていない・おすすめで",
+    t13:"パーソナルカラー（人数に合わせてコース設定）",
     t10:"パーソナルカラー 1対1・80分", t11:"パーソナルカラー 2名・2時間", t12:"パーソナルカラー 3名・3時間",
     sec3_kicker:"ご希望日時", sec3_title:"ご都合のよい日時を2つ",
     sec3_sub:"第1希望、第2希望の順に店舗へ確認します。第3希望は任意です。時間はすべて韓国時間（KST）です。",
@@ -1222,9 +1223,9 @@ const I18N = {
     area3:"聖水・建大", area4:"江南・狎鷗亭・漢南",
     area5:"飯店附近都可以",
     f_treatments:"想做的療程（可多選）",
-    t1:"剪髮", t2:"燙髮", t3:"染髮／漂髮", t4:"頭皮 SPA／頭皮護理",
-    t5:"韓式搓澡", t6:"韓國養生 SPA", t7:"美甲", t8:"睫毛／眉毛",
-    t9:"不確定・請推薦",
+    t1:"剪髮", t3:"染髮／燙髮", t4:"頭皮 SPA／頭皮護理",
+    t5:"韓式搓澡", t6:"韓國養生 SPA", t7:"美甲／睫毛", t9:"不確定・請推薦",
+    t13:"個人色彩（依人數安排課程）",
     t10:"個人色彩 一對一・80 分鐘", t11:"個人色彩 2 人・2 小時", t12:"個人色彩 3 人・3 小時",
     sec3_kicker:"希望時段", sec3_title:"請提供兩個可行時段",
     sec3_sub:"我們會依序向店家確認第一、第二志願，第三志願為選填。時間皆為韓國時間（KST）。",
@@ -1363,9 +1364,9 @@ const I18N = {
     area3:"圣水・建大", area4:"江南・狎鸥亭・汉南",
     area5:"酒店附近都可以",
     f_treatments:"想做的项目（可多选）",
-    t1:"剪发", t2:"烫发", t3:"染发/漂发", t4:"头皮 SPA/头皮护理",
-    t5:"韩式搓澡", t6:"韩国养生 SPA", t7:"美甲", t8:"睫毛/眉毛",
-    t9:"不确定・请推荐",
+    t1:"剪发", t3:"染发/烫发", t4:"头皮 SPA/头皮护理",
+    t5:"韩式搓澡", t6:"韩国养生 SPA", t7:"美甲/睫毛", t9:"不确定・请推荐",
+    t13:"个人色彩（按人数安排课程）",
     t10:"个人色彩 一对一・80 分钟", t11:"个人色彩 2 人・2 小时", t12:"个人色彩 3 人・3 小时",
     sec3_kicker:"希望时段", sec3_title:"请提供两个可行时段",
     sec3_sub:"我们会按顺序向店家确认第一、第二志愿，第三志愿为选填。时间均为韩国时间（KST）。",
@@ -1528,6 +1529,12 @@ const I18N_V13 = {
     pl_paid_body: "We have your payment and the voucher is on its way to the email and messenger you gave us. Show the voucher at the counter.",
     pl_paid_note: "Keep this page or your PayPal receipt.",
     pl_fallback_msg: "Secure checkout couldn’t load on this connection.",
+    pl_halt_t_notfound: "We couldn’t find this link",
+    pl_halt_t_expired: "This payment link has closed",
+    pl_halt_t_wait: "Payment isn’t open yet",
+    pl_halt_t_error: "Something went wrong",
+    pl_help_btn: "Email us",
+    pl_t_paid: "Paid",
     pl_fallback_btn: "Email us instead",
   },
   ja: {
@@ -1562,6 +1569,12 @@ const I18N_V13 = {
     pl_total: "今回のお支払い",
     pl_loading: "ご予約を読み込んでいます…",
     pl_wait: "このリンクはまだお支払い前です。日時が確定し次第メールでお送りします。",
+    pl_halt_t_notfound: "このリンクが見つかりません",
+    pl_halt_t_expired: "この支払いリンクは終了しました",
+    pl_halt_t_wait: "まだお支払い前です",
+    pl_halt_t_error: "読み込みに失敗しました",
+    pl_help_btn: "メールで問い合わせ",
+    pl_t_paid: "お支払い済み",
     pl_expired: "このリンクのお支払い期限が過ぎました。メールにご返信いただければ再度開きます。",
     pl_notfound: "予約番号が見つかりません。メールのリンクをご確認ください。",
     pl_error: "ご予約を読み込めませんでした。少し時間をおいてお試しください。",
@@ -1607,6 +1620,12 @@ const I18N_V13 = {
     pl_total: "本次應付",
     pl_loading: "正在載入您的預約…",
     pl_wait: "此連結尚未開放付款。時段確認後我們會寄送郵件。",
+    pl_halt_t_notfound: "找不到此連結",
+    pl_halt_t_expired: "此付款連結已關閉",
+    pl_halt_t_wait: "尚未開放付款",
+    pl_halt_t_error: "載入失敗",
+    pl_help_btn: "寄信給我們",
+    pl_t_paid: "已付款",
     pl_expired: "此連結的付款期限已過。請回覆我們的郵件，我們會重新開啟。",
     pl_notfound: "找不到此預約編號，請確認郵件中的連結。",
     pl_error: "無法載入此預約，請稍後再試。",
@@ -1652,6 +1671,12 @@ const I18N_V13 = {
     pl_total: "本次应付",
     pl_loading: "正在加载您的预约…",
     pl_wait: "此链接尚未开放付款。时段确认后我们会邮件发送。",
+    pl_halt_t_notfound: "找不到此链接",
+    pl_halt_t_expired: "此付款链接已关闭",
+    pl_halt_t_wait: "尚未开放付款",
+    pl_halt_t_error: "加载失败",
+    pl_help_btn: "发邮件给我们",
+    pl_t_paid: "已付款",
     pl_expired: "此链接的付款期限已过。请回复我们的邮件，我们会重新开启。",
     pl_notfound: "找不到此预约编号，请确认邮件中的链接。",
     pl_error: "无法加载此预约，请稍后再试。",
@@ -1894,14 +1919,15 @@ function syncVenue(){
   if(v === "heum"){
     const boxes = treatmentBoxes();
     const checked = boxes.filter(b => b.checked);
-    const nonPc = checked.filter(b => PC_VALUES.indexOf(b.value) < 0);
+    const nonPc = checked.filter(b => b.value !== PC_OPTION);
     if(!nonPc.length){
-      checked.forEach(b => { if(PC_VALUES.indexOf(b.value) >= 0) b.checked = false; });
+      checked.forEach(b => { if(b.value === PC_OPTION) b.checked = false; });
       const scrub = boxes.filter(b => b.value === "Scrub")[0];
       if(scrub) scrub.checked = true;
       clearError("treatments");
     }
   }
+  if(typeof syncTreatments === "function") syncTreatments();
   if(typeof buildTimes === "function") buildTimes();
   if(PRESET_SALON[v]){
     if(!radioVal("service")){
@@ -1915,10 +1941,11 @@ function syncVenue(){
 }
 document.querySelectorAll('input[name="venue"]').forEach(r=>r.addEventListener("change", syncVenue));
 
-/* ---------------- personal color courses (2026-12-08) ----------------
+/* ---------------- personal color course (2026-12-08, 2026-12-10 단순화) ----------------
    퍼스널블라썸 코스는 1:1 80분 · 2인 2시간 · 3인 3시간 세 가지다(매장 네이버예약 공개값).
-   매장 카드나 'Personal color' 분류를 고르면 인원에 맞는 코스를 첫 선택으로 채워,
-   'Not sure'로 흘러가지 않게 한다. 손님이 이미 고른 시술이 있으면 건드리지 않는다. */
+   체크박스를 세 개 두면 인원(Participants)과 중복되므로 **한 개**만 두고,
+   실제 전송 값은 '인원'을 보고 고른다(treatmentValue · pcValueFor). */
+const PC_OPTION = "PersonalColor";
 const PC_VALUES = ["Personal Color (1:1 · 80m)", "Personal Color (2P · 2h)", "Personal Color (3P · 3h)"];
 function pcValueFor(party){
   const p = Math.max(1, Number(party) || 1);
@@ -1926,31 +1953,40 @@ function pcValueFor(party){
   if(p === 2) return PC_VALUES[1];
   return PC_VALUES[0];
 }
+function treatmentValue(v){ return v === PC_OPTION ? pcValueFor($("f-party") ? $("f-party").value : 1) : v; }
 function treatmentBoxes(){ return Array.from(document.querySelectorAll('input[name="treatments"]')); }
 function wantsPersonal(){
   return radioVal("service") === "personal" || radioVal("venue") === "blossom";
 }
 function syncPersonalTreatment(){
   if(!wantsPersonal()) return;
-  const boxes = treatmentBoxes();
-  if(!boxes.length) return;
-  if(boxes.some(b => b.checked)) return;              // 이미 고른 시술이 있으면 그대로
-  const want = boxes.filter(b => b.value === pcValueFor($("f-party").value))[0];
-  if(want) want.checked = true;
+  const box = document.querySelector('input[name="treatments"][value="' + PC_OPTION + '"]');
+  if(!box || box.hidden) return;
+  if(box.checked) return;
+  if(treatmentBoxes().some(b => b.checked && !b.hidden)) return;  // 이미 고른 시술이 있으면 그대로
+  box.checked = true;
 }
-function alignPersonalToParty(){
-  if(!wantsPersonal()) return;
-  const boxes = treatmentBoxes();
-  const pcChecked = boxes.filter(b => b.checked && PC_VALUES.indexOf(b.value) >= 0);
-  if(pcChecked.length !== 1) return;                  // 없거나 여러 개면 손님 선택 존중
-  const want = pcValueFor($("f-party").value);
-  if(pcChecked[0].value === want) return;
-  const target = boxes.filter(b => b.value === want)[0];
-  if(!target) return;
-  pcChecked[0].checked = false;
-  target.checked = true;
+if($("f-party")) $("f-party").addEventListener("input", ()=>{ updateSummary(); });
+
+/* ---------------- treatments filter (2026-12-10 UI 1차) --------------
+   12개 체크박스(인원 변형 3개 포함)를 카테고리별로 걸러 한 화면에 최대 4개만 보인다.
+   카테고리를 고르기 전에는 핵심 3개(헤어·헤드스파·스크럽) + 'Not sure' = 4개만 노출한다. */
+const TREAT_DEFAULT_SVC = ["hair", "headspa", "scrub"];
+function syncTreatments(){
+  const svc = radioVal("service");
+  Array.from(document.querySelectorAll('#grp-treatments label.opt')).forEach(function(label){
+    const own = label.getAttribute("data-svc") || "any";
+    let show;
+    if(own === "any") show = true;
+    else if(svc) show = own === svc;
+    else show = TREAT_DEFAULT_SVC.indexOf(own) >= 0 && label.getAttribute("data-primary") === "1";
+    label.hidden = !show;
+    if(!show){
+      const box = label.querySelector('input');
+      if(box && box.checked) box.checked = false;
+    }
+  });
 }
-if($("f-party")) $("f-party").addEventListener("input", ()=>{ alignPersonalToParty(); updateSummary(); });
 
 const spaServices = ["scrub","wellness"];
 function needsWellness(){
@@ -1964,7 +2000,7 @@ function syncWellness(){
     $("s4toggle").setAttribute("aria-expanded","true");
   }
 }
-document.querySelectorAll('input[name="service"]').forEach(r=>r.addEventListener("change", ()=>{syncWellness();syncPersonalTreatment();updateSummary();}));
+document.querySelectorAll('input[name="service"]').forEach(r=>r.addEventListener("change", ()=>{syncTreatments();syncWellness();syncPersonalTreatment();updateSummary();}));
 document.querySelectorAll('input[name="treatments"]').forEach(c=>c.addEventListener("change", ()=>{syncWellness();updateSummary();}));
 
 $("s4toggle").addEventListener("click", ()=>{
@@ -2152,6 +2188,19 @@ let touched = false;
 $("booking").addEventListener("input", ()=>{ if(touched){ validate(); updateSummary(); } else { updateSummary(); } });
 $("booking").addEventListener("change", ()=>{ if(touched){ validate(); } updateSummary(); });
 
+/* GA4 — form_start 복구(2026-12-10). v1.3.1 배포에서 /book 폼 시작 이벤트가 사라져
+   광고 퍼널의 첫 단계가 관측되지 않았다. 방문자가 폼을 처음 건드린 순간 1회만 보낸다. */
+let formStartSent = false;
+function markFormStart(ev){
+  if(formStartSent || PAY_REF) return;
+  formStartSent = true;
+  const el = ev && ev.target;
+  const field = el && (el.id || el.getAttribute("name") || "") || "";
+  track("form_start", { form_id: "booking", form_name: "request", start_field: field });
+}
+$("booking").addEventListener("focusin", markFormStart);
+$("booking").addEventListener("input", markFormStart);
+
 /* =========================================================================
    Real checkout — PayPal JS SDK + Cloudflare Worker (kpass-booking)
    • MODE decides which PayPal app and which worker environment are used.
@@ -2184,11 +2233,20 @@ function itemsFor(fee, deposit) {
   return out;
 }
 function items() { return itemsFor(feeUsd(), isHeumBooking() ? DEPOSIT_USD : 0); }
+function setI18nText(id, key) {
+  const el = $(id);
+  if (!el || !key) return;
+  el.setAttribute("data-i18n", key);
+  el.textContent = t(key);
+}
 function setPlStatus(msg, isErr) {
   const el = $("plStatus");
   if (!el) return;
   el.textContent = msg || "";
+  /* .err 단독은 전역 CSS(.err{display:none})에 먹혀 오류·만료 안내가 사라졌다.
+     .err 는 색만, 표시는 전역 .show 가 맡는다(2026-12-10 수정). */
   el.classList.toggle("err", !!isErr);
+  el.classList.toggle("show", !!isErr);
 }
 function showAlert(msg) {
   const box = $("formAlert");
@@ -2213,7 +2271,7 @@ function collectBooking() {
     salon_link: v("f-link"),
     stylist: v("f-stylist"),
     area: radioVal("area"),
-    treatments: Array.from(document.querySelectorAll('input[name="treatments"]:checked')).map((c) => c.value),
+    treatments: Array.from(document.querySelectorAll('input[name="treatments"]:checked')).map((c) => treatmentValue(c.value)),
     date1: v("f-d1"), time1: v("f-t1"),
     date2: v("f-d2"), time2: v("f-t2"),
     date3: v("f-d3"), time3: v("f-t3"),
@@ -2436,6 +2494,12 @@ function renderPayLink(info, opts) {
   if ($("plBtns")) $("plBtns").hidden = false;
   if ($("plRows")) $("plRows").hidden = false;
   if ($("plBreak")) $("plBreak").hidden = false;
+  if ($("plPayHead")) $("plPayHead").hidden = false;
+  if ($("plFeeNote")) $("plFeeNote").hidden = false;
+  if ($("plSub")) $("plSub").hidden = false;
+  if ($("plHelp")) $("plHelp").hidden = true;
+  if ($("plDone")) $("plDone").hidden = true;
+  setI18nText("plTitle", "pl_title");
   setPlStatus("");
   if (opts.buttons === false || pay.rendered) return;
   pay.rendered = true;
@@ -2448,10 +2512,30 @@ function renderPayLink(info, opts) {
   });
 }
 
+/* 결제 링크가 열리지 않는 상태 — 헤더 문구를 상태별로 바꾸고 결제 UI를 정리한다.
+   (A) 오류·만료 안내가 .err 로 숨겨지던 버그, (C) 결제 카드와 모순되던 상단 스트립을 함께 정리. */
+const PL_HALT = {
+  pl_notfound:    { title: "pl_halt_t_notfound", help: true },
+  pl_expired:     { title: "pl_halt_t_expired",  help: true },
+  pl_wait:        { title: "pl_halt_t_wait",     help: false },
+  pl_net:         { title: "pl_halt_t_error",    help: true },
+  pl_error:       { title: "pl_halt_t_error",    help: true },
+  pl_order_failed:{ title: "pl_halt_t_error",    help: true }
+};
+
 function payLinkHalt(key, isErr) {
+  const conf = PL_HALT[key] || PL_HALT.pl_error;
   if ($("plBtns")) $("plBtns").hidden = true;
   if ($("plRows")) $("plRows").hidden = true;
   if ($("plBreak")) $("plBreak").hidden = true;
+  if ($("plPayHead")) $("plPayHead").hidden = true;
+  if ($("plFeeNote")) $("plFeeNote").hidden = true;
+  if ($("plFallback")) $("plFallback").hidden = true;
+  if ($("plDone")) $("plDone").hidden = true;
+  if ($("plSub")) $("plSub").hidden = true;
+  setI18nText("plTitle", conf.title);
+  if ($("plHelp")) $("plHelp").hidden = !conf.help;
+  if ($("plHelpLink")) $("plHelpLink").href = payLinkMailto();
   setPlStatus(t(key), !!isErr);
 }
 
@@ -2480,14 +2564,28 @@ async function loadPayLink() {
 }
 
 function showPayLinkDone(out) {
+  out = out || {};
+  /* 확정 후 재방문(info.paid)은 plInfo 가 없을 수 있다 → 둘을 합쳐 표를 채운다. */
+  const src = Object.assign({}, plInfo || {}, out);
   pay.paid = true;
   if ($("plBtns")) $("plBtns").hidden = true;
   if ($("plFallback")) $("plFallback").hidden = true;
+  if ($("plHelp")) $("plHelp").hidden = true;
   if ($("plBreak")) $("plBreak").hidden = true;
+  if ($("plPayHead")) $("plPayHead").hidden = true;
+  if ($("plFeeNote")) $("plFeeNote").hidden = true;
+  if ($("plSub")) $("plSub").hidden = true;
   if ($("plRows")) $("plRows").hidden = false;
+  /* (B) 돈을 낸 고객이 자기 예약을 볼 수 있게 표를 채우고 헤더를 완료 상태로 바꾼다. */
+  if ($("plSlot")) $("plSlot").textContent = src.confirmedSlot || (src.times && src.times[0]) || "—";
+  if ($("plVenue")) $("plVenue").textContent = venueLabel(src);
+  if ($("plService")) $("plService").textContent = serviceLabel(src);
+  if ($("plParty")) $("plParty").textContent = src.party || 1;
+  if ($("plRef")) $("plRef").textContent = src.bookingRef || PAY_REF;
+  setI18nText("plTitle", "pl_t_paid");
   setPlStatus("");
   if ($("plDone")) $("plDone").hidden = false;
-  const amount = (out && out.amount) || (plInfo && plInfo.total) || 0;
+  const amount = src.amount || src.total || 0;
   if ($("plAmount")) $("plAmount").textContent = usd(amount);
   track("purchase", {
     transaction_id: (out && out.bookingRef) || PAY_REF,
@@ -2525,6 +2623,7 @@ function bookedCategories(){
   if(tr.some(x => PC_VALUES.indexOf(x) >= 0)) add("personal");
   if(tr.indexOf("Scrub") >= 0) add("scrub");
   if(tr.indexOf("Wellness") >= 0) add("wellness");
+  if(tr.indexOf(PC_OPTION) >= 0) add("personal");
   if(tr.indexOf("Head spa") >= 0) add("headspa");
   if(tr.indexOf("Nails") >= 0 || tr.indexOf("Lash") >= 0) add("nail");
   if(tr.indexOf("Haircut") >= 0 || tr.indexOf("Perm") >= 0 || tr.indexOf("Color") >= 0) add("hair");
@@ -2598,7 +2697,6 @@ function fillDemo(){
   set("f-link","https://instagram.com/salon_de_seoul");
   set("f-stylist","Any — director level");
   document.querySelector('input[name="treatments"][value="Scrub"]').checked = true;
-  document.querySelector('input[name="treatments"][value="Head spa"]').checked = true;
   const d1 = new Date(today); d1.setDate(d1.getDate()+6);
   const d2 = new Date(today); d2.setDate(d2.getDate()+8);
   set("f-d1", iso(d1)); $("f-t1").value="14:00";
