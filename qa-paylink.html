@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>pay-link state fixture (QA, noindex)</title>
+</head>
+<body>
+<script>
+/* QA 전용 상태 픽스처 — /book 실파일을 그대로 불러와 fetch 만 상태별로 바꿔치기한다.
+   사용: /qa-paylink.html?state=paid&pay=KPB-261210-QA01[&lang=ja]
+   배포 산출물에는 남기지 않는다(검증 후 삭제). */
+(function () {
+  var q = new URLSearchParams(location.search);
+  var state = q.get("state") || "confirmed";
+  var base = {
+    ok: true, bookingRef: "KPB-261210-QA01", status: "confirmed_awaiting_payment",
+    payable: true, paid: false, service: "scrub", venue: "Spa Heum", party: 1,
+    times: ["2026-12-12 14:00", "2026-12-12 16:00"], confirmedSlot: "2026-12-12 14:00",
+    currency: "USD", fee: 4.9, listFee: 9.9, deposit: 38.0, depositKrw: 50000,
+    total: 42.9, openPrice: true, spaHeum: true,
+    payBy: "2026-12-12T05:00:00.000Z", createdAt: "2026-12-10T00:00:00.000Z", paidAt: null
+  };
+  var cases = {
+    confirmed: { payload: base, code: 200 },
+    paid: { payload: Object.assign({}, base, { paid: true, payable: false, status: "paid" }), code: 200 },
+    wait: { payload: Object.assign({}, base, { payable: false, status: "request_pending" }), code: 200 },
+    expired: { payload: Object.assign({}, base, { payable: false, status: "expired" }), code: 200 },
+    notfound: { payload: { ok: false, error: "unknown_request" }, code: 404 }
+  };
+  var pick = cases[state] || cases.confirmed;
+  var stub = "<scr" + "ipt>window.__qaMock=" + JSON.stringify(pick) + ";"
+    + "var _f=window.fetch;window.fetch=function(u,o){"
+    + " var s=String(u&&u.url||u);"
+    + " if(s.indexOf('/api/requests/')>=0){"
+    + "  return Promise.resolve(new Response(JSON.stringify(window.__qaMock.payload),"
+    + "   {status:window.__qaMock.code,headers:{'content-type':'application/json','access-control-allow-origin':'*'}}));}"
+    + " return _f.apply(this,arguments);};"
+    + "</scr" + "ipt>";
+  fetch("/book.html", { cache: "no-store" })
+    .then(function (r) { return r.text(); })
+    .then(function (html) {
+      var out = html.replace(/<head([^>]*)>/i, function (m) { return m + stub; });
+      document.open(); document.write(out); document.close();
+    });
+})();
+</script>
+</body>
+</html>
