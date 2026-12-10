@@ -242,6 +242,21 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
 .pp-fallback{margin-top:14px;text-align:center}
 .pp-fallback p{font-size:12.5px;color:var(--sub);margin-bottom:10px;line-height:1.5}
 .pp-fallback .btn{height:48px;font-size:14px}
+/* ---------- in-app browser (Instagram / TikTok) — 2026-12-10 ----------
+   인앱 웹뷰는 PayPal 팝업·리디렉트를 막거나 SDK 로드가 실패한다.
+   ?pay= 결제 화면에서 결제 버튼 위에 '외부 브라우저로 열기' 길을 먼저 보여 준다.
+   일반 브라우저·비결제 상태(완료/만료/대기/404)에서는 hidden 이다. */
+.inapp-note{display:flex;gap:11px;margin-top:16px;padding:13px 14px;border:1px solid #E6DABC;border-radius:14px;background:#FDF8EC;text-align:left}
+.inapp-note .ia-ic{flex:0 0 auto;width:21px;height:21px;color:#8A6410;margin-top:1px}
+.inapp-note b{display:block;font-size:13.5px;font-weight:800;line-height:1.4;color:#5C4409;letter-spacing:-.01em}
+.inapp-note p{margin:4px 0 0;font-size:12.5px;line-height:1.5;color:#7A5E17;max-width:none}
+.inapp-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.inapp-acts .btn{height:42px;font-size:13px;font-weight:750;padding:0 15px;border-radius:11px;box-shadow:none;flex:1 1 auto;min-width:130px}
+.inapp-acts .btn-primary{background:var(--sage)}
+.inapp-acts .btn-primary:hover{background:var(--sage-ink);box-shadow:none}
+.inapp-acts .btn-primary.is-done{background:var(--ok)}
+.inapp-link{display:block;width:100%;margin-top:9px;padding:9px 11px;border:1px solid #E0D6BC;border-radius:10px;background:#fff;font-family:inherit;font-size:11.5px;color:#5C4409}
+.inapp-note [hidden]{display:none!important}
 .done{margin-top:4px;padding:8px 0 2px;text-align:center}
 .done-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ok-soft);color:#1E5A3E;border:1px solid var(--ok-line);margin:0 auto 12px}
 .done h3{font-size:19px;font-weight:800;letter-spacing:-.02em}
@@ -835,6 +850,21 @@ body.pay-mode #payLinkCard{display:block}
       </div>
 
       <p class="fee-note" id="plFeeNote" data-i18n="pay_fee_note">The booking fee is charged only now, after your time is confirmed. The treatment is paid at the salon’s listed price when you visit — we never add to it.</p>
+
+      <!-- in-app browser (Instagram / TikTok): payments break inside the webview -->
+      <div class="inapp-note" id="inappNote" hidden role="note">
+        <svg class="ia-ic" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.6l6.6 2.5v4.6c0 4.1-2.8 7.6-6.6 9.4-3.8-1.8-6.6-5.3-6.6-9.4V5.1L10 2.6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 7.1v4.2M10 13.9v.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <div>
+          <b data-i18n="ia_title">Open this page in Safari or Chrome</b>
+          <p data-i18n="ia_body">Payments often fail inside Instagram and TikTok. Copy the link and open it in your browser — your slot stays held while you do.</p>
+          <div class="inapp-acts">
+            <button type="button" class="btn btn-primary" id="iaCopy" data-i18n="ia_copy">Copy link</button>
+            <a class="btn btn-ghost" id="iaOpen" href="#" data-i18n="ia_open" hidden>Open in Chrome</a>
+          </div>
+          <input class="inapp-link" id="iaLink" type="text" readonly hidden aria-label="Payment link">
+          <p id="iaManual" data-i18n="ia_manual" hidden>Press and hold the link to copy it.</p>
+        </div>
+      </div>
 
       <div class="pay-btns" id="plBtns" style="display:block">
         <div id="plPaypal"></div>
@@ -1536,6 +1566,12 @@ const I18N_V13 = {
     pl_help_btn: "Email us",
     pl_t_paid: "Paid",
     pl_fallback_btn: "Email us instead",
+    ia_title: "Open this page in Safari or Chrome",
+    ia_body: "Payments often fail inside Instagram and TikTok, so please open this link in your browser. Your slot stays held for you while you do.",
+    ia_copy: "Copy link",
+    ia_copied: "Link copied",
+    ia_open: "Open in Chrome",
+    ia_manual: "Press and hold the link above, then copy it.",
   },
   ja: {
     step3: "支払い",
@@ -1587,6 +1623,12 @@ const I18N_V13 = {
     pl_paid_note: "このページまたは PayPal のレシートを保存してください。",
     pl_fallback_msg: "この接続では決済画面を読み込めませんでした。",
     pl_fallback_btn: "メールで連絡する",
+    ia_title: "Safari または Chrome でこのページを開いてください",
+    ia_body: "Instagram・TikTok 内では決済が失敗することがあります。リンクをコピーしてブラウザで開いてください。その間も枠は確保されています。",
+    ia_copy: "リンクをコピー",
+    ia_copied: "コピーしました",
+    ia_open: "Chrome で開く",
+    ia_manual: "上のリンクを長押ししてコピーしてください。",
   },
   "zh-Hant": {
     step3: "付款",
@@ -1638,6 +1680,12 @@ const I18N_V13 = {
     pl_paid_note: "請保留此頁面或 PayPal 收據。",
     pl_fallback_msg: "此連線無法載入安全付款頁面。",
     pl_fallback_btn: "改以電子郵件聯絡",
+    ia_title: "請以 Safari 或 Chrome 開啟本頁",
+    ia_body: "在 Instagram、TikTok 內付款經常失敗，請複製連結並用瀏覽器開啟。您的時段在期間仍為您保留。",
+    ia_copy: "複製連結",
+    ia_copied: "已複製",
+    ia_open: "用 Chrome 開啟",
+    ia_manual: "請長按上方連結後複製。",
   },
   "zh-Hans": {
     step3: "付款",
@@ -1689,6 +1737,12 @@ const I18N_V13 = {
     pl_paid_note: "请保留此页面或 PayPal 收据。",
     pl_fallback_msg: "此网络无法加载安全支付页面。",
     pl_fallback_btn: "改用邮件联系",
+    ia_title: "请用 Safari 或 Chrome 打开本页",
+    ia_body: "在 Instagram、TikTok 内付款常常失败，请复制链接并用浏览器打开。您的时段在此期间仍为您保留。",
+    ia_copy: "复制链接",
+    ia_copied: "已复制",
+    ia_open: "用 Chrome 打开",
+    ia_manual: "请长按上方链接后复制。",
   }
 };
 Object.keys(I18N_V13).forEach(function (code) {
@@ -2212,7 +2266,9 @@ const PP_CLIENT = {
   live:    "BAAMXhlMpVtwKKC20aqk798pNpxQ_j0IEUES_JSGL5voVhbd69lIWYqUKJRgOtBPK55-w_PJWmCC6ko-8A",
   sandbox: "AbodWCL3r7vDVGLPgLkwDK7ySxfZL1r96k16E56wbhRxk9BO6WvgaBXWAgIFZOmUzrnj0YltNGnTJavV"
 };
-const API_BASE = (params.get("api") || "https://api.kpassbeauty.com").replace(/\/+$/, "");
+/* 2026-12-10: `?api=` 오버라이드 제거 — 결제 API 주소는 코드에 고정한다.
+   (E2E 테스트는 아래 MODE 의 `?pp=sandbox` 경로로만 한다.) */
+const API_BASE = "https://api.kpassbeauty.com";
 const PP_LOCALE = { en: "en_US", ja: "ja_JP", "zh-Hant": "zh_TW", "zh-Hans": "zh_CN" };
 const CURRENCY = "USD";
 
@@ -2473,6 +2529,78 @@ function venueLabel(info) {
 }
 function serviceLabel(info) { return t(SERVICE_KEY[(info && info.service) || ""] || "sv1"); }
 
+/* ---- in-app browser (Instagram / TikTok) — 2026-12-10 ----
+   인앱 웹뷰는 PayPal 팝업·리디렉트를 막거나 SDK 로드가 실패한다.
+   · 감지: UA 에 Instagram/FBAN/FBAV · TikTok/musical_ly/BytedanceWebview
+   · 노출: ?pay= 결제 화면의 결제 가능 상태에서만(완료/만료/대기/404 에서는 숨김)
+   · 링크 복사(클립보드 API → execCommand 폴백) · Android 는 Chrome intent 버튼 */
+const UA = navigator.userAgent || "";
+const INAPP_BROWSER = /Instagram|FBAN|FBAV|TikTok|musical_ly|BytedanceWebview/i.test(UA);
+const IS_ANDROID = /Android/i.test(UA);
+
+function inappChromeIntent() {
+  let host = location.host, path = location.pathname + location.search;
+  try {
+    const u = new URL(location.href);
+    host = u.host; path = u.pathname + u.search;
+  } catch (e) {}
+  /* intent URI 는 `;` 로 컴포넌트를 나누므로 경로·쿼리의 `;` 는 인코딩한다. */
+  return "intent://" + host + path.replace(/;/g, "%3B") + "#Intent;scheme=https;package=com.android.chrome;end";
+}
+
+function showInappNote(on) {
+  const box = $("inappNote");
+  if (!box) return;
+  box.hidden = !(on && INAPP_BROWSER);
+  if (box.hidden) return;
+  const open = $("iaOpen");
+  if (!open) return;
+  if (IS_ANDROID) { open.href = inappChromeIntent(); open.hidden = false; }
+  else { open.hidden = true; open.removeAttribute("href"); }
+}
+
+let iaCopyTimer = null;
+function inappCopyDone(ok) {
+  const btn = $("iaCopy"), field = $("iaLink"), manual = $("iaManual");
+  if (!ok) {
+    /* 자동 복사가 막히는 인앱 웹뷰 — 링크를 그대로 보여 주고 선택해 둔다. */
+    if (field) { field.value = location.href; field.hidden = false; field.focus(); field.select(); }
+    if (manual) manual.hidden = false;
+    return;
+  }
+  if (field) field.hidden = true;
+  if (manual) manual.hidden = true;
+  if (!btn) return;
+  btn.textContent = t("ia_copied");
+  btn.classList.add("is-done");
+  if (iaCopyTimer) clearTimeout(iaCopyTimer);
+  iaCopyTimer = setTimeout(() => {
+    const b = $("iaCopy");
+    if (b) { b.textContent = t("ia_copy"); b.classList.remove("is-done"); }
+    iaCopyTimer = null;
+  }, 2400);
+}
+function inappCopy() {
+  const url = location.href;
+  const legacy = () => {
+    let ok = false;
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = url; ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:-1000px;left:0;opacity:0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      if (ta.setSelectionRange) ta.setSelectionRange(0, url.length);
+      ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch (e) { ok = false; }
+    inappCopyDone(ok);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => inappCopyDone(true)).catch(legacy);
+  } else legacy();
+}
+if ($("iaCopy")) $("iaCopy").addEventListener("click", inappCopy);
+
 function renderPayLink(info, opts) {
   opts = opts || {};
   plInfo = info;
@@ -2497,6 +2625,7 @@ function renderPayLink(info, opts) {
   if ($("plPayHead")) $("plPayHead").hidden = false;
   if ($("plFeeNote")) $("plFeeNote").hidden = false;
   if ($("plSub")) $("plSub").hidden = false;
+  showInappNote(true);
   if ($("plHelp")) $("plHelp").hidden = true;
   if ($("plDone")) $("plDone").hidden = true;
   setI18nText("plTitle", "pl_title");
@@ -2525,6 +2654,7 @@ const PL_HALT = {
 
 function payLinkHalt(key, isErr) {
   const conf = PL_HALT[key] || PL_HALT.pl_error;
+  showInappNote(false);
   if ($("plBtns")) $("plBtns").hidden = true;
   if ($("plRows")) $("plRows").hidden = true;
   if ($("plBreak")) $("plBreak").hidden = true;
@@ -2568,6 +2698,7 @@ function showPayLinkDone(out) {
   /* 확정 후 재방문(info.paid)은 plInfo 가 없을 수 있다 → 둘을 합쳐 표를 채운다. */
   const src = Object.assign({}, plInfo || {}, out);
   pay.paid = true;
+  showInappNote(false);
   if ($("plBtns")) $("plBtns").hidden = true;
   if ($("plFallback")) $("plFallback").hidden = true;
   if ($("plHelp")) $("plHelp").hidden = true;
@@ -2723,7 +2854,7 @@ updateSummary();
 if(PAY_REF) loadPayLink();
 
 /* expose a tiny hook for automated checks */
-window.__preview = {validate, collectBooking, submitRequest, showRequestDone, loadPayLink, renderPayLink, showPayLinkDone, syncFee, updateSummary, upsellPicks, bookedCategories, renderUpsell, pay, get lang(){return LANG;}, get mode(){return MODE;}, get api(){return API_BASE;}, get payRef(){return PAY_REF;}};
+window.__preview = {validate, collectBooking, submitRequest, showRequestDone, loadPayLink, renderPayLink, showPayLinkDone, payLinkHalt, showInappNote, inappChromeIntent, syncFee, updateSummary, upsellPicks, bookedCategories, renderUpsell, pay, get lang(){return LANG;}, get mode(){return MODE;}, get api(){return API_BASE;}, get payRef(){return PAY_REF;}, get inapp(){return INAPP_BROWSER;}, get android(){return IS_ANDROID;}};
 })();
 </script>
 </body>
