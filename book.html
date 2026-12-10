@@ -11,7 +11,7 @@
       create  POST /api/orders            (amount fixed server-side: $9.90 USD)
       capture POST /api/orders/:id/capture (amount re-verified before a booking is marked paid)
     MODE below decides sandbox vs live client id + API behaviour.
-  · Try: ?demo=1 · ?lang=ja|zh-Hant|zh-Hans · ?ref=cr_x (tracking) · ?debug=1 (show ref chip) · ?pp=live|sandbox
+  · Try: ?demo=1 · ?lang=ja|zh-Hant|zh-Hans · ?ref=cr_x (tracking) · ?debug=1 (show ref chip) · ?pp=sandbox (non-production hosts only)
 -->
 <html lang="en">
 <head>
@@ -2260,14 +2260,18 @@ $("booking").addEventListener("input", markFormStart);
    • MODE decides which PayPal app and which worker environment are used.
      Flip to "live" only after the owner approves the live cutover, and flip
      the worker's PAYPAL_ENV with it (deploy/deploy_worker.py --env live).
+   • 2026-12-10: `?pp=` 오버라이드는 **프로덕션 도메인(kpassbeauty.com / www.)에서 무시**한다
+     (PAY_MODE=live 고정). 샌드박스 E2E는 프로덕션 밖(로컬·workers.dev 미리보기 등)에서만.
    ========================================================================= */
-const MODE = params.get("pp") === "live" ? "live" : params.get("pp") === "sandbox" ? "sandbox" : PAY_MODE;
+const IS_PROD_HOST = /^(www\.)?kpassbeauty\.com$/i.test(location.hostname);
+const MODE = IS_PROD_HOST
+  ? PAY_MODE
+  : (params.get("pp") === "live" ? "live" : params.get("pp") === "sandbox" ? "sandbox" : PAY_MODE);
 const PP_CLIENT = {
   live:    "BAAMXhlMpVtwKKC20aqk798pNpxQ_j0IEUES_JSGL5voVhbd69lIWYqUKJRgOtBPK55-w_PJWmCC6ko-8A",
   sandbox: "AbodWCL3r7vDVGLPgLkwDK7ySxfZL1r96k16E56wbhRxk9BO6WvgaBXWAgIFZOmUzrnj0YltNGnTJavV"
 };
-/* 2026-12-10: `?api=` 오버라이드 제거 — 결제 API 주소는 코드에 고정한다.
-   (E2E 테스트는 아래 MODE 의 `?pp=sandbox` 경로로만 한다.) */
+/* 2026-12-10: `?api=` 오버라이드 제거 — 결제 API 주소는 코드에 고정한다. */
 const API_BASE = "https://api.kpassbeauty.com";
 const PP_LOCALE = { en: "en_US", ja: "ja_JP", "zh-Hant": "zh_TW", "zh-Hans": "zh_CN" };
 const CURRENCY = "USD";
