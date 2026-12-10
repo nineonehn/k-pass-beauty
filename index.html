@@ -617,6 +617,68 @@
     .shops-head h2{font-size:19px;}
   }
 </style>
+<style id="kpb-ui-1211">
+  /* ===== 2026-12-11 재용님 피드백 1·2·3 =====
+     · 가격: 할인율 필(-50%)과 "오늘/확정 후" 총액을 같은 줄에 둔다.
+     · 30초 시트: 찾는 매장이 없을 때 상단과 같은 링크 입력을 하단에서 한 번 더 권한다. */
+  .off{
+    display:inline-flex; align-items:center; font-style:normal;
+    font-size:11px; font-weight:800; letter-spacing:.01em; line-height:1;
+    padding:4px 6px; border-radius:6px; margin-left:5px; vertical-align:middle;
+    background:#F2E2D4; color:#8C4A22;
+  }
+  .badge .off{background:#F6DDC9; color:#8C4A22;}
+  .fee.ours .off{background:#F0C9AE; color:#3A2A1E;}
+  .fee-total{
+    margin-top:12px; padding:13px 15px; background:var(--card);
+    border:1px solid var(--line); border-radius:12px;
+    font-size:13px; line-height:1.55; color:var(--sub);
+  }
+  .fee-total b{color:var(--ink); font-weight:800;}
+
+  /* --- 30초 하단 시트 --- */
+  .ks-ov{position:fixed; inset:0; z-index:70; background:rgba(18,22,18,.42); opacity:0; transition:opacity .2s ease;}
+  .ks-ov.on{opacity:1;}
+  .ks-sheet{
+    position:fixed; left:0; right:0; bottom:0; z-index:71;
+    background:var(--card); border-top:1px solid var(--line);
+    border-radius:20px 20px 0 0; box-shadow:0 -14px 40px rgba(18,22,18,.22);
+    padding:18px 18px calc(18px + env(safe-area-inset-bottom));
+    transform:translateY(110%); transition:transform .26s cubic-bezier(.2,.7,.3,1);
+    max-width:640px; margin:0 auto;
+  }
+  .ks-sheet.on{transform:translateY(0);}
+  .ks-x{
+    position:absolute; right:10px; top:8px; width:36px; height:36px; border:0; background:none;
+    color:var(--sub); font-size:22px; line-height:1; cursor:pointer; border-radius:50%;
+  }
+  .ks-x:focus-visible{outline:2px solid var(--accent); outline-offset:-2px;}
+  .ks-k{font-size:10.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--accent);}
+  .ks-sheet h3{font-family:var(--serif); font-weight:500; font-size:20px; line-height:1.2; margin:6px 26px 12px 0; letter-spacing:-.01em;}
+  .ks-row{position:relative; display:flex; align-items:center;}
+  .ks-row input{
+    width:100%; height:50px; border:1px solid var(--line); background:#FDFCF8; border-radius:12px;
+    font-family:inherit; font-size:15px; color:var(--ink); padding:0 76px 0 14px; letter-spacing:-.01em;
+  }
+  .ks-row input:focus{outline:0; border-color:var(--accent); box-shadow:0 0 0 4px rgba(78,96,80,.10); background:#fff;}
+  .ks-paste{
+    position:absolute; right:5px; height:40px; padding:0 12px; border:0; border-radius:9px;
+    background:#F2EDE1; color:#4F4A3E; font-family:inherit; font-size:12.5px; font-weight:750; cursor:pointer;
+  }
+  .ks-cta{
+    display:flex; align-items:center; justify-content:center; height:50px; margin-top:9px;
+    border-radius:12px; background:var(--ink); color:#fff; text-decoration:none;
+    font-size:15.5px; font-weight:750; letter-spacing:-.01em;
+  }
+  .ks-note{margin-top:9px; font-size:11.5px; color:var(--sub); text-align:center; line-height:1.5;}
+  .ks-note button{
+    appearance:none; border:0; background:none; padding:0; font-family:inherit;
+    font-size:11.5px; font-weight:700; color:var(--sub); text-decoration:underline; text-underline-offset:2px; cursor:pointer;
+  }
+  body.ks-open{overflow:hidden;}
+  body.ks-open .sticky{transform:translateY(120%); pointer-events:none;}
+  @media (prefers-reduced-motion:reduce){ .ks-ov,.ks-sheet{transition:none!important;} }
+</style>
 </head>
 <body>
 
@@ -636,16 +698,14 @@
     <div class="wrap hero-inner">
       <div class="hero-tags"><span>K-Pass Beauty</span><span>Seoul</span></div>
       <h1>The Seoul spot you saved <em>books only in Korean.</em></h1>
-      <p class="badge"><span><b>Free to request</b> · $4.90 booking fee only after your time is confirmed</span></p>
+      <p class="badge"><span><b>Free to request</b> · $4.90 after we confirm <em class="off">-50%</em></span></p>
     </div>
   </div>
 
   <div class="wrap hero-body">
-    <p class="lead">We call those shops in Korean for you: <b>send the link and we come back with a confirmed time</b> and an English voucher with a Korean card for the counter.</p>
+    <p class="lead">Send the shop’s link. <b>We call in Korean</b> and send a confirmed time and an English voucher.</p>
     <div class="chips">
       <span class="chip">Instagram link is enough</span>
-      <span class="chip">Korean call &amp; KakaoTalk booking, done for you</span>
-      <span class="chip">English voucher for the counter</span>
       <span class="chip">No shop? Pick an area</span>
     </div>
     <div class="cats" role="tablist" aria-label="Service category">
@@ -681,17 +741,17 @@
             </div>
             <a class="cta" id="entryCta" href="/book" data-keep-ref data-cta="entry_continue">Continue</a>
           </div>
-          <p class="hint" id="shopHint">A handle, a map pin, or just the name and the area is enough. We find the number and read the Korean menu.</p>
+          <p class="hint" id="shopHint">A link, a handle, or just the name and area.</p>
           <p class="detect" id="detect" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.6l3.9 3.9L16 5.6"/></svg><span></span></p>
           <div class="catline">
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h14M3 10h14M3 13.5h9"/></svg>
-            <span>Category: <b id="catNow">Hair salon</b> · change it with the icons above</span>
+            <span>Category: <b id="catNow">Hair salon</b></span>
           </div>
           <div class="trust">
-            <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.6l3.9 3.9L16 5.6"/></svg>You pay the shop's own price</span>
-            <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.6l3.9 3.9L16 5.6"/></svg>Pay only after we confirm your time</span>
+            <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.6l3.9 3.9L16 5.6"/></svg>Shop price, paid there</span>
+            <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.6l3.9 3.9L16 5.6"/></svg>Pay after we confirm</span>
           </div>
-          <p class="fineprint mod-fine">Open promo $4.90 at Spa Heum &amp; MY SPRING until 8 Jan 2027 · regular $9.90</p>
+          <p class="fineprint mod-fine">$4.90 open special at Spa Heum &amp; MY SPRING until 8 Jan 2027 · $9.90 otherwise</p>
         </div>
 
         <div class="panel" id="panelShops" hidden>
@@ -704,7 +764,7 @@
     <section class="shops" id="verified-shops" aria-label="Verified shops">
       <div class="shops-head">
         <h2>Verified by us</h2>
-        <p>4 shops · prices and hours checked with each venue, Nov–Dec 2026</p>
+        <p>4 shops · prices and hours checked Nov–Dec 2026</p>
       </div>
       <div class="cards">
         <article class="vcard" data-cat="hair">
@@ -768,34 +828,31 @@
 <section id="why">
   <div class="wrap">
     <div class="kicker">Why this exists</div>
-    <h2>Booking apps list the shops that partnered with them. You saved a different shop.</h2>
-    <p class="sub">Nobody arrives here by searching for us. They open a booking app, see the big spa brands, and stop there — while the place they actually screenshotted has no English page, no ticket, and a booking line that answers in Korean. That gap is the whole service.</p>
+    <h2>The apps list shops that partnered with them. You saved a different one.</h2>
 
     <div class="two vs">
       <div class="card ota">
-        <span class="vstag">Big booking apps · tour sites</span>
+        <span class="vstag">Big booking apps</span>
         <h3>One tap, instant ticket</h3>
         <ul>
-          <li>The big spa brands, and shops that signed a partnership</li>
-          <li>English page, instant e-ticket, commission already inside the price</li>
-          <li>Someone at the desk is used to English-speaking guests</li>
+          <li>The big spa brands and partner shops</li>
+          <li>English page, e-ticket, commission inside the price</li>
         </ul>
-        <div class="tagline"><b>Your shop isn’t in this list.</b> What you screenshotted has no page like this, no ticket, and no button to press.</div>
+        <div class="tagline"><b>Your shop isn’t on this list.</b></div>
       </div>
 
       <div class="card ours">
-        <span class="vstag">The shop you actually saved</span>
+        <span class="vstag">The shop you saved</span>
         <h3>No button, anywhere</h3>
         <ul>
           <li>One-chair salons, private scrub rooms, neighbourhood head spas</li>
-          <li>Booking runs on KakaoTalk, a phone call or a Korean-only app — Korean language, Korean number, Korean card</li>
-          <li>No English page and no partnership — so no OTA lists it, and there’s no ticket to buy</li>
+          <li>Booking runs on KakaoTalk, a phone call or a Korean-only app</li>
         </ul>
-        <div class="tagline"><b>Send us the link. That is the whole job.</b> An Instagram post, a map pin, a screenshot — or just the shop’s name and neighbourhood.</div>
+        <div class="tagline"><b>Send us the link. That is the whole job.</b></div>
       </div>
     </div>
 
-    <div class="vs-close">We don’t resell anyone’s ticket and take no commission from the venue. The booking fee pays for the Korean phone call, the confirmed slot and the paperwork — the treatment is still paid to the shop, at their own local price.</div>
+    <div class="vs-close">No resale, no commission. The fee pays for the Korean call, the confirmed slot and the paperwork — the treatment is paid to the shop at its own price.</div>
   </div>
 </section>
 
@@ -803,7 +860,6 @@
   <div class="wrap">
     <div class="kicker">Pick your track</div>
     <h2>Two different kinds of “Korean spa”</h2>
-    <p class="sub">They are not the same experience, and they don’t fail in the same way. Choose the one you actually saw online.</p>
 
     <div class="two">
       <div class="card">
@@ -811,23 +867,19 @@
         <div class="kr">1인 프라이빗 세신 · 60–90 min</div>
         <ul>
           <li>One-person room, warm bath first, then a scrub mitt over your whole body</li>
-          <li>Usually booked by KakaoTalk, phone or Korean bank transfer — and all three want a Korean number</li>
-          <li>Firmer than most massages — you choose soft, medium or strong <b>before</b> we confirm</li>
-          <li class="no">No shared bathhouse floor booked by mistake: we say “1인” for you</li>
+          <li>Firmer than most massages — soft, medium or strong, chosen before we confirm</li>
         </ul>
-        <div class="tagline"><b>Best for</b> first-timers who want it to be private and understandable.</div>
+        <div class="tagline"><b>Best for</b> first-timers who want it private.</div>
       </div>
 
       <div class="card">
         <h3>K-wellness spa</h3>
-        <div class="kr">한방·홍삼 스파 · e.g. SPA 1978, Daechi</div>
+        <div class="kr">한방·홍삼 스파 · e.g. SPA 1978</div>
         <ul>
-          <li>Hanbang (herbal) or red-ginseng spas, 60–150 min programmes</li>
-          <li>Big brand names already sell an English-language ticket — but the room you get, the intake form and the questions before the visit are still handled in Korean</li>
-          <li>What we add: <b>couple/private room confirmation</b>, the pre-visit questionnaire (pressure, allergies, pregnancy), and a written answer in English</li>
-          <li class="no">We never resell or mark up their tickets</li>
+          <li>Hanbang or red-ginseng spas, 60–150 min</li>
+          <li>The English ticket exists; the room, the intake form and the questions are still Korean</li>
         </ul>
-        <div class="tagline"><b>Best for</b> people who booked fine but don’t want to gamble on the room and the forms.</div>
+        <div class="tagline"><b>Best for</b> people who booked fine but don’t want to gamble on the room.</div>
       </div>
     </div>
   </div>
@@ -836,8 +888,8 @@
 <section id="salon">
   <div class="wrap">
     <div class="kicker">Editor’s pick · Hair &amp; head spa</div>
-    <h2>No salon in mind yet? Start here.</h2>
-    <p class="sub">Most guests send us an Instagram account they found. If you don’t have one, this is the salon in Gangnam we book first — a private one-chair studio where the stylist works in English.</p>
+    <h2>No salon in mind? Start here.</h2>
+    <p class="sub">The Gangnam salon we book first — one chair, English at the chair.</p>
 
     <div class="pick">
       <span class="ribbon">Recommended by us</span>
@@ -852,9 +904,9 @@
         </div>
       </div>
       <ul>
-        <li><b>Private 1:1</b> — one chair, one stylist. No shared floor and no other guests in the room.</li>
-        <li><b>English spoken</b> — you explain the cut or the colour yourself, no translation app at the chair.</li>
-        <li><b>Cut &amp; perm</b> are the main work here — the everyday business of this studio. Colour, scalp clinic (head spa) and hair clinic for damaged hair are done too.</li>
+        <li><b>Private 1:1</b> — one chair, one stylist.</li>
+        <li><b>English spoken</b> — you explain the cut yourself.</li>
+        <li><b>Cut &amp; perm</b> are the main work here; colour and head spa too.</li>
       </ul>
       <dl class="meta">
         <div><dt>Address</dt><dd>1F, 7 Gangnam-daero 146-gil, Gangnam-gu, Seoul (7 강남대로146길)</dd></div>
@@ -868,7 +920,7 @@
         <a href="https://maps.app.goo.gl/rNZXJ5LSqJRRkNmG9?g_st=ic" target="_blank" rel="noopener">Google Maps</a>
         <a href="https://www.instagram.com/mybom_sujung/" target="_blank" rel="noopener">@mybom_sujung</a>
       </div>
-      <p class="picknote">Don’t want to choose? Pick “Not sure yet — recommend a salon” on the form and we book this one for you — or choose the area you’d like (Hongdae · Sinchon / Myeongdong / Seongsu / Gangnam, or anywhere near your hotel) and we suggest a verified, foreigner-friendly shop there. Treatment prices are the salon’s own; we add nothing to them, and the booking fee stays the same.</p>
+      <p class="picknote">Rather not choose? Pick “Not sure yet” and we book this one — at the salon’s own price.</p>
     </div>
   </div>
 </section>
@@ -877,7 +929,7 @@
   <div class="wrap">
     <div class="kicker">By neighbourhood</div>
     <h2>No shop in mind? Four areas — and who we call first.</h2>
-    <p class="sub">Everything below we checked ourselves: the station exit, the walking time, the phone number, the hours and the shop’s own price list. <b>Tap an area to open its shops.</b> Choose that area on the form and we call them in Korean, confirm a slot and send the voucher in English. The treatment is paid to the shop at its own price — we add nothing to it.</p>
+    <p class="sub"><b>Tap an area</b> to open its shops. We call them in Korean and send the voucher in English.</p>
 
     <figure class="mood">
       <img src="assets/mood-seoul-street.jpg" width="1400" height="788" alt="A quiet Seoul side street at dusk with the warm window of a small hair salon." loading="lazy" decoding="async">
@@ -1022,37 +1074,42 @@
 
     </div>
 
-    <div class="note"><b>Two things that catch people out.</b> <b>La:Hin</b> is women only. <b>Seongsu Salon</b> closes on Sundays, <b>ONYAD</b> on Tuesdays, and <b>MY SPRING, HAIR</b> on Thursdays and Sundays. Hours and prices above are what each shop published as of November 2026 — length, seniority and VAT can change the final amount, so we confirm the shop’s own quote with you before you pay the shop anything.</div>
-    <p class="fineprint" style="text-align:left;margin-top:14px;">None of these are paid placements. If a shop you found yourself is in a different area, send it — we book that one instead.</p>
+    <div class="note"><b>Two things that catch people out.</b> <b>La:Hin</b> is women only. <b>Seongsu Salon</b> closes Sundays, <b>ONYAD</b> Tuesdays, <b>MY SPRING, HAIR</b> Thursdays and Sundays.</div>
+    <p class="fineprint" style="text-align:left;margin-top:14px;">No paid placements. Found a shop in another area? Send it — we book that one instead.</p>
   </div>
 </section>
 
 <section id="prices">
   <div class="wrap">
-    <div class="kicker">Price reference</div>
-    <h2>What the shops charge — and what we charge</h2>
-    <p class="sub">Two different amounts, and guests mix them up in both directions. The shop’s menu price is theirs, in won, paid at the counter. Ours is one small fixed fee, in dollars, paid once. Below them you can read the published menu of every shop we recommend by area before you decide anything.</p>
+    <div class="kicker">Price</div>
+    <h2>What you pay — and what you don’t</h2>
 
     <div class="fees">
       <div class="fee shop">
-        <div class="flabel">Shop menu price — paid directly at the salon (KRW)</div>
+        <div class="flabel">Treatment — paid to the shop, in won</div>
         <div class="fnum">₩25,000 – ₩450,000</div>
-        <p>What the treatment itself costs, in Korean won, by card or cash at the venue. Length, stylist rank and 10% VAT can move the final amount. The salon quotes it — we don’t touch it.</p>
+        <p>Card or cash at the venue. Length, rank and VAT can move it.</p>
       </div>
       <div class="fee ours">
-        <div class="flabel">K-Pass booking fee — charged after we confirm (from $4.90)</div>
-        <div class="fnum">from $4.90 <s>$9.90</s></div>
-        <p>One fee per booking request, the same whether the treatment is ₩28,000 or ₩450,000 — <b>and it is charged only after we confirm your time, never when you send the request</b>. <b>The open promo is $4.90 until 8 January 2027 at our two partner venues, Spa Heum and MY SPRING</b> — regular $9.90, and $9.90 at other salons; the exact amount for your venue is shown on the form. Nothing is added to the shop’s price and we take no commission from the venue. If none of the times you gave can be confirmed, you pay nothing.</p>
+        <div class="flabel">Our booking fee — once, after we confirm</div>
+        <div class="fnum">$4.90 <s>$9.90</s> <em class="off">-50%</em></div>
+        <p>Open special at Spa Heum &amp; MY SPRING until 8 Jan 2027 · $9.90 elsewhere. Includes the Korean call, voucher, Korean card, map links and rebooking.</p>
+      </div>
+      <div class="fee">
+        <div class="flabel">Spa Heum only — venue deposit</div>
+        <div class="fnum">₩50,000 <s>$38.00</s></div>
+        <p>Paid with the fee; deducted in full from your bill at the venue.</p>
       </div>
     </div>
 
+    <p class="fee-total">Today <b>$0</b> · after we confirm <b>$4.90</b> (Spa Heum: <b>$42.90</b> with the deposit) · nothing if no time works</p>
+
     <div class="midcta">
-      <div class="mk">That’s the whole fee — charged after we confirm</div>
+      <div class="mk">That’s the whole fee</div>
       <a class="btn" href="/book" data-keep-ref data-cta="midcta">Send a request — free</a>
-      <p class="mn">Two preferred times and the area you’re staying in is all we need. The request costs nothing and takes a minute; the booking fee is asked for only after a time is confirmed.</p>
     </div>
 
-    <p class="pcap">Shop menu prices as published by the venue — November 2026, KRW. Nineteen shops in four areas: open one to read its menu.</p>
+    <p class="pcap">Shop menus as published by each venue — November 2026, KRW.</p>
 
     <div class="areas">
       <details class="area parea">
@@ -1150,8 +1207,7 @@
         </div>
       </details>
     </div>
-      <p class="fineprint">Where a shop publishes no price — the scrub at THE SEOL:HA, perm and colour at Mercdi, most of the MY SPRING menu — the row says so instead of a number. We ask the shop when we call and tell you before anything is booked. Figures were read from each venue’s own site, menu or official booking page in November 2026; menus and hours change, so we re-confirm your day on the phone. Salons are paid by you at the counter, never through us.</p>
-    </div>
+      <p class="fineprint">Open an area to read its menu. Where no price is published, the row says so — we ask on the phone. Salons are paid at the counter, never through us.</p>
   </div>
 </section>
 
@@ -1162,19 +1218,19 @@
     <ol class="steps">
       <li>
         <b>Send the request</b>
-        <span>Venue, link, two possible times (a third if you have one), the treatment and how to reach you. Two minutes, and nothing to pay at this step. A shop that exists only as an Instagram account is the normal case, not a problem. Two time options are required — a third is optional if you have one. No shop in mind yet? That’s fine — pick the area you’d like and we recommend a verified, foreigner-friendly shop and book it for you.</span>
+        <span>Link, treatment, two times. Two minutes, nothing to pay.</span>
       </li>
       <li>
         <b>We call the venue in Korean</b>
-        <span>We confirm in the order requests arrive, 09:00–22:00 KST every day — overnight requests are picked up first thing. If the venue is full, we try your second option, and your third if you gave one, before coming back to you.</span>
+        <span>09:00–22:00 KST, in the order requests arrive. If the first time is full, we try your second.</span>
       </li>
       <li>
         <b>You get the voucher</b>
-        <span>Once a time is confirmed we send the payment link for the booking fee, then the English voucher with the booking ID, the Korean address for the taxi driver, Naver and Kakao map links, and the Korean card. If none of your times work, nothing is ever charged.</span>
+        <span>Payment link once a time is confirmed — then the English voucher, the Korean card and the map links. No time, no charge.</span>
       </li>
     </ol>
-    <div class="note" style="margin-top:18px"><b>No shop yet? You don’t have to choose one first.</b> Pick the area you’d like on the form — Hongdae · Sinchon, Myeongdong, Seongsu, Gangnam, or anywhere near your hotel — and we recommend a verified, foreigner-friendly shop in that area and book it for you. Same fee, and no charge at all if none of your times work. <a href="#areas" style="color:var(--accent);font-weight:700;text-decoration:underline;">See the shops we call first in each area →</a></div>
-    <div class="note">We don’t escort you or interpret in person. We work by phone and document — that’s why the fee can stay this low.</div>
+    <div class="note" style="margin-top:18px"><b>No shop yet?</b> Pick an area and we recommend one — same fee. <a href="#areas" style="color:var(--accent);font-weight:700;text-decoration:underline;">See the shops we call first →</a></div>
+    <div class="note">We don’t escort or interpret in person — we work by phone and document.</div>
   </div>
 </section>
 
@@ -1182,7 +1238,7 @@
   <div class="wrap">
     <div class="kicker">The part nobody else sends</div>
     <h2>A Korean card for the counter</h2>
-    <p class="sub">You don’t need to explain anything with a translation app. You show this. An OTA partner sends you an e-ticket; a Naver-only shop has no ticket to send, so we send this — printed in Korean, matched to your booking, and attached to your voucher.</p>
+    <p class="sub">Show this at the counter. Korean, printed, matched to your booking.</p>
 
     <div class="flashwrap">
       <div class="flashlabel"><span>Sample · card 5 of 8</span><span>세신 예약 확인용</span></div>
@@ -1193,87 +1249,21 @@
         <p class="k">이 고객님은 세신이 처음입니다. <b>압은 <u>보통</u>으로 해주세요.</b></p>
         <p class="k">세신 중 불편하거나 아프면 말로 알려주시면 감사하겠습니다. 고객님은 번역기를 사용합니다.</p>
         <hr>
-        <p class="en"><b>In English:</b> “Hello — this is the booking confirmation for a foreign guest. Name / time / 1 person / booking ID. It’s their first scrub — please use <b>medium</b> pressure. If anything hurts, please tell them out loud; they’re using a translation app.”</p>
+        <p class="en"><b>In English:</b> “Hello — this is the booking confirmation for a foreign guest. Name / time / 1 person / booking ID. It’s their first scrub: <b>medium</b> pressure, and please tell them out loud if anything hurts.”</p>
       </div>
     </div>
-    <p class="fineprint" style="text-align:left;margin-top:12px;">The other seven cards cover the counter check-in, changing plans, the deposit, tattoos, menstruation and allergies — each one only states what the venue has actually confirmed to us.</p>
+    <p class="fineprint" style="text-align:left;margin-top:12px;">Seven more cards: check-in, changes, deposit, tattoos, period, allergies — only what the venue confirmed.</p>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="kicker">Price</div>
-    <h2>One flat fee. The venue is paid at the venue.</h2>
-    <div class="pricebox">
-      <div class="amt">Free to request <small>$4.90 booking fee after your time is confirmed · open promo at Spa Heum &amp; MY SPRING until 8 Jan 2027 · regular $9.90</small></div>
-      <ul>
-        <li><b>Included:</b> Korean phone call, slot confirmation, English voucher, Korean cards, map links, rebooking if the venue cancels</li>
-        <li><b>Included:</b> pressure / tattoo / menstruation / allergy questions asked <b>before</b> you pay the venue anything</li>
-        <li><b>No charge at all</b> if none of the times you gave can be confirmed — you pay only after a time is confirmed</li>
-        <li class="no">Not included: the treatment itself. You pay the spa directly, at their normal local price. We add <b>zero</b> markup</li>
-        <li class="no">Not included: hotel, flights, tours, KTX, concert tickets, or cheap public jjimjilbang day passes — we don’t book those at all</li>
-      </ul>
-      <p class="paynote">Sending the request is free — no card, no PayPal. Payment is a one-off booking fee — $4.90 during the open promo at our partner venues (until 8 Jan 2027, regular $9.90), $9.90 at other salons — by debit or credit card (no PayPal account needed) or PayPal, and it is asked for <b>only after one of your times is confirmed</b>: the email we send opens the payment page. Nothing is taken before that, and if none of your times work nothing is ever charged. <a href="#answers" style="color:#cfd3db; text-decoration:underline;">What happens after you pay →</a></p>
-    </div>
+<div class="wrap">
+  <div class="trustline">
+    <span>Free to request · card or PayPal after confirmation</span>
+    <span>No charge if we can’t get you in</span>
+    <span>Business registration 662-38-01061</span>
+    <span>Requests deleted 90 days after the voucher</span>
   </div>
-</section>
-
-<section id="answers">
-  <div class="wrap">
-    <div class="kicker">Straight answers</div>
-    <h2>Five things people ask before they pay</h2>
-    <p class="sub">The short version, in the order it comes up. The long answers are in the questions right below.</p>
-
-    <div class="qa">
-      <div class="qa-item">
-        <div class="qa-n">01</div>
-        <div>
-          <h3>Is the booking fee taken off the treatment on the day?</h3>
-          <p>No. It’s a flat fee for the Korean call and the confirmed slot — not a prepayment for the treatment — and <b>nothing is added on top of the shop’s price</b>. We take no cut from the spa. The one exception is Spa Heum: the venue asks ₩50,000 ($38.00) up front, collected with the booking fee, and it is <b>deducted in full from your treatment bill there</b>.</p>
-        </div>
-      </div>
-
-      <div class="qa-item">
-        <div class="qa-n">02</div>
-        <div>
-          <h3>How long until the booking is confirmed?</h3>
-          <p>We confirm <b>in the order requests arrive</b>, between 09:00 and 22:00 KST every day; requests sent overnight are picked up first thing. It needs your first two time options. Once a time is confirmed you get the payment link and then the voucher — and if none of them can be confirmed, we tell you and <b>you are not charged anything</b>.</p>
-        </div>
-      </div>
-
-      <div class="qa-item">
-        <div class="qa-n">03</div>
-        <div>
-          <h3>Will anyone there speak English? Will I find the place?</h3>
-          <p>Everything you get from us is in English — the reply, the voucher, and the Korean card you hand over at the counter, so the staff don’t need any English. The voucher carries <b>the Korean address written for a taxi driver</b> plus Naver Map and Kakao Map links. If something goes wrong on site, message us and we call the venue while you’re standing there.</p>
-        </div>
-      </div>
-
-      <div class="qa-item">
-        <div class="qa-n">04</div>
-        <div>
-          <h3>Can I change or cancel after I pay?</h3>
-          <p>Before a slot is confirmed you have paid nothing, so there is nothing to refund — message us and we stop. Once it is confirmed and paid: the venue’s own window applies (usually 24 hours), and a late cancellation or no-show can cost the deposit you paid the venue. That rule goes into your voucher in writing before you go. Need to move the time? We ask the venue and pass on their answer.</p>
-        </div>
-      </div>
-
-      <div class="qa-item">
-        <div class="qa-n">05</div>
-        <div>
-          <h3>Can’t I just book it myself?</h3>
-          <p>Not for this shop. Its booking sits on KakaoTalk, a phone line or a Korean-only app — a Korean number, a Korean card, and a reply in Korean. There’s no English page and no ticket to buy, so there’s no button for you to press. <b>We make the call in Korean and come back with a confirmed time</b> — or nothing charged at all.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="trustline">
-      <span>Free to request · card or PayPal after confirmation</span>
-      <span>No charge if we can’t get you in</span>
-      <span>Business registration 662-38-01061</span>
-      <span>Requests deleted 90 days after the voucher</span>
-    </div>
-  </div>
-</section>
+</div>
 
 <section id="faq">
   <div class="wrap">
@@ -1281,88 +1271,48 @@
     <h2>Questions people actually ask</h2>
 
     <details>
-      <summary>Is the booking fee a deposit, or is it taken off the treatment price?</summary>
-      <div class="a"><p>Neither. The booking fee — $4.90 during the open promo at Spa Heum and MY SPRING (regular $9.90), $9.90 elsewhere — is flat, not a deposit and not a prepayment, and nothing is taken off the treatment, because the venue charges you its own published price on the day. We take no cut from the spa.</p><p>What the fee buys: the Korean phone call, the confirmed slot, the English voucher, the Korean card, the map links, and a rebooking if the venue cancels on you. You pay it by card or PayPal on the booking page itself. If we can’t get you in, that same fee is sent back to the same PayPal account the same day.</p></div>
+      <summary>Is the fee a deposit, or taken off the treatment?</summary>
+      <div class="a"><p>Neither. $4.90 is our fee (regular $9.90), charged once after we confirm your time. The treatment is paid to the venue at its own price — we take no cut. <b>Spa Heum</b> is the one exception: its ₩50,000 deposit is collected with the fee and deducted in full from your bill there.</p></div>
     </details>
 
     <details>
       <summary>Do I need a Korean phone number or a Korean card?</summary>
-      <div class="a"><p>No. That’s the whole point — the venue’s booking page asks for both, and we’re the ones who get past it. You need WhatsApp or email, and a debit or credit card (or PayPal) for the booking fee.</p></div>
+      <div class="a"><p>No. That’s the point — the venue’s booking page asks for both, and we’re the ones who get past it. You need WhatsApp or email, and a debit or credit card (or PayPal) for the fee.</p></div>
     </details>
 
     <details>
       <summary>Can’t I just book the venue myself?</summary>
-      <div class="a"><p>For a one-chair salon in Yeonnam, a private scrub room in a residential building or a neighbourhood head spa, booking runs through KakaoTalk, a phone call or a Korean-only app. Every one of those wants a Korean number, and the conversation happens in Korean — that is where most guests stop and give up on the shop.</p><p>Our job is narrow: we get that specific shop on the phone, in Korean, ask what the venue will ask you anyway — room type, pressure, tattoos, pregnancy, allergies — and come back with a confirmed time or your money. You send one link; the call is ours to make.</p></div>
+      <div class="a"><p>Not for these shops. Booking runs on KakaoTalk, a phone line or a Korean-only app — in Korean, with a Korean number. We make that call and come back with a confirmed time, or with nothing charged.</p></div>
     </details>
 
     <details>
       <summary>All I have is an Instagram handle. Is that enough?</summary>
-      <div class="a"><p>Yes. An Instagram profile, a Naver Map pin, a Kakao Map link, a screenshot of the post, or just the shop’s name and neighbourhood — any one of those is enough to start. We find the exact branch, check that they take foreign guests, and call them.</p><p>If it turns out to be the wrong branch, fully booked, or a shop that won’t take foreign guests, nothing is charged and we tell you the reason — not a maybe.</p></div>
+      <div class="a"><p>Yes. A profile, a Naver Map pin, a screenshot, or just the shop’s name and area. If it’s the wrong branch, fully booked or won’t take foreign guests, nothing is charged and we tell you the reason.</p></div>
     </details>
 
     <details>
       <summary>I haven’t picked a shop yet — can you choose one for me?</summary>
-      <div class="a"><p>Yes. On the form choose <b>“Not sure yet — recommend a salon for me”</b>, then the area you’d like: <b>Hongdae · Sinchon · Yeonnam</b>, <b>Myeongdong · Euljiro · Jongno</b>, <b>Seongsu · Konkuk Univ.</b>, <b>Gangnam · Apgujeong · Hannam</b>, or “anywhere convenient — near my hotel is fine”. Add your budget or the treatment you’re after if you have one.</p><p>We come back with two or three verified foreigner-friendly shops in that area and book the one that fits — the booking fee stays the same, and the treatment is paid to the shop at its own price. If none of them can take you at one of the times you gave, we keep looking or refund the fee in full.</p></div>
+      <div class="a"><p>Yes. Choose <b>“Not sure yet — recommend a salon”</b> and the area on the form. We come back with two or three verified shops and book the one that fits. Same fee; the treatment is paid to the shop.</p></div>
     </details>
 
     <details>
-      <summary>I have tattoos. Can I still go?</summary>
-      <div class="a"><p>Many Korean bathhouses and scrub rooms restrict tattoos, and it varies by venue. We ask the specific venue before booking and tell you the real answer — including “no”. We never promise access we haven’t confirmed.</p></div>
+      <summary>I have tattoos, or I’ll be on my period — can I still go?</summary>
+      <div class="a"><p>Rules are set by each venue — many scrub rooms restrict tattoos, and some decline guests who are menstruating. We ask that venue before booking and put their real answer in your voucher, including “no”. Pregnancy, allergies and period go on the form and to the therapist in Korean.</p></div>
     </details>
 
     <details>
       <summary>Will I be naked? Who is in the room?</summary>
-      <div class="a"><p>It depends on the venue: some scrub rooms are one-person and private, others are on a shared floor, and some provide disposable underwear. We ask about the room type, what you wear, and whether the therapist is the same sex as you, and we put their answer in the voucher. We never guess.</p></div>
-    </details>
-
-    <details>
-      <summary>Can I choose how hard the scrub is?</summary>
-      <div class="a"><p>Yes — soft, medium or “시원하게” (strong). You pick it on the form, it goes on the therapist’s card in Korean, and you can still change your mind on the day.</p></div>
-    </details>
-
-    <details>
-      <summary>What if I’m on my period, pregnant, or have allergies?</summary>
-      <div class="a"><p>Tell us on the form. Many venues ask guests to use a tampon or menstrual cup, and some decline guests who are menstruating. We confirm before booking so you aren’t turned away at the counter. Allergies and pregnancy go to the therapist in Korean.</p></div>
+      <div class="a"><p>Depends on the venue: private one-person rooms, some shared floors, some disposable underwear. We confirm the room type and whether the therapist is the same sex as you, and write it in the voucher.</p></div>
     </details>
 
     <details>
       <summary>What if I need to cancel or move my booking?</summary>
-      <div class="a"><p><b>Before a slot is confirmed:</b> message us and we stop working the request. No venue is booked and you have not been charged anything — you don’t have to give a reason.</p><p><b>After it’s confirmed:</b> the venue’s own cancellation window applies, and it differs from venue to venue — usually 24 hours, sometimes same-day. We write the rule the venue actually gave us into your voucher, so you read it before the appointment. Cancelling inside that window, or not turning up, can forfeit the deposit you paid the venue; our booking fee is separate from their deposit.</p><p><b>Moving the time:</b> send us the new time and we ask the venue. We come back with their answer before you agree to anything — if they charge for the change, we say the amount first.</p></div>
-    </details>
-
-    <details>
-      <summary>Do you come with me?</summary>
-      <div class="a"><p>No. We don’t escort or interpret in person — you go alone with the voucher and the Korean card, and the staff read it in one second. If something goes wrong on site, message us and we call the venue for you.</p></div>
-    </details>
-
-    <details>
-      <summary>What exactly do I show at the counter?</summary>
-      <div class="a"><p>Your English voucher and the Korean card attached to it. The card states who you are, the time, the treatment, the pressure you chose and anything the therapist has to know — in Korean, in the venue’s own terms, so the staff read it in a second. You don’t have to explain anything with a translation app.</p><p>The voucher also carries the Korean address to hand a taxi driver, plus Naver and Kakao Map links that open on your phone. If the venue can’t find your booking, message us — we call them in Korean and sort it out while you wait.</p></div>
-    </details>
-
-    <details>
-      <summary>How fast is it, really?</summary>
-      <div class="a"><p>We confirm in the order requests arrive, 09:00–22:00 KST seven days a week; overnight requests are picked up first thing. It needs your first two time options. The voucher follows the payment link, which we send once a time is confirmed.</p></div>
-    </details>
-
-    <details>
-      <summary>What if the venue is fully booked?</summary>
-      <div class="a"><p>Nothing has been charged at that point, so there is nothing to refund — we tell you straight away and you can give us other times or another shop, or walk away. There’s no “we’ll see what we can do” middle state.</p></div>
-    </details>
-
-    <details>
-      <summary>Which areas and which places?</summary>
-      <div class="a"><p>Seoul — Hongdae, Yeonnam, Hapjeong, Seongsu, Gangnam, plus brand spas such as SPA 1978 in Daechi. If you already have a venue in mind, send the Instagram or Naver Map link and we check that exact branch. If you don’t, just choose the area you’d like — Hongdae · Sinchon · Yeonnam, Myeongdong · Euljiro · Jongno, Seongsu · Konkuk Univ., Gangnam · Apgujeong · Hannam, or anywhere near your hotel — and we suggest two or three verified, foreigner-friendly shops there. For hair and scalp work we usually start with <b>MY SPRING, HAIR</b> in Sinsa (private 1:1, English spoken, closed Thu &amp; Sun) — you can simply pick “Not sure yet” on the form. <a href="#areas" style="color:var(--accent);font-weight:700;text-decoration:underline;">The four areas and the shops we call first →</a></p></div>
-    </details>
-
-    <details>
-      <summary>Is this a spa? Do you guarantee results?</summary>
-      <div class="a"><p>We’re a booking desk, not a spa, a clinic or a medical service. We describe what happens at the venue, in their words — no detox claims, no “cures”, no before-and-after promises. If you want medical treatment, this is the wrong service and we’d rather say so.</p></div>
+      <div class="a"><p><b>Before a time is confirmed:</b> you have paid nothing — message us and we stop. <b>After:</b> the venue’s own window applies (usually 24 hours) and is written in your voucher before you go. <b>Moving the time:</b> we ask the venue first and tell you the answer.</p></div>
     </details>
 
     <details>
       <summary>What do you do with my details?</summary>
-      <div class="a"><p>Your name as on your passport, country, WhatsApp, email — plus the answers we need for the venue. Never your passport number, ID number, or card details. We share your name, party size and contact with that one venue for that one booking, and we delete the request and messages 90 days after the voucher is issued.</p></div>
+      <div class="a"><p>Name as on your passport, country, messenger, email, and the answers the venue needs. Never your passport number or card details. Shared with that one venue for that one booking; deleted 90 days after the voucher.</p></div>
     </details>
   </div>
 </section>
@@ -1371,7 +1321,7 @@
   <div class="wrap">
     <div class="kicker">Start here</div>
     <h2>Send the venue link. We take it from there.</h2>
-    <p class="sub">Two minutes on the form — nothing to pay — then you can put your phone down. We come back with a confirmed slot and the payment link, or nothing charged at all.</p>
+    <p class="sub">Two minutes, nothing to pay. Confirmed slot and payment link — or nothing charged.</p>
     <div style="margin-top:20px;">
       <a class="btn" href="/book" data-keep-ref data-cta="start_here">Send a request — free</a>
     </div>
@@ -1379,7 +1329,7 @@
   </div>
 </section>
 
-<section id="booking-guides"><div class="wrap"><div class="kicker">Booking guides</div><h2>Book local Seoul beauty appointments in English</h2><p class="sub">K-Pass Beauty is an independent booking assistance service for Seoul hair salons, head spas, private Korean scrubs and wellness spas. Send the venue link and two or three preferred times — we contact the venue in Korean and come back with a confirmed slot.</p><div class="two"><div class="card"><h3><a href="guides/seoul-beauty-reservation-en.html" data-keep-ref>How to book a Korean head spa without a Korean phone number</a></h3></div><div class="card"><h3><a href="guides/seoul-beauty-reservation-ja.html" hreflang="ja" data-keep-ref>韓国ヘッドスパ・美容室の予約を、日本語だけで終わらせる（日本語）</a></h3></div><div class="card"><h3><a href="guides/seoul-beauty-reservation-zh.html" hreflang="zh-Hant" data-keep-ref>韓國頭皮SPA、美髮沙龍怎麼預約？沒有韓國手機號碼也能訂到位（中文・繁體）</a></h3></div><div class="card"><h3><a href="guides/seoul-beauty-reservation-zh-hans.html" hreflang="zh-Hans" data-keep-ref>韩国头皮SPA、美发沙龙怎么预约？没有韩国手机号也能订到（中文・简体）</a></h3></div><div class="card"><h3><a href="guides/hair-salon-without-korean-phone.html" data-keep-ref>How to book a Seoul hair salon without a Korean phone number</a></h3></div><div class="card"><h3><a href="guides/head-spa-booking.html" data-keep-ref>How to book a head spa in Seoul</a></h3></div><div class="card"><h3><a href="guides/private-korean-scrub.html" data-keep-ref>How to book a private Korean body scrub in Seoul</a></h3></div><div class="card"><h3><a href="guides/korean-beauty-booking-options.html" data-keep-ref>Korean beauty booking options for tourists in Seoul</a></h3></div></div></div></section>
+<section id="booking-guides"><div class="wrap"><div class="kicker">Booking guides</div><h2>Book local Seoul beauty appointments in English</h2><p class="sub">Independent booking help for Seoul salons and spas. Send a link and two times.</p><div class="two"><div class="card"><h3><a href="guides/seoul-beauty-reservation-en.html" data-keep-ref>How to book a Korean head spa without a Korean phone number</a></h3></div><div class="card"><h3><a href="guides/seoul-beauty-reservation-ja.html" hreflang="ja" data-keep-ref>韓国ヘッドスパ・美容室の予約を、日本語だけで終わらせる（日本語）</a></h3></div><div class="card"><h3><a href="guides/seoul-beauty-reservation-zh.html" hreflang="zh-Hant" data-keep-ref>韓國頭皮SPA、美髮沙龍怎麼預約？沒有韓國手機號碼也能訂到位（中文・繁體）</a></h3></div><div class="card"><h3><a href="guides/seoul-beauty-reservation-zh-hans.html" hreflang="zh-Hans" data-keep-ref>韩国头皮SPA、美发沙龙怎么预约？没有韩国手机号也能订到（中文・简体）</a></h3></div><div class="card"><h3><a href="guides/hair-salon-without-korean-phone.html" data-keep-ref>How to book a Seoul hair salon without a Korean phone number</a></h3></div><div class="card"><h3><a href="guides/head-spa-booking.html" data-keep-ref>How to book a head spa in Seoul</a></h3></div><div class="card"><h3><a href="guides/private-korean-scrub.html" data-keep-ref>How to book a private Korean body scrub in Seoul</a></h3></div><div class="card"><h3><a href="guides/korean-beauty-booking-options.html" data-keep-ref>Korean beauty booking options for tourists in Seoul</a></h3></div></div></div></section>
 <footer>
   <div class="wrap">
     <b>K-Pass Beauty</b> — booking assistance for hair salons, personal-colour studios, head spas, nails, private Korean scrubs and K-wellness spas in Seoul.<br>
@@ -1390,23 +1340,171 @@
 
 <div class="sticky">
   <div class="inner">
-    <a class="btn" href="/book" data-keep-ref data-cta="sticky">Request a Seoul scrub or spa — free</a>
-    <p class="sub2">No charge if we can’t confirm your slot</p>
+    <a class="btn" href="/book" data-keep-ref data-cta="sticky">Send the link — free</a>
+    <p class="sub2">$0 today · $4.90 only after we confirm</p>
   </div>
 </div>
 
-<script src="./booking-tracking.js?v=20261206-book" defer></script>
+<!-- 30초 하단 시트 — 찾는 매장이 없을 때 (2026-12-11, 재용님 피드백 3)
+     상단 진입 모듈과 같은 링크 입력을 한 번 더 권한다. 스크립트가 없으면 hidden 그대로라 아무 영향 없다. -->
+<div class="ks-ov" id="ksOv" hidden></div>
+<section class="ks-sheet" id="ksSheet" role="dialog" aria-modal="true" aria-labelledby="ksTitle" hidden>
+  <button type="button" class="ks-x" id="ksX" aria-label="Close">&times;</button>
+  <p class="ks-k">Still looking?</p>
+  <h3 id="ksTitle">Paste your shop’s link — we make the call.</h3>
+  <div class="ks-row">
+    <input id="ksInput" type="text" inputmode="url" autocomplete="off" enterkeyhint="go" placeholder="instagram.com/… or a map pin">
+    <button type="button" class="ks-paste" id="ksPaste">Paste</button>
+  </div>
+  <a class="ks-cta" id="ksCta" href="/book" data-keep-ref data-cta="prompt_sheet">Send it — free</a>
+  <p class="ks-note">$0 today · $4.90 only after we confirm · <button type="button" id="ksSkip">Just browsing</button></p>
+</section>
+
+<script src="./booking-tracking.js?v=20261211-cta" defer></script>
 <script>
-/* booking CTA → /book (GA4) — landing only, added 2026-12-06 */
+/* ===== 예약 CTA 계측 + 체류시간 계측 (2026-12-11, 재용님 피드백 4·5) =====
+   4) booking_click에 button_id / button_label을 싣는다 — 어느 버튼이 눌렸는지 버튼 단위 구분.
+   5) dwell_time(10/30/60/120/300초) + page_exit(마지막 체류·스크롤 지점)로 몇 초에 어디서 나가는지 본다.
+   GA4 속성 G-75QNHCLDK6 · dataLayer 직접 검사에도 그대로 보인다. */
 (function(){
-  var ref=''; try{ref=(new URLSearchParams(location.search).get('ref')||'').trim().slice(0,60);}catch(e){}
+  'use strict';
+  function track(name, params){
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, params); } catch(e){}
+  }
+  function refCode(){
+    var r = '';
+    try { r = (new URLSearchParams(location.search).get('ref') || '').trim().slice(0,60); } catch(e){}
+    if (!r) { try { r = (sessionStorage.getItem('kpb_ref') || '').trim().slice(0,60); } catch(e){} }
+    return r || 'direct';
+  }
+  function labelOf(el){ return (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g,' ').trim().slice(0,60); }
+
+  /* --- 4. 버튼별 booking_click --- */
   document.querySelectorAll('a[data-cta][href="/book"], a[data-cta][href^="/book?"]').forEach(function(a){
     a.addEventListener('click', function(){
-      if (typeof window.gtag !== 'function') return;
-      window.gtag('event','booking_click',{ref_code:ref||'direct', cta:a.getAttribute('data-cta'),
-        link_text:a.textContent.replace(/\s+/g,' ').trim().slice(0,60), link_url:a.href, transport_type:'beacon'});
+      track('booking_click', {
+        ref_code: refCode(),
+        page: location.pathname,
+        cta: a.getAttribute('data-cta'),
+        button_id: a.id || a.getAttribute('data-cta') || 'cta',
+        button_label: labelOf(a),
+        link_text: labelOf(a),
+        link_url: a.href,
+        transport_type: 'beacon'
+      });
     });
   });
+
+  /* --- 5. 체류시간·스크롤·이탈 지점 --- */
+  var started = Date.now(), active = 0, last = Date.now();
+  var marks = [10,30,60,120,300], sent = {};
+  var maxPct = 0, maxY = 0, deepest = '';
+  var sections = Array.prototype.slice.call(document.querySelectorAll('header, body > section'))
+    .map(function(s, i){ return { el: s, name: s.id || ('section_' + i) }; });
+  function pct(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (h <= 0) return 100;
+    return Math.max(0, Math.min(100, Math.round(window.scrollY / h * 100)));
+  }
+  function readScroll(){
+    var y = window.scrollY || 0;
+    if (y > maxY) maxY = y;
+    var p = pct(); if (p > maxPct) maxPct = p;
+    var line = y + window.innerHeight * 0.55;
+    for (var i = 0; i < sections.length; i++){
+      var r = sections[i].el.getBoundingClientRect();
+      var top = r.top + y, bottom = top + r.height;
+      if (top <= line && line <= bottom) { deepest = sections[i].name; }
+    }
+  }
+  function tick(){
+    var now = Date.now();
+    active += (now - last); last = now;
+    readScroll();
+    var s = Math.round(active / 1000);
+    marks.forEach(function(m){
+      if (!sent[m] && s >= m){
+        sent[m] = 1;
+        track('dwell_time', { elapsed_s: m, scroll_pct: maxPct, section: deepest || 'top', page_path: location.pathname });
+      }
+    });
+  }
+  var timer = setInterval(tick, 1000);
+  document.addEventListener('visibilitychange', function(){
+    if (document.visibilityState === 'hidden'){ tick(); } else { last = Date.now(); }
+  });
+  function exit(){
+    tick();
+    track('page_exit', { time_on_page_s: Math.round(active/1000), max_scroll_pct: maxPct, deepest_section: deepest || 'top', page_path: location.pathname, transport_type: 'beacon' });
+  }
+  window.addEventListener('pagehide', exit, { once: true });
+  window.addEventListener('beforeunload', exit, { once: true });
+
+  /* --- 3. 30초 하단 시트 --- */
+  var sheet = document.getElementById('ksSheet'), ov = document.getElementById('ksOv'),
+      input = document.getElementById('ksInput'), cta = document.getElementById('ksCta'),
+      paste = document.getElementById('ksPaste'), skip = document.getElementById('ksSkip'),
+      xBtn = document.getElementById('ksX');
+  if (!sheet || !ov || !input || !cta) return;
+  var engaged = false, shownAt = 0, opened = false;
+  function dismissKey(){ try { sessionStorage.setItem('kpb_prompt_dismissed', String(Date.now())); } catch(e){} }
+  function dismissed(){ try { return !!sessionStorage.getItem('kpb_prompt_dismissed'); } catch(e){ return false; } }
+  function syncHref(){
+    var v = (input.value || '').trim(), q = [];
+    if (v) q.push('shop=' + encodeURIComponent(v.slice(0,200)));
+    var catEl = document.querySelector('.cats .cat[aria-selected="true"]');
+    if (catEl && catEl.getAttribute('data-cat')) q.push('cat=' + encodeURIComponent(catEl.getAttribute('data-cat')));
+    var r = refCode(); if (r && r !== 'direct') q.push('ref=' + encodeURIComponent(r));
+    /* GitHub Pages(k-nineonehn)처럼 루트 절대경로가 404 나는 호스트에선 정식 도메인으로 보낸다. */
+    var origin = /^(www\.)?kpassbeauty\.com$/i.test(location.hostname) ? '' : 'https://kpassbeauty.com';
+    cta.href = origin + '/book' + (q.length ? '?' + q.join('&') : '');
+  }
+  function open(){
+    if (opened || dismissed()) return;
+    opened = true; shownAt = Date.now();
+    ov.hidden = false; sheet.hidden = false;
+    requestAnimationFrame(function(){ ov.classList.add('on'); sheet.classList.add('on'); });
+    document.body.classList.add('ks-open');
+    setTimeout(function(){ try { input.focus({ preventScroll: true }); } catch(e){} }, 260);
+    track('shop_prompt_shown', { trigger: '30s', scroll_pct: maxPct, page: location.pathname });
+  }
+  function close(reason){
+    if (!opened) return;
+    ov.classList.remove('on'); sheet.classList.remove('on');
+    document.body.classList.remove('ks-open');
+    setTimeout(function(){ ov.hidden = true; sheet.hidden = true; }, 280);
+    opened = false;
+    dismissKey();
+    track('shop_prompt_dismiss', { reason: reason, after_s: Math.round((Date.now() - shownAt)/1000), page: location.pathname });
+  }
+  input.addEventListener('input', syncHref);
+  paste.addEventListener('click', function(){
+    if (navigator.clipboard && navigator.clipboard.readText) {
+      navigator.clipboard.readText().then(function(t){
+        if (t) { input.value = t.trim(); syncHref(); }
+      }).catch(function(){ input.focus(); });
+    } else { input.focus(); }
+  });
+  cta.addEventListener('click', function(){
+    track('shop_prompt_submit', { after_s: Math.round((Date.now() - shownAt)/1000), has_link: !!input.value.trim(), page: location.pathname });
+  });
+  xBtn.addEventListener('click', function(){ close('close'); });
+  skip.addEventListener('click', function(){ close('browsing'); });
+  ov.addEventListener('click', function(){ close('backdrop'); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && opened) close('esc'); });
+
+  /* 이미 예약 의도를 보인 방문(링크 입력·CTA 클릭·깊은 스크롤)엔 30초 시트를 띄우지 않는다. */
+  function engage(){ engaged = true; }
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (t && t.closest && t.closest('a[data-cta], .entry .cta, .entry input')) engage();
+  }, true);
+  input.addEventListener('focus', engage);
+  var f = document.getElementById('f-shoplink');
+  if (f) f.addEventListener('focus', engage);
+  window.addEventListener('scroll', function(){ if (window.scrollY > 900) engage(); }, { passive: true });
+
+  setTimeout(function(){ if (!engaged && !opened) open(); }, 30000);
 })();
 </script>
 

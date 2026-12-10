@@ -32,11 +32,14 @@
   function bindBookingClick(link) {
     carryRef(link);
     link.addEventListener('click', function () {
+      var label = (link.getAttribute('aria-label') || link.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
       track('booking_click', {
         ref_code: ref || 'direct',
         page: location.pathname,
         cta: link.getAttribute('data-cta') || '',
-        link_text: link.textContent.replace(/\s+/g, ' ').trim().slice(0, 60),
+        button_id: link.id || link.getAttribute('data-cta') || 'cta',
+        button_label: label,
+        link_text: label,
         link_url: link.href,
         transport_type: 'beacon'
       });
