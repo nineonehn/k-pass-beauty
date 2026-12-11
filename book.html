@@ -2546,6 +2546,26 @@ let plInfo = null;
 function track(event, payload) {
   try { if (typeof gtag === "function") gtag("event", event, payload); } catch (e) {}
 }
+/* 2026-12-11 v1.3.5 — purchase 중복 발화 방지.
+   GA4는 같은 transaction_id로 purchase가 두 번 들어오면 '고유하지 않은 거래 ID'로 버린다.
+   그래서 ① 결제 직후 캡처(onApprove)는 1회만 보내고, ② 이미 결제된 /book?pay=ref 재방문·새로고침은
+   화면만 완료 상태로 바꾸고 이벤트는 보내지 않는다(revisit). 브라우저 단위 보조 가드는
+   localStorage(kpb_ga_purchased_<ref>) + 메모리 맵 — 저장이 막힌 인앱 브라우저는 메모리만 쓴다. */
+const PURCHASE_KEY = "kpb_ga_purchased_";
+const purchaseSent = {};
+function purchaseSeen(txId) {
+  if (!txId) return false;
+  if (purchaseSent[txId]) return true;
+  try {
+    if (window.localStorage && localStorage.getItem(PURCHASE_KEY + txId)) { purchaseSent[txId] = 1; return true; }
+  } catch (e) {}
+  return false;
+}
+function markPurchaseSent(txId) {
+  if (!txId) return;
+  purchaseSent[txId] = 1;
+  try { localStorage.setItem(PURCHASE_KEY + txId, String(Date.now())); } catch (e) {}
+}
 function itemsFor(fee, deposit) {
   const out = [{ item_id: "kpass_booking_fee", item_name: "K-Pass Beauty booking fee", price: Number(fee) || 0, quantity: 1 }];
   if (Number(deposit) > 0) {
@@ -2953,15 +2973,16 @@ async function loadPayLink() {
     payLinkHalt(info && info.error === "unknown_request" ? "pl_notfound" : "pl_error", true);
     return;
   }
-  if (info.paid) { showPayLinkDone(info); return; }
+  if (info.paid) { showPayLinkDone(info, { revisit: true }); return; }
   if (info.status === "expired") { payLinkHalt("pl_expired", true); return; }
   if (!info.payable) { payLinkHalt("pl_wait"); return; }
   renderPayLink(info);
   track("paylink_view", { transaction_id: info.bookingRef, value: Number(info.total), currency: info.currency, pp_mode: MODE });
 }
 
-function showPayLinkDone(out) {
+function showPayLinkDone(out, opts) {
   out = out || {};
+  const revisit = !!(opts && opts.revisit);
   /* 확정 후 재방문(info.paid)은 plInfo 가 없을 수 있다 → 둘을 합쳐 표를 채운다. */
   const src = Object.assign({}, plInfo || {}, out);
   pay.paid = true;
@@ -2985,13 +3006,19 @@ function showPayLinkDone(out) {
   if ($("plDone")) $("plDone").hidden = false;
   const amount = src.amount || src.total || 0;
   if ($("plAmount")) $("plAmount").textContent = usd(amount);
-  track("purchase", {
-    transaction_id: (out && out.bookingRef) || PAY_REF,
-    value: Number(amount),
-    currency: (out && out.currency) || CURRENCY,
-    items: itemsFor((out && out.fee) || (plInfo && plInfo.fee) || 0, (out && out.deposit) || (plInfo && plInfo.deposit) || 0),
-    pp_mode: MODE
-  });
+  /* revisit(이미 결제된 링크 재방문)은 완료 화면만 — purchase 재발화 금지.
+     캡처 직후라도 같은 ref가 이 브라우저에서 이미 보내졌으면 다시 보내지 않는다. */
+  const txId = (out && out.bookingRef) || PAY_REF;
+  if (!revisit && !purchaseSeen(txId)) {
+    markPurchaseSent(txId);
+    track("purchase", {
+      transaction_id: txId,
+      value: Number(amount),
+      currency: (out && out.currency) || CURRENCY,
+      items: itemsFor((out && out.fee) || (plInfo && plInfo.fee) || 0, (out && out.deposit) || (plInfo && plInfo.deposit) || 0),
+      pp_mode: MODE
+    });
+  }
 }
 
 /* ---------------- thank-you cross-sell (2026-12-08) ----------------
