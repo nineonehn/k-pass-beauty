@@ -679,6 +679,68 @@
   body.ks-open .sticky{transform:translateY(120%); pointer-events:none;}
   @media (prefers-reduced-motion:reduce){ .ks-ov,.ks-sheet{transition:none!important;} }
 </style>
+<style id="kpb-v3-1211">
+  /* ===== 2026-12-11 2차 전환 개편 — 히어로 첫 3초 + 제휴 매장 카드 =====
+     · 히어로 CTA 바로 아래 3점 보장 스트립
+     · 스파 헤움·리엔에스테틱 카드를 맨 앞 2열(모바일 1열)로, 실사진 갤러리·구글 평점 표기
+     · 링크 입력 모듈은 그 아래로 이동 */
+  .hero-body > .btn{margin-top:16px;}
+  .guar{margin-top:14px;}
+  .guar .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;}
+  .guar .gi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 10px;text-align:center;line-height:1.3;}
+  .guar .gi b{display:block;font-size:11.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink);}
+  .guar .gi span{display:block;font-size:12px;font-weight:750;color:var(--accent);margin-top:2px;}
+  .guar .gsub{margin-top:8px;font-size:11.5px;color:var(--sub);text-align:center;line-height:1.5;}
+
+  .partners{margin-top:24px;}
+  .pcards{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px;align-items:start;}
+  .pcard{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(34,32,29,.04);display:flex;flex-direction:column;}
+  .pcard .gal{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:3px;height:168px;overflow:hidden;background:var(--soft);}
+  .pcard .gal img{width:100%;height:100%;min-height:0;min-width:0;object-fit:cover;display:block;}
+  .pcard .gal img:first-child{grid-row:span 2;}
+  .pcard .pbody{padding:13px 14px 14px;display:flex;flex-direction:column;gap:5px;}
+  .pcard .pk{font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--accent);}
+  .pcard h3{font-size:19px;font-weight:800;letter-spacing:-.025em;line-height:1.2;margin:0;}
+  .pcard h3 span{display:block;font-size:11.5px;font-weight:600;color:var(--sub);margin-top:2px;letter-spacing:-.01em;}
+  .pcard .pmeta{font-size:12.5px;color:var(--sub);line-height:1.45;}
+  .pcard .prate{font-size:11.5px;color:var(--sub);line-height:1.45;}
+  .pcard .prate b{font-size:14px;font-weight:800;color:var(--ink);margin-right:3px;}
+  .pcard .prate span{color:var(--sub);}
+  .pcard .pprice{font-size:13px;font-weight:750;color:var(--ink2);line-height:1.45;margin-top:2px;}
+  .pcard .pprice span{font-weight:600;color:var(--sub);font-size:11.5px;}
+  .pcard .pprice b{color:#9A5227;font-weight:800;}
+  .pcard .pbtn{margin-top:9px;display:flex;align-items:center;justify-content:center;height:44px;border-radius:11px;background:var(--ink);color:#fff;text-decoration:none;font-size:14px;font-weight:750;letter-spacing:-.015em;}
+  .pcard .pbtn:active{transform:translateY(1px);}
+  .galnote{margin-top:9px;font-size:10.5px;color:var(--sub);line-height:1.5;}
+  #linkHead{margin-top:26px;}
+  #linkHead h2{font-size:19px;}
+  html[lang="zh-Hant"] .zh-hide,
+  html[lang="zh-Hans"] .zh-hide{display:none!important;}
+
+  /* 매장 실사진 썸네일 — 검증 매장 카드·에디터 픽 */
+  .vthumb{margin:-14px -14px 10px;border-radius:15px 15px 0 0;overflow:hidden;background:var(--soft);height:104px;}
+  .vthumb img{width:100%;height:100%;object-fit:cover;display:block;}
+  .vrate{font-size:11px;color:var(--sub);line-height:1.4;margin-top:2px;}
+  .vrate b{font-size:12px;font-weight:800;color:var(--ink2);margin-right:3px;}
+  .pickgal{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:16px 0 0;}
+  .pickgal img{width:100%;height:82px;object-fit:cover;border-radius:8px;display:block;background:var(--soft);}
+  .pickgalnote{font-size:10.5px;color:var(--sub);margin-top:7px;line-height:1.45;}
+  .pick .rating small{line-height:1.35;}
+  @media (min-width:560px){
+    .pcards{grid-template-columns:1fr 1fr;}
+    .pcard .gal{height:150px;}
+    .vthumb{height:118px;}
+  }
+  /* 390px 첫 화면: 긴 헤드라인이 히어로를 다 먹지 않도록 본문 크기를 낮춘다. */
+  @media (max-width:600px){
+    .hero-inner{padding-top:12px;padding-bottom:16px;min-height:clamp(180px,46vw,300px);}
+    .hero h1{font-size:clamp(21px,5.7vw,29px);line-height:1.16;margin-top:14px;}
+    .hero-tags{font-size:8.5px;letter-spacing:.2em;}
+    .hero .badge{margin-top:11px;padding:6px 11px;font-size:11px;}
+    .hero-body{padding-top:13px;}
+    .hero-body .lead{font-size:15.5px;}
+  }
+</style>
 </head>
 <body>
 
@@ -697,17 +759,53 @@
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="wrap hero-inner">
       <div class="hero-tags"><span>K-Pass Beauty</span><span>Seoul</span></div>
-      <h1>The Seoul spot you saved <em>books only in Korean.</em></h1>
+      <h1>Book Seoul’s <em>private Korean scrub</em> &amp; Gangnam skincare — no Korean phone needed.</h1>
       <p class="badge"><span><b>Free to request</b> · $4.90 after we confirm <em class="off">-50%</em></span></p>
     </div>
   </div>
 
   <div class="wrap hero-body">
-    <p class="lead">Send the shop’s link. <b>We call in Korean</b> and send a confirmed time and an English voucher.</p>
-    <div class="chips">
-      <span class="chip">Instagram link is enough</span>
-      <span class="chip">No shop? Pick an area</span>
+    <p class="lead">Free to request · Pay only after we confirm your time · <b>Up to 20% off at Re &amp; Aesthetic.</b></p>
+    <a class="btn" href="/book" data-keep-ref data-cta="hero_cta" id="heroCta">Start a request — free</a>
+    <div class="guar" aria-label="What you are guaranteed">
+      <div class="g3">
+        <div class="gi"><b>No slot</b><span>= $0</span></div>
+        <div class="gi"><b>Not confirmed</b><span>= $0</span></div>
+        <div class="gi"><b>Cancel by day before</b><span>100% refund</span></div>
+      </div>
+      <p class="gsub">No Korean number · WhatsApp or email only · Card or PayPal</p>
     </div>
+
+    <section class="partners" id="partners" aria-label="Partner shops">
+      <div class="shops-head"><h2>Two shops we call every day</h2><p>Real photos and each shop’s own Google rating. You pay the shop’s price at the counter.</p></div>
+      <div class="pcards">
+        <article class="pcard" id="pHeum">
+          <div class="gal" data-gal="spa-heum" hidden></div>
+          <div class="pbody">
+            <p class="pk">Private Korean scrub · Women only</p>
+            <h3>SPA HEUM <span>스파 헤움</span></h3>
+            <p class="pmeta">Gangnam · Hanti Stn 10 min · 08:00–24:00</p>
+            <p class="prate"><b>4.5 ★</b> <span>Shop’s Google rating · 59 Google reviews</span></p>
+            <p class="pprice">From ₩132,000 <span>· $42.90 after confirm ($4.90 fee + $38.00 deposit)</span></p>
+            <a class="pbtn" href="/book?shop=Spa%20Heum&amp;cat=scrub" data-keep-ref data-cta="card_heum">Book Spa Heum — free</a>
+          </div>
+        </article>
+        <article class="pcard zh-hide" id="pReen">
+          <div class="gal" data-gal="reen" hidden></div>
+          <div class="pbody">
+            <p class="pk">Facial &amp; body care · EN &amp; JA</p>
+            <h3>Re &amp; Aesthetic <span>리엔에스테틱</span></h3>
+            <p class="pmeta">Gangnam · Sinnonhyeon Stn 3 min · Mon–Fri 13:00–21:00 · Sat 10:00–18:00</p>
+            <p class="prate"><b>5.0 ★</b> <span>Shop’s Google rating · 514 Google reviews</span></p>
+            <p class="pprice">Weekday 13:00–17:00 <b>10–20% OFF</b> <span>· 10% deposit</span></p>
+            <a class="pbtn" href="/book?shop=Reen&amp;cat=esthetic" data-keep-ref data-cta="card_reen">Book Re &amp; Aesthetic — free</a>
+          </div>
+        </article>
+      </div>
+      <p class="galnote">Photos from each shop’s Google Maps listing · rating shown is the shop’s Google rating, not a K-Pass review.</p>
+    </section>
+
+    <div class="shops-head" id="linkHead"><h2>Looking for another salon?</h2><p>Paste its Instagram or Naver link — we make the Korean call.</p></div>
     <div class="cats" role="tablist" aria-label="Service category">
       <button type="button" class="cat" role="tab" aria-selected="true" data-cat="hair" data-label="Hair salon"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.4" cy="17.6" r="2.7"/><circle cx="17.6" cy="17.6" r="2.7"/><path d="M8.4 15.5 18.2 4.6"/><path d="M15.6 15.5 5.8 4.6"/></svg></i><span>Hair</span></button>
       <button type="button" class="cat" role="tab" aria-selected="false" data-cat="headspa" data-label="Head spa"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.9c2.7 3.4 4.5 6 4.5 8.5a4.5 4.5 0 0 1-9 0c0-2.5 1.8-5.1 4.5-8.5Z"/><path d="M6.4 18.6c1.3-1.2 2.5-1.2 3.8 0s2.5 1.2 3.8 0 2.5-1.2 3.8 0"/><path d="M8.6 21.4c1-.9 1.9-.9 2.9 0s1.9.9 2.9 0"/></svg></i><span>Head Spa</span></button>
@@ -726,7 +824,7 @@
           </button>
           <button type="button" role="tab" aria-selected="false" data-tab="shops">
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.4 8.2 4.8 4h10.4l1.4 4.2"/><path d="M3.4 8.2h13.2v1.1a2.2 2.2 0 0 1-4.4 0 2.2 2.2 0 0 1-4.4 0 2.2 2.2 0 0 1-4.4 0V8.2Z"/><path d="M4.6 11v5.4h10.8V11"/></svg>
-            Verified shops <span class="n">4</span>
+            Verified shops <span class="n">5</span>
           </button>
         </div>
 
@@ -751,7 +849,7 @@
             <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.6l3.9 3.9L16 5.6"/></svg>Shop price, paid there</span>
             <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.6l3.9 3.9L16 5.6"/></svg>Pay after we confirm</span>
           </div>
-          <p class="fineprint mod-fine">$4.90 open special at Spa Heum &amp; MY SPRING until 8 Jan 2027 · $9.90 otherwise</p>
+          <p class="fineprint mod-fine">$4.90 open special at Spa Heum, MY SPRING &amp; Re &amp; Aesthetic until 8 Jan 2027 · $9.90 otherwise</p>
         </div>
 
         <div class="panel" id="panelShops" hidden>
@@ -764,10 +862,11 @@
     <section class="shops" id="verified-shops" aria-label="Verified shops">
       <div class="shops-head">
         <h2>Verified by us</h2>
-        <p>4 shops · prices and hours checked Nov–Dec 2026</p>
+        <p>5 shops · prices and hours checked Nov–Dec 2026</p>
       </div>
       <div class="cards">
         <article class="vcard" data-cat="hair">
+          <div class="vthumb"><img src="assets/shops/my-spring/4.jpg" width="800" height="604" alt="MY SPRING, HAIR shop front in Sinsa with the cut menu in the window." loading="lazy" decoding="async"></div>
           <div class="vtop">
             <span class="vth" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.4" cy="17.6" r="2.7"/><circle cx="17.6" cy="17.6" r="2.7"/><path d="M8.4 15.5 18.2 4.6"/><path d="M15.6 15.5 5.8 4.6"/></svg></span>
             <div style="min-width:0">
@@ -794,6 +893,7 @@
           <a class="vpick" href="/book?shop=Hyun%20Scalp%2C%20Ewha&amp;cat=headspa" data-keep-ref data-cta="shop_hyunscalp">Choose this shop <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
         </article>
         <article class="vcard" data-cat="scrub">
+          <div class="vthumb"><img src="assets/shops/spa-heum/1.jpg" width="800" height="1067" alt="A private scrub room at Spa Heum with the treatment table." loading="lazy" decoding="async"></div>
           <div class="vtop">
             <span class="vth" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.6"/><circle cx="9.5" cy="10.3" r=".85" fill="currentColor" stroke="none"/><circle cx="14.5" cy="10.3" r=".85" fill="currentColor" stroke="none"/><circle cx="12" cy="12.5" r=".85" fill="currentColor" stroke="none"/><circle cx="9.5" cy="14.7" r=".85" fill="currentColor" stroke="none"/><circle cx="14.5" cy="14.7" r=".85" fill="currentColor" stroke="none"/></svg></span>
             <div style="min-width:0">
@@ -802,6 +902,7 @@
           </div>
           <p class="vmeta">Korean scrub · Yeoksam, Gangnam</p>
           <p class="vprice">85 min ₩132,000 <small>· 100 min ₩198,000</small></p>
+          <p class="vrate"><b>4.5 ★</b> Shop’s Google rating · 59 Google reviews</p>
           <div class="vbadges"><span class="bd">Women only</span><span class="bd">08:00–24:00</span><span class="bd d">Two rooms at a time</span></div>
           <p class="vmore">Private rooms; foreign guests get weekday 12:00–17:00 first. You choose soft, medium or strong pressure in writing — we pass it on in Korean.</p>
           <a class="vpick" href="/book?shop=Spa%20Heum&amp;cat=scrub" data-keep-ref data-cta="shop_heum">Choose this shop <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
@@ -818,6 +919,21 @@
           <div class="vbadges"><span class="bd sage">KakaoTalk reply same day</span><span class="bd">Up to 3 at once</span><span class="bd d">Closed Sun</span></div>
           <p class="vmore">Hongdae station exit 3, 335 m. Slots at 11:00, 12:45, 15:10, 17:00 and 19:00 — the shop confirms on KakaoTalk, usually within an hour. A ₩20,000 deposit is collected with your booking and settled to the shop in one go.</p>
           <a class="vpick" href="/book?shop=Nail%20Yellu&amp;cat=nail" data-keep-ref data-cta="shop_nailyellu">Choose this shop <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
+        </article>
+        <article class="vcard zh-hide" data-cat="esthetic">
+          <div class="vthumb"><img src="assets/shops/reen/5.jpg" width="800" height="1067" alt="A treatment room at Re & Aesthetic with two beds and facial equipment." loading="lazy" decoding="async"></div>
+          <div class="vtop">
+            <span class="vth" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.1" y="5.6" width="9.8" height="2.8" rx="1.3"/><path d="M5.9 10.2h12.2v7.1a2.8 2.8 0 0 1-2.8 2.8H8.7a2.8 2.8 0 0 1-2.8-2.8z"/><path d="m18.6 3.5.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z"/></svg></span>
+            <div style="min-width:0">
+              <p class="vname">Re &amp; Aesthetic<span class="vkr">리엔에스테틱</span></p>
+            </div>
+          </div>
+          <p class="vmeta">Facial &amp; body care · Yeoksam, Gangnam · EN &amp; JA</p>
+          <p class="vprice">16 courses ₩93,000–₩573,000 <small>· weekday 13:00–17:00 10–20% off</small></p>
+          <p class="vrate"><b>5.0 ★</b> Shop’s Google rating · 514 Google reviews</p>
+          <div class="vbadges"><span class="bd clay">10% deposit</span><span class="bd sage">English &amp; Japanese</span><span class="bd d">Closed Sun</span></div>
+          <p class="vmore">Sinnonhyeon station exit 6, 3 min. Weekday 13:00–17:00 start: 10% off, or 20% for 2+ guests or a 90-minute course. Deposit is 10% of the discounted price, the rest is paid at the shop.</p>
+          <a class="vpick" href="/book?shop=Reen&amp;cat=esthetic" data-keep-ref data-cta="shop_reen">Choose this shop <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
         </article>
       </div>
       <p class="altline">Your shop isn't here? <button type="button" id="backToLink">Send the link you saved</button> — that is the normal case.</p>
@@ -900,7 +1016,7 @@
         </div>
         <div class="rating">
           <div class="num">5.0<span>★</span></div>
-          <small>Google · 46 reviews</small>
+          <small>Shop’s Google rating<br>46 Google reviews</small>
         </div>
       </div>
       <ul>
@@ -915,6 +1031,12 @@
         <div><dt>Closed</dt><dd>Thursday &amp; Sunday — we only book the days above</dd></div>
         <div><dt>Menu</dt><dd>Cut · perm · colour · scalp clinic (head spa) · hair clinic</dd></div>
       </dl>
+      <div class="pickgal">
+        <img src="assets/shops/my-spring/4.jpg" width="800" height="604" alt="MY SPRING, HAIR shop front with chairs and the cut menu visible through the window." loading="lazy" decoding="async">
+        <img src="assets/shops/my-spring/2.jpg" width="800" height="601" alt="A client in the chair at MY SPRING, HAIR." loading="lazy" decoding="async">
+        <img src="assets/shops/my-spring/1.jpg" width="800" height="600" alt="The street entrance of MY SPRING, HAIR in Sinsa." loading="lazy" decoding="async">
+      </div>
+      <p class="pickgalnote">Photos from the shop’s Google Maps listing. Rating is the shop’s Google rating, not a K-Pass review.</p>
       <div class="picklinks">
         <a href="https://naver.me/Grg9alAx" target="_blank" rel="noopener">Naver Map</a>
         <a href="https://maps.app.goo.gl/rNZXJ5LSqJRRkNmG9?g_st=ic" target="_blank" rel="noopener">Google Maps</a>
@@ -1093,7 +1215,7 @@
       <div class="fee ours">
         <div class="flabel">Our booking fee — once, after we confirm</div>
         <div class="fnum">$4.90 <s>$9.90</s> <em class="off">-50%</em></div>
-        <p>Open special at Spa Heum &amp; MY SPRING until 8 Jan 2027 · $9.90 elsewhere. Includes the Korean call, voucher, Korean card, map links and rebooking.</p>
+        <p>Open special at Spa Heum, MY SPRING &amp; Re &amp; Aesthetic until 8 Jan 2027 · $9.90 elsewhere. Includes the Korean call, voucher, Korean card, map links and rebooking.</p>
       </div>
       <div class="fee">
         <div class="flabel">Spa Heum only — venue deposit</div>
@@ -1333,7 +1455,7 @@
 <footer>
   <div class="wrap">
     <b>K-Pass Beauty</b> — booking assistance for hair salons, personal-colour studios, head spas, nails, private Korean scrubs and K-wellness spas in Seoul.<br>
-    Seoul, Republic of Korea · <a href="mailto:slij2005@gmail.com">slij2005@gmail.com</a> · Business registration 662-38-01061 (Bogeo Market)<br>
+    Seoul, Republic of Korea · <a href="mailto:hello@kpassbeauty.com">hello@kpassbeauty.com</a> · Business registration 662-38-01061 (Bogeo Market)<br>
     <p class="disclaimer">We are an independent booking service and are not affiliated with, endorsed by, or acting as an agent of any venue named on this page. KakaoTalk, Naver and Instagram are trademarks of their respective owners; we are not affiliated with or endorsed by them. Venue prices, availability, tattoos, clothing and same-sex therapist policies are set by each venue and confirmed case by case. Treatment fees are paid directly to the venue. We do not provide medical, therapeutic or diagnostic services and make no health claims. Booking fees are charged for reservation assistance only; no payment is ever requested if we cannot confirm any of the times you requested.</p>
   </div>
 </footer>
@@ -1692,6 +1814,33 @@
     body.setAttribute('data-mode', 'link');
     setCat('hair', 'Hair salon');
   } catch (e) { /* 모듈이 없거나 막혀도 페이지·결제 링크는 그대로 동작한다 */ }
+})();
+</script>
+<script>
+/* 제휴 매장 실사진 갤러리 (2026-12-11)
+   각 매장 폴더의 사진을 불러와 한 장이라도 실제로 로드되면 보여 준다.
+   사진이 없거나 깨지면 컨테이너를 hidden 으로 둬 빈 프레임이 생기지 않는다(가짜 사진·스톡 없음). */
+(function () {
+  'use strict';
+  var SETS = {
+    'spa-heum': [['1.jpg', 'Private scrub room'], ['4.jpg', 'Bath in the private room'], ['5.jpg', 'Vanity and changing room']],
+    'reen': [['5.jpg', 'Treatment room'], ['3.jpg', 'Lounge'], ['2.jpg', 'Reception hallway']],
+    'my-spring': [['4.jpg', 'Shop front'], ['2.jpg', 'At the chair'], ['1.jpg', 'Street entrance']]
+  };
+  var boxes = document.querySelectorAll('[data-gal]');
+  Array.prototype.forEach.call(boxes, function (box) {
+    var key = box.getAttribute('data-gal'), list = SETS[key];
+    if (!list) return;
+    list.forEach(function (it) {
+      var img = new Image();
+      img.alt = it[1] + ' — ' + key + ' (photo from the shop’s Google Maps listing)';
+      img.decoding = 'async';
+      img.addEventListener('load', function () { if (img.naturalWidth > 0) box.hidden = false; });
+      img.addEventListener('error', function () { if (img.parentNode) img.parentNode.removeChild(img); });
+      img.src = 'assets/shops/' + key + '/' + it[0];
+      box.appendChild(img);
+    });
+  });
 })();
 </script>
 </body>

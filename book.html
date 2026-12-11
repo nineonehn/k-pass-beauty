@@ -439,7 +439,76 @@ body.pay-mode #payLinkCard{display:block}
   gtag('js', new Date());
   gtag('config', 'G-75QNHCLDK6', { anonymize_ip: true });
 </script>
-<style id="kpb-brand-emblem">.brand .brandmark{display:block; flex:0 0 auto; border-radius:50%; object-fit:cover; border:1px solid rgba(34,32,29,.10); background:#F8F3E9;}</style></head>
+<style id="kpb-brand-emblem">.brand .brandmark{display:block; flex:0 0 auto; border-radius:50%; object-fit:cover; border:1px solid rgba(34,32,29,.10); background:#F8F3E9;}</style>
+<style id="kpb-v2-1211">
+  /* ===== 2026-12-11 2차 전환 개편 — ?shop= 전용 모드 + 2단계 마이크로 폼 =====
+     · 전용 모드: 매장 헤더·실사진·구글 평점(정직 표기)·전화 확인 신뢰 블록, 범용 히어로·매장 선택 라디오 숨김
+     · 2단계: 코스·날짜·인원(개인정보 0개) → 연락처·1클릭 전체 동의 */
+  .shophead{display:none}
+  body.shop-mode .shophead{display:block;max-width:1120px;margin:0 auto;padding:20px 32px 0}
+  body.shop-mode .hero{display:none}
+  .sh-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .sh-kicker{margin:0;font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--sage)}
+  .sh-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:#F6DDC9;color:#8C4A22;font-size:11.5px;font-weight:800;line-height:1.2}
+  .sh-name{font-size:clamp(27px,4.4vw,38px);font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:8px 0 0}
+  .sh-kr{margin:3px 0 0;font-size:13px;font-weight:600;color:var(--sub);letter-spacing:-.01em}
+  .sh-gal{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:4px;height:196px;margin-top:13px;border-radius:14px;overflow:hidden;background:#F1EFE8}
+  .sh-gal img{width:100%;height:100%;min-height:0;min-width:0;object-fit:cover;display:block}
+  .sh-gal img:first-child{grid-row:span 2}
+  .sh-meta{display:grid;gap:5px;font-size:13px;line-height:1.5;color:var(--sub)}
+  .sh-meta b{color:var(--ink);font-weight:800}
+  .sh-rate{margin:10px 0 0;font-size:12px;color:var(--sub);line-height:1.45}
+  .sh-rate b{font-size:16px;font-weight:800;color:var(--ink);margin-right:4px}
+  .sh-price{margin:6px 0 0;font-size:14px;font-weight:750;color:var(--ink2);line-height:1.45}
+  .sh-price b{color:var(--sage-ink)}
+  .sh-offer{margin:7px 0 0;padding:10px 12px;border-radius:11px;background:#FBF6EE;border:1px solid #E7DFCE;font-size:12.5px;line-height:1.55;color:#5C4A2E}
+  .sh-offer b{color:#8C4A22}
+  .sh-credit{margin:8px 0 0;font-size:10.5px;color:#A8ACA3;line-height:1.45}
+  .sh-trust{margin-top:13px;padding:12px 14px;border-radius:12px;background:#EFF3ED;border:1px solid #D6E0D3}
+  .sh-trust b{display:block;font-size:13px;font-weight:800;color:#2F4A3A;line-height:1.4}
+  .sh-trust span{display:block;margin-top:3px;font-size:11.5px;color:#40604E;line-height:1.45}
+  .sh-cardprev{margin-top:12px;padding:10px 13px;border-radius:12px;background:#FFFDF8;border:1px dashed #DDD5C4}
+  .sh-cardprev summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  .sh-cardprev summary::-webkit-details-marker{display:none}
+  .sh-cardprev summary::after{content:"+";font-size:15px;font-weight:400;letter-spacing:0}
+  .sh-cardprev[open] summary::after{content:"–"}
+  .sh-cardprev-box{margin-top:8px;display:grid;gap:2px;font-size:12px;color:#3B4046;line-height:1.45}
+  .sh-cardprev-n{margin:8px 0 0;font-size:10.5px;color:#A8ACA3;line-height:1.45}
+  body.shop-mode .hero{display:none}
+  body.shop-mode #fld-service,body.shop-mode #fld-venue{display:none}
+  body[data-step] .microbar{display:flex}
+  .microbar{display:none;align-items:center;gap:8px;margin:6px 0 -2px;padding:7px 11px;border-radius:10px;background:#EFF3ED;border:1px solid #D6E0D3;font-size:11.5px;font-weight:700;color:#2F4A3A;line-height:1.35}
+  .microbar b{display:grid;place-items:center;flex:0 0 auto;width:19px;height:19px;border-radius:50%;background:var(--sage);color:#fff;font-size:11px;}
+  body[data-step="1"] .step2only{display:none!important}
+  body[data-step="1"] .bar{display:none!important}
+  body[data-step="2"] .step1only{display:none!important}
+  body[data-step="2"] #stepCta{display:none}
+  .stepcts{margin-top:18px}
+  .stepcts p{margin:9px 0 0;font-size:11.5px;color:var(--faint);text-align:center;line-height:1.5}
+  .step-back{display:inline-flex;align-items:center;gap:6px;margin-top:12px;border:0;background:none;padding:0;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--sage-ink);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+  .slot-add{display:inline-flex;align-items:center;gap:5px;margin:2px 0 0;padding:7px 11px;border:1px dashed #D8D3C6;border-radius:9px;background:#FDFCFA;font-family:inherit;font-size:12px;font-weight:700;color:var(--ink2);cursor:pointer}
+  .agree-more{margin-top:2px}
+  .agree-more > summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;cursor:pointer;padding:11px 13px;border-radius:11px;background:#FDFCFA;border:1px solid var(--line2);font-size:12.5px;font-weight:700;color:var(--ink2)}
+  .agree-more > summary::-webkit-details-marker{display:none}
+  .agree-more > summary::after{content:"+";font-size:17px;font-weight:400;color:var(--faint);line-height:1}
+  .agree-more[open] > summary::after{content:"–"}
+  .safety{margin-top:16px;border:1px solid var(--line2);border-radius:12px;background:#FBFAF5;overflow:hidden}
+  .safety > summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;cursor:pointer;padding:12px 14px;font-size:12.5px;font-weight:750;color:var(--ink2)}
+  .safety > summary::-webkit-details-marker{display:none}
+  .safety > summary::after{content:"+";font-size:17px;font-weight:400;color:var(--faint)}
+  .safety[open] > summary::after{content:"–"}
+  .safety .safety-body{padding:0 14px 12px}
+  .safety .vnote{margin:0;background:#fff}
+  @media (max-width:640px){
+    body.shop-mode .shophead{padding:14px 14px 0}
+    .sh-gal{height:148px}
+    .sh-name{font-size:25px}
+    .sh-badge{font-size:10.5px;padding:5px 9px}
+    .sh-meta{font-size:12.5px;gap:3px}
+    .sh-rate{margin-top:8px}
+    .sh-offer{font-size:12px;padding:9px 11px;margin-top:6px}
+  }
+</style></head>
 <body>
 
 <header class="site-head">
@@ -460,6 +529,41 @@ body.pay-mode #payLinkCard{display:block}
     </div>
   </div>
 </header>
+
+<!-- ?shop= 전용 매장 헤더 (2026-12-11)
+     랜딩의 매장 카드에서 들어오면 범용 히어로 대신 그 매장만의 정보를 맨 앞에 보여 준다.
+     값은 스크립트가 채운다(사진·평점·지하철·영업시간·가격). 카드가 없으면 hidden 그대로. -->
+<section class="shophead" id="shopHead" hidden>
+  <div class="sh-top">
+    <p class="sh-kicker" id="shKicker">Verified partner shop</p>
+    <span class="sh-badge" id="shBadge" data-i18n="sh_badge">Open special $4.90 · until Jan 8</span>
+  </div>
+  <h1 class="sh-name" id="shName">Spa Heum</h1>
+  <p class="sh-kr" id="shKr">스파 헤움</p>
+  <div class="sh-gal" id="shGal" hidden></div>
+  <div class="sh-body">
+    <div class="sh-meta" id="shMeta"></div>
+    <p class="sh-rate" id="shRate"></p>
+    <p class="sh-price" id="shPrice"></p>
+    <p class="sh-offer" id="shOffer"></p>
+    <p class="sh-credit" data-i18n="sh_credit">Photos: the shop’s Google Maps listing. Rating is the shop’s Google rating, not a K-Pass review.</p>
+  </div>
+  <div class="sh-trust">
+    <b data-i18n="sh_trust_t">We call this venue in Korean — a real person, not a form</b>
+    <span data-i18n="sh_trust_s">Seoul local team · 09:00–22:00 KST · nothing charged if we can’t confirm a time</span>
+  </div>
+  <div class="sh-cardprev">
+    <details>
+      <summary data-i18n="sh_card_k">The Korean card you get at confirmation</summary>
+      <div class="sh-cardprev-box">
+        <span>예약 확인 · <b id="shCardShop">스파 헤움</b></span>
+        <span>12월 18일(금) 오후 2시 · 1명</span>
+        <span>예약번호 <b>KPB-2612-XXXX</b></span>
+      </div>
+      <p class="sh-cardprev-n" data-i18n="sh_card_n">Show it at the counter. We fill in the name, time and your pressure choice.</p>
+    </details>
+  </div>
+</section>
 
 <section class="hero" id="top">
   <p class="eyebrow">SEOUL · HAIR · HEAD SPA · SCRUB</p>
@@ -482,12 +586,17 @@ body.pay-mode #payLinkCard{display:block}
     <div class="ptop-cell">
       <span class="k" data-i18n="pt_fee_k">Booking fee, after we confirm</span>
       <b><span data-i18n="pt_fee_v">$4.90</span><s data-i18n="pt_fee_was">$9.90</s><em class="off" data-i18n="off_50">-50%</em></b>
-      <span class="s" data-i18n="pt_fee_s">Open special at Spa Heum &amp; MY SPRING until 8 Jan 2027 · $9.90 elsewhere</span>
+      <span class="s" data-i18n="pt_fee_s">Open special at Spa Heum, MY SPRING &amp; Re &amp; Aesthetic until 8 Jan 2027 · $9.90 elsewhere</span>
     </div>
-    <div class="ptop-cell">
+    <div class="ptop-cell" id="ptDepCell">
       <span class="k" id="ptDepK" data-i18n="pt_dep_k">Spa Heum only · deposit</span>
       <b id="ptDepV" data-i18n="pt_dep_v">$38.00 · ₩50,000</b>
       <span class="s" id="ptDepS" data-i18n="pt_dep_s">Deducted from your bill at the venue.</span>
+    </div>
+    <div class="ptop-cell" id="ptOfferCell" hidden>
+      <span class="k" id="ptOfferK"></span>
+      <b id="ptOfferV"></b>
+      <span class="s" id="ptOfferS"></span>
     </div>
   </div>
 </section>
@@ -497,21 +606,21 @@ body.pay-mode #payLinkCard{display:block}
 
     <div class="card details">
       <div class="steps">
-        <span class="step is-on"><b>1</b><span data-i18n="step1">Details</span></span>
+        <span class="step is-on" id="stepChip1"><b>1</b><span data-i18n="st1">Course &amp; time</span></span>
         <span class="step-line"></span>
-        <span class="step"><b>2</b><span data-i18n="step2">Confirm</span></span>
-        <span class="step-line"></span>
-        <a class="step" href="#payment"><b>3</b><span data-i18n="step3">Pay</span></a>
+        <span class="step" id="stepChip2"><b>2</b><span data-i18n="st2">Contact &amp; pay</span></span>
       </div>
+      <div class="microbar" id="microBar"><b id="microNum">1</b><span id="microTxt">Step 1 of 2 · course &amp; time — no personal details yet</span></div>
+      <button type="button" class="step-back" id="stepBack" hidden data-i18n="step_back">Back to course &amp; time</button>
 
       <!-- 1 · contact -->
-      <section class="sec">
+      <section class="sec step2only">
         <p class="kicker" data-i18n="sec1_kicker">Contact</p>
         <h2 class="sec-title" data-i18n="sec1_title">How we reach you</h2>
         <p class="sec-sub" data-i18n="sec1_sub">Only for this booking.</p>
 
         <div class="field">
-          <label class="f" for="f-name"><span data-i18n="f_name">Full name (as in your passport)</span><i class="req" aria-hidden="true">*</i></label>
+          <label class="f" for="f-name"><span data-i18n="f_name">Your name</span><i class="req" aria-hidden="true">*</i></label>
           <input id="f-name" name="name" type="text" autocomplete="name" required>
           <p class="err" id="err-name" role="alert"></p>
         </div>
@@ -549,11 +658,11 @@ body.pay-mode #payLinkCard{display:block}
       </section>
 
       <!-- 2 · booking -->
-      <section class="sec">
+      <section class="sec step1only">
         <p class="kicker" data-i18n="sec2_kicker">The booking</p>
         <h2 class="sec-title" data-i18n="sec2_title">What you’d like done</h2>
 
-        <div class="field">
+        <div class="field" id="fld-service">
           <p class="flabel" id="lbl-service"><span data-i18n="f_service">Service category</span><i class="req" aria-hidden="true">*</i></p>
           <div class="opts" role="radiogroup" aria-labelledby="lbl-service" id="grp-service">
             <label class="opt"><input type="radio" name="service" value="hair"><span data-i18n="sv1">Hair salon</span></label>
@@ -567,7 +676,7 @@ body.pay-mode #payLinkCard{display:block}
           <p class="err" id="err-service" role="alert"></p>
         </div>
 
-        <div class="field">
+        <div class="field" id="fld-venue">
           <p class="flabel" id="lbl-venue"><span data-i18n="f_venue">Which venue should we book?</span><i class="req" aria-hidden="true">*</i></p>
           <div class="venue" role="radiogroup" aria-labelledby="lbl-venue" id="grp-venue">
             <label class="vcard"><input type="radio" name="venue" value="own" checked><span class="dot"></span><span class="vtxt" data-i18n="v_own">A salon or spa I found myself</span></label>
@@ -646,7 +755,7 @@ body.pay-mode #payLinkCard{display:block}
       </section>
 
       <!-- 3 · times -->
-      <section class="sec">
+      <section class="sec step1only">
         <p class="kicker" data-i18n="sec3_kicker">Times</p>
         <h2 class="sec-title" data-i18n="sec3_title">Two times that work for you</h2>
         <p class="sec-sub" data-i18n="sec3_sub">First, then second. KST.</p>
@@ -670,6 +779,8 @@ body.pay-mode #payLinkCard{display:block}
           <p class="err" id="err-slot2" role="alert"></p>
         </div>
 
+        <button type="button" class="slot-add" id="addSlot3" data-i18n="slot3_add">+ Add a 3rd time (optional)</button>
+        <div id="slot3Wrap" hidden>
         <div class="slot">
           <div class="slot-label"><p class="f"><span data-i18n="f_slot3">3rd choice</span> <span class="opt-tag" data-i18n="optional">optional</span></p><span class="opt-tag">KST</span></div>
           <div class="slot-grid">
@@ -677,6 +788,7 @@ body.pay-mode #payLinkCard{display:block}
             <div><label class="sr-only" for="f-t3" data-i18n="f_time">Time</label><select id="f-t3" name="time3"></select></div>
           </div>
           <p class="err" id="err-slot3" role="alert"></p>
+        </div>
         </div>
 
         <div class="field">
@@ -686,8 +798,14 @@ body.pay-mode #payLinkCard{display:block}
         </div>
       </section>
 
+      <!-- Step 1 → Step 2 (2026-12-11): 개인정보 없이 코스·날짜·인원만 보고 넘어간다. -->
+      <div class="stepcts" id="stepCta">
+        <button type="button" class="btn btn-primary" id="stepNext" data-i18n="step_check">Check availability — Free ($0 today)</button>
+        <p data-i18n="step_check_n">No name or card yet. We show your contact fields only after this.</p>
+      </div>
+
       <!-- 4 · wellness -->
-      <section class="sec">
+      <section class="sec step2only">
         <button type="button" class="disclose" id="s4toggle" aria-expanded="false" aria-controls="s4body">
           <span>
             <span class="kicker" data-i18n="sec4_kicker">Spa &amp; scrub · optional</span>
@@ -744,14 +862,16 @@ body.pay-mode #payLinkCard{display:block}
       </section>
 
       <!-- 5 · agreement -->
-      <section class="sec">
+      <section class="sec step2only">
         <p class="kicker" data-i18n="sec5_kicker">Agreement</p>
         <h2 class="sec-title" data-i18n="sec5_title">Before you send</h2>
         <p class="sec-sub" data-i18n="sec5_sub">Sending is free.</p>
 
         <div class="agree-top">
-          <label class="check"><input type="checkbox" id="c-all"><span data-i18n="agree_all">Agree to all</span></label>
+          <label class="check"><input type="checkbox" id="c-all"><span data-i18n="agree_all">Agree to all (Free to request · Pay only after confirmation)</span></label>
         </div>
+        <details class="agree-more" id="agreeMore">
+          <summary data-i18n="agree_more">Read the terms (6 items)</summary>
         <div class="agree-list">
           <label class="check"><input type="checkbox" name="agree" value="1"><span data-i18n="ag1">I understand that sending this request is free and the booking fee (shown above) is charged only after a time is confirmed.</span></label>
           <label class="check"><input type="checkbox" name="agree" value="2"><span data-i18n="ag2">I understand that if none of the times I gave can be confirmed, I am not charged anything at all.</span></label>
@@ -760,12 +880,19 @@ body.pay-mode #payLinkCard{display:block}
           <label class="check"><input type="checkbox" name="agree" value="5"><span data-i18n="ag5">I agree that K-Pass Beauty may use my booking data in de-identified, aggregated form to improve the service and build area and category booking guides.</span></label>
           <label class="check"><input type="checkbox" name="agree" value="6"><span data-i18n="ag6">For Spa Heum, the venue requires cancellation by the day before your visit for a 100% deposit refund — for morning slots (08:00–12:00) the day-before rule is strict.</span></label>
         </div>
+        </details>
         <p class="err" id="err-agree" role="alert"></p>
       </section>
+
+      <!-- 안전·거절 조건은 접힌 안내로 내린다 (2026-12-11) — 첫 화면을 덮지 않게 -->
+      <details class="safety" id="safetyBox">
+        <summary data-i18n="safety_t">Safety and venue rules (pregnancy, allergies, late arrival)</summary>
+        <div class="safety-body" id="safetyBody"></div>
+      </details>
     </div>
 
     <!-- 2 · send the request — FREE (v1.3.0: 요청은 무료, 확정 후 결제) -->
-    <section class="card pay-card" id="payment">
+    <section class="card pay-card step2only" id="payment">
       <div class="pay-head">
         <div>
           <p class="kicker" data-i18n="pay_kicker">Step 2 · send it</p>
@@ -968,7 +1095,7 @@ body.pay-mode #payLinkCard{display:block}
 
 <footer class="foot">
   <p class="fnote" data-i18n="foot_note">Booking desk, not a salon. Results belong to the venue.</p>
-  <p>© 2026 K-Pass Beauty · Bogeomarket · Business No. 662-38-01061 · Seoul</p>
+  <p>© 2026 K-Pass Beauty · Bogeomarket · Business No. 662-38-01061 · Seoul · <a href="mailto:hello@kpassbeauty.com">hello@kpassbeauty.com</a></p>
 </footer>
 
 
@@ -2106,6 +2233,190 @@ Object.keys(I18N_V15).forEach(function (code) {
   Object.keys(I18N_V15[code]).forEach(function (k) { I18N[code][k] = I18N_V15[code][k]; });
 });
 
+/* ===== 2026-12-11 2차 전환 개편 문구 (4개 국어) ===== */
+const I18N_V2 = {
+  en: {
+    sh_kicker:"Verified partner shop",
+    pt_fee_s:"Open special at Spa Heum, MY SPRING & Re & Aesthetic until 8 Jan 2027 · $9.90 elsewhere",
+    sh_badge:"Open special $4.90 · until Jan 8",
+    sh_where:"Where", sh_hours:"Hours", sh_lang:"Languages",
+    sh_rate:"Shop’s Google rating · {n} Google reviews",
+    sh_credit:"Photos: the shop’s Google Maps listing. Rating is the shop’s Google rating, not a K-Pass review.",
+    sh_trust_t:"We call this venue in Korean — a real person, not a form",
+    sh_trust_s:"Seoul local team · 09:00–22:00 KST · nothing charged if we can’t confirm a time",
+    sh_card_k:"The Korean card you get at confirmation",
+    sh_card_n:"Show it at the counter. We fill in your name, time and pressure choice.",
+    sh_heum_where:"B1 102, 311 Eonju-ro, Gangnam-gu · 10 min from Hanti Stn (Exit 7)",
+    sh_heum_hours:"Daily 08:00–24:00 · women only · private rooms",
+    sh_heum_lang:"Korean call handled for you · reply by messenger or email",
+    sh_heum_price:"85 min ₩132,000 · <b>$42.90 after confirm</b>",
+    sh_heum_offer:"$4.90 booking fee + $38.00 deposit (₩50,000) = <b>$42.90</b> once we confirm a time. The deposit comes off your bill at the spa; the remaining ₩82,000 of the 85-minute course is paid there.",
+    sh_reen_where:"3F, 810-10 Yeoksam-dong · 3 min from Sinnonhyeon Stn exit 6",
+    sh_reen_hours:"Mon–Fri 13:00–21:00 · Sat 10:00–18:00 · closed Sun",
+    sh_reen_lang:"English & Japanese spoken",
+    sh_reen_price:"16 courses ₩93,000–₩573,000",
+    sh_reen_offer:"Weekday 13:00–17:00 start: <b>10% off</b> — or <b>20% off</b> for 2+ guests or a course of 90 minutes or more. Deposit = 10% of the discounted price; the rest is paid at the shop.",
+    sh_mybom_where:"1F 103, 7 Gangnam-daero 146-gil, Gangnam-gu · 2–3 min from Sinsa Stn",
+    sh_mybom_hours:"Mon · Tue · Wed · Fri · Sat 11:00–20:00 · closed Thu & Sun",
+    sh_mybom_lang:"English at the chair · private 1:1",
+    sh_mybom_price:"Cut from ₩38,000 · perm and colour quoted on the day",
+    sh_mybom_offer:"The <b>$4.90</b> open special applies here (regular $9.90). The cut is paid at the salon, and nothing is charged if we can’t confirm a time.",
+    st1:"Course & time", st2:"Contact & pay",
+    slot3_add:"+ Add a 3rd time (optional)",
+    micro_1:"Step 1 of 2 · course & time — no personal details yet",
+    micro_2:"Step 2 of 2 · your contact and consent",
+    step_check:"Check availability — Free ($0 today)",
+    step_check_n:"No name or card yet. We ask for contact details only after this.",
+    step_back:"Back to course & time",
+    agree_more:"Read the terms (6 items)",
+    safety_t:"Safety and venue rules (pregnancy, allergies, late arrival)",
+    agree_all:"Agree to all (Free to request · Pay only after confirmation)",
+    f_name:"Your name",
+    pt_offer_where:"Weekday 13:00–17:00",
+    pt_offer_discount:"10–20% OFF",
+    pt_offer_dep:"Deposit 10% of the discounted price · paid at the shop otherwise",
+    pt_offer_mybom:"Open special applies · regular $9.90",
+    pt_offer_mybom_v:"$4.90 fee",
+    pt_offer_mybom_s:"Cut paid at the salon · nothing charged if no time is confirmed"
+  },
+  ja: {
+    sh_kicker:"確認済み提携店",
+    pt_fee_s:"Spa Heum・MY SPRING・Re & Aesthetic は2027/1/8までオープン記念 $4.90（他店は $9.90）",
+    sh_badge:"オープン特別 $4.90・2027年1月8日まで",
+    sh_where:"場所", sh_hours:"営業時間", sh_lang:"対応言語",
+    sh_rate:"店舗のGoogle評価・Googleレビュー {n}件",
+    sh_credit:"写真は店舗のGoogleマップ掲載画像です。評価は店舗のGoogle評価で、K-Passのレビューではありません。",
+    sh_trust_t:"この店舗へは韓国語で電話します（担当者が直接）",
+    sh_trust_s:"ソウルのローカルチーム・09:00–22:00 KST・確定できなければ請求なし",
+    sh_card_k:"確定時にお届けする韓国語カード",
+    sh_card_n:"カウンターでご提示ください。お名前・時間・圧の希望はこちらで記入します。",
+    sh_heum_where:"江南区彦州路311 ローズ1タワー B1 102・ハンティ駅7番出口から徒歩10分",
+    sh_heum_hours:"毎日 08:00–24:00・女性専用・個室",
+    sh_heum_lang:"韓国語の電話はこちらが対応・返信はメッセンジャーかメール",
+    sh_heum_price:"85分 ₩132,000・<b>確定後 $42.90</b>",
+    sh_heum_offer:"予約代行料 $4.90＋予約金 $38.00（₩50,000）＝<b>$42.90</b>（日時確定後）。予約金は店舗のお会計から全額差し引かれ、85分コースの残り ₩82,000 は店舗でお支払いください。",
+    sh_reen_where:"駅三洞810-10 3階・新論峨駅6番出口から徒歩3分",
+    sh_reen_hours:"月〜金 13:00–21:00・土 10:00–18:00・日休み",
+    sh_reen_lang:"英語・日本語対応",
+    sh_reen_price:"全16コース ₩93,000–₩573,000",
+    sh_reen_offer:"平日 13:00–17:00 開始は<b>10%オフ</b>。2名以上または90分以上のコースは<b>20%オフ</b>。予約金は割引後料金の10%で、残りは店舗でお支払いください。",
+    sh_mybom_where:"江南区江南大路146ギル7 1階103・新沙駅から徒歩2〜3分",
+    sh_mybom_hours:"月・火・水・金・土 11:00–20:00・木・日休み",
+    sh_mybom_lang:"英語対応・完全1対1",
+    sh_mybom_price:"カット ₩38,000〜・パーマとカラーは当日見積もり",
+    sh_mybom_offer:"ここでも<b>$4.90</b>のオープン特別が適用されます（通常 $9.90）。カット代は店舗でお支払い、日時が確定できなければ請求はありません。",
+    st1:"コースと日時", st2:"連絡先と支払い",
+    slot3_add:"＋ 第3希望を追加（任意）",
+    micro_1:"ステップ1／2・コースと日時（個人情報はまだ不要）",
+    micro_2:"ステップ2／2・ご連絡先と同意",
+    step_check:"空きを確認する — 無料（本日 $0）",
+    step_check_n:"お名前もカードもまだ不要です。連絡先は次のステップでお聞きします。",
+    step_back:"コースと日時に戻る",
+    agree_more:"規約を読む（6項目）",
+    safety_t:"安全・店舗ルール（妊娠・アレルギー・遅刻）",
+    agree_all:"すべてに同意（申込無料・確定後にお支払い）",
+    f_name:"お名前",
+    pt_offer_where:"平日 13:00–17:00",
+    pt_offer_discount:"10〜20%オフ",
+    pt_offer_dep:"予約金は割引後料金の10%・残りは店舗で",
+    pt_offer_mybom:"オープン特別適用・通常 $9.90",
+    pt_offer_mybom_v:"代行料 $4.90",
+    pt_offer_mybom_s:"カット代は店舗で・確定できなければ請求なし"
+  },
+  "zh-Hant": {
+    sh_kicker:"已確認合作店家",
+    pt_fee_s:"Spa Heum、MY SPRING、Re & Aesthetic 至 2027/1/8 開幕優惠 $4.90（其他店家 $9.90）",
+    sh_badge:"開幕優惠 $4.90・至 2027 年 1 月 8 日",
+    sh_where:"地點", sh_hours:"營業時間", sh_lang:"語言",
+    sh_rate:"店家 Google 評分 · {n} 則 Google 評論",
+    sh_credit:"照片來自店家的 Google 地圖頁面。評分為店家的 Google 評分，不是 K-Pass 的評論。",
+    sh_trust_t:"我們用韓文直接打電話給這家店（真人，不是表單）",
+    sh_trust_s:"首爾本地團隊 · 09:00–22:00 KST · 無法確認時不收費",
+    sh_card_k:"確認後會收到的韓文卡片",
+    sh_card_n:"到櫃檯出示即可。姓名、時間與力道偏好由我們填入。",
+    sh_heum_where:"江南區彦州路 311 號 Rose 1 Tower B1 102 · 漢堤站 7 號出口步行 10 分鐘",
+    sh_heum_hours:"每日 08:00–24:00 · 女性專用 · 獨立包廂",
+    sh_heum_lang:"韓文電話由我們代打 · 以訊息或 email 回覆",
+    sh_heum_price:"85 分鐘 ₩132,000 · <b>確認後 $42.90</b>",
+    sh_heum_offer:"預約手續費 $4.90＋訂金 $38.00（₩50,000）＝<b>$42.90</b>（確認時段後）。訂金會從店內消費全額扣除，85 分鐘課程其餘 ₩82,000 於店內支付。",
+    sh_reen_where:"驛三洞 810-10 3樓 · 新論曄站 6 號出口步行 3 分鐘",
+    sh_reen_hours:"週一至週五 13:00–21:00 · 週六 10:00–18:00 · 週日休息",
+    sh_reen_lang:"可英語、日語溝通",
+    sh_reen_price:"16 種課程 ₩93,000–₩573,000",
+    sh_reen_offer:"平日下午 13:00–17:00 開始<b>9 折</b>；2 人以上或 90 分鐘以上課程<b>8 折</b>。訂金為折扣後價格的 10%，其餘於店內支付。",
+    sh_mybom_where:"江南區江南大路146街 7 1樓103 · 新沙站步行 2–3 分鐘",
+    sh_mybom_hours:"週一、二、三、五、六 11:00–20:00 · 週四、週日休息",
+    sh_mybom_lang:"可英語溝通 · 一對一",
+    sh_mybom_price:"剪髮 ₩38,000 起 · 燙髮與染色當日報價",
+    sh_mybom_offer:"本店同樣適用 <b>$4.90</b> 開幕優惠（原價 $9.90）。剪髮費用於店內支付，若無法確認時段不收任何費用。",
+    st1:"課程與時間", st2:"聯絡與付款",
+    slot3_add:"＋ 新增第 3 個時段（選填）",
+    micro_1:"第 1／2 步 · 課程與時間（尚不需個人資料）",
+    micro_2:"第 2／2 步 · 聯絡方式與同意",
+    step_check:"查詢空位 — 免費（今天 $0）",
+    step_check_n:"還不需要姓名或信用卡，下一步才填聯絡方式。",
+    step_back:"回到課程與時間",
+    agree_more:"閱讀條款（6 項）",
+    safety_t:"安全與店家規定（懷孕、過敏、遲到）",
+    agree_all:"全部同意（申請免費 · 確認後才付款）",
+    f_name:"姓名",
+    pt_offer_where:"平日下午 13:00–17:00",
+    pt_offer_discount:"9–8 折",
+    pt_offer_dep:"訂金為折扣後價格的 10% · 其餘店內支付",
+    pt_offer_mybom:"適用開幕優惠 · 原價 $9.90",
+    pt_offer_mybom_v:"手續費 $4.90",
+    pt_offer_mybom_s:"剪髮費用於店內支付 · 無法確認時段不收費"
+  },
+  "zh-Hans": {
+    sh_kicker:"已确认合作店家",
+    pt_fee_s:"Spa Heum、MY SPRING、Re & Aesthetic 至 2027/1/8 开幕优惠 $4.90（其他店家 $9.90）",
+    sh_badge:"开幕优惠 $4.90 · 截至 2027 年 1 月 8 日",
+    sh_where:"地点", sh_hours:"营业时间", sh_lang:"语言",
+    sh_rate:"店家 Google 评分 · {n} 条 Google 评论",
+    sh_credit:"照片来自店家的 Google 地图页面。评分为店家的 Google 评分，不是 K-Pass 的评论。",
+    sh_trust_t:"我们用韩语直接打电话给这家店（真人，不是表单）",
+    sh_trust_s:"首尔本地团队 · 09:00–22:00 KST · 无法确认时不收费",
+    sh_card_k:"确认后收到的韩文卡片",
+    sh_card_n:"到柜台出示即可。姓名、时间与力道偏好由我们填写。",
+    sh_heum_where:"江南区彦州路 311 号 Rose 1 Tower B1 102 · 汉堤站 7 号出口步行 10 分钟",
+    sh_heum_hours:"每日 08:00–24:00 · 女性专用 · 独立包间",
+    sh_heum_lang:"韩语电话由我们代打 · 以消息或 email 回复",
+    sh_heum_price:"85 分钟 ₩132,000 · <b>确认后 $42.90</b>",
+    sh_heum_offer:"预约手续费 $4.90＋订金 $38.00（₩50,000）＝<b>$42.90</b>（确认时段后）。订金会从店内消费全额扣除，85 分钟课程其余 ₩82,000 于店内支付。",
+    sh_reen_where:"驿三洞 810-10 3楼 · 新论岘站 6 号出口步行 3 分钟",
+    sh_reen_hours:"周一至周五 13:00–21:00 · 周六 10:00–18:00 · 周日休息",
+    sh_reen_lang:"可用英语、日语沟通",
+    sh_reen_price:"16 种课程 ₩93,000–₩573,000",
+    sh_reen_offer:"工作日下午 13:00–17:00 开始<b>9 折</b>；2 人以上或 90 分钟以上课程<b>8 折</b>。订金为折后价格的 10%，其余店内支付。",
+    sh_mybom_where:"江南区江南大路146街 7 1楼103 · 新沙站步行 2–3 分钟",
+    sh_mybom_hours:"周一、二、三、五、六 11:00–20:00 · 周四、周日休息",
+    sh_mybom_lang:"可用英语沟通 · 一对一",
+    sh_mybom_price:"剪发 ₩38,000 起 · 烫发与染发当日报价",
+    sh_mybom_offer:"本店同样适用 <b>$4.90</b> 开幕优惠（原价 $9.90）。剪发费用店内支付，若无法确认时段不收取任何费用。",
+    st1:"课程与时间", st2:"联系与付款",
+    slot3_add:"＋ 新增第 3 个时段（选填）",
+    micro_1:"第 1／2 步 · 课程与时间（尚不需个人资料）",
+    micro_2:"第 2／2 步 · 联系方式与同意",
+    step_check:"查询空位 — 免费（今天 $0）",
+    step_check_n:"还不需要姓名或信用卡，下一步才填联系方式。",
+    step_back:"回到课程与时间",
+    agree_more:"阅读条款（6 项）",
+    safety_t:"安全与店家规定（怀孕、过敏、迟到）",
+    agree_all:"全部同意（申请免费 · 确认后才付款）",
+    f_name:"姓名",
+    pt_offer_where:"工作日下午 13:00–17:00",
+    pt_offer_discount:"9–8 折",
+    pt_offer_dep:"订金为折后价格的 10% · 其余店内支付",
+    pt_offer_mybom:"适用开幕优惠 · 原价 $9.90",
+    pt_offer_mybom_v:"手续费 $4.90",
+    pt_offer_mybom_s:"剪发费用店内支付 · 无法确认时段不收费"
+  }
+};
+Object.keys(I18N_V2).forEach(function (code) {
+  if (!I18N[code]) return;
+  Object.keys(I18N_V2[code]).forEach(function (k) { I18N[code][k] = I18N_V2[code][k]; });
+});
+
 const COUNTRIES = ["Japan","Taiwan","Hong Kong","China","Singapore","Malaysia","Philippines","Thailand","Vietnam","Indonesia","United States","Canada","United Kingdom","Australia","New Zealand","France","Germany","Netherlands","Spain","Italy","United Arab Emirates","India","Brazil","Mexico"];
 const TIMES = [];
 for(let h=10;h<=20;h++){TIMES.push(String(h).padStart(2,"0")+":00");TIMES.push(String(h).padStart(2,"0")+":30");}
@@ -2171,7 +2482,8 @@ function applyLang(code){
   document.querySelectorAll("[data-i18n-ph]").forEach(el=>{ el.placeholder = t(el.dataset.i18nPh); });
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.lang===LANG)));
   buildCountry(); buildTimes(); buildCourseOptions(); applyReenLangVisibility();
-  if(touched){ validate(); }
+  applyShopMode();
+  if(touched){ validate(STEP); }
   renderUpsell();
   updateSummary();
   syncFee();
@@ -2487,6 +2799,7 @@ function syncFee(){
   show("sumDep", hasDep);
   show("dbDepRow", hasDep);
   show("dbDepNote", hasDep);
+  if (typeof syncShopOffer === "function") syncShopOffer();
 }
 
 /* 스파 헤움 시간대 — 평일(월~금) 12:00~17:00 만. 매장 요청(12/08 리허설 피드백). */
@@ -2592,10 +2905,8 @@ function needsWellness(){
   return tr.includes("Scrub") || tr.includes("Wellness");
 }
 function syncWellness(){
-  if(needsWellness()){
-    $("s4body").classList.add("open");
-    $("s4toggle").setAttribute("aria-expanded","true");
-  }
+  /* 2026-12-11 — 세신 세부 질문은 기본 접힘(optional). 자동으로 펼치던 동작을 꺼서 첫 화면을 덮지 않게 한다. */
+  return;
 }
 document.querySelectorAll('input[name="service"]').forEach(r=>r.addEventListener("change", ()=>{syncTreatments();syncWellness();syncPersonalTreatment();updateSummary();}));
 document.querySelectorAll('input[name="treatments"]').forEach(c=>c.addEventListener("change", ()=>{syncWellness();updateSummary();}));
@@ -2719,11 +3030,14 @@ function firstInvalidField(){
   return $(map[key]) || err;
 }
 
-function validate(){
+function validate(stepOnly){
   clearAllErrors();
   let bad = 0;
   const reqText = (id,key)=>{ const el=$(id); if(!el.value.trim()){ setError(key,"err_required",el); bad++; return false;} return true; };
+  /* 2단계 마이크로 폼 — stepOnly===1 이면 개인정보·약관은 아직 묻지 않는다. */
+  const full = (stepOnly !== 1);
 
+  if(full){
   reqText("f-name","name");
   reqText("f-country","country");
   if(!radioVal("messenger")){ setError("messenger","err_pick",$("grp-messenger")); bad++; }
@@ -2731,6 +3045,7 @@ function validate(){
   const email = $("f-email").value.trim();
   if(!email){ setError("email","err_required",$("f-email")); bad++; }
   else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ setError("email","err_email",$("f-email")); bad++; }
+  }
 
   if(!radioVal("service")){ setError("service","err_pick",$("grp-service")); bad++; }
   if(!radioVal("venue")){ setError("venue","err_pick",$("grp-venue")); bad++; }
@@ -2787,7 +3102,7 @@ function validate(){
     if(!radioVal("tattoo")){ setError("tattoo","err_pick",$("grp-tattoo")); bad++; }
     if(!$("c-wellness").checked){ setError("wellness","err_required",$("c-wellness")); bad++; }
   }
-  if(agreeBoxes.some(b=>!b.checked)){ setError("agree","err_agree",$("c-all")); bad++; }
+  if(full && agreeBoxes.some(b=>!b.checked)){ setError("agree","err_agree",$("c-all")); bad++; }
 
   return bad;
 }
@@ -2815,8 +3130,8 @@ if($("f-course")) $("f-course").addEventListener("change", function(){ updateSum
 
 /* live clearing once the user has tried to submit */
 let touched = false;
-$("booking").addEventListener("input", ()=>{ if(touched){ validate(); updateSummary(); } else { updateSummary(); } });
-$("booking").addEventListener("change", ()=>{ if(touched){ validate(); } updateSummary(); });
+$("booking").addEventListener("input", ()=>{ if(touched){ validate(STEP); updateSummary(); } else { updateSummary(); } });
+$("booking").addEventListener("change", ()=>{ if(touched){ validate(STEP); } updateSummary(); });
 
 /* GA4 — form_start 복구(2026-12-10). v1.3.1 배포에서 /book 폼 시작 이벤트가 사라져
    광고 퍼널의 첫 단계가 관측되지 않았다. 방문자가 폼을 처음 건드린 순간 1회만 보낸다. */
@@ -2970,6 +3285,13 @@ function showFormErrors() {
   alertBox.classList.add("show");
   const target = firstInvalidField();
   if (target) {
+    /* 오류가 다른 단계에 있으면 그 단계로 돌아가 보여 준다. */
+    try {
+      const inStep1 = target.closest && target.closest(".step1only");
+      const inStep2 = target.closest && target.closest(".step2only");
+      if (inStep1 && document.body.getAttribute("data-step") !== "1") setStep(1);
+      if (inStep2 && document.body.getAttribute("data-step") !== "2") setStep(2);
+    } catch (e) {}
     const y = target.getBoundingClientRect().top + window.scrollY - 120;
     window.scrollTo({ top: y, behavior: "smooth" });
     if (target.focus) setTimeout(() => target.focus({ preventScroll: true }), 320);
@@ -3434,6 +3756,8 @@ function renderUpsell(){
 /* ---------------- submit (both buttons + mobile bar) ---------------- */
 $("booking").addEventListener("submit", (e) => {
   e.preventDefault();
+  /* step 1 에서 바로 제출(Enter 포함)되면 연락처를 묻기 전에 여기서 멈춘다. */
+  if(STEP === 1){ step1Next(); return; }
   /* 어느 버튼으로 보냈는지(카드 하단 버튼 / 하단 고정 바) — GA4 button_id로 남긴다(2026-12-11). */
   window.__kpbSubmitterId = (e.submitter && e.submitter.id === "barPay") ? "bar_pay" : "send_request";
   submitRequest();
@@ -3488,9 +3812,172 @@ function fillDemo(){
   updateSummary();
 }
 
+/* =====================================================================
+   2026-12-11 2차 전환 개편 — ?shop= 전용 모드 · 2단계 마이크로 폼
+   · 전용 모드: 매장 헤더(실사진·구글 평점)·상단 가격칸 교체·라디오 숨김
+   · 2단계: step 1 코스·날짜·인원(개인정보 0개) → step 2 연락처·전체 동의
+   ===================================================================== */
+var STEP = 1;
+
+const SHOP_ALIASES = {
+  "spa heum":"heum", "spaheum":"heum", "스파 헤움":"heum", "스파헤움":"heum",
+  "my spring, hair":"mybom", "my spring":"mybom", "myspring":"mybom", "나의봄헤어":"mybom", "나의 봄 헤어":"mybom",
+  "reen":"reen", "re & aesthetic":"reen", "re aesthetic":"reen", "리엔에스테틱":"reen", "리엔 에스테틱":"reen", "리엔":"reen"
+};
+const SHOP_KEY = (function () {
+  try {
+    var s = (params.get("shop") || "").toLowerCase().replace(/\s+/g, " ").trim();
+    return SHOP_ALIASES[s] || "";
+  } catch (e) { return ""; }
+})();
+
+const SHOPS = {
+  heum: {
+    name: "Spa Heum", kr: "스파 헤움", card: "스파 헤움", folder: "spa-heum",
+    rating: "4.5", reviews: "59",
+    where: "sh_heum_where", hours: "sh_heum_hours", lang: "sh_heum_lang",
+    price: "sh_heum_price", offer: "sh_heum_offer",
+    gallery: ["1.jpg", "4.jpg", "5.jpg"]
+  },
+  reen: {
+    name: "Re & Aesthetic", kr: "리엔에스테틱", card: "리엔에스테틱", folder: "reen",
+    rating: "5.0", reviews: "514",
+    where: "sh_reen_where", hours: "sh_reen_hours", lang: "sh_reen_lang",
+    price: "sh_reen_price", offer: "sh_reen_offer",
+    gallery: ["5.jpg", "3.jpg", "2.jpg"]
+  },
+  mybom: {
+    name: "MY SPRING, HAIR", kr: "나의봄헤어", card: "나의봄헤어", folder: "my-spring",
+    rating: "5.0", reviews: "46",
+    where: "sh_mybom_where", hours: "sh_mybom_hours", lang: "sh_mybom_lang",
+    price: "sh_mybom_price", offer: "sh_mybom_offer",
+    gallery: ["4.jpg", "2.jpg", "1.jpg"]
+  }
+};
+
+/* 리엔은 중화권 화면에 노출하지 않는다(매장 요청) — 그 경우 전용 모드도 끈다. */
+function activeShopKey() {
+  if (!SHOP_KEY || PAY_REF) return "";
+  if (SHOP_KEY === "reen" && (LANG === "zh-Hant" || LANG === "zh-Hans")) return "";
+  return SHOP_KEY;
+}
+
+function buildShopGallery(key, list) {
+  const box = $("shGal");
+  if (!box) return;
+  if (box.getAttribute("data-built") === key) return;
+  box.innerHTML = ""; box.hidden = true;
+  box.setAttribute("data-built", key);
+  list.forEach(function (f) {
+    var img = new Image();
+    img.alt = SHOPS[key].name + " — photo from the shop’s Google Maps listing";
+    img.decoding = "async";
+    img.addEventListener("load", function () { if (img.naturalWidth > 0) box.hidden = false; });
+    img.addEventListener("error", function () { if (img.parentNode) img.parentNode.removeChild(img); });
+    img.src = "assets/shops/" + SHOPS[key].folder + "/" + f;
+    box.appendChild(img);
+  });
+}
+
+function applyShopMode() {
+  const key = activeShopKey();
+  const head = $("shopHead");
+  document.body.classList.toggle("shop-mode", !!key);
+  if (!head) return;
+  if (!key) { head.hidden = true; syncShopOffer(); return; }
+  const s = SHOPS[key];
+  head.hidden = false;
+  /* 전용 모드에서는 분류·매장 라디오를 숨기므로 서비스 분류를 매장에 맞춰 둔다. */
+  if (!radioVal("service")) {
+    const svcMap = { heum: "scrub", reen: "aesthetic", mybom: "hair" };
+    const r = document.querySelector('input[name="service"][value="' + svcMap[key] + '"]');
+    if (r) { r.checked = true; clearError("service"); }
+  }
+  $("shKicker").textContent = t("sh_kicker");
+  $("shName").textContent = s.name;
+  $("shKr").textContent = s.kr;
+  if ($("shCardShop")) $("shCardShop").textContent = s.card;
+  const rows = [["sh_where", s.where], ["sh_hours", s.hours], ["sh_lang", s.lang]];
+  $("shMeta").innerHTML = rows.map(function (r) {
+    return "<div><b>" + t(r[0]) + "</b> · " + t(r[1]) + "</div>";
+  }).join("");
+  $("shRate").innerHTML = "<b>" + s.rating + " ★</b> " + tf("sh_rate", { n: s.reviews });
+  $("shPrice").innerHTML = t(s.price);
+  $("shOffer").innerHTML = t(s.offer);
+  buildShopGallery(key, s.gallery);
+  syncShopOffer();
+}
+
+/* 상단 가격 3칸: 전용 모드에서는 ‘스파 헤움 전용 예약금’ 칸 대신 그 매장의 조건을 넣는다. */
+function syncShopOffer() {
+  const key = activeShopKey();
+  const depCell = $("ptDepCell"), offerCell = $("ptOfferCell");
+  if (!depCell || !offerCell) return;
+  if (!key || key === "heum") { depCell.hidden = false; offerCell.hidden = true; return; }
+  depCell.hidden = true; offerCell.hidden = false;
+  if (key === "reen") {
+    $("ptOfferK").textContent = t("pt_offer_where");
+    $("ptOfferV").textContent = t("pt_offer_discount");
+    $("ptOfferS").textContent = t("pt_offer_dep");
+  } else {
+    $("ptOfferK").textContent = t("pt_offer_mybom");
+    $("ptOfferV").textContent = t("pt_offer_mybom_v");
+    $("ptOfferS").textContent = t("pt_offer_mybom_s");
+  }
+}
+
+/* ---------------- 2단계 마이크로 폼 ---------------- */
+function setStep(n) {
+  STEP = n;
+  document.body.setAttribute("data-step", String(n));
+  if ($("microNum")) $("microNum").textContent = String(n);
+  if ($("microTxt")) $("microTxt").textContent = (n === 1) ? t("micro_1") : t("micro_2");
+  if ($("stepBack")) $("stepBack").hidden = (n !== 2);
+  const c1 = $("stepChip1"), c2 = $("stepChip2");
+  if (c1) c1.classList.toggle("is-on", n === 1);
+  if (c2) c2.classList.toggle("is-on", n === 2);
+  if (n === 2) {
+    const card = document.querySelector(".details");
+    if (card) {
+      const y = card.getBoundingClientRect().top + window.scrollY - 84;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }
+    setTimeout(function () {
+      const f = $("f-name");
+      if (f && !f.value) { try { f.focus({ preventScroll: true }); } catch (e) {} }
+    }, 420);
+  }
+  track("form_step", { step: n, venue: radioVal("venue") || "", lang: LANG });
+}
+
+function step1Next() {
+  touched = true;
+  if (validate(1) > 0) { showFormErrors(); return; }
+  clearAllErrors();
+  setStep(2);
+}
+
 /* ---------------- boot ---------------- */
 applyLang(params.get("lang") || "en");
 syncVenue();
+/* 안전·거절 조건은 상단 폼에서 빼서 맨 아래 접힌 안내로 옮긴다(2026-12-11). */
+(function moveSafety(){
+  try {
+    const src = document.querySelector("#s4body .vnote");
+    const dst = $("safetyBody");
+    if (src && dst && !dst.firstChild) dst.appendChild(src);
+  } catch (e) {}
+})();
+/* 두 단계 — URL로 바로 들어와도 step 1부터 시작한다. */
+if ($("stepNext")) $("stepNext").addEventListener("click", step1Next);
+if ($("stepBack")) $("stepBack").addEventListener("click", function(){ setStep(1); });
+if ($("addSlot3")) $("addSlot3").addEventListener("click", function(){
+  var w = $("slot3Wrap"); if(!w) return;
+  w.hidden = false;
+  $("addSlot3").hidden = true;
+  var d = $("f-d3"); if (d && d.focus) try { d.focus({ preventScroll: true }); } catch (e) {}
+});
+setStep(1);
 if(params.get("demo")==="1" && !PAY_REF) fillDemo();
 updateSummary();
 if(PAY_REF) loadPayLink();
