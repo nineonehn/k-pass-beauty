@@ -434,10 +434,22 @@ body.pay-mode #payLinkCard{display:block}
 <!-- Google Analytics 4 — same property as the live landing (G-75QNHCLDK6) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-75QNHCLDK6"></script>
 <script>
+  /* 2026-12-12 KPASS-SALES-05 — 내부 QA·테스트 트래픽 분리.
+     URL 에 qa=1(또는 test=1)이 붙은 세션, 그리고 localStorage.kpb_qa='1' 인 브라우저는
+     GA4 로 아무것도 보내지 않는다. 12/11 원장의 paylink_view 11·purchase 2 가 전부
+     QA 링크(KPB-261211-DEDUP2/3 · QA-0001)였던 오염을 막기 위한 가드다. */
+  var __kpbQA = false;
+  try {
+    __kpbQA = /(?:^|[?&])(?:qa|test)=1(?:&|$)/.test(location.search) ||
+              localStorage.getItem("kpb_qa") === "1";
+  } catch (e) {}
   window.dataLayer = window.dataLayer || [];
-  function gtag(){ dataLayer.push(arguments); }
-  gtag('js', new Date());
-  gtag('config', 'G-75QNHCLDK6', { anonymize_ip: true });
+  function gtag(){ if (!__kpbQA) dataLayer.push(arguments); }
+  if (!__kpbQA) {
+    gtag('js', new Date());
+    gtag('config', 'G-75QNHCLDK6', { anonymize_ip: true });
+  }
+  window.__kpbQA = __kpbQA;
 </script>
 <style id="kpb-brand-emblem">.brand .brandmark{display:block; flex:0 0 auto; border-radius:50%; object-fit:cover; border:1px solid rgba(34,32,29,.10); background:#F8F3E9;}</style>
 <style id="kpb-v2-1211">
@@ -3927,7 +3939,7 @@ function syncShopOffer() {
 }
 
 /* ---------------- 2단계 마이크로 폼 ---------------- */
-function setStep(n) {
+function setStep(n, emit) {
   STEP = n;
   document.body.setAttribute("data-step", String(n));
   if ($("microNum")) $("microNum").textContent = String(n);
@@ -3947,14 +3959,17 @@ function setStep(n) {
       if (f && !f.value) { try { f.focus({ preventScroll: true }); } catch (e) {} }
     }, 420);
   }
-  track("form_step", { step: n, venue: radioVal("venue") || "", lang: LANG });
+  /* 2026-12-12 KPASS-SALES-05 — form_step 은 '사람이 단계를 넘긴 순간'만 센다.
+     예전에는 부팅 시 setStep(1) 때문에 페이지 로드마다 step=1 이 발화해(=12/11 31건/21명,
+     그중 실제 form_start 는 2명) 단계 퍼널을 읽을 수 없었다. */
+  if (emit) track("form_step", { step: n, venue: radioVal("venue") || "", lang: LANG });
 }
 
 function step1Next() {
   touched = true;
   if (validate(1) > 0) { showFormErrors(); return; }
   clearAllErrors();
-  setStep(2);
+  setStep(2, true);
 }
 
 /* ---------------- boot ---------------- */
@@ -3970,7 +3985,7 @@ syncVenue();
 })();
 /* 두 단계 — URL로 바로 들어와도 step 1부터 시작한다. */
 if ($("stepNext")) $("stepNext").addEventListener("click", step1Next);
-if ($("stepBack")) $("stepBack").addEventListener("click", function(){ setStep(1); });
+if ($("stepBack")) $("stepBack").addEventListener("click", function(){ setStep(1, true); });
 if ($("addSlot3")) $("addSlot3").addEventListener("click", function(){
   var w = $("slot3Wrap"); if(!w) return;
   w.hidden = false;

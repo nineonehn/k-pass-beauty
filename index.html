@@ -27,10 +27,20 @@
      Sends page_view, plus referral_visit / booking_click from the script below. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-75QNHCLDK6"></script>
 <script>
+  /* 2026-12-12 KPASS-SALES-05 — 내부 QA·테스트 트래픽 분리(book.html 과 같은 규칙).
+     qa=1/test=1 파라미터 또는 localStorage.kpb_qa='1' 이면 GA4 로 전송하지 않는다. */
+  var __kpbQA = false;
+  try {
+    __kpbQA = /(?:^|[?&])(?:qa|test)=1(?:&|$)/.test(location.search) ||
+              localStorage.getItem("kpb_qa") === "1";
+  } catch (e) {}
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-75QNHCLDK6');
+  function gtag(){ if (!__kpbQA) dataLayer.push(arguments); }
+  if (!__kpbQA) {
+    gtag('js', new Date());
+    gtag('config', 'G-75QNHCLDK6');
+  }
+  window.__kpbQA = __kpbQA;
 </script>
 
 <title>Book Seoul Hair Salons, Head Spas &amp; Korean Scrubs | K-Pass Beauty</title>
