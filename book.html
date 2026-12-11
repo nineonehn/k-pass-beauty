@@ -2286,6 +2286,7 @@ function applyReenLangVisibility(){
     if(r && r.checked){
       const own = document.querySelector('input[name="venue"][value="own"]');
       if(own) own.checked = true;
+      if(typeof syncVenue === "function") syncVenue();   /* 숨긴 뒤엔 '내가 찾은 매장' 입력칸을 다시 보여 준다 */
     }
   }
 }
