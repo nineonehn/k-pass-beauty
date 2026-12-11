@@ -317,6 +317,14 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
 .bar-txt span{display:block;font-size:11px;color:var(--sub);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar-btn{border:0;background:var(--ink);color:#fff;height:48px;padding:0 26px;border-radius:14px;font-size:15px;font-weight:750;letter-spacing:-.02em;cursor:pointer;flex:0 0 auto}
 
+/* ---------- 첫 화면 하단 CTA (2026-12-12 KPASS-SALES-05) ----------
+   광고로 /book 에 바로 들어온 손님의 첫 화면(390×844)에 누를 것이 하나도 없었다.
+   폼의 주 버튼(#stepNext)이 화면에 들어오면 사라지고, 2단계·결제·완료 화면에서는 CSS 로 숨긴다. */
+.stickycta{position:fixed;left:0;right:0;bottom:0;z-index:54;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));transform:translateY(115%);transition:transform .25s ease;display:none}
+.stickycta.show{transform:none}
+.stickycta-btn{display:flex;align-items:center;justify-content:center;width:100%;max-width:1120px;margin:0 auto;height:50px;border:0;border-radius:15px;background:var(--ink);color:#fff;font-family:inherit;font-size:16px;font-weight:750;letter-spacing:-.02em;box-shadow:0 12px 26px -12px rgba(23,24,26,.55);cursor:pointer}
+body[data-step="2"] .stickycta,body.pay-mode .stickycta{display:none!important}
+
 /* ---------- modal ---------- */
 .modal{position:fixed;inset:0;z-index:100;display:none}
 .modal.open{display:block}
@@ -344,6 +352,7 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
   .summary{display:none}
   .pay-card{margin-top:18px}
   .bar{display:block}
+  .stickycta{display:block}
 }
 @media (max-width:640px){
   body{font-size:15.5px;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
@@ -1105,6 +1114,11 @@ body.pay-mode #payLinkCard{display:block}
   </aside>
 </main>
 
+<!-- 첫 화면 하단 CTA — 폼 주 버튼이 보이면 스크립트가 .show 를 뗀다. -->
+<div class="stickycta" id="stickyCta" aria-hidden="true">
+  <button type="button" class="stickycta-btn" id="stickyCtaBtn" data-i18n="sticky_cta">Book now · $0 today</button>
+</div>
+
 <footer class="foot">
   <p class="fnote" data-i18n="foot_note">Booking desk, not a salon. Results belong to the venue.</p>
   <p>© 2026 K-Pass Beauty · Bogeomarket · Business No. 662-38-01061 · Seoul · <a href="mailto:hello@kpassbeauty.com">hello@kpassbeauty.com</a></p>
@@ -1179,6 +1193,7 @@ const I18N = {
     heum_window:"Spa Heum takes foreign guests on weekdays (Mon–Fri), 12:00–17:00 start times. 17:00 means the treatment starts at 17:00 — not the last entry. Choose a weekday and a time in that window.",
     err_heum_weekday:"Spa Heum takes weekday bookings only — choose Mon–Fri.",
     err_heum_time:"Spa Heum times are 12:00–17:00 treatment start times. Choose a time in that window.",
+    err_past:"That date has passed — please pick today or later (KST).",
     regular_open:"Regular $9.90", price_note_open:"Open special · 50% off",
     pay_fee_note_open: "The $4.90 open special is our booking fee (regular $9.90), charged only after your time is confirmed. The treatment is paid at the salon’s listed price when you visit.",
     bar_sub_open: "Free to request · pay after confirmation",
@@ -1320,6 +1335,7 @@ const I18N = {
     heum_window:"Spa Heum は平日（月〜金）12:00〜17:00 の施術開始枠のみ承ります。17:00 は最終入場ではなく、17:00 開始の枠です。平日のこの時間帯からお選びください。",
     err_heum_weekday:"Spa Heum は平日のみの受付です。月〜金からお選びください。",
     err_heum_time:"Spa Heum の受付は 12:00〜17:00 の施術開始枠です。この時間帯からお選びください。",
+    err_past:"過去の日付です。本日以降の日付をお選びください（韓国時間）。",
     regular_open:"通常 $9.90", price_note_open:"オープン記念・50%オフ",
     pay_fee_note_open: "予約代行料（オープン記念 $4.90・通常 $9.90）は日時が確定した後にのみ請求されます。施術代は来店時に店舗の表示価格をお支払いください。",
     bar_sub_open: "リクエスト無料・確定後に支払い",
@@ -1461,6 +1477,7 @@ const I18N = {
     heum_window:"Spa Heum 僅接受平日（週一至週五）12:00–17:00 的療程開始時段。17:00 為 17:00 開始，並非最後入場。請選擇平日的此時段。",
     err_heum_weekday:"Spa Heum 僅接受平日預約，請選擇週一至週五。",
     err_heum_time:"Spa Heum 的時段為 12:00–17:00 的療程開始時間，請選擇此時段。",
+    err_past:"已過去的日期，請選擇今天或之後的日期（韓國時間）。",
     regular_open:"原價 $9.90", price_note_open:"開幕優惠・半價",
     pay_fee_note_open: "預約代辦費（開幕優惠 $4.90・原價 $9.90）在時段確認後才會收取。療程費於到店時依店家標價支付。",
     bar_sub_open: "免費提出需求・確認後付款",
@@ -1602,6 +1619,7 @@ const I18N = {
     heum_window:"Spa Heum 仅接受平日（周一至周五）12:00–17:00 的疗程开始时段。17:00 为 17:00 开始，并非最后入场。请选择平日的此时间段。",
     err_heum_weekday:"Spa Heum 仅接受平日预约，请选择周一至周五。",
     err_heum_time:"Spa Heum 的时段为 12:00–17:00 的疗程开始时间，请选择此时间段。",
+    err_past:"已经过去的日期，请选择今天或之后的日期（韩国时间）。",
     regular_open:"原价 $9.90", price_note_open:"开业优惠・半价",
     pay_fee_note_open: "预约代办费（开业优惠 $4.90・原价 $9.90）在时段确认后才会收取。项目费于到店时按店家标价支付。",
     bar_sub_open: "免费提交需求・确认后付款",
@@ -2280,6 +2298,7 @@ const I18N_V2 = {
     step_check:"Check availability — Free ($0 today)",
     step_check_n:"No name or card yet. We ask for contact details only after this.",
     step_back:"Back to course & time",
+    sticky_cta:"Book now · $0 today",
     agree_more:"Read the terms (6 items)",
     safety_t:"Safety and venue rules (pregnancy, allergies, late arrival)",
     agree_all:"Agree to all (Free to request · Pay only after confirmation)",
@@ -2324,6 +2343,7 @@ const I18N_V2 = {
     step_check:"空きを確認する — 無料（本日 $0）",
     step_check_n:"お名前もカードもまだ不要です。連絡先は次のステップでお聞きします。",
     step_back:"コースと日時に戻る",
+    sticky_cta:"予約する · 本日$0",
     agree_more:"規約を読む（6項目）",
     safety_t:"安全・店舗ルール（妊娠・アレルギー・遅刻）",
     agree_all:"すべてに同意（申込無料・確定後にお支払い）",
@@ -2368,6 +2388,7 @@ const I18N_V2 = {
     step_check:"查詢空位 — 免費（今天 $0）",
     step_check_n:"還不需要姓名或信用卡，下一步才填聯絡方式。",
     step_back:"回到課程與時間",
+    sticky_cta:"立即預約 · 今天$0",
     agree_more:"閱讀條款（6 項）",
     safety_t:"安全與店家規定（懷孕、過敏、遲到）",
     agree_all:"全部同意（申請免費 · 確認後才付款）",
@@ -2412,6 +2433,7 @@ const I18N_V2 = {
     step_check:"查询空位 — 免费（今天 $0）",
     step_check_n:"还不需要姓名或信用卡，下一步才填联系方式。",
     step_back:"回到课程与时间",
+    sticky_cta:"立即预约 · 今天$0",
     agree_more:"阅读条款（6 项）",
     safety_t:"安全与店家规定（怀孕、过敏、迟到）",
     agree_all:"全部同意（申请免费 · 确认后才付款）",
@@ -2489,6 +2511,8 @@ const krwToUsd = function(krw){ return Math.round((Number(krw)||0) / REEN_FX * 1
 function applyLang(code){
   LANG = I18N[code] ? code : "en";
   document.documentElement.lang = LANG;
+  /* 이 탭에서 마지막으로 고른 언어는 ?lang= 없이 재진입해도 유지한다(2026-12-12). */
+  entryWrite({ lang: LANG });
   document.querySelectorAll("[data-i18n]").forEach(el=>{ el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-html]").forEach(el=>{ el.innerHTML = t(el.dataset.i18nHtml); });
   document.querySelectorAll("[data-i18n-ph]").forEach(el=>{ el.placeholder = t(el.dataset.i18nPh); });
@@ -2649,11 +2673,20 @@ function renderReenQuote(){
   box.innerHTML = rows.join("<br>");
 }
 
-/* ---------------- dates ---------------- */
+/* ---------------- dates ----------------
+   2026-12-12 KPASS-SALES-05 — 날짜 입력의 하한은 '한국 시간 오늘'이다.
+   손님 기기 시간대(중국 UTC+8 등)로 계산하면 하루 전 날짜가 통과해 매장이 받을 수 없는 요청이 만들어진다. */
 const pad = (n)=>String(n).padStart(2,"0");
 const iso = (d)=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const today = new Date();
-["f-d1","f-d2","f-d3"].forEach(id=>{ $(id).min = iso(today); });
+const KST_OFFSET_MS = 9 * 3600 * 1000;
+function kstTodayIso(daysAhead){
+  const t = new Date(Date.now() + KST_OFFSET_MS + (daysAhead || 0) * 86400000);
+  return t.getUTCFullYear() + "-" + pad(t.getUTCMonth() + 1) + "-" + pad(t.getUTCDate());
+}
+const KST_TODAY = kstTodayIso(0);
+function pastDate(v){ return !!v && /^\d{4}-\d{2}-\d{2}$/.test(v) && v < KST_TODAY; }
+["f-d1","f-d2","f-d3"].forEach(id=>{ if($(id)) $(id).min = KST_TODAY; });
 
 /* ---------------- summary ---------------- */
 function radioVal(name){ const el=document.querySelector(`input[name="${name}"]:checked`); return el?el.value:""; }
@@ -2720,6 +2753,8 @@ function updateSummary(){
    결제 페이로드에서는 venue=own + salon=고정 매장명으로 보낸다(기존 워커 계약·살롱 연동 경로 그대로 유지).
    카드 선택 시 서비스 분류만 비어 있으면 프리셋한다(heum → scrub, blossom → personal). */
 const PRESET_SALON = { heum: "Spa Heum", blossom: "Personal Blossom" };
+/* 매장 카드로 들어올 때 미리 골라 둘 대표 시술 (2026-12-12) — 네 제휴 매장 전부 적용. */
+const VENUE_DEFAULT_TREAT = { heum: "Scrub", mybom: "Haircut" };
 const PRESET_SERVICE = { heum: "scrub", blossom: "personal" };
 
 /* ---------------- Spa Heum deposit (2026-12-08) --------------
@@ -2835,16 +2870,19 @@ function syncVenue(){
   const heumNow = isHeumBooking();
   const win = $("heumWindow");
   if(win) win.hidden = !heumNow;
-  /* 스파 헤움 기본 코스: 아래 'Desired treatments'도 비어 있으면 Scrub을 채운다.
-     퍼스널컬러 코스가 남아 있으면 헤움과 맞지 않으므로 함께 정리한다. */
-  if(v === "heum"){
+  /* 매장 카드·?shop= 로 들어오면 그 매장의 대표 시술을 미리 골라 둔다.
+     2026-12-12 — 예전에는 스파 헤움(Scrub)만 채워서, MY SPRING(나의봄헤어)으로 들어온 손님이
+     첫 CTA 에서 'Pick at least one treatment' 로 멈췄다. 퍼스널컬러 코스가 남아 있으면
+     다른 매장과 맞지 않으므로 함께 정리한다. */
+  const defTreat = VENUE_DEFAULT_TREAT[v];
+  if(defTreat){
     const boxes = treatmentBoxes();
     const checked = boxes.filter(b => b.checked);
     const nonPc = checked.filter(b => b.value !== PC_OPTION);
     if(!nonPc.length){
       checked.forEach(b => { if(b.value === PC_OPTION) b.checked = false; });
-      const scrub = boxes.filter(b => b.value === "Scrub")[0];
-      if(scrub) scrub.checked = true;
+      const pick = boxes.filter(b => b.value === defTreat)[0];
+      if(pick) pick.checked = true;
       clearError("treatments");
     }
   }
@@ -2948,6 +2986,34 @@ agreeBoxes.forEach(b=>b.addEventListener("change", ()=>{
    그 코드를 덮어쓰지 않는다. 파트너 코드 없이 들어온 경우에만 첫 접점 코드가 된다. */
 const SOURCE_REFS = ["upsell_thankyou"];
 const params = new URLSearchParams(location.search);
+
+/* ---------------- entry memory (2026-12-12 KPASS-SALES-05) ----------------
+   ① ?shop= 없이 /book 으로 다시 들어와도(랜딩의 '예약' 링크·로고 등) 직전에 고른 매장·분야·언어를 잃지 않는다.
+      URL 에 값이 있으면 언제나 URL 이 이긴다 — 광고·매장 카드 링크가 저장값을 덮어쓴다.
+   ② 광고 유입의 utm_* 도 같은 자리에 담아 두고, 예약 요청 payload 로 보내 워커가 결제 링크까지 이어 붙인다.
+   sessionStorage 만 쓴다(탭을 닫으면 사라진다 · 기기·계정에 남기지 않는다). */
+const ENTRY_KEY = "kpb_entry_v1";
+const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+function entryRead(){ try{ return JSON.parse(sessionStorage.getItem(ENTRY_KEY) || "{}") || {}; }catch(e){ return {}; } }
+function entryWrite(patch){
+  try{
+    const cur = entryRead();
+    Object.keys(patch).forEach(function(k){ if(patch[k]) cur[k] = patch[k]; });
+    sessionStorage.setItem(ENTRY_KEY, JSON.stringify(cur));
+  }catch(e){}
+}
+/* utm → "source=ig&medium=paid&campaign=…" (워커가 결제 링크 뒤에 그대로 붙인다) */
+function utmString(sp){
+  const out = [];
+  UTM_KEYS.forEach(function(k){
+    const v = (sp.get(k) || "").trim().replace(/[^A-Za-z0-9._~%\-]/g, "").slice(0, 60);
+    if(v) out.push(k.slice(4) + "=" + v);
+  });
+  return out.join("&").slice(0, 180);
+}
+const ENTRY = entryRead();
+const ENTRY_UTM = utmString(params) || String(ENTRY.utm || "");
+if(utmString(params)) entryWrite({ utm: utmString(params) });
 let ref = params.get("ref") || "";
 let refSource = "";
 try{
@@ -2974,8 +3040,11 @@ if(ref){
    검증 매장 이름(Spa Heum)이면 매장 선택 카드를 그대로 눌러 둔 상태로 열어 준다.
    값이 없으면 아무것도 하지 않는다. 실패해도 폼·결제는 그대로 동작한다. */
 try{
-  var preShop = (params.get("shop") || "").trim().slice(0, 200);
-  var preCat = (params.get("cat") || "").trim();
+  var urlShop = (params.get("shop") || "").trim().slice(0, 200);
+  var urlCat = (params.get("cat") || "").trim();
+  /* URL 에 없으면 이 탭에서 마지막으로 고른 매장·분야로 채운다(2026-12-12). */
+  var preShop = urlShop || String(ENTRY.shop || "").trim().slice(0, 200);
+  var preCat = urlCat || (urlShop ? "" : String(ENTRY.cat || "").trim());
   if(preShop){
     var PRE_SHOP_VENUE = { "spa heum":"heum", "spaheum":"heum", "스파 헤움":"heum", "스파헤움":"heum",
       "my spring, hair":"mybom", "my spring":"mybom", "myspring":"mybom", "나의봄헤어":"mybom", "나의 봄 헤어":"mybom",
@@ -2987,6 +3056,8 @@ try{
     var preRadio = preVenue ? document.querySelector('input[name="venue"][value="' + preVenue + '"]') : null;
     if(preRadio){
       preRadio.checked = true;
+      /* 확인된 매장은 곧바로 저장한다 — 아래 syncVenue 가 던지는 예외와 무관하게 남게(2026-12-12). */
+      if(urlShop) entryWrite({ shop: urlShop, cat: urlCat });
       syncVenue();
     } else {
       var elLink = $("f-link"), elSalon = $("f-salon");
@@ -3083,6 +3154,15 @@ function validate(stepOnly){
   slotCheck("f-d2","f-t2","slot2");
   slotCheck("f-d3","f-t3","slot3");
 
+  /* 지난 날짜 — 어제 이전을 보내면 매장은 받을 수 없다(한국 시간 오늘 기준). */
+  [["f-d1","slot1"],["f-d2","slot2"],["f-d3","slot3"]].forEach(function(p){
+    const el = $(p[0]);
+    if(!el || !el.value) return;
+    const box = $("err-" + p[1]);
+    if(box && box.classList.contains("show")) return;   // 이미 안내한 오류는 그대로 둔다
+    if(pastDate(el.value)){ setError(p[1],"err_past",el); bad++; }
+  });
+
   /* 스파 헤움은 평일 12:00~17:00 만 — 주말·창구 밖 시간은 결제 전에 막는다. */
   if(isHeumBooking()){
     [["f-d1","slot1"],["f-d2","slot2"],["f-d3","slot3"]].forEach(([dId,key])=>{
@@ -3124,6 +3204,7 @@ function validate(stepOnly){
   const el = $(dId);
   if(!el) return;
   el.addEventListener("change", ()=>{
+    if(pastDate(el.value)){ setError(key,"err_past",el); return; }
     if(!isHeumBooking()){ clearError(key); return; }
     if(isWeekendValue(el.value)) setError(key,"err_heum_weekday",el);
     else clearError(key);
@@ -3287,6 +3368,8 @@ function collectBooking() {
     wellness_consent: $("c-wellness").checked,
     agree: Array.from(document.querySelectorAll('input[name="agree"]:checked')).map((c) => Number(c.value)),
     ref: v("f-ref"),
+    /* 광고 유입 utm — 워커가 접수 원장에 남기고 결제 링크 URL 뒤에 다시 붙인다(2026-12-12). */
+    utm: ENTRY_UTM,
     lang: LANG
   };
 }
@@ -3696,7 +3779,10 @@ function showPayLinkDone(out, opts) {
       value: Number(amount),
       currency: (out && out.currency) || CURRENCY,
       items: itemsFor((out && out.fee) || (plInfo && plInfo.fee) || 0, (out && out.deposit) || (plInfo && plInfo.deposit) || 0),
-      pp_mode: MODE
+      pp_mode: MODE,
+      /* 파트너·광고 귀속 — 결제 링크 URL 의 ref/utm 을 그대로 남긴다(2026-12-12). */
+      ref: ref || "",
+      utm: ENTRY_UTM || ""
     });
   }
 }
@@ -3792,6 +3878,42 @@ window.addEventListener("resize", queueBar);
 window.addEventListener("load", updateBar);
 updateBar();
 
+/* ---------------- 첫 화면 하단 CTA (2026-12-12 KPASS-SALES-05) ----------------
+   광고 랜딩(/book?shop=…) 의 첫 화면(390×844)에는 누를 것이 하나도 없었다 — 하단 고정 CTA 하나를 둔다.
+   · 폼의 주 버튼(#stepNext)이 화면에 들어오면 숨긴다(같은 행동을 두 번 보여 주지 않는다).
+   · 2단계·결제·완료 화면은 CSS(body[data-step="2"]·body.pay-mode)가 숨긴다. */
+const stickyCta = $("stickyCta");
+const stickyCtaBtn = $("stickyCtaBtn");
+let ctaTick = false;
+function updateStickyCta(){
+  ctaTick = false;
+  if(!stickyCta) return;
+  const inStep1 = document.body.getAttribute("data-step") === "1" &&
+                  !PAY_REF && !pay.paid && !document.body.classList.contains("pay-mode");
+  const main = $("stepCta");
+  const mainInView = main ? main.getBoundingClientRect().top < window.innerHeight - 24 : false;
+  const show = !!inStep1 && !mainInView;
+  stickyCta.classList.toggle("show", show);
+  stickyCta.setAttribute("aria-hidden", String(!show));
+}
+function queueStickyCta(){ if(!ctaTick){ ctaTick = true; requestAnimationFrame(updateStickyCta); } }
+window.addEventListener("scroll", queueStickyCta, {passive:true});
+window.addEventListener("resize", queueStickyCta);
+window.addEventListener("load", updateStickyCta);
+if(stickyCtaBtn) stickyCtaBtn.addEventListener("click", function(){
+  track("cta_click", { button_id: "sticky_book", step: STEP, venue: radioVal("venue") || "", lang: LANG });
+  const card = document.querySelector(".details") || $("booking");
+  if(!card) return;
+  window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - 84, behavior: "smooth" });
+  setTimeout(updateStickyCta, 60);
+  setTimeout(function(){
+    /* 상점 모드 1단계에는 텍스트 입력이 없다 — 있는 화면(내가 찾은 매장)에서만 커서를 놓는다. */
+    const f = Array.prototype.slice.call(document.querySelectorAll("#booking .step1only input[type=text],#booking .step1only input[type=number]"))
+      .filter(function(el){ return el.offsetParent !== null; })[0];
+    if(f && f.focus){ try { f.focus({ preventScroll: true }); } catch(e) {} }
+  }, 420);
+});
+
 /* ---------------- demo prefill (?demo=1) ---------------- */
 function fillDemo(){
   const set = (id,v)=>{ $(id).value = v; };
@@ -3839,6 +3961,8 @@ const SHOP_ALIASES = {
 const SHOP_KEY = (function () {
   try {
     var s = (params.get("shop") || "").toLowerCase().replace(/\s+/g, " ").trim();
+    /* ?shop= 이 없으면 이 탭에서 마지막으로 고른 매장을 쓴다(2026-12-12). URL 이 있으면 URL 우선. */
+    if (!s) s = String((entryRead().shop) || "").toLowerCase().replace(/\s+/g, " ").trim();
     return SHOP_ALIASES[s] || "";
   } catch (e) { return ""; }
 })();
@@ -3869,9 +3993,13 @@ const SHOPS = {
 
 /* 리엔은 중화권 화면에 노출하지 않는다(매장 요청) — 그 경우 전용 모드도 끈다. */
 function activeShopKey() {
-  if (!SHOP_KEY || PAY_REF) return "";
-  if (SHOP_KEY === "reen" && (LANG === "zh-Hant" || LANG === "zh-Hans")) return "";
-  return SHOP_KEY;
+  let key = "";
+  /* 부팅 프리필 구간에서는 SHOP_KEY 가 아직 초기화 전(TDZ)이다 — 그때는 전용 모드 없음으로 본다.
+     (2026-12-12: 이 예외가 프리필 전체를 중단시켜 ?cat= 만으로 들어온 손님의 분야가 비어 있었다.) */
+  try { key = SHOP_KEY || ""; } catch (e) { return ""; }
+  if (!key || PAY_REF) return "";
+  if (key === "reen" && (LANG === "zh-Hant" || LANG === "zh-Hans")) return "";
+  return key;
 }
 
 function buildShopGallery(key, list) {
@@ -3963,6 +4091,7 @@ function setStep(n, emit) {
      예전에는 부팅 시 setStep(1) 때문에 페이지 로드마다 step=1 이 발화해(=12/11 31건/21명,
      그중 실제 form_start 는 2명) 단계 퍼널을 읽을 수 없었다. */
   if (emit) track("form_step", { step: n, venue: radioVal("venue") || "", lang: LANG });
+  if (typeof updateStickyCta === "function") updateStickyCta();
 }
 
 function step1Next() {
@@ -3973,7 +4102,7 @@ function step1Next() {
 }
 
 /* ---------------- boot ---------------- */
-applyLang(params.get("lang") || "en");
+applyLang(params.get("lang") || String(entryRead().lang || "") || "en");
 syncVenue();
 /* 안전·거절 조건은 상단 폼에서 빼서 맨 아래 접힌 안내로 옮긴다(2026-12-11). */
 (function moveSafety(){
@@ -3996,6 +4125,7 @@ setStep(1);
 if(params.get("demo")==="1" && !PAY_REF) fillDemo();
 updateSummary();
 if(PAY_REF) loadPayLink();
+updateStickyCta();
 
 /* expose a tiny hook for automated checks */
 window.__preview = {validate, collectBooking, submitRequest, showRequestDone, loadPayLink, renderPayLink, showPayLinkDone, payLinkHalt, showInappNote, inappChromeIntent, syncFee, updateSummary, upsellPicks, bookedCategories, renderUpsell, pay, get lang(){return LANG;}, get mode(){return MODE;}, get api(){return API_BASE;}, get payRef(){return PAY_REF;}, get inapp(){return INAPP_BROWSER;}, get android(){return IS_ANDROID;}};
