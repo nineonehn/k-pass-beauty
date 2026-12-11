@@ -485,9 +485,9 @@ body.pay-mode #payLinkCard{display:block}
       <span class="s" data-i18n="pt_fee_s">Open special at Spa Heum &amp; MY SPRING until 8 Jan 2027 · $9.90 elsewhere</span>
     </div>
     <div class="ptop-cell">
-      <span class="k" data-i18n="pt_dep_k">Spa Heum only · deposit</span>
-      <b data-i18n="pt_dep_v">$38.00 · ₩50,000</b>
-      <span class="s" data-i18n="pt_dep_s">Deducted from your bill at the venue.</span>
+      <span class="k" id="ptDepK" data-i18n="pt_dep_k">Spa Heum only · deposit</span>
+      <b id="ptDepV" data-i18n="pt_dep_v">$38.00 · ₩50,000</b>
+      <span class="s" id="ptDepS" data-i18n="pt_dep_s">Deducted from your bill at the venue.</span>
     </div>
   </div>
 </section>
@@ -562,6 +562,7 @@ body.pay-mode #payLinkCard{display:block}
             <label class="opt"><input type="radio" name="service" value="nail"><span data-i18n="sv4">Nail / lash</span></label>
             <label class="opt"><input type="radio" name="service" value="scrub"><span data-i18n="sv5">Private Korean scrub</span></label>
             <label class="opt"><input type="radio" name="service" value="wellness"><span data-i18n="sv6">K-wellness spa</span></label>
+            <label class="opt"><input type="radio" name="service" value="aesthetic"><span data-i18n="sv7">Facial &amp; skincare</span></label>
           </div>
           <p class="err" id="err-service" role="alert"></p>
         </div>
@@ -574,6 +575,7 @@ body.pay-mode #payLinkCard{display:block}
             <label class="vcard"><input type="radio" name="venue" value="mybom"><span class="dot"></span><span class="vtxt" data-i18n="v_mybom">MY SPRING, HAIR · Sinsa, Gangnam</span></label>
             <label class="vcard"><input type="radio" name="venue" value="heum"><span class="dot"></span><span class="vtxt" data-i18n="v_heum">Spa Heum · Korean scrub · Yeoksam, Gangnam</span></label>
             <label class="vcard"><input type="radio" name="venue" value="blossom"><span class="dot"></span><span class="vtxt" data-i18n="v_blossom">Personal Blossom · Personal color · Yangjae, Gangnam</span></label>
+            <label class="vcard" id="vcReen"><input type="radio" name="venue" value="reen"><span class="dot"></span><span class="vtxt" data-i18n="v_reen">Re &amp; Aesthetic · Facial &amp; skincare · Yeoksam, Gangnam · English &amp; Japanese spoken</span></label>
           </div>
           <p class="err" id="err-venue" role="alert"></p>
         </div>
@@ -608,7 +610,26 @@ body.pay-mode #payLinkCard{display:block}
           </div>
         </div>
 
-        <div class="field">
+        <!-- Re & Aesthetic (리엔에스테틱) — SBG 메뉴 16종 · 평일 낮 할인 · 예약금 10% (2026-12-11) -->
+        <div id="reenFields" hidden>
+          <div class="vnote">
+            <b>Re &amp; Aesthetic</b>
+            <ul>
+              <li data-i18n="reen_addr">3F, 810-10 Yeoksam-dong, Gangnam-gu (Gangnam-daero 106-gil 11) · 3 min from Sinnonhyeon Stn. Exit 6</li>
+              <li data-i18n="reen_hours">Mon–Fri 13:00–21:00 · Sat 10:00–18:00 · closed Sun · English &amp; Japanese spoken</li>
+              <li data-i18n="reen_disc_rule">Weekday 13:00–17:00 start: 10% off — or 20% off for 2 or more guests or a 90-minute course. Deposit = 10% of the discounted price.</li>
+            </ul>
+          </div>
+          <div class="field">
+            <label class="f" for="f-course"><span data-i18n="reen_course">Course — the shop’s 16-course menu</span><i class="req" aria-hidden="true">*</i></label>
+            <select id="f-course" name="course"></select>
+            <p class="hint" data-i18n="reen_course_hint">Prices and times are the shop’s own (Seoul Beauty Global listing). Nothing is added on top.</p>
+            <p class="err" id="err-course" role="alert"></p>
+          </div>
+          <div class="notice" id="reenQuote" hidden></div>
+        </div>
+
+        <div class="field" id="treatField">
           <p class="flabel" id="lbl-treatments"><span data-i18n="f_treatments">Desired treatments (pick any)</span><i class="req" aria-hidden="true">*</i></p>
           <div class="opts" role="group" aria-labelledby="lbl-treatments" id="grp-treatments">
             <label class="opt" data-svc="hair" data-primary="1"><input type="checkbox" name="treatments" value="Haircut"><span data-i18n="t1">Haircut</span></label>
@@ -763,7 +784,7 @@ body.pay-mode #payLinkCard{display:block}
       <!-- what is due AFTER confirmation — always visible, so nothing is hidden -->
       <div class="pay-break" id="payBreak">
         <div class="pb-row"><span data-i18n="dep_fee_later">Booking fee (after confirmation)</span><b id="pbFee">$4.90</b></div>
-        <div class="pb-row" id="pbDepRow" hidden><span data-i18n="dep_deposit">Spa Heum deposit (₩50,000, VAT incl.)</span><b id="pbDep">$38.00</b></div>
+        <div class="pb-row" id="pbDepRow" hidden><span id="pbDepLbl" data-i18n="dep_deposit">Spa Heum deposit (₩50,000, VAT incl.)</span><b id="pbDep">$38.00</b></div>
         <div class="pb-row pb-total"><span data-i18n="dep_total">Total after confirmation</span><b id="pbTotal">$4.90</b></div>
       </div>
 
@@ -771,8 +792,8 @@ body.pay-mode #payLinkCard{display:block}
       <div class="dep-note" id="depBox" hidden>
         <svg width="19" height="19" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.6" stroke="currentColor" stroke-width="1.6"/><path d="M10 6.2v4.4M10 13.4v.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         <div>
-          <b data-i18n="dep_title">Spa Heum deposit: ₩50,000</b>
-          <span data-i18n="dep_body">Paid once with the fee, after we confirm; deducted in full from your bill at the venue.</span>
+          <b id="depBoxT" data-i18n="dep_title">Spa Heum deposit: ₩50,000</b>
+          <span id="depBoxB" data-i18n="dep_body">Paid once with the fee, after we confirm; deducted in full from your bill at the venue.</span>
         </div>
       </div>
 
@@ -803,7 +824,7 @@ body.pay-mode #payLinkCard{display:block}
         <p data-i18n="done_body">We have your request and we’re calling the shop. If a time works you get the payment link; if none does, you pay nothing.</p>
         <div class="done-break" id="doneBreak">
           <div><span data-i18n="dep_fee_later">Booking fee (after confirmation)</span><b id="dbFee">$4.90</b></div>
-          <div id="dbDepRow" hidden><span data-i18n="dep_deposit">Spa Heum deposit (₩50,000, VAT incl.)</span><b id="dbDep">$38.00</b></div>
+          <div id="dbDepRow" hidden><span id="dbDepLbl" data-i18n="dep_deposit">Spa Heum deposit (₩50,000, VAT incl.)</span><b id="dbDep">$38.00</b></div>
           <p id="dbDueNow" data-i18n="done_due_now">Charged today: $0.00</p>
           <p id="dbDepNote" data-i18n="done_dep_note">The ₩50,000 deposit is deducted in full when you pay for your treatment at Spa Heum.</p>
         </div>
@@ -864,7 +885,7 @@ body.pay-mode #payLinkCard{display:block}
 
       <div class="pay-break" id="plBreak">
         <div class="pb-row"><span data-i18n="dep_fee">Booking fee</span><b id="plFee">$4.90</b></div>
-        <div class="pb-row" id="plDepRow" hidden><span data-i18n="dep_deposit">Spa Heum deposit (₩50,000, VAT incl.)</span><b id="plDep">$38.00</b></div>
+        <div class="pb-row" id="plDepRow" hidden><span id="plDepLbl" data-i18n="dep_deposit">Spa Heum deposit (₩50,000, VAT incl.)</span><b id="plDep">$38.00</b></div>
         <div class="pb-row pb-total"><span data-i18n="pl_total">Total now</span><b id="plTotal">$4.90</b></div>
       </div>
 
@@ -923,7 +944,7 @@ body.pay-mode #payLinkCard{display:block}
       <p class="sum-hint" id="sumHint" data-i18n="sum_hint">Updates as you go.</p>
       <div class="sum-break" id="sumBreak" hidden>
         <div class="sb-row"><span data-i18n="dep_fee">Booking fee</span><b id="sbFee">$4.90</b></div>
-        <div class="sb-row" id="sbDepRow" hidden><span data-i18n="dep_deposit">Spa Heum deposit (₩50,000, VAT incl.)</span><b id="sbDep">$38.00</b></div>
+        <div class="sb-row" id="sbDepRow" hidden><span id="sbDepLbl" data-i18n="dep_deposit">Spa Heum deposit (₩50,000, VAT incl.)</span><b id="sbDep">$38.00</b></div>
       </div>
       <div class="sum-total">
         <span class="lbl" data-i18n="sum_total">Total today</span>
@@ -2005,6 +2026,86 @@ Object.keys(I18N_V14).forEach(function (code) {
   Object.keys(I18N_V14[code]).forEach(function (k) { I18N[code][k] = I18N_V14[code][k]; });
 });
 
+/* 2026-12-11 — Re & Aesthetic (리엔에스테틱) 전용 문구.
+   매장이 "SBG 정보·금액 그대로"를 확정했으므로 코스명은 SBG 표기(영문)를 그대로 쓰고,
+   주변 설명만 고객 언어로 옮긴다. 중화권 화면에서는 매장 카드 자체를 숨긴다(매장 요청). */
+const I18N_V15 = {
+  en: {
+    v_reen: "Re & Aesthetic · Facial & skincare · Yeoksam, Gangnam · English & Japanese spoken",
+    sv7: "Facial & skincare",
+    reen_addr: "3F, 810-10 Yeoksam-dong, Gangnam-gu (Gangnam-daero 106-gil 11) · 3 min from Sinnonhyeon Stn. Exit 6",
+    reen_hours: "Mon–Fri 13:00–21:00 · Sat 10:00–18:00 · closed Sun · English & Japanese spoken",
+    reen_disc_rule: "Weekday 13:00–17:00 start: 10% off — or 20% off for 2 or more guests or a 90-minute course. Deposit = 10% of the discounted price.",
+    reen_course: "Course — the shop’s 16-course menu",
+    reen_course_hint: "Prices and times are the shop’s own listing. Nothing is added on top.",
+    reen_pick: "Choose a course",
+    reen_list: "List price",
+    reen_off: "{pct}% off",
+    reen_price: "Discounted price",
+    reen_dep: "Deposit now (10%)",
+    reen_bal: "Pay at the venue (90%)",
+    reen_nodisc: "No daytime discount for this start time — the full course price applies.",
+    reen_sum: "₩{price} → ₩{disc} ({pct}% off) · deposit ₩{dep} · venue ₩{bal}",
+    reen_sum_nodisc: "₩{price} · deposit ₩{dep} · venue ₩{bal}",
+    reen_dep_label: "Re & Aesthetic deposit (₩{krw}, 10% of the course)",
+    reen_dep_body: "Paid once after we confirm, together with the fee. It is deducted from your course at the venue — you pay the remaining ₩{bal} there.",
+    reen_price_note: "{total} after confirmation (fee {fee} + deposit {dep}) · rest at the venue",
+    reen_fee_note: "{fee} is our booking fee and {dep} is the Re & Aesthetic deposit (10% of the discounted course, ₩{krw}). The deposit is deducted from your course when you pay at the venue.",
+    reen_done_note: "The ₩{krw} deposit is deducted from your course at Re & Aesthetic.",
+    reen_pt_k: "Re & Aesthetic · deposit 10%",
+    reen_pt_s: "10% of the discounted course; the rest at the venue.",
+    reen_bar: "Free to request · 10% deposit deducted at the venue",
+    err_course: "Choose a course.",
+    err_reen_sun: "Re & Aesthetic is closed on Sundays — choose Monday to Saturday.",
+    err_reen_hours: "Re & Aesthetic starts at 13:00–20:30 (Mon–Fri) and 10:00–17:30 (Sat).",
+    sum_venue_reen: "Re & Aesthetic",
+    up_reen: "Facial & skincare"
+  },
+  ja: {
+    v_reen: "Re & Aesthetic（リエンエステティック）・フェイシャル／スキンケア・江南 駅三／英語・日本語対応",
+    sv7: "フェイシャル・スキンケア",
+    reen_addr: "江南区驛三洞810-10 3階（江南大路106ギル11）・新論峴駅6番出口から徒歩3分",
+    reen_hours: "月〜金 13:00〜21:00・土 10:00〜18:00・日休み・英語・日本語対応",
+    reen_disc_rule: "平日13:00〜17:00開始：10%オフ（2名以上または90分以上のコースは20%オフ）。予約金は割引後の料金の10%です。",
+    reen_course: "コース — 店舗の16コース",
+    reen_course_hint: "料金と所要時間は店舗の表示どおりです。上乗せはありません。",
+    reen_pick: "コースを選択",
+    reen_list: "通常料金",
+    reen_off: "{pct}%オフ",
+    reen_price: "割引後料金",
+    reen_dep: "予約金（10%）",
+    reen_bal: "店舗でお支払い（90%）",
+    reen_nodisc: "この開始時刻は日中割引の対象外です（通常料金）。",
+    reen_sum: "₩{price} → ₩{disc}（{pct}%オフ）・予約金 ₩{dep}・店舗 ₩{bal}",
+    reen_sum_nodisc: "₩{price}・予約金 ₩{dep}・店舗 ₩{bal}",
+    reen_dep_label: "Re & Aesthetic 予約金（₩{krw}・コース料金の10%）",
+    reen_dep_body: "日時確定後に代行料と一緒に一度だけお支払いします。来店時のコース料金から全額差し引かれ、残り ₩{bal} を店舗でお支払いください。",
+    reen_price_note: "確定後 {total}（代行料 {fee}＋予約金 {dep}）・残りは店舗で",
+    reen_fee_note: "{fee} は予約代行料、{dep} は Re & Aesthetic の予約金（割引後コース料金の10%、₩{krw}）です。予約金は来店時のコース料金から差し引かれます。",
+    reen_done_note: "₩{krw} の予約金は Re & Aesthetic でのコース料金から差し引かれます。",
+    reen_pt_k: "Re & Aesthetic・予約金 10%",
+    reen_pt_s: "割引後コース料金の10%。残りは店舗で。",
+    reen_bar: "申込無料・予約金10%は来店時に差し引き",
+    err_course: "コースを選択してください。",
+    err_reen_sun: "Re & Aesthetic は日曜定休です。月〜土からお選びください。",
+    err_reen_hours: "Re & Aesthetic の受付は月〜金 13:00〜20:30、土 10:00〜17:30 開始です。",
+    sum_venue_reen: "Re & Aesthetic",
+    up_reen: "フェイシャル・スキンケア"
+  },
+  "zh-Hant": {
+    sv7: "臉部保養・護膚",
+    up_reen: "臉部保養"
+  },
+  "zh-Hans": {
+    sv7: "脸部护理・护肤",
+    up_reen: "脸部护理"
+  }
+};
+Object.keys(I18N_V15).forEach(function (code) {
+  if (!I18N[code]) return;
+  Object.keys(I18N_V15[code]).forEach(function (k) { I18N[code][k] = I18N_V15[code][k]; });
+});
+
 const COUNTRIES = ["Japan","Taiwan","Hong Kong","China","Singapore","Malaysia","Philippines","Thailand","Vietnam","Indonesia","United States","Canada","United Kingdom","Australia","New Zealand","France","Germany","Netherlands","Spain","Italy","United Arab Emirates","India","Brazil","Mexico"];
 const TIMES = [];
 for(let h=10;h<=20;h++){TIMES.push(String(h).padStart(2,"0")+":00");TIMES.push(String(h).padStart(2,"0")+":30");}
@@ -2029,6 +2130,38 @@ const MYSPRING_RE = /my\s*spring|나의\s*봄|나의봄|my-spring/i;
 const usd = (v)=> "$" + Number(v).toFixed(2);
 const HEUM_RE = /spa\s*[-_ ]?heum|spaheum|스파\s*헤움/i;
 
+/* ---------------- Re & Aesthetic (리엔에스테틱) — 2026-12-11 ----------------
+   코스 16종·가격·소요시간은 매장이 "SBG 정보·금액 그대로"로 확정한 값이다
+   (work/kpass_beauty_sns/LEEN_AESTHETIC_PARTNER_MASTER.md §4, 2026-12-11 SBG 실측).
+   이 화면의 숫자는 안내용이고, 최종 금액은 서버(kpass-booking)가 같은 규칙으로 다시 계산한다.
+     · 평일 13:00~17:00 시작 → 기본 10% 할인, 2인 이상 또는 90분 이상 코스 20% 할인
+     · 예약금 = 할인가의 10%(원화 선결제), 잔액 90%는 매장에서 결제
+     · PayPal은 USD로 청구 — 표시 환율 $1=1,326원(2026-12-11 SBG 표시값)으로 환산해 보여 준다
+   매장 표기(코스명)는 번역하지 않고 그대로 쓴다(효과·의료 표현 추가 금지). */
+const REEN_FX = 1326;
+const REEN_COURSES = [
+  { code:"E1", name:"K-Signature Contour & Collagen Glow",      min:90, max:130, krw:333000, cat:"exclusive" },
+  { code:"E2", name:"Signature Lymphatic & Body Sculpt Ritual", min:80, max:100, krw:573000, cat:"exclusive" },
+  { code:"F1", name:"Facial & Back Care",                       min:50, max:60,  krw:200000, cat:"facial" },
+  { code:"F2", name:"Basic Care Facial — Whitening",            min:30, max:60,  krw:93000,  cat:"facial" },
+  { code:"F3", name:"Basic Care Facial — Hydration",            min:50, max:60,  krw:93000,  cat:"facial" },
+  { code:"F4", name:"Basic Care Facial — Collagen",             min:30, max:60,  krw:93000,  cat:"facial" },
+  { code:"F5", name:"Signature Facial Contouring + HIFU",       min:60, max:70,  krw:240000, cat:"facial" },
+  { code:"F6", name:"ONDA Wave Lifting (Face)",                 min:50, max:70,  krw:400000, cat:"facial" },
+  { code:"F7", name:"Dual Plasma Acne Treatment",               min:50, max:60,  krw:173000, cat:"facial" },
+  { code:"M1", name:"Acne Medical Care with Décolleté Massage", min:30, max:60,  krw:160000, cat:"massage" },
+  { code:"M2", name:"30 Min Body Massage",                      min:20, max:30,  krw:133000, cat:"massage" },
+  { code:"M3", name:"60 Min Body Massage",                      min:50, max:60,  krw:240000, cat:"massage" },
+  { code:"M4", name:"Lymphatic Drainage Massage",               min:60, max:70,  krw:400000, cat:"massage" },
+  { code:"M5", name:"ONDA Wave Lifting (Body)",                 min:60, max:70,  krw:467000, cat:"massage" },
+  { code:"M6", name:"30 Min Cellirion Body Sculpt Care",        min:20, max:30,  krw:173000, cat:"massage" },
+  { code:"M7", name:"Cellirion Body Sculpt Care",               min:50, max:60,  krw:333000, cat:"massage" }
+];
+const REEN_BY_CODE = {};
+REEN_COURSES.forEach(function(c){ REEN_BY_CODE[c.code] = c; });
+const won = function(n){ return "₩" + String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); };
+const krwToUsd = function(krw){ return Math.round((Number(krw)||0) / REEN_FX * 100) / 100; };
+
 /* ---------------- language ---------------- */
 function applyLang(code){
   LANG = I18N[code] ? code : "en";
@@ -2037,7 +2170,7 @@ function applyLang(code){
   document.querySelectorAll("[data-i18n-html]").forEach(el=>{ el.innerHTML = t(el.dataset.i18nHtml); });
   document.querySelectorAll("[data-i18n-ph]").forEach(el=>{ el.placeholder = t(el.dataset.i18nPh); });
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.lang===LANG)));
-  buildCountry(); buildTimes();
+  buildCountry(); buildTimes(); buildCourseOptions(); applyReenLangVisibility();
   if(touched){ validate(); }
   renderUpsell();
   updateSummary();
@@ -2061,18 +2194,134 @@ function buildCountry(){
 }
 function buildTimes(){
   const heum = isHeumBooking();
-  const list = heum ? HEUM_TIME_VALUES : TIMES;
+  const reen = isReenBooking();
+  const dateOf = { "f-t1":"f-d1", "f-t2":"f-d2", "f-t3":"f-d3" };
   document.querySelectorAll("select[id^='f-t']").forEach(sel=>{
     const prev = sel.value;
+    /* 리엔: 고른 날짜의 영업시간에서 시작 시각을 만든다(평일 13:00~20:30 · 토 10:00~17:30 · 일 없음). */
+    const list = reen ? reenTimesFor($(dateOf[sel.id]) ? $(dateOf[sel.id]).value : "") : (heum ? HEUM_TIME_VALUES : TIMES);
     sel.innerHTML = "";
     const o = document.createElement("option");
-    o.value = ""; o.textContent = t("ph_time"); sel.appendChild(o);
+    o.value = ""; o.textContent = reen && !list.length ? t("reen_pick") : t("ph_time"); sel.appendChild(o);
     list.forEach(v=>{ const op=document.createElement("option"); op.value=v; op.textContent=v; sel.appendChild(op); });
-    if(!heum){
+    if (!heum && !reen){
       const un = document.createElement("option"); un.value="unsure"; un.textContent=t("time_unsure"); sel.appendChild(un);
     }
     sel.value = list.indexOf(prev) >= 0 ? prev : "";
   });
+}
+
+/* ---------------- Re & Aesthetic — 코스·할인·예약금 (2026-12-11) ---------------- */
+function isReenBooking(){ return radioVal("venue") === "reen"; }
+
+/* 영업시간: 월~금 13:00~21:00(마지막 시작 20:30) · 토 10:00~18:00(17:30) · 일 휴무 (SBG 표) */
+function reenWindow(dateStr){
+  if(!dateStr) return null;
+  const d = new Date(dateStr + "T00:00:00");
+  if(isNaN(d.getTime())) return null;
+  const wd = d.getDay();
+  if(wd === 0) return null;
+  if(wd === 6) return { from: 10*60, to: 17*60+30 };
+  return { from: 13*60, to: 20*60+30 };
+}
+function reenTimesFor(dateStr){
+  const w = reenWindow(dateStr);
+  if(!w) return [];
+  const out = [];
+  for(let m = w.from; m <= w.to; m += 30) out.push(pad(Math.floor(m/60)) + ":" + pad(m % 60));
+  return out;
+}
+function reenDurationText(c){
+  if(LANG === "ja") return (c.min === c.max) ? (c.min + "分") : (c.min + "〜" + c.max + "分");
+  return (c.min === c.max) ? (c.min + " min") : (c.min + "–" + c.max + " min");
+}
+function buildCourseOptions(){
+  const sel = $("f-course");
+  if(!sel) return;
+  const prev = sel.value;
+  sel.innerHTML = "";
+  const head = document.createElement("option");
+  head.value = ""; head.textContent = t("reen_pick"); sel.appendChild(head);
+  REEN_COURSES.forEach(function(c){
+    const op = document.createElement("option");
+    op.value = c.code;
+    op.textContent = c.code + " · " + c.name + " · " + reenDurationText(c) + " · " + won(c.krw);
+    sel.appendChild(op);
+  });
+  sel.value = REEN_BY_CODE[prev] ? prev : "";
+}
+
+/* 할인율 — 서버(kpass-booking)와 같은 규칙. 확정 전에는 1순위 후보 시각으로 계산한다. */
+function reenPctFor(date, time, party, course){
+  if(!course || !date || !time || time === "unsure") return 0;
+  const d = new Date(date + "T00:00:00");
+  if(isNaN(d.getTime())) return 0;
+  const wd = d.getDay();
+  if(wd === 0 || wd === 6) return 0;
+  const mins = Number(time.slice(0,2)) * 60 + Number(time.slice(3,5));
+  if(mins < 13*60 || mins > 17*60) return 0;
+  return (course.max >= 90 || Number(party) >= 2) ? 20 : 10;
+}
+function reenPlanClient(){
+  const sel = $("f-course");
+  const course = sel ? REEN_BY_CODE[sel.value] : null;
+  if(!course) return null;
+  const date = $("f-d1").value, time = $("f-t1").value;
+  const party = Number($("f-party").value) || 1;
+  const pct = reenPctFor(date, time, party, course);
+  const price = course.krw;
+  const disc = Math.round(price * (100 - pct) / 100);
+  const dep = Math.round(disc / 10);
+  return { course: course, pct: pct, price: price, disc: disc, dep: dep, depUsd: krwToUsd(dep), bal: disc - dep };
+}
+
+/* 중화권 화면에서는 리엔 카드를 숨긴다(매장 요청). 다른 매장 카드는 그대로. */
+function applyReenLangVisibility(){
+  const card = $("vcReen");
+  if(!card) return;
+  const hide = (LANG === "zh-Hant" || LANG === "zh-Hans");
+  card.hidden = hide;
+  if(hide){
+    const r = document.querySelector('input[name="venue"][value="reen"]');
+    if(r && r.checked){
+      const own = document.querySelector('input[name="venue"][value="own"]');
+      if(own) own.checked = true;
+    }
+  }
+}
+
+/* 리엔 블록 표시/숨김 + 코스 기본값 + 안내 계산 */
+function syncReen(){
+  const on = isReenBooking();
+  const box = $("reenFields");
+  if(box) box.hidden = !on;
+  if($("treatField")) $("treatField").hidden = on;      // 리엔은 코스 선택으로 대체
+  if(on){
+    if(!radioVal("service")){
+      const svc = document.querySelector('input[name="service"][value="aesthetic"]');
+      if(svc){ svc.checked = true; clearError("service"); }
+    }
+    if($("f-course") && !$("f-course").value) buildCourseOptions();
+  }
+  renderReenQuote();
+}
+function renderReenQuote(){
+  const box = $("reenQuote");
+  if(!box) return;
+  if(!isReenBooking()){ box.hidden = true; return; }
+  const p = reenPlanClient();
+  if(!p){ box.hidden = true; return; }
+  box.hidden = false;
+  const rows = [];
+  rows.push("<b>" + p.course.code + " · " + p.course.name + "</b> <span class=\"muted\">" + reenDurationText(p.course) + "</span>");
+  if(p.pct > 0){
+    rows.push(t("reen_list") + " <s>" + won(p.price) + "</s> → <b>" + won(p.disc) + "</b> <em>" + tf("reen_off", {pct: p.pct}) + "</em> <span class=\"muted\">(≈$" + Number(krwToUsd(p.disc)).toFixed(2) + ")</span>");
+  } else {
+    rows.push(t("reen_list") + " <b>" + won(p.price) + "</b> <span class=\"muted\">(≈$" + Number(krwToUsd(p.price)).toFixed(2) + ")</span>");
+  }
+  rows.push(t("reen_dep") + " <b>" + won(p.dep) + "</b> <span class=\"muted\">(≈$" + Number(p.depUsd).toFixed(2) + ")</span> · " + t("reen_bal") + " <b>" + won(p.bal) + "</b>");
+  if(p.pct === 0) rows.push("<span class=\"muted\">" + t("reen_nodisc") + "</span>");
+  box.innerHTML = rows.join("<br>");
 }
 
 /* ---------------- dates ---------------- */
@@ -2101,6 +2350,7 @@ function venueText(v){
   if(v==="mybom") return t("sum_venue_mybom");
   if(v==="heum") return t("sum_venue_heum");
   if(v==="blossom") return t("sum_venue_blossom");
+  if(v==="reen") return t("sum_venue_reen");
   return "";
 }
 function serviceText(){
@@ -2137,6 +2387,7 @@ function updateSummary(){
   const any = name || salon || serviceText() || $("f-d1").value || contact;
   $("sumHint").hidden = !!any;
   syncFee();
+  if(typeof renderReenQuote === "function") renderReenQuote();
 }
 
 /* ---------------- conditional blocks ---------------- */
@@ -2172,12 +2423,16 @@ function feeUsd(){
 }
 function payTotal(heum){ return feeUsd() + (heum ? DEPOSIT_USD : 0); }
 /* 오픈 특가 대상 매장이면서 종료 시각(2027-01-08 23:59:59 KST) 전일 때만 $4.90. */
-function isOpenPrice(){ return (isHeumBooking() || isMySpringBooking()) && openFeeOn(); }
+function isOpenPrice(){ return (isHeumBooking() || isMySpringBooking() || isReenBooking()) && openFeeOn(); }
 function syncFee(){
   const heum = isHeumBooking();
+  const reen = isReenBooking();
+  const rp = reen ? reenPlanClient() : null;
+  const depUsd = heum ? DEPOSIT_USD : (rp ? rp.depUsd : 0);
+  const hasDep = heum || !!rp;
   const open = isOpenPrice();
   const fee = feeUsd();
-  const total = usd(payTotal(heum));
+  const total = usd(fee + depUsd);
   const set = (id, txt)=>{ const el = $(id); if(el) el.textContent = txt; };
   const show = (id, on)=>{ const el = $(id); if(el) el.hidden = !on; };
   /* 2026-12-09 전략 1 — 오늘 나가는 돈은 언제나 $0. 브레이크다운으로 '확정 후' 금액만 보여 준다. */
@@ -2187,25 +2442,50 @@ function syncFee(){
   /* 오픈 특가면 정가($9.90)를 취소선으로 같이 보여 준다 — 총액과 할인율을 한 행에서 읽게(2026-12-11). */
   const feeHtml = open ? usd(fee) + ' <s>' + usd(FEE_USD) + '</s>' : usd(fee);
   const setH = (id, html)=>{ const el = $(id); if(el) el.innerHTML = html; };
-  setH("pbFee", feeHtml); set("pbDep", usd(DEPOSIT_USD)); set("pbTotal", total);
-  setH("dbFee", feeHtml); set("dbDep", usd(DEPOSIT_USD));
-  setH("sbFee", feeHtml); set("sbDep", usd(DEPOSIT_USD));
+  setH("pbFee", feeHtml); set("pbDep", usd(depUsd)); set("pbTotal", total);
+  setH("dbFee", feeHtml); set("dbDep", usd(depUsd));
+  setH("sbFee", feeHtml); set("sbDep", usd(depUsd));
+  /* 예약금 라벨 — 스파 헤움은 고정 문구, 리엔은 코스별 금액(원화)을 넣는다. */
+  const depLabel = reen
+    ? (rp ? tf("reen_dep_label", { krw: String(rp.dep).replace(/\B(?=(\d{3})+(?!\d))/g, ",") }) : t("dep_deposit"))
+    : t("dep_deposit");
+  ["pbDepLbl","dbDepLbl","plDepLbl","sbDepLbl"].forEach(function(id){ const el = $(id); if(el) el.textContent = depLabel; });
+  if($("depBoxT")) $("depBoxT").textContent = reen ? (rp ? tf("reen_dep_label", { krw: String(rp.dep).replace(/\B(?=(\d{3})+(?!\d))/g, ",") }) : "") : t("dep_title");
+  if($("depBoxB")) $("depBoxB").textContent = reen ? (rp ? tf("reen_dep_body", { bal: String(rp.bal).replace(/\B(?=(\d{3})+(?!\d))/g, ",") }) : "") : t("dep_body");
+  if($("dbDepNote")) $("dbDepNote").textContent = reen
+    ? (rp ? tf("reen_done_note", { krw: String(rp.dep).replace(/\B(?=(\d{3})+(?!\d))/g, ",") }) : t("done_dep_note"))
+    : t("done_dep_note");
   /* 표기 분리(2026-12-11): 오늘 $0 / 확정 후 총액과 할인을 한 줄에서 읽히게. */
-  set("priceNote", heum ? tf("price_note_heum", {total: total, fee: usd(fee), dep: usd(DEPOSIT_USD)})
+  set("priceNote", reen ? (rp ? tf("reen_price_note", {total: total, fee: usd(fee), dep: usd(depUsd)}) : tf("price_note_after", {total: total}))
+                      : heum ? tf("price_note_heum", {total: total, fee: usd(fee), dep: usd(DEPOSIT_USD)})
                       : open ? tf("price_note_open", {total: total})
                     : tf("price_note_after", {total: total}));
-  set("feeNote", heum ? tf("pay_fee_note_heum", {fee: usd(fee), dep: usd(DEPOSIT_USD)})
+  set("feeNote", reen ? (rp ? tf("reen_fee_note", {fee: usd(fee), dep: usd(depUsd), krw: String(rp.dep).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}) : t("pay_fee_note"))
+                      : heum ? tf("pay_fee_note_heum", {fee: usd(fee), dep: usd(DEPOSIT_USD)})
                       : open ? t("pay_fee_note_open") : t("pay_fee_note"));
-  set("barSub", heum ? t("bar_sub_heum") : open ? t("bar_sub_open") : t("bar_sub"));
+  set("barSub", reen ? t("reen_bar") : heum ? t("bar_sub_heum") : open ? t("bar_sub_open") : t("bar_sub"));
   set("sendBtnLbl", t("send_request"));
   set("doneTitle", t("done_title"));
-  show("pbDepRow", heum);
+  /* 상단 가격 3칸의 예약금 칸 — 스파 헤움 고정 문구 / 리엔은 선택 코스 금액 */
+  const ptK = $("ptDepK"), ptV = $("ptDepV"), ptS = $("ptDepS");
+  if(ptK && ptV && ptS){
+    if(reen && rp){
+      ptK.textContent = t("reen_pt_k");
+      ptV.textContent = won(rp.dep) + " · " + usd(rp.depUsd);
+      ptS.textContent = t("reen_pt_s");
+    } else {
+      ptK.textContent = t("pt_dep_k");
+      ptV.textContent = "$38.00 · ₩50,000";
+      ptS.textContent = t("pt_dep_s");
+    }
+  }
+  show("pbDepRow", hasDep);
   show("payBreak", true);
-  show("depBox", heum);
+  show("depBox", hasDep);
   show("sumBreak", true);
-  show("sumDep", heum);
-  show("dbDepRow", heum);
-  show("dbDepNote", heum);
+  show("sumDep", hasDep);
+  show("dbDepRow", hasDep);
+  show("dbDepNote", hasDep);
 }
 
 /* 스파 헤움 시간대 — 평일(월~금) 12:00~17:00 만. 매장 요청(12/08 리허설 피드백). */
@@ -2244,6 +2524,7 @@ function syncVenue(){
   }
   if(typeof syncTreatments === "function") syncTreatments();
   if(typeof buildTimes === "function") buildTimes();
+  if(typeof syncReen === "function") syncReen();
   if(PRESET_SALON[v]){
     if(!radioVal("service")){
       const svc = document.querySelector('input[name="service"][value="' + (PRESET_SERVICE[v] || "") + '"]');
@@ -2375,7 +2656,9 @@ try{
     var PRE_SHOP_VENUE = { "spa heum":"heum", "spaheum":"heum", "스파 헤움":"heum", "스파헤움":"heum",
       "my spring, hair":"mybom", "my spring":"mybom", "myspring":"mybom", "나의봄헤어":"mybom", "나의 봄 헤어":"mybom",
       "personal blossom":"blossom", "personalblossom":"blossom", "personal-blossom":"blossom",
-      "퍼스널 블라썸":"blossom", "퍼스널블라썸":"blossom" };
+      "퍼스널 블라썸":"blossom", "퍼스널블라썸":"blossom",
+      "reen":"reen", "re & aesthetic":"reen", "re aesthetic":"reen", "re&aesthetic":"reen",
+      "re-and-aesthetic":"reen", "리엔에스테틱":"reen", "리엔 에스테틱":"reen", "리엔":"reen" };
     var preVenue = PRE_SHOP_VENUE[preShop.toLowerCase().replace(/\s+/g, " ").trim()] || "";
     var preRadio = preVenue ? document.querySelector('input[name="venue"][value="' + preVenue + '"]') : null;
     if(preRadio){
@@ -2431,7 +2714,7 @@ function firstInvalidField(){
   const key = err.id.replace("err-","");
   const map = {name:"f-name",country:"f-country",messenger:"grp-messenger",msgid:"f-msgid",email:"f-email",
     service:"grp-service",venue:"grp-venue",salon:"f-salon",treatments:"grp-treatments",slot1:"f-d1",
-    slot2:"f-d2",slot3:"f-d3",party:"f-party",wellness:"c-wellness",agree:"c-all",pressure:"grp-pressure",tattoo:"grp-tattoo"};
+    slot2:"f-d2",slot3:"f-d3",party:"f-party",wellness:"c-wellness",agree:"c-all",pressure:"grp-pressure",tattoo:"grp-tattoo",course:"f-course"};
   return $(map[key]) || err;
 }
 
@@ -2451,11 +2734,21 @@ function validate(){
   if(!radioVal("service")){ setError("service","err_pick",$("grp-service")); bad++; }
   if(!radioVal("venue")){ setError("venue","err_pick",$("grp-venue")); bad++; }
   if(radioVal("venue")==="own"){ reqText("f-salon","salon"); }
-  if(!document.querySelector('input[name="treatments"]:checked')){ setError("treatments","err_treat",$("grp-treatments")); bad++; }
+  if(!isReenBooking() && !document.querySelector('input[name="treatments"]:checked')){ setError("treatments","err_treat",$("grp-treatments")); bad++; }
+
+  /* 리엔 — 일요일(휴무)·영업시간 밖 날짜는 '날짜+시간을 넣어라'보다 먼저 정확히 알려 준다. */
+  if(isReenBooking()){
+    [["f-d1","slot1"],["f-d2","slot2"],["f-d3","slot3"]].forEach(([dId,key])=>{
+      const d = $(dId) ? $(dId).value : "";
+      if(d && !reenWindow(d)){ setError(key,"err_reen_sun",$(dId)); bad++; }
+    });
+  }
 
   const slotCheck = (dId,tId,key)=>{
     const d=$(dId).value, tv=$(tId).value;
     if(!d && !tv && key==="slot3") return;
+    const box = $("err-"+key);
+    if(box && box.classList.contains("show")) return;      // 이미 안내한 오류는 그대로 둔다
     if(!d || !tv){ setError(key,"err_slot",$(dId)); bad++; }
   };
   slotCheck("f-d1","f-t1","slot1");
@@ -2470,6 +2763,17 @@ function validate(){
     [["f-t1","slot1"],["f-t2","slot2"],["f-t3","slot3"]].forEach(([tId,key])=>{
       const tv = $(tId).value;
       if(tv && HEUM_TIME_VALUES.indexOf(tv) < 0){ setError(key,"err_heum_time",$(tId)); bad++; }
+    });
+  }
+
+  /* 리엔 — 코스 필수, 일요일 휴무·영업시간 밖 시작은 결제 전에 막는다(서버도 같은 규칙). */
+  if(isReenBooking()){
+    if(!$("f-course") || !$("f-course").value){ setError("course","err_course",$("f-course")); bad++; }
+    [["f-d1","f-t1","slot1"],["f-d2","f-t2","slot2"],["f-d3","f-t3","slot3"]].forEach(([dId,tId,key])=>{
+      const d = $(dId) ? $(dId).value : "", tv = $(tId) ? $(tId).value : "";
+      if(!d || !tv) return;
+      if(!reenWindow(d)) return;                            // 일요일은 위에서 이미 안내
+      if(reenTimesFor(d).indexOf(tv) < 0){ setError(key,"err_reen_hours",$(tId)); bad++; }
     });
   }
 
@@ -2497,6 +2801,16 @@ function validate(){
     else clearError(key);
   });
 });
+
+/* 리엔: 날짜를 바꾸면 그 날 영업시간(평일 13:00~ · 토 10:00~ · 일 없음)으로 시작 시각 목록을 다시 만든다. */
+["f-d1","f-d2","f-d3"].forEach(function(id){
+  const el = $(id);
+  if(!el) return;
+  el.addEventListener("change", function(){
+    if(isReenBooking()) buildTimes();
+  });
+});
+if($("f-course")) $("f-course").addEventListener("change", function(){ updateSummary(); });
 
 /* live clearing once the user has tried to submit */
 let touched = false;
@@ -2566,14 +2880,27 @@ function markPurchaseSent(txId) {
   purchaseSent[txId] = 1;
   try { localStorage.setItem(PURCHASE_KEY + txId, String(Date.now())); } catch (e) {}
 }
-function itemsFor(fee, deposit) {
+function itemsFor(fee, deposit, venueName, depositKrw) {
   const out = [{ item_id: "kpass_booking_fee", item_name: "K-Pass Beauty booking fee", price: Number(fee) || 0, quantity: 1 }];
   if (Number(deposit) > 0) {
-    out.push({ item_id: "spa_heum_deposit", item_name: "Spa Heum venue deposit (50,000 KRW)", price: Number(deposit), quantity: 1 });
+    const reen = venueName === "Re & Aesthetic";
+    const krw = Number(depositKrw) > 0 ? Number(depositKrw) : 50000;
+    out.push({
+      item_id: reen ? "reen_deposit" : "spa_heum_deposit",
+      item_name: (venueName || "Spa Heum") + " venue deposit (" + String(krw).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + " KRW)",
+      price: Number(deposit),
+      quantity: 1
+    });
   }
   return out;
 }
-function items() { return itemsFor(feeUsd(), isHeumBooking() ? DEPOSIT_USD : 0); }
+function items() {
+  if (isReenBooking()) {
+    const rp = reenPlanClient();
+    return itemsFor(feeUsd(), rp ? rp.depUsd : 0, "Re & Aesthetic", rp ? rp.dep : 0);
+  }
+  return itemsFor(feeUsd(), isHeumBooking() ? DEPOSIT_USD : 0);
+}
 function setI18nText(id, key) {
   const el = $(id);
   if (!el || !key) return;
@@ -2598,21 +2925,29 @@ function showAlert(msg) {
 
 function collectBooking() {
   const v = (id) => ($(id) ? $(id).value.trim() : "");
+  const reenNow = isReenBooking();
+  const courseEl = $("f-course");
+  const reenCourse = reenNow && courseEl ? REEN_BY_CODE[courseEl.value] || null : null;
   return {
     name: v("f-name"),
     country: v("f-country"),
     messenger: radioVal("messenger"),
     messenger_id: v("f-msgid"),
     email: v("f-email"),
-    service: radioVal("service"),
+    /* 리엔은 서비스 분류가 에스테틱으로 고정이고, 코스 코드를 함께 보낸다(금액은 서버가 다시 계산). */
+    service: reenNow ? "aesthetic" : radioVal("service"),
     /* 검증 매장: 스파 헤움은 venue=heum으로 보내(서버가 예약금 분기를 판별),
-       퍼스널블라썸은 아직 워커 계약(own·reco·mybom·heum)에 없어 own + 고정 매장명으로 보낸다. */
-    venue: radioVal("venue") === "heum" ? "heum" : (PRESET_SALON[radioVal("venue")] ? "own" : radioVal("venue")),
-    salon: radioVal("venue") === "heum" ? "Spa Heum" : (PRESET_SALON[radioVal("venue")] ? PRESET_SALON[radioVal("venue")] : v("f-salon")),
+       퍼스널블라썸은 아직 워커 계약(own·reco·mybom·heum)에 없어 own + 고정 매장명으로 보낸다.
+       리엔은 venue=reen + 코스 코드(course)로 보낸다 — 코스명·금액은 서버 표가 기준이다. */
+    venue: reenNow ? "reen" : (radioVal("venue") === "heum" ? "heum" : (PRESET_SALON[radioVal("venue")] ? "own" : radioVal("venue"))),
+    salon: reenNow ? "Re & Aesthetic" : (radioVal("venue") === "heum" ? "Spa Heum" : (PRESET_SALON[radioVal("venue")] ? PRESET_SALON[radioVal("venue")] : v("f-salon"))),
     salon_link: v("f-link"),
     stylist: v("f-stylist"),
     area: radioVal("area"),
-    treatments: Array.from(document.querySelectorAll('input[name="treatments"]:checked')).map((c) => treatmentValue(c.value)),
+    treatments: reenNow
+      ? (reenCourse ? [reenCourse.name] : [])
+      : Array.from(document.querySelectorAll('input[name="treatments"]:checked')).map((c) => treatmentValue(c.value)),
+    course: reenCourse ? reenCourse.code : "",
     date1: v("f-d1"), time1: v("f-t1"),
     date2: v("f-d2"), time2: v("f-t2"),
     date3: v("f-d3"), time3: v("f-t3"),
@@ -2779,8 +3114,12 @@ function showRequestDone(result) {
   if ($("doneRef")) $("doneRef").textContent = result.bookingRef || "—";
   if ($("dbFee")) $("dbFee").textContent = usd(result.fee || 0);
   if ($("dbDep")) $("dbDep").textContent = usd(result.deposit || 0);
-  if ($("dbDepRow")) $("dbDepRow").hidden = !result.spaHeum;
-  if ($("dbDepNote")) $("dbDepNote").hidden = !result.spaHeum;
+  const hasDep = !!(result.spaHeum || result.reen);
+  if ($("dbDepRow")) $("dbDepRow").hidden = !hasDep;
+  if ($("dbDepNote")) $("dbDepNote").hidden = !hasDep;
+  if (result.reen && $("dbDepNote")) {
+    $("dbDepNote").textContent = tf("reen_done_note", { krw: String(result.depositKrw || 0).replace(/\B(?=(\d{3})+(?!\d))/g, ",") });
+  }
   if ($("payBtns")) $("payBtns").hidden = true;
   if ($("sendNote")) $("sendNote").hidden = true;
   if ($("donePanel")) $("donePanel").hidden = false;
@@ -2810,6 +3149,7 @@ function venueLabel(info) {
   if (low === "heum" || /spa\s*[-_ ]?heum|스파\s*헤움/i.test(v)) return "Spa Heum";
   if (low === "mybom" || /my\s*spring|나의\s*봄/i.test(v)) return "MY SPRING, HAIR";
   if (low === "blossom") return "Personal Blossom";
+  if (low === "reen" || (info && info.reen)) return "Re & Aesthetic";
   if (low === "reco") return t("sum_venue_reco");
   if (low === "own") return t("sum_venue_own");
   return v || "—";
@@ -2892,6 +3232,8 @@ function renderPayLink(info, opts) {
   opts = opts || {};
   plInfo = info;
   const heum = !!info.spaHeum;
+  const reen = !!info.reen;
+  const hasDep = heum || reen;
   if ($("plSlot")) $("plSlot").textContent = info.confirmedSlot || (info.times && info.times[0]) || "—";
   if ($("plVenue")) $("plVenue").textContent = venueLabel(info);
   if ($("plService")) $("plService").textContent = serviceLabel(info);
@@ -2901,9 +3243,12 @@ function renderPayLink(info, opts) {
   if ($("plFee")) $("plFee").textContent = usd(info.fee);
   if ($("plDep")) $("plDep").textContent = usd(info.deposit);
   if ($("plTotal")) $("plTotal").textContent = usd(info.total);
-  if ($("plDepRow")) $("plDepRow").hidden = !heum;
-  if ($("plFeeNote")) $("plFeeNote").textContent = heum
-    ? tf("pay_fee_note_heum", { fee: usd(info.fee), dep: usd(info.deposit) })
+  if ($("plDepRow")) $("plDepRow").hidden = !hasDep;
+  if (reen && $("plDepLbl")) $("plDepLbl").textContent = tf("reen_dep_label", { krw: String(info.depositKrw || 0).replace(/\B(?=(\d{3})+(?!\d))/g, ",") });
+  if ($("plFeeNote")) $("plFeeNote").textContent = reen
+    ? tf("reen_fee_note", { fee: usd(info.fee), dep: usd(info.deposit), krw: String(info.depositKrw || 0).replace(/\B(?=(\d{3})+(?!\d))/g, ",") })
+    : heum
+    ? tf("pay_fee_note_heum", { fee: usd(info.fee), dep: usd(DEPOSIT_USD) })
     : info.openPrice ? t("pay_fee_note_open") : t("pay_fee_note");
   if ($("plFallbackLink")) $("plFallbackLink").href = payLinkMailto();
   if ($("plBtns")) $("plBtns").hidden = false;
