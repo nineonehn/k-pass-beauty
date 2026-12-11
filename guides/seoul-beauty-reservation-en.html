@@ -69,6 +69,41 @@
   .lead b{background:linear-gradient(transparent 62%, #f6ddc9 62%);}
   .chips{display:flex; flex-wrap:wrap; gap:7px; margin:16px 0 16px;}
   .chip{font-size:12.5px; font-weight:700; color:var(--ink2); background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 11px;}
+  /* ---------- v1.4.0: 보장 3점 · 제휴 매장 카드 · 실사진 (2026-12-11) ---------- */
+  .hero-btn{margin-top:16px;}
+  .guar{margin-top:12px;}
+  .guar .g3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px;}
+  .guar .gi{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:9px 8px; text-align:center; line-height:1.3;}
+  .guar .gi b{display:block; font-size:11.5px; font-weight:800; letter-spacing:-.01em; color:var(--ink);}
+  .guar .gi span{display:block; font-size:12px; font-weight:750; color:var(--accent); margin-top:2px;}
+  .guar .gsub{margin-top:8px; font-size:11.5px; color:var(--sub); text-align:center; line-height:1.5;}
+  .partners{border-top:0; padding:26px 0 0;}
+  .pcards{display:grid; grid-template-columns:1fr; gap:12px; margin-top:12px; align-items:start;}
+  .pcard{background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:0 1px 2px rgba(34,32,29,.04); display:flex; flex-direction:column;}
+  .pcard .gal{display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(2,minmax(0,1fr)); gap:3px; height:168px; overflow:hidden; background:var(--soft);}
+  .pcard .gal[hidden]{display:none;}
+  .pcard .gal img{width:100%; height:100%; min-height:0; min-width:0; object-fit:cover; display:block;}
+  .pcard .gal img:first-child{grid-row:span 2;}
+  .pcard .pbody{padding:13px 14px 14px; display:flex; flex-direction:column; gap:5px;}
+  .pcard .pk{font-size:10px; font-weight:800; letter-spacing:.11em; text-transform:uppercase; color:var(--accent);}
+  .pcard h3{font-size:19px; font-weight:800; letter-spacing:-.025em; line-height:1.2; margin:0;}
+  .pcard h3 span{display:block; font-size:11.5px; font-weight:600; color:var(--sub); margin-top:2px; letter-spacing:-.01em;}
+  .pcard .pmeta{font-size:12.5px; color:var(--sub); line-height:1.45;}
+  .pcard .paddr{font-size:11.5px; color:var(--sub); line-height:1.45;}
+  .pcard .prate{font-size:11.5px; color:var(--sub); line-height:1.45;}
+  .pcard .prate b{font-size:14px; font-weight:800; color:var(--ink); margin-right:3px;}
+  .pcard .pprice{font-size:13px; font-weight:750; color:var(--ink2); line-height:1.45; margin-top:2px;}
+  .pcard .pprice span{font-weight:600; color:var(--sub); font-size:11.5px;}
+  .pcard .pprice b{color:#9A5227; font-weight:800;}
+  .pcard .pbtn{margin-top:9px; display:flex; align-items:center; justify-content:center; height:44px; border-radius:11px; background:var(--ink); color:#fff; text-decoration:none; font-size:14px; font-weight:750; letter-spacing:-.015em;}
+  .pcard .pbtn:active{transform:translateY(1px);}
+  .galnote{margin-top:9px; font-size:10.5px; color:var(--sub); line-height:1.5;}
+  .vgal{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px; margin:-14px -14px 6px; overflow:hidden; background:var(--soft); border-radius:15px 15px 0 0;}
+  .vgal img{width:100%; height:86px; object-fit:cover; display:block; background:var(--soft);}
+  .vrate{font-size:11px; color:var(--sub); line-height:1.45;}
+  .vrate b{font-size:12.5px; font-weight:800; color:var(--ink); margin-right:3px;}
+  html[lang="zh-Hant"] .zh-hide,
+  html[lang="zh-Hans"] .zh-hide{display:none!important;}
   .fineprint{font-size:12.5px; color:var(--sub); margin-top:12px; text-align:center;}
 
   /* ---------- sections ---------- */
@@ -478,7 +513,7 @@
 </style>
 <style id="kpb-brand-emblem">.brand .brandmark{display:block; flex:0 0 auto; border-radius:50%; object-fit:cover; border:1px solid rgba(34,32,29,.10); background:#F8F3E9;}</style></head><body>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"How to Book a Korean Head Spa Without a Korean Phone Number (Seoul, 2026)","description":"Where Seoul head spa booking stops for foreign visitors, what to confirm before paying, what a treatment costs, and how to get a slot confirmed in English or Japanese.","inLanguage":"en","datePublished":"2026-11-27","dateModified":"2026-11-27","mainEntityOfPage":{"@type":"WebPage","@id":"https://kpassbeauty.com/guides/seoul-beauty-reservation-en"},"author":{"@type":"Organization","name":"K-Pass Beauty","url":"https://kpassbeauty.com/"},"publisher":{"@type":"Organization","name":"K-Pass Beauty","url":"https://kpassbeauty.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I pay a deposit on top of the booking fee?","acceptedAnswer":{"@type":"Answer","text":"If the venue requires a deposit, we confirm how it is handled and tell you before anything is arranged. It is separate from the booking fee and follows the venue's own rules."}},{"@type":"Question","name":"Can I choose a shop where staff speak English or Japanese?","acceptedAnswer":{"@type":"Answer","text":"Many shops advertise language support, but which staff member actually speaks it varies. We tell you what the venue confirms. The Korean confirmation card works even when nobody at the counter speaks your language."}},{"@type":"Question","name":"What if something goes wrong on site?","acceptedAnswer":{"@type":"Answer","text":"Message us and we call the venue in Korean while you are standing there."}},{"@type":"Question","name":"Can two people share the same room?","acceptedAnswer":{"@type":"Answer","text":"Room types differ and many head spa rooms are single occupancy. Note it in the request and we check that specific condition with the venue."}},{"@type":"Question","name":"What happens if I cancel or do not show up?","acceptedAnswer":{"@type":"Answer","text":"Some venues keep the deposit and refuse future bookings. Tell us as early as you can if your plans change."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"How to Book a Korean Head Spa Without a Korean Phone Number (Seoul, 2026)","description":"Where Seoul head spa booking stops for foreign visitors, what to confirm before paying, what a treatment costs, and how to get a slot confirmed in English or Japanese.","inLanguage":"en","datePublished":"2026-11-27","dateModified":"2026-12-11","mainEntityOfPage":{"@type":"WebPage","@id":"https://kpassbeauty.com/guides/seoul-beauty-reservation-en"},"author":{"@type":"Organization","name":"K-Pass Beauty","url":"https://kpassbeauty.com/"},"publisher":{"@type":"Organization","name":"K-Pass Beauty","url":"https://kpassbeauty.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I pay a deposit on top of the booking fee?","acceptedAnswer":{"@type":"Answer","text":"If the venue requires a deposit, we confirm how it is handled and tell you before anything is arranged. It is separate from the booking fee and follows the venue's own rules."}},{"@type":"Question","name":"Can I choose a shop where staff speak English or Japanese?","acceptedAnswer":{"@type":"Answer","text":"Many shops advertise language support, but which staff member actually speaks it varies. We tell you what the venue confirms. The Korean confirmation card works even when nobody at the counter speaks your language."}},{"@type":"Question","name":"What if something goes wrong on site?","acceptedAnswer":{"@type":"Answer","text":"Message us and we call the venue in Korean while you are standing there."}},{"@type":"Question","name":"Can two people share the same room?","acceptedAnswer":{"@type":"Answer","text":"Room types differ and many head spa rooms are single occupancy. Note it in the request and we check that specific condition with the venue."}},{"@type":"Question","name":"What happens if I cancel or do not show up?","acceptedAnswer":{"@type":"Answer","text":"Some venues keep the deposit and refuse future bookings. Tell us as early as you can if your plans change."}}]}]}
 </script>
 
 <header>
@@ -493,20 +528,28 @@
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="wrap hero-inner">
         <div class="hero-tags"><span>K-Pass Beauty</span><span>Seoul</span></div>
-        <p class="badge"><b>Free to request</b> · $4.90 booking fee after your time is confirmed</p>
+        <p class="badge"><b>Free to request</b> · $4.90 after we confirm</p>
       </div>
     </div>
 
     <h1>How to book a Korean head spa <em>without a Korean phone number</em></h1>
-    <p class="lead">We call those head spas, salons and scrub rooms in Korean for you: <b>send the link and we come back with a confirmed time</b>, an English voucher with a Korean card for the counter. The request is free — the booking fee is charged only after a time is confirmed.</p>
+    <p class="lead"><b>Free to request · pay only after we confirm · open promo $4.90 (until 8 Jan 2027)</b><br>We call those head spas, salons and scrub rooms in Korean for you: <b>send the link and we come back with a confirmed time</b>, an English voucher with a Korean card for the counter. The request is free — the booking fee is charged only after a time is confirmed.</p>
+    <a class="btn hero-btn" href="/book" data-keep-ref data-cta="hero_cta" id="heroCta">Start a request — free</a>
+    <div class="guar" aria-label="What you are guaranteed">
+      <div class="g3">
+        <div class="gi"><b>No slot</b><span>= $0</span></div>
+        <div class="gi"><b>Not confirmed</b><span>= $0</span></div>
+        <div class="gi"><b>Cancel by day before</b><span>100% refund</span></div>
+      </div>
+      <p class="gsub">No Korean number · WhatsApp or email only · Card or PayPal</p>
+    </div>
     <div class="chips">
       <span class="chip">Instagram link is enough</span>
       <span class="chip">Korean call &amp; KakaoTalk booking, done for you</span>
       <span class="chip">Confirmed in order of arrival</span>
       <span class="chip">No shop? Pick an area</span>
     </div>
-    <a class="btn" href="/book" data-keep-ref>Request a slot · <span class="price">from $4.90</span></a>
-    <p class="fineprint">Free to request · open promo $4.90 at Spa Heum &amp; MY SPRING until 8 Jan 2027 · regular $9.90 · you pay only after we confirm your time</p>
+    <p class="fineprint">Free to request · open promo $4.90 at Spa Heum, MY SPRING &amp; Re &amp; Aesthetic until 8 Jan 2027 · regular $9.90 · you pay only after we confirm your time</p>
 
     <div class="tiles">
       <a class="tile" href="/book" data-keep-ref aria-label="Head spa booking"><img src="../assets/tile-headspa.jpg" width="600" height="800" alt="Hands washing a client's hair at a head spa basin." loading="lazy" decoding="async"><span class="tw"><span class="tlabel">Head spa</span><span class="tsub">헤드스파</span></span></a>
@@ -514,6 +557,49 @@
       <a class="tile" href="/book" data-keep-ref aria-label="Skin &amp; scalp booking"><img src="../assets/tile-skin.jpg" width="600" height="800" alt="Rolled cotton towels, a herbal bowl and sage on a stone tray." loading="lazy" decoding="async"><span class="tw"><span class="tlabel">Skin &amp; scalp</span><span class="tsub">스킨·스칼프</span></span></a>
     </div>
     <p class="tilenote">Illustrative images, not a specific venue. The salon you saved can be any of these — send the link and we call in Korean.</p>
+  </div>
+
+  <div class="wrap">
+    <section class="partners" id="partners" aria-label="Partner shops">
+      <div class="shops-head"><h2>The shops we call every day</h2><p>Real photos and each shop’s own Google rating. You pay the shop’s price at the counter.</p></div>
+      <div class="pcards">
+        <article class="pcard" id="pHeum">
+          <div class="gal" data-gal="spa-heum" hidden></div>
+          <div class="pbody">
+            <p class="pk">Private Korean scrub · Women only</p>
+            <h3>SPA HEUM <span>스파 헤움</span></h3>
+            <p class="pmeta">Gangnam · Hanti Stn 10 min · 08:00–24:00</p>
+            <p class="paddr">B1 102, 311 Eonju-ro, Gangnam-gu, Seoul</p>
+            <p class="prate"><b>4.5 ★</b> <span>Shop’s Google rating · 59 Google reviews</span></p>
+            <p class="pprice">From ₩132,000 <span>· $42.90 after confirm ($4.90 fee + $38.00 deposit) · until Jan 8</span></p>
+            <a class="pbtn" href="/book?shop=Spa%20Heum&amp;cat=scrub" data-keep-ref data-cta="card_heum">Book Spa Heum — free</a>
+          </div>
+        </article>
+        <article class="pcard" id="pReen">
+          <div class="gal" data-gal="reen" hidden></div>
+          <div class="pbody">
+            <p class="pk">Facial &amp; body care · EN &amp; JA</p>
+            <h3>Re &amp; Aesthetic <span>리엔에스테틱</span></h3>
+            <p class="pmeta">Gangnam · Sinnonhyeon Stn 3 min · Mon–Fri 13:00–21:00 · Sat 10:00–18:00</p>
+            <p class="prate"><b>5.0 ★</b> <span>Shop’s Google rating · 514 Google reviews</span></p>
+            <p class="pprice">Weekday 13:00–17:00 <b>10–20% OFF</b> <span>· 10% deposit</span></p>
+            <a class="pbtn" href="/book?shop=Reen&amp;cat=esthetic" data-keep-ref data-cta="card_reen">Book Re &amp; Aesthetic — free</a>
+          </div>
+        </article>
+        <article class="pcard" id="pMySpring">
+          <div class="gal" data-gal="my-spring" hidden></div>
+          <div class="pbody">
+            <p class="pk">Hair · private 1:1 · English spoken</p>
+            <h3>MY SPRING, HAIR <span>나의봄헤어</span></h3>
+            <p class="pmeta">Sinsa, Gangnam · 2–3 min from Sinsa Stn · Mon–Wed, Fri–Sat 11:00–20:00</p>
+            <p class="prate"><b>5.0 ★</b> <span>Shop’s Google rating · 46 Google reviews</span></p>
+            <p class="pprice">Cut from ₩38,000 <span>· perm and colour quoted by hair length on the day</span></p>
+            <a class="pbtn" href="/book?shop=MY%20SPRING%2C%20HAIR&amp;cat=hair" data-keep-ref data-cta="card_mybom">Book MY SPRING — free</a>
+          </div>
+        </article>
+      </div>
+      <p class="galnote">Photos from each shop’s Google Maps listing · rating shown is the shop’s Google rating, not a K-Pass review.</p>
+    </section>
   </div>
 </header>
 
@@ -907,7 +993,7 @@
     <div class="note" style="margin-top:18px"><b>No shop yet? You don’t have to choose one first.</b> Pick the area you’d like on the form — Hongdae · Sinchon, Myeongdong, Seongsu · Konkuk Univ., Gangnam · Apgujeong, or anywhere near your hotel — and we recommend a verified, foreigner-friendly shop in that area and book it for you. Same fee.</div>
 
     <div class="pricebox">
-      <div class="amt">from $4.90<small>Open promo at Spa Heum &amp; MY SPRING until 8 Jan 2027 · regular $9.90</small></div>
+      <div class="amt">from $4.90<small>Open promo at Spa Heum, MY SPRING &amp; Re &amp; Aesthetic until 8 Jan 2027 · regular $9.90</small></div>
       <ul>
         <li>Refunded <b>in full</b> if none of the times you gave can be confirmed</li>
         <li>The treatment is paid <b>to the salon, at its own published price</b> — we add nothing to it</li>
@@ -1086,6 +1172,32 @@
   apply();
   if (wide.addEventListener) wide.addEventListener('change', apply);
   else if (wide.addListener) wide.addListener(apply);
+})();
+</script>
+<script>
+/* 제휴 매장 실사진 갤러리 (2026-12-11) — 각 매장 폴더 사진을 불러와 한 장이라도 실제로 로드되면 표시.
+   사진이 없거나 깨지면 컨테이너를 hidden 으로 둬 빈 프레임이 생기지 않는다(가짜 사진·스톡 없음). */
+(function () {
+  'use strict';
+  var SETS = {
+    'spa-heum': ['1.jpg', '4.jpg', '5.jpg'],
+    'reen': ['5.jpg', '3.jpg', '2.jpg'],
+    'my-spring': ['4.jpg', '2.jpg', '1.jpg']
+  };
+  var boxes = document.querySelectorAll('[data-gal]');
+  Array.prototype.forEach.call(boxes, function (box) {
+    var key = box.getAttribute('data-gal'), list = SETS[key];
+    if (!list) return;
+    list.forEach(function (file) {
+      var img = new Image();
+      img.alt = key + ' — photo from the shop’s Google Maps listing';
+      img.decoding = 'async';
+      img.addEventListener('load', function () { if (img.naturalWidth > 0) box.hidden = false; });
+      img.addEventListener('error', function () { if (img.parentNode) img.parentNode.removeChild(img); });
+      img.src = '../assets/shops/' + key + '/' + file;
+      box.appendChild(img);
+    });
+  });
 })();
 </script>
 </body>

@@ -514,6 +514,41 @@
   .shops-head{padding:0 2px;}
   .shops-head h2{font-size:18px; font-weight:800; letter-spacing:-.028em; margin:0;}
   .shops-head p{font-size:12px; color:var(--sub); line-height:1.45; margin-top:5px; max-width:44em;}
+  /* ---------- v1.4.0: 보장 3점 · 제휴 매장 카드 · 실사진 (2026-12-11) ---------- */
+  .hero-btn{margin-top:16px;}
+  .guar{margin-top:12px;}
+  .guar .g3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px;}
+  .guar .gi{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:9px 8px; text-align:center; line-height:1.3;}
+  .guar .gi b{display:block; font-size:11.5px; font-weight:800; letter-spacing:-.01em; color:var(--ink);}
+  .guar .gi span{display:block; font-size:12px; font-weight:750; color:var(--accent); margin-top:2px;}
+  .guar .gsub{margin-top:8px; font-size:11.5px; color:var(--sub); text-align:center; line-height:1.5;}
+  .partners{border-top:0; padding:26px 0 0;}
+  .pcards{display:grid; grid-template-columns:1fr; gap:12px; margin-top:12px; align-items:start;}
+  .pcard{background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:0 1px 2px rgba(34,32,29,.04); display:flex; flex-direction:column;}
+  .pcard .gal{display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(2,minmax(0,1fr)); gap:3px; height:168px; overflow:hidden; background:var(--soft);}
+  .pcard .gal[hidden]{display:none;}
+  .pcard .gal img{width:100%; height:100%; min-height:0; min-width:0; object-fit:cover; display:block;}
+  .pcard .gal img:first-child{grid-row:span 2;}
+  .pcard .pbody{padding:13px 14px 14px; display:flex; flex-direction:column; gap:5px;}
+  .pcard .pk{font-size:10px; font-weight:800; letter-spacing:.11em; text-transform:uppercase; color:var(--accent);}
+  .pcard h3{font-size:19px; font-weight:800; letter-spacing:-.025em; line-height:1.2; margin:0;}
+  .pcard h3 span{display:block; font-size:11.5px; font-weight:600; color:var(--sub); margin-top:2px; letter-spacing:-.01em;}
+  .pcard .pmeta{font-size:12.5px; color:var(--sub); line-height:1.45;}
+  .pcard .paddr{font-size:11.5px; color:var(--sub); line-height:1.45;}
+  .pcard .prate{font-size:11.5px; color:var(--sub); line-height:1.45;}
+  .pcard .prate b{font-size:14px; font-weight:800; color:var(--ink); margin-right:3px;}
+  .pcard .pprice{font-size:13px; font-weight:750; color:var(--ink2); line-height:1.45; margin-top:2px;}
+  .pcard .pprice span{font-weight:600; color:var(--sub); font-size:11.5px;}
+  .pcard .pprice b{color:#9A5227; font-weight:800;}
+  .pcard .pbtn{margin-top:9px; display:flex; align-items:center; justify-content:center; height:44px; border-radius:11px; background:var(--ink); color:#fff; text-decoration:none; font-size:14px; font-weight:750; letter-spacing:-.015em;}
+  .pcard .pbtn:active{transform:translateY(1px);}
+  .galnote{margin-top:9px; font-size:10.5px; color:var(--sub); line-height:1.5;}
+  .vgal{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px; margin:-14px -14px 6px; overflow:hidden; background:var(--soft); border-radius:15px 15px 0 0;}
+  .vgal img{width:100%; height:86px; object-fit:cover; display:block; background:var(--soft);}
+  .vrate{font-size:11px; color:var(--sub); line-height:1.45;}
+  .vrate b{font-size:12.5px; font-weight:800; color:var(--ink); margin-right:3px;}
+  html[lang="zh-Hant"] .zh-hide,
+  html[lang="zh-Hans"] .zh-hide{display:none!important;}
   .cards{display:grid; grid-template-columns:1fr; gap:10px; margin-top:12px; align-items:start;}
   .vcard{position:relative; background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 14px 12px;
     display:flex; flex-direction:column; gap:8px; box-shadow:0 1px 2px rgba(34,32,29,.04); transition:border-color .16s, box-shadow .16s;}
@@ -560,7 +595,7 @@
 </style>
 </head><body>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"韩国头皮SPA、美发沙龙怎么预约？没有韩国手机号也能订到（首尔・2026）","description":"首尔头皮SPA和美发店预约卡壳的四个地方、付款前该确认的12件事、实际价格的四档区间，以及不会韩语、没有韩国号码时把时段订下来的方法。","inLanguage":"zh-Hans","datePublished":"2026-11-28","dateModified":"2026-11-28","mainEntityOfPage":{"@type":"WebPage","@id":"https://kpassbeauty.com/guides/seoul-beauty-reservation-zh-hans"},"author":{"@type":"Organization","name":"K-Pass Beauty","url":"https://kpassbeauty.com/"},"publisher":{"@type":"Organization","name":"K-Pass Beauty","url":"https://kpassbeauty.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"除了代订费，还要另外付定金吗？","acceptedAnswer":{"@type":"Answer","text":"店家若要定金，我们会先确认怎么处理，并在安排前告诉你。定金和代订费分开计算，按店家规则办理。"}},{"@type":"Question","name":"可以挑有中文或英文服务人员的店吗？","acceptedAnswer":{"@type":"Answer","text":"不少店打着语言服务的招牌，但当天现场是哪位发型师或护理师值班并不固定。我们只转述店家确认过的内容；真正可靠的是给前台看的韩语确认卡，即使现场没人听得懂你的语言也能沟通。"}},{"@type":"Question","name":"当天在店里临时出了状况怎么办？","acceptedAnswer":{"@type":"Answer","text":"发消息给我们，我们会在你还站在现场的时候打电话给店家。"}},{"@type":"Question","name":"两个人可以同一间包间吗？","acceptedAnswer":{"@type":"Answer","text":"包间形式各家不同，头皮SPA多为一人一间。把需求写进委托里，我们会就这个条件向店家确认。"}},{"@type":"Question","name":"取消或不到场会怎样？","acceptedAnswer":{"@type":"Answer","text":"有些店家会没收定金，并拒绝之后的预约。行程有变，请尽早告诉我们。"}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"韩国头皮SPA、美发沙龙怎么预约？没有韩国手机号也能订到（首尔・2026）","description":"首尔头皮SPA和美发店预约卡壳的四个地方、付款前该确认的12件事、实际价格的四档区间，以及不会韩语、没有韩国号码时把时段订下来的方法。","inLanguage":"zh-Hans","datePublished":"2026-11-28","dateModified":"2026-12-11","mainEntityOfPage":{"@type":"WebPage","@id":"https://kpassbeauty.com/guides/seoul-beauty-reservation-zh-hans"},"author":{"@type":"Organization","name":"K-Pass Beauty","url":"https://kpassbeauty.com/"},"publisher":{"@type":"Organization","name":"K-Pass Beauty","url":"https://kpassbeauty.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"除了代订费，还要另外付定金吗？","acceptedAnswer":{"@type":"Answer","text":"店家若要定金，我们会先确认怎么处理，并在安排前告诉你。定金和代订费分开计算，按店家规则办理。"}},{"@type":"Question","name":"可以挑有中文或英文服务人员的店吗？","acceptedAnswer":{"@type":"Answer","text":"不少店打着语言服务的招牌，但当天现场是哪位发型师或护理师值班并不固定。我们只转述店家确认过的内容；真正可靠的是给前台看的韩语确认卡，即使现场没人听得懂你的语言也能沟通。"}},{"@type":"Question","name":"当天在店里临时出了状况怎么办？","acceptedAnswer":{"@type":"Answer","text":"发消息给我们，我们会在你还站在现场的时候打电话给店家。"}},{"@type":"Question","name":"两个人可以同一间包间吗？","acceptedAnswer":{"@type":"Answer","text":"包间形式各家不同，头皮SPA多为一人一间。把需求写进委托里，我们会就这个条件向店家确认。"}},{"@type":"Question","name":"取消或不到场会怎样？","acceptedAnswer":{"@type":"Answer","text":"有些店家会没收定金，并拒绝之后的预约。行程有变，请尽早告诉我们。"}}]}]}
 </script>
 
 <header id="top">
@@ -575,12 +610,21 @@
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="wrap hero-inner">
         <div class="hero-tags"><span>K-Pass Beauty</span><span>Seoul</span></div>
-        <p class="badge"><b>提交需求免费</b> · 代订费 US$4.90 起（时段确认后）</p>
+        <p class="badge"><b>提交需求免费</b> · 确认后 $4.90</p>
       </div>
     </div>
 
     <h1>没有韩国手机号，<em>也能订到韩国的头皮SPA</em></h1>
-    <p class="lead">首尔的美发沙龙、头皮SPA、单间搓澡，预约只开在韩语那一边。<b>把链接发给我们，我们打韩语电话订好时段</b>，再送上中文预约凭证和给前台看的韩语小卡。</p>
+    <p class="lead"><b>提交需求免费 · 时段确认后才付款 · 合作店开幕优惠 $4.90（至 2027 年 1 月 8 日）</b><br>首尔的美发沙龙、头皮SPA、单间搓澡，预约只开在韩语那一边。<b>把链接发给我们，我们打韩语电话订好时段</b>，再送上中文预约凭证和给前台看的韩语小卡。</p>
+    <a class="btn hero-btn" href="/book?lang=zh-Hans" data-keep-ref data-cta="hero_cta" id="heroCta">提交预约需求 — 免费</a>
+    <div class="guar" aria-label="我们的保证">
+      <div class="g3">
+        <div class="gi"><b>订不到空位</b><span>= $0</span></div>
+        <div class="gi"><b>无法确认</b><span>= $0</span></div>
+        <div class="gi"><b>前一天前取消</b><span>全额退款</span></div>
+      </div>
+      <p class="gsub">不用韩国号码 · 只用 WhatsApp 或邮箱 · 信用卡或 PayPal</p>
+    </div>
     <div class="chips">
       <span class="chip">有 IG 链接就够</span>
       <span class="chip">韩语电话・KakaoTalk 预约由我们代办</span>
@@ -632,7 +676,7 @@
             <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.6l3.9 3.9L16 5.6"/></svg>疗程费按店家原价</span>
             <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.6l3.9 3.9L16 5.6"/></svg>信用卡或 PayPal</span>
           </div>
-          <p class="fineprint mod-fine">提交需求免费 · 合作店开幕优惠 $4.90（至 1月8日）· 原价 $9.90 · 订不到时段不收费</p>
+          <p class="fineprint mod-fine">Spa Heum・MY SPRING 开幕优惠 $4.90（至 1月8日）· 原价 $9.90 · 订不到时段不收费</p>
         </div>
 
         <div class="panel" id="panelShops" hidden>
@@ -642,13 +686,37 @@
       </div>
     </section>
 
-    <section class="shops" id="verified-shops" aria-label="已确认店家">
+    <section class="partners" id="partners" aria-label="合作店">
+      <div class="shops-head"><h2>我们每天打电话预约的合作店</h2><p>真实照片与店家自己的 Google 评分。项目费用按店家价格，在店里支付。</p></div>
+      <div class="pcards">
+        <article class="pcard" id="pHeum">
+          <div class="gal" data-gal="spa-heum" hidden></div>
+          <div class="pbody">
+            <p class="pk">韩式搓澡 · 女性专用</p>
+            <h3>SPA HEUM <span>스파 헤움</span></h3>
+            <p class="pmeta">江南 · 汉堤站 7 号出口步行 10 分钟 · 08:00–24:00</p>
+            <p class="paddr">首尔江南区彦州路 311 号 Rose 1 Tower B1 102 室</p>
+            <p class="prate"><b>4.5 ★</b> <span>店家的 Google 评分 · 59 条 Google 评论</span></p>
+            <p class="pprice">85 分钟 ₩132,000 起 <span>· 确认后 $42.90（代订费 $4.90 + 订金 $38.00）· 至 1月8日</span></p>
+            <a class="pbtn" href="/book?lang=zh-Hans&amp;shop=Spa%20Heum&amp;cat=scrub" data-keep-ref data-cta="card_heum">预约 Spa Heum — 免费</a>
+          </div>
+        </article>
+      </div>
+      <p class="galnote">照片取自店家的 Google 地图 · 评分是店家自己的 Google 评分，不是 K-Pass 的评论。</p>
+    </section>
+
+    <section class="shops" id="verified-shops" aria-label="確認済みの店">
       <div class="shops-head">
         <h2>我们亲自确认的店家</h2>
         <p>4 家 · 价格与营业时间已于 2026 年 11–12 月向店家确认</p>
       </div>
       <div class="cards">
         <article class="vcard" data-cat="hair">
+          <div class="vgal">
+            <img src="../assets/shops/my-spring/4.jpg" width="800" height="604" alt="新沙 MY SPRING, HAIR 店门口" loading="lazy" decoding="async">
+            <img src="../assets/shops/my-spring/2.jpg" width="800" height="601" alt="座位上的客人" loading="lazy" decoding="async">
+            <img src="../assets/shops/my-spring/1.jpg" width="800" height="600" alt="临街入口" loading="lazy" decoding="async">
+          </div>
           <div class="vtop">
             <span class="vth" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.4" cy="17.6" r="2.7"/><circle cx="17.6" cy="17.6" r="2.7"/><path d="M8.4 15.5 18.2 4.6"/><path d="M15.6 15.5 5.8 4.6"/></svg></span>
             <div style="min-width:0">
@@ -657,6 +725,7 @@
           </div>
           <p class="vmeta">美发 · 江南新沙</p>
           <p class="vprice">剪发 ₩38,000 起</p>
+          <p class="vrate"><b>5.0 ★</b> 店家的 Google 评分 · 46 条评论</p>
           <div class="vbadges"><span class="bd clay">编辑精选</span><span class="bd sage">座位上可用英语</span><span class="bd d">一对一私人</span><span class="bd d">周四、周日公休</span></div>
           <p class="vmore">一张椅子、一位设计师。新沙站步行 2 分钟，剪发需求由你直接说明。烫发与染发按当天发长计价。我们在江南的固定店家。</p>
           <a class="vpick" href="/book?lang=zh-Hans&amp;shop=MY%20SPRING%2C%20HAIR&amp;cat=hair" data-keep-ref data-cta="shop_mybom">选择这家店 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
@@ -681,7 +750,8 @@
               <p class="vname">Spa Heum<span class="vkr">스파 헤움</span></p>
             </div>
           </div>
-          <p class="vmeta">韩式搓澡 · 江南驿三</p>
+          <p class="vmeta">韩式搓澡 · 江南汉堤站 7 号出口步行 10 分钟</p>
+          <p class="paddr">首尔江南区彦州路 311 号 Rose 1 Tower B1 102 室 · 08:00–24:00</p>
           <p class="vprice">85 分钟 ₩132,000 <small>· 100 分钟 ₩198,000</small></p>
           <div class="vbadges"><span class="bd">女性限定</span><span class="bd">08:00–24:00</span><span class="bd d">同时 2 间</span></div>
           <p class="vmore">只有独立包间。外国旅客优先安排平日 12:00–17:00。力度可选轻、中、强，我们用韩语转达。</p>
@@ -1414,6 +1484,32 @@
       if (typeof window.gtag !== 'function') return;
       window.gtag('event','booking_click',{ref_code:ref||'direct', cta:a.getAttribute('data-cta'),
         link_text:a.textContent.replace(/\s+/g,' ').trim().slice(0,60), link_url:a.href, transport_type:'beacon'});
+    });
+  });
+})();
+</script>
+<script>
+/* 제휴 매장 실사진 갤러리 (2026-12-11) — 각 매장 폴더 사진을 불러와 한 장이라도 실제로 로드되면 표시.
+   사진이 없거나 깨지면 컨테이너를 hidden 으로 둬 빈 프레임이 생기지 않는다(가짜 사진·스톡 없음). */
+(function () {
+  'use strict';
+  var SETS = {
+    'spa-heum': ['1.jpg', '4.jpg', '5.jpg'],
+    'reen': ['5.jpg', '3.jpg', '2.jpg'],
+    'my-spring': ['4.jpg', '2.jpg', '1.jpg']
+  };
+  var boxes = document.querySelectorAll('[data-gal]');
+  Array.prototype.forEach.call(boxes, function (box) {
+    var key = box.getAttribute('data-gal'), list = SETS[key];
+    if (!list) return;
+    list.forEach(function (file) {
+      var img = new Image();
+      img.alt = key + ' — 店家 Google 地图照片';
+      img.decoding = 'async';
+      img.addEventListener('load', function () { if (img.naturalWidth > 0) box.hidden = false; });
+      img.addEventListener('error', function () { if (img.parentNode) img.parentNode.removeChild(img); });
+      img.src = '../assets/shops/' + key + '/' + file;
+      box.appendChild(img);
     });
   });
 })();
