@@ -1800,7 +1800,7 @@ const I18N_V14 = {
     refund_sub: "Only after we confirm. No time, no charge.",
     pay_fee_note: "Fee after we confirm; treatment at the salon.",
     pay_fee_note_open: "$4.90 (50% off $9.90) after we confirm; treatment paid at the salon.",
-    pay_fee_note_heum: "{fee} is our fee (50% off $9.90), after we confirm.",
+    pay_fee_note_heum: "{fee} is our booking fee (50% off $9.90) and {dep} is Spa Heum’s ₩50,000 deposit, both charged after your time is confirmed. The deposit is deducted in full from your treatment when you pay at the venue.",
     done_body: "We have your request and we’re calling the shop. If a time works you get the payment link; if none does, you pay nothing.",
     flow1: "Send — free",
     flow2: "We call in Korean",
@@ -1856,7 +1856,7 @@ const I18N_V14 = {
     refund_sub: "確定後にのみ請求。確定できなければ請求なし。",
     pay_fee_note: "代行料は確定後。施術代は店舗払い。",
     pay_fee_note_open: "$4.90（通常 $9.90 の50%オフ）を確定後に。施術代は店舗払い。",
-    pay_fee_note_heum: "{fee} は代行料（通常 $9.90 の50%オフ）、確定後に請求。",
+    pay_fee_note_heum: "{fee} は予約代行料（通常 $9.90 の50%オフ）、{dep} は Spa Heum の予約金（₩50,000）で、いずれも日時確定後に請求されます。予約金は来店時の施術代から全額差し引かれます。",
     done_body: "リクエストを受け付け、店舗に電話しています。日時が取れれば支払いリンクを、取れなければ請求はありません。",
     flow1: "送信 — 無料",
     flow2: "韓国語で電話",
@@ -1912,7 +1912,7 @@ const I18N_V14 = {
     refund_sub: "確認後才收費，無法確認則不收費。",
     pay_fee_note: "確認後收費；療程費於店家支付。",
     pay_fee_note_open: "$4.90（原價 $9.90 五折）於確認後收取；療程費於店家支付。",
-    pay_fee_note_heum: "{fee} 為代辦費（原價 $9.90 五折），確認後收取。",
+    pay_fee_note_heum: "{fee} 為預約代辦費（原價 $9.90 五折），{dep} 為 Spa Heum 訂金（₩50,000），兩者都在時段確認後收取。訂金於到店支付療程費時全額扣除。",
     done_body: "已收到需求，正在致電店家。若時段可行會寄付款連結；若都不行則不收費。",
     flow1: "送出 — 免費",
     flow2: "我們用韓文致電",
@@ -1968,7 +1968,7 @@ const I18N_V14 = {
     refund_sub: "确认后才收费，无法确认则不收费。",
     pay_fee_note: "确认后收费；项目费在店家支付。",
     pay_fee_note_open: "$4.90（原价 $9.90 五折）于确认后收取；项目费在店家支付。",
-    pay_fee_note_heum: "{fee} 为代办费（原价 $9.90 五折），确认后收取。",
+    pay_fee_note_heum: "{fee} 为预约代办费（原价 $9.90 五折），{dep} 为 Spa Heum 定金（₩50,000），两者都在时段确认后收取。定金于到店支付项目费时全额扣除。",
     done_body: "已收到需求，正在致电店家。若时段可行会发送付款链接；若都不行则不收费。",
     flow1: "提交 — 免费",
     flow2: "我们用韩语致电",
@@ -3162,7 +3162,7 @@ window.__preview = {validate, collectBooking, submitRequest, showRequestDone, lo
   function track(name, params){
     try { if (typeof window.gtag === 'function') window.gtag('event', name, params); } catch(e){}
   }
-  var active = 0, last = Date.now(), marks = [10,30,60,120,300], sent = {};
+  var active = 0, last = Date.now(), marks = [10,30,60,120,300], sent = {}, exited = false;
   var maxPct = 0, deepest = '';
   var sections = Array.prototype.slice.call(document.querySelectorAll('.sec, .pay-card, .summary'));
   var names = ['contact','booking','times','extras','agree','pay','summary'];
@@ -3194,6 +3194,8 @@ window.__preview = {validate, collectBooking, submitRequest, showRequestDone, lo
     if (document.visibilityState === 'hidden'){ tick(); } else { last = Date.now(); }
   });
   function exit(){
+    if (exited) return;
+    exited = true;
     tick();
     track('page_exit', { time_on_page_s: Math.round(active/1000), max_scroll_pct: maxPct, deepest_section: deepest || 'top', page_path: location.pathname, transport_type: 'beacon' });
   }

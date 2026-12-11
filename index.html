@@ -1398,7 +1398,7 @@
   /* --- 5. 체류시간·스크롤·이탈 지점 --- */
   var started = Date.now(), active = 0, last = Date.now();
   var marks = [10,30,60,120,300], sent = {};
-  var maxPct = 0, maxY = 0, deepest = '';
+  var maxPct = 0, maxY = 0, deepest = '', exited = false;
   var sections = Array.prototype.slice.call(document.querySelectorAll('header, body > section'))
     .map(function(s, i){ return { el: s, name: s.id || ('section_' + i) }; });
   function pct(){
@@ -1434,6 +1434,8 @@
     if (document.visibilityState === 'hidden'){ tick(); } else { last = Date.now(); }
   });
   function exit(){
+    if (exited) return;
+    exited = true;
     tick();
     track('page_exit', { time_on_page_s: Math.round(active/1000), max_scroll_pct: maxPct, deepest_section: deepest || 'top', page_path: location.pathname, transport_type: 'beacon' });
   }
