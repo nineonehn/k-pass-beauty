@@ -751,6 +751,108 @@
     .hero-body .lead{font-size:15.5px;}
   }
 </style>
+
+<style id="kpb-v3-1212">
+/* =====================================================================
+   2026-12-12 — 가은님 피드백 3대 축 (랜딩: EN · JA · 繁 · 简 동일 구조)
+   ===================================================================== */
+
+/* ---------- 축2 ①: 누를 수 있는 것 = 버튼 ---------- */
+.cats .cat{
+  border:1.5px solid #DCD7C8; box-shadow:0 2px 0 0 rgba(18,21,26,.07);
+  transition:transform .1s ease, box-shadow .14s ease, border-color .15s ease, background .15s ease;
+}
+.cats .cat:hover{ border-color:#C3BCA8; }
+.cats .cat:active{ transform:translateY(2px); box-shadow:none; }
+.cats .cat[aria-selected="true"]{ border-color:var(--ink); box-shadow:0 2px 0 0 rgba(18,21,26,.4); }
+
+.seg button{ border:1.5px solid #DCD7C8; box-shadow:0 2px 0 0 rgba(18,21,26,.06); }
+.seg button:active{ transform:translateY(2px); box-shadow:none; }
+.seg button[aria-selected="true"]{ border-color:var(--ink); }
+
+.pbtn,.vpick{
+  background:#fff; color:var(--ink); border:1.5px solid var(--ink);
+  box-shadow:0 3px 0 0 rgba(18,21,26,.85);
+  transition:transform .1s ease, box-shadow .14s ease, background .15s ease;
+}
+.pbtn:hover,.vpick:hover{ background:#F7F4EC; }
+.pbtn:active,.vpick:active{ transform:translateY(3px); box-shadow:none; }
+.entry .cta{ box-shadow:0 3px 0 0 rgba(18,21,26,.85), 0 14px 26px -18px rgba(18,21,26,.6); }
+.entry .cta:active{ transform:translateY(3px); box-shadow:none; }
+.paste,#backToLink{ border-bottom:1.5px solid currentColor; text-decoration:none; }
+
+.area{ border:1.5px solid #E0DACC; box-shadow:0 2px 0 0 rgba(18,21,26,.05); }
+.area > summary{ transition:background .15s ease, transform .1s ease; }
+.area > summary:active{ transform:translateY(1px); }
+.picklinks a{ border:1.5px solid #DCD7C8; box-shadow:0 2px 0 0 rgba(18,21,26,.05); }
+.picklinks a:active{ transform:translateY(2px); box-shadow:none; }
+
+/* ---------- 축2 ②: 정보는 상자 대신 평면 ---------- */
+.guar .g3{ gap:0; }
+.guar .gi{
+  background:none; border:0; border-left:1px solid rgba(18,21,26,.10);
+  border-radius:0; padding:0 6px; box-shadow:none; text-align:center;
+}
+.guar .gi:first-child{ border-left:0; }
+.guar .gi b{ font-size:11px; }
+.guar .gi span{ font-size:11.5px; }
+.hero-tags span{ background:none; border:0; padding:0 10px 0 0; letter-spacing:.18em; }
+.hero-tags span + span{ position:relative; padding-left:10px; }
+.hero-tags span + span::before{ content:"·"; position:absolute; left:0; opacity:.5; }
+.trustline span{ background:none; border:0; border-left:1px solid var(--line); border-radius:0; padding:0 0 0 10px; }
+.trustline span:first-child{ border-left:0; padding-left:0; }
+.vs .vstag{ background:none; border:0; border-left:2px solid var(--ink); border-radius:0; padding:1px 0 1px 8px; }
+.vs .ours .vstag{ color:var(--ink); }
+.vs-close{ background:none; border:0; border-top:1px solid var(--line); border-radius:0; padding:14px 0 0; }
+
+/* 히어로 아래 '정직한 평가' 1줄 — 상자가 아닌 각주형 텍스트 */
+.proofnote{ margin-top:9px; font-size:11px; line-height:1.55; color:var(--sub); text-align:center; }
+/* ---------- 축1: 검증 매장 필터 (지역 칩) ---------- */
+.kfilters{ margin-top:14px; padding:12px 0 0; border-top:1px solid var(--line); }
+.kf-row{ display:flex; align-items:center; flex-wrap:wrap; gap:7px 8px; }
+.kf-lbl{ font-size:10.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--sub); }
+.kf-chips{ display:flex; flex-wrap:wrap; gap:6px; }
+.kfchip{
+  appearance:none; -webkit-appearance:none; font-family:inherit; cursor:pointer;
+  border:1.5px solid #DCD7C8; background:#fff; color:var(--ink2);
+  border-radius:999px; padding:7px 12px; font-size:12.5px; font-weight:700; letter-spacing:-.01em;
+  box-shadow:0 2px 0 0 rgba(18,21,26,.06);
+  transition:transform .1s ease, box-shadow .14s ease, background .15s ease, color .15s, border-color .15s;
+}
+.kfchip:active{ transform:translateY(2px); box-shadow:none; }
+.kfchip.is-on{ background:var(--ink); border-color:var(--ink); color:#fff; box-shadow:0 2px 0 0 rgba(18,21,26,.45); }
+.kf-count{ margin-left:auto; font-size:11.5px; font-weight:750; color:var(--sub); }
+.kfempty{
+  margin:12px 0 0; padding:13px 0 0; border-top:1px dashed var(--line);
+  font-size:12.5px; line-height:1.6; color:var(--sub);
+}
+.kfempty .kf-empty-btn{
+  appearance:none; border:0; background:none; padding:0; font-family:inherit; cursor:pointer;
+  font-size:12.5px; font-weight:800; color:var(--ink); border-bottom:1.5px solid currentColor;
+}
+.vcard.is-hidden{ display:none !important; }
+.vcard.is-match{ border-color:#BFD6C9; box-shadow:0 0 0 3px rgba(78,96,80,.09); }
+.area .abtn{
+  appearance:none; -webkit-appearance:none; font-family:inherit; cursor:pointer;
+  margin:14px 0 0; border:1.5px solid #DCD7C8; background:#fff; color:var(--ink);
+  border-radius:10px; padding:9px 12px; font-size:12px; font-weight:750; display:block; width:100%;
+  box-shadow:0 2px 0 0 rgba(18,21,26,.06); transition:transform .1s ease, box-shadow .14s ease;
+}
+.area .abtn:active{ transform:translateY(2px); box-shadow:none; }
+
+/* ---------- 축3: 신뢰 블록 ---------- */
+.trustblock{ margin-top:30px; padding:22px 0 0; border-top:1px solid var(--line); }
+.trustblock h2{ font-size:16px; font-weight:800; letter-spacing:-.02em; margin:0; }
+.trustblock ul{ list-style:none; margin:11px 0 0; padding:0; display:grid; gap:9px; }
+.trustblock li{ position:relative; padding-left:17px; font-size:12.5px; line-height:1.62; color:var(--sub); }
+.trustblock li::before{
+  content:""; position:absolute; left:2px; top:7px; width:7px; height:4px;
+  border-left:1.5px solid #4E6050; border-bottom:1.5px solid #4E6050;
+  transform:rotate(-45deg);
+}
+.trustblock li b{ color:var(--ink2); font-weight:750; }
+.trustblock a{ color:var(--ink2); font-weight:700; text-decoration:none; border-bottom:1px solid rgba(18,21,26,.25); }
+</style>
 </head>
 <body>
 
@@ -784,6 +886,7 @@
         <div class="gi"><b>Cancel by day before</b><span>100% refund</span></div>
       </div>
       <p class="gsub">No Korean number · WhatsApp or email only · Card or PayPal</p>
+      <p class="proofnote">Ratings on this page are each shop’s own Google rating, credited to its Google Maps listing. No bought reviews, no invented testimonials.</p>
     </div>
 
     <section class="partners" id="partners" aria-label="Partner shops">
@@ -874,8 +977,9 @@
         <h2>Verified by us</h2>
         <p>5 shops · prices and hours checked Nov–Dec 2026</p>
       </div>
+      <div class="kfilters" id="kFilters" role="group" aria-label="Area" data-tpl-one="{n} shop" data-tpl-many="{n} shops"><div class="kf-row"><span class="kf-lbl">Area</span><div class="kf-chips"><button type="button" class="kfchip is-on" data-farea="all">Anywhere</button><button type="button" class="kfchip" data-farea="gangnam">Gangnam</button><button type="button" class="kfchip" data-farea="hongdae">Hongdae</button><button type="button" class="kfchip" data-farea="myeongdong">Myeongdong</button><button type="button" class="kfchip" data-farea="seongsu">Seongsu</button></div><span class="kf-count" id="kfCount"></span></div></div><p class="kfempty" id="kfEmpty" hidden>No verified partner in <b>{what}</b> yet. That doesn’t stop us — paste the shop you saved and we call them in Korean. <button type="button" class="kf-empty-btn" id="kfGoLink">Send the shop link</button></p>
       <div class="cards">
-        <article class="vcard" data-cat="hair">
+        <article class="vcard" data-cat="hair" data-area="gangnam">
           <div class="vthumb"><img src="assets/shops/my-spring/4.jpg" width="800" height="604" alt="MY SPRING, HAIR shop front in Sinsa with the cut menu in the window." loading="lazy" decoding="async"></div>
           <div class="vtop">
             <span class="vth" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.4" cy="17.6" r="2.7"/><circle cx="17.6" cy="17.6" r="2.7"/><path d="M8.4 15.5 18.2 4.6"/><path d="M15.6 15.5 5.8 4.6"/></svg></span>
@@ -890,7 +994,7 @@
           <p class="vmore">One chair, one stylist — 2 min from Sinsa station, and you explain the cut yourself. Perm and colour are priced by hair length on the day. Our regular Gangnam shop.</p>
           <a class="vpick" href="/book?lang=en&shop=MY%20SPRING%2C%20HAIR&amp;cat=hair" data-keep-ref data-cta="shop_mybom">Choose this shop <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
         </article>
-        <article class="vcard" data-cat="headspa">
+        <article class="vcard" data-cat="headspa" data-area="hongdae">
           <div class="vtop">
             <span class="vth" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.9c2.7 3.4 4.5 6 4.5 8.5a4.5 4.5 0 0 1-9 0c0-2.5 1.8-5.1 4.5-8.5Z"/><path d="M6.4 18.6c1.3-1.2 2.5-1.2 3.8 0s2.5 1.2 3.8 0 2.5-1.2 3.8 0"/><path d="M8.6 21.4c1-.9 1.9-.9 2.9 0s1.9.9 2.9 0"/></svg></span>
             <div style="min-width:0">
@@ -903,7 +1007,7 @@
           <p class="vmore">194 m from Ewha station exit 6. Scalp diagnosis is inside the consultation; a detailed check is +₩20,000. The director reads your written intake form, so we translate it before you arrive.</p>
           <a class="vpick" href="/book?lang=en&shop=Hyun%20Scalp%2C%20Ewha&amp;cat=headspa" data-keep-ref data-cta="shop_hyunscalp">Choose this shop <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
         </article>
-        <article class="vcard" data-cat="scrub">
+        <article class="vcard" data-cat="scrub" data-area="gangnam">
           <div class="vthumb"><img src="assets/shops/spa-heum/1.jpg" width="800" height="1067" alt="A private scrub room at Spa Heum with the treatment table." loading="lazy" decoding="async"></div>
           <div class="vtop">
             <span class="vth" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.6"/><circle cx="9.5" cy="10.3" r=".85" fill="currentColor" stroke="none"/><circle cx="14.5" cy="10.3" r=".85" fill="currentColor" stroke="none"/><circle cx="12" cy="12.5" r=".85" fill="currentColor" stroke="none"/><circle cx="9.5" cy="14.7" r=".85" fill="currentColor" stroke="none"/><circle cx="14.5" cy="14.7" r=".85" fill="currentColor" stroke="none"/></svg></span>
@@ -918,7 +1022,7 @@
           <p class="vmore">Private rooms; foreign guests get weekday 12:00–17:00 first. You choose soft, medium or strong pressure in writing — we pass it on in Korean.</p>
           <a class="vpick" href="/book?lang=en&shop=Spa%20Heum&amp;cat=scrub" data-keep-ref data-cta="shop_heum">Choose this shop <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
         </article>
-        <article class="vcard" data-cat="nail">
+        <article class="vcard" data-cat="nail" data-area="hongdae">
           <div class="vtop">
             <span class="vth" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.2" y="9" width="7.6" height="11.4" rx="2.6"/><path d="M10.3 9V7.1h3.4V9"/><rect x="10.4" y="2.8" width="3.2" height="4.3" rx="1.2"/></svg></span>
             <div style="min-width:0">
@@ -931,7 +1035,7 @@
           <p class="vmore">Hongdae station exit 3, 335 m. Slots at 11:00, 12:45, 15:10, 17:00 and 19:00 — the shop confirms on KakaoTalk, usually within an hour. A ₩20,000 deposit is collected with your booking and settled to the shop in one go.</p>
           <a class="vpick" href="/book?lang=en&shop=Nail%20Yellu&amp;cat=nail" data-keep-ref data-cta="shop_nailyellu">Choose this shop <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
         </article>
-        <article class="vcard zh-hide" data-cat="esthetic">
+        <article class="vcard zh-hide" data-cat="esthetic" data-area="gangnam">
           <div class="vthumb"><img src="assets/shops/reen/5.jpg" width="800" height="1067" alt="A treatment room at Re & Aesthetic with two beds and facial equipment." loading="lazy" decoding="async"></div>
           <div class="vtop">
             <span class="vth" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.1" y="5.6" width="9.8" height="2.8" rx="1.3"/><path d="M5.9 10.2h12.2v7.1a2.8 2.8 0 0 1-2.8 2.8H8.7a2.8 2.8 0 0 1-2.8-2.8z"/><path d="m18.6 3.5.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z"/></svg></span>
@@ -1079,7 +1183,7 @@
           </span>
           <span class="aicon" aria-hidden="true"></span>
         </summary>
-        <div class="abody">
+        <div class="abody"><button type="button" class="abtn" data-farea="hongdae">Show the verified shops in this area →</button>
         <div class="shop">
           <div class="sname">Head Spa Seoul <span>헤드스파서울</span></div>
           <div class="stype">Head spa · private 1:1 room · English spoken</div>
@@ -1113,7 +1217,7 @@
           </span>
           <span class="aicon" aria-hidden="true"></span>
         </summary>
-        <div class="abody">
+        <div class="abody"><button type="button" class="abtn" data-farea="myeongdong">Show the verified shops in this area →</button>
         <div class="shop">
           <div class="sname">La:Hin <span>세신샵 라힌</span></div>
           <div class="stype">Korean scrub (seshin) · women only · private rooms</div>
@@ -1147,7 +1251,7 @@
           </span>
           <span class="aicon" aria-hidden="true"></span>
         </summary>
-        <div class="abody">
+        <div class="abody"><button type="button" class="abtn" data-farea="seongsu">Show the verified shops in this area →</button>
         <div class="shop">
           <div class="sname">Seongsu Salon <span>성수살롱</span></div>
           <div class="stype">Hair · one stylist · Korean only</div>
@@ -1181,7 +1285,7 @@
           </span>
           <span class="aicon" aria-hidden="true"></span>
         </summary>
-        <div class="abody">
+        <div class="abody"><button type="button" class="abtn" data-farea="gangnam">Show the verified shops in this area →</button>
         <div class="shop">
           <div class="sname">MY SPRING, HAIR <span>나의봄헤어</span></div>
           <div class="stype">Hair · private 1:1 · English spoken</div>
@@ -1463,10 +1567,12 @@
 </section>
 
 <section id="booking-guides"><div class="wrap"><div class="kicker">Booking guides</div><h2>Book local Seoul beauty appointments in English</h2><p class="sub">Independent booking help for Seoul salons and spas. Send a link and two times.</p><div class="two"><div class="card"><h3><a href="guides/seoul-beauty-reservation-en.html" data-keep-ref>How to book a Korean head spa without a Korean phone number</a></h3></div><div class="card"><h3><a href="guides/seoul-beauty-reservation-ja.html" hreflang="ja" data-keep-ref>韓国ヘッドスパ・美容室の予約を、日本語だけで終わらせる（日本語）</a></h3></div><div class="card"><h3><a href="guides/seoul-beauty-reservation-zh.html" hreflang="zh-Hant" data-keep-ref>韓國頭皮SPA、美髮沙龍怎麼預約？沒有韓國手機號碼也能訂到位（中文・繁體）</a></h3></div><div class="card"><h3><a href="guides/seoul-beauty-reservation-zh-hans.html" hreflang="zh-Hans" data-keep-ref>韩国头皮SPA、美发沙龙怎么预约？没有韩国手机号也能订到（中文・简体）</a></h3></div><div class="card"><h3><a href="guides/hair-salon-without-korean-phone.html" data-keep-ref>How to book a Seoul hair salon without a Korean phone number</a></h3></div><div class="card"><h3><a href="guides/head-spa-booking.html" data-keep-ref>How to book a head spa in Seoul</a></h3></div><div class="card"><h3><a href="guides/private-korean-scrub.html" data-keep-ref>How to book a private Korean body scrub in Seoul</a></h3></div><div class="card"><h3><a href="guides/korean-beauty-booking-options.html" data-keep-ref>Korean beauty booking options for tourists in Seoul</a></h3></div></div></div></section>
+<div class="trustblock" id="trustBlock"><h2>Who you are booking with</h2><ul><li><b>K-Pass Beauty</b> is a booking desk run by <b>FUKU Market</b>, a registered Korean business (No. 662-38-01061) in Seoul. We are not the salon.</li><li><b>$0 today.</b> Sending a request costs nothing. The booking fee is charged only after one of your times is confirmed — if none can be confirmed, <b>you are never charged</b>.</li><li><b>Cancel by the day before</b> and the booking fee is refunded in full. At Spa Heum the ₩50,000 deposit follows the same day-before rule.</li><li><b>Real people, 09:00–22:00 KST daily.</b> <a href="mailto:hello@kpassbeauty.com">hello@kpassbeauty.com</a> · <a href="https://instagram.com/kpassbeauty.seoul" target="_blank" rel="noopener">@kpassbeauty.seoul</a></li><li><b>Reviews, honestly.</b> We do not publish invented reviews or pay for ratings. Every rating on this site is the shop’s own Google rating, credited to its Google Maps listing.</li></ul></div>
 <footer>
   <div class="wrap">
     <b>K-Pass Beauty</b> — booking assistance for hair salons, personal-colour studios, head spas, nails, private Korean scrubs and K-wellness spas in Seoul.<br>
-    Seoul, Republic of Korea · <a href="mailto:hello@kpassbeauty.com">hello@kpassbeauty.com</a> · Business registration 662-38-01061 (Bogeo Market)<br>
+    Seoul, Republic of Korea · a booking desk run by <b>FUKU Market</b> · Business No. 662-38-01061<br>
+    <a href="mailto:hello@kpassbeauty.com">hello@kpassbeauty.com</a> · <a href="https://instagram.com/kpassbeauty.seoul" target="_blank" rel="noopener">@kpassbeauty.seoul</a> · 09:00–22:00 KST<br>
     <p class="disclaimer">We are an independent booking service and are not affiliated with, endorsed by, or acting as an agent of any venue named on this page. KakaoTalk, Naver and Instagram are trademarks of their respective owners; we are not affiliated with or endorsed by them. Venue prices, availability, tattoos, clothing and same-sex therapist policies are set by each venue and confirmed case by case. Treatment fees are paid directly to the venue. We do not provide medical, therapeutic or diagnostic services and make no health claims. Booking fees are charged for reservation assistance only; no payment is ever requested if we cannot confirm any of the times you requested.</p>
   </div>
 </footer>
@@ -1749,6 +1855,8 @@
       var v = (link.value || '').trim();
       if (v) q.push('shop=' + encodeURIComponent(v.slice(0, 200)));
       if (curCat) q.push('cat=' + encodeURIComponent(curCat));
+      /* 2026-12-12 v3 — 지역 필터도 /book 으로 함께 넘긴다(추천 지역 라디오 프리필). */
+      if (window.__kpbArea) q.push('area=' + encodeURIComponent(window.__kpbArea));
       if (ref) q.push('ref=' + encodeURIComponent(ref));
       return '/book' + (q.length ? '?' + q.join('&') : '');
     }
@@ -1852,6 +1960,102 @@
       box.appendChild(img);
     });
   });
+})();
+</script>
+<script>
+/* =====================================================================
+   2026-12-12 v3 — 축1: 카테고리·지역 선택이 실제로 목록을 거른다.
+   · 상단 카테고리 타일(.cat) = 분야 선택 (기존 동작 유지 + 목록 필터)
+   · 목록 위 지역 칩(.kfchip) = 지역 필터
+   · 고른 조건은 Continue(/book) 링크의 cat=·area= 로 실려 간다.
+   ===================================================================== */
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#verified-shops .vcard'));
+  var bar = document.getElementById('kFilters');
+  if (!cards.length || !bar) return;
+  var chips = Array.prototype.slice.call(bar.querySelectorAll('.kfchip'));
+  var countEl = document.getElementById('kfCount');
+  var emptyEl = document.getElementById('kfEmpty');
+  var tplOne = bar.getAttribute('data-tpl-one') || '{n}';
+  var tplMany = bar.getAttribute('data-tpl-many') || '{n}';
+  var catTiles = Array.prototype.slice.call(document.querySelectorAll('.cats .cat'));
+  var curCat = '', curArea = '';
+
+  function labelFor(k) {
+    for (var i = 0; i < chips.length; i++) if (chips[i].getAttribute('data-farea') === k) return chips[i].textContent;
+    return '';
+  }
+  function apply() {
+    var n = 0;
+    cards.forEach(function (k) {
+      var okCat = !curCat || k.getAttribute('data-cat') === curCat;
+      var okArea = !curArea || k.getAttribute('data-area') === curArea;
+      var show = okCat && okArea;
+      k.classList.toggle('is-hidden', !show);
+      k.classList.toggle('is-match', show && !!(curCat || curArea));
+      if (show) n++;
+    });
+    if (countEl) countEl.textContent = (n === 1 ? tplOne : tplMany).replace('{n}', n);
+    if (emptyEl) {
+      if (n === 0) {
+        var what = curCat ? (catTiles.filter(function (c) { return c.getAttribute('data-cat') === curCat; })[0] || {})
+                              .getAttribute('data-label') || '' : '';
+        if (curArea) what = (what ? what + ' · ' : '') + labelFor(curArea);
+        emptyEl.innerHTML = emptyEl.innerHTML.replace(/<b>.*?<\/b>/, '<b>' + (what || '') + '</b>');
+        emptyEl.hidden = false;
+      } else {
+        emptyEl.hidden = true;
+      }
+    }
+  }
+  /* 상단 카테고리 타일 클릭 → 목록 필터 (기존 setCat 뒤에 실행된다) */
+  catTiles.forEach(function (c) {
+    c.addEventListener('click', function () {
+      curCat = c.getAttribute('data-cat') || '';
+      apply();
+    });
+  });
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      curArea = (c.getAttribute('data-farea') === 'all') ? '' : c.getAttribute('data-farea');
+      chips.forEach(function (x) { x.classList.toggle('is-on', x === c); });
+      window.__kpbArea = curArea; apply(); refreshCTA();
+    });
+  });
+  /* 지역이 바뀌면 Continue(/book) 링크를 다시 계산한다 — 랜딩의 syncCta 는 링크 입력·분야 선택에서만 돌기 때문. */
+  function refreshCTA() {
+    var link = document.getElementById('f-shoplink');
+    if (link) { try { link.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {} }
+  }
+  /* 빈 결과 → '찾은 매장 링크 보내기' : 링크 입력으로 데려간다 */
+  var go = document.getElementById('kfGoLink');
+  if (go) go.addEventListener('click', function () {
+    var inp = document.getElementById('f-shoplink');
+    if (inp) { inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(function(){ try { inp.focus({ preventScroll: true }); } catch (e) {} }, 420); }
+  });
+  /* 지역 아코디언의 '이 지역 매장 보기' → 필터 적용 + 목록으로 스크롤 */
+  Array.prototype.slice.call(document.querySelectorAll('.area .abtn')).forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      var a = b.getAttribute('data-farea');
+      chips.forEach(function (x) { x.classList.toggle('is-on', x.getAttribute('data-farea') === a); });
+      curArea = (a === 'all') ? '' : a;
+      window.__kpbArea = curArea; apply(); refreshCTA();
+      var sec = document.getElementById('verified-shops');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  window.__kpbFilter = function (cat, area) {
+    if (typeof cat === 'string') curCat = cat;
+    if (typeof area === 'string') {
+      curArea = (area === 'all') ? '' : area;
+      chips.forEach(function (x) { x.classList.toggle('is-on', x.getAttribute('data-farea') === (area || 'all')); });
+    }
+    apply();
+    window.__kpbArea = curArea;
+    return { cat: curCat, area: curArea, shown: cards.filter(function (k) { return !k.classList.contains('is-hidden'); }).length };
+  };
+  apply();
 })();
 </script>
 </body>
