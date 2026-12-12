@@ -391,8 +391,10 @@
   .topbar .brand i{background:var(--accent);}
 
   /* ---------- hero ---------- */
-  .hero{position:relative; overflow:hidden; display:flex; align-items:flex-end; background:#2E342E; color:#fff; isolation:isolate;}
+  .hero{position:relative; overflow:hidden; display:flex; align-items:flex-end; background:#2E342E; color:#fff; isolation:isolate; aspect-ratio:16/9;}
   .wrap > .hero{margin:0 -20px;}
+  /* 2026-12-12: 4개 국어 히어로 프레임 통일 — 모든 언어가 같은 사진을 같은 16:9 크롭으로 보여 준다 */
+  header > .hero{max-width:640px; margin-left:auto; margin-right:auto;}
   .hero-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 38%; z-index:0;}
   .hero-scrim{position:absolute; inset:0; z-index:1;
     background:linear-gradient(180deg, rgba(26,30,26,.46) 0%, rgba(26,30,26,.06) 26%, rgba(24,28,24,.52) 72%, rgba(18,22,18,.88) 100%);}
@@ -454,10 +456,10 @@
     .hero--strip .hero-inner{min-height:210px;}
   }
   @media (min-width:900px){
-    .hero{min-height:420px; align-items:flex-end;}
+    .hero{align-items:flex-end;}
     .hero-inner{max-width:960px; min-height:0; padding:30px 40px 34px;}
     .hero--strip .hero-inner{min-height:230px;}
-    .hero h1{font-size:clamp(38px,3.4vw,52px); max-width:780px; margin-top:28px;}
+    .hero h1{font-size:clamp(30px,2.6vw,36px); max-width:600px; margin-top:24px;}
     .hero--strip .hero h1{font-size:clamp(24px,2vw,30px);}
     .hero-img{object-position:62% 44%;}
     .badge{font-size:12.5px; padding:8px 15px 8px 12px;}
@@ -871,7 +873,7 @@
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="wrap hero-inner">
       <div class="hero-tags"><span>K-Pass Beauty</span><span>Seoul</span></div>
-      <h1>Book Seoul’s <em>private Korean scrub</em> &amp; Gangnam skincare — no Korean phone needed.</h1>
+      <h1>Book Seoul’s <em>private Korean scrub</em> &amp; skincare — no Korean phone needed.</h1>
       <p class="badge"><span><b>Free to request</b> · $4.90 after we confirm <em class="off">-50%</em></span></p>
     </div>
   </div>
@@ -886,7 +888,7 @@
         <div class="gi"><b>Cancel by day before</b><span>100% refund</span></div>
       </div>
       <p class="gsub">No Korean number · WhatsApp or email only · Card or PayPal</p>
-      <p class="proofnote">Ratings on this page are each shop’s own Google rating, credited to its Google Maps listing. No bought reviews, no invented testimonials.</p>
+      <p class="proofnote">Ratings on this page are each shop’s own Google or Naver rating, credited to that listing. No bought reviews, no invented testimonials.</p>
     </div>
 
     <section class="partners" id="partners" aria-label="Partner shops">
@@ -995,6 +997,7 @@
           <a class="vpick" href="/book?lang=en&shop=MY%20SPRING%2C%20HAIR&amp;cat=hair" data-keep-ref data-cta="shop_mybom">Choose this shop <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
         </article>
         <article class="vcard" data-cat="headspa" data-area="hongdae">
+          <div class="vthumb"><img src="assets/shops/hyun-scalp/1.jpg" width="800" height="800" alt="A treatment chair and the product shelves in a private head-spa room at Hyun Scalp, Ewha." loading="lazy" decoding="async"></div>
           <div class="vtop">
             <span class="vth" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.9c2.7 3.4 4.5 6 4.5 8.5a4.5 4.5 0 0 1-9 0c0-2.5 1.8-5.1 4.5-8.5Z"/><path d="M6.4 18.6c1.3-1.2 2.5-1.2 3.8 0s2.5 1.2 3.8 0 2.5-1.2 3.8 0"/><path d="M8.6 21.4c1-.9 1.9-.9 2.9 0s1.9.9 2.9 0"/></svg></span>
             <div style="min-width:0">
@@ -1003,6 +1006,7 @@
           </div>
           <p class="vmeta">Head spa &amp; scalp · Ewha, Mapo</p>
           <p class="vprice">30 min ₩50,000 <small>· 70 min ₩133,000</small></p>
+          <p class="vrate"><b>5.0 ★</b> Shop’s Naver rating · 279 Naver reviews</p>
           <div class="vbadges"><span class="bd sage">Deposit waived</span><span class="bd">1:1 director</span><span class="bd d">Max 4 a day</span><span class="bd d">Closed Sun</span></div>
           <p class="vmore">194 m from Ewha station exit 6. Scalp diagnosis is inside the consultation; a detailed check is +₩20,000. The director reads your written intake form, so we translate it before you arrive.</p>
           <a class="vpick" href="/book?lang=en&shop=Hyun%20Scalp%2C%20Ewha&amp;cat=headspa" data-keep-ref data-cta="shop_hyunscalp">Choose this shop <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
@@ -1023,6 +1027,7 @@
           <a class="vpick" href="/book?lang=en&shop=Spa%20Heum&amp;cat=scrub" data-keep-ref data-cta="shop_heum">Choose this shop <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
         </article>
         <article class="vcard" data-cat="nail" data-area="hongdae">
+          <div class="vthumb"><img src="assets/shops/nail-yellu/1.jpg" width="800" height="450" alt="The nail station and polish wall inside Nail Yellu, Hongdae." loading="lazy" decoding="async"></div>
           <div class="vtop">
             <span class="vth" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.2" y="9" width="7.6" height="11.4" rx="2.6"/><path d="M10.3 9V7.1h3.4V9"/><rect x="10.4" y="2.8" width="3.2" height="4.3" rx="1.2"/></svg></span>
             <div style="min-width:0">
@@ -1031,6 +1036,7 @@
           </div>
           <p class="vmeta">Nail art · Hongdae, Mapo</p>
           <p class="vprice">Hand art ₩88,000 <small>· feet ₩83,000</small></p>
+          <p class="vrate"><b>5.0 ★</b> Shop’s Google rating · 1 Google review</p>
           <div class="vbadges"><span class="bd sage">KakaoTalk reply same day</span><span class="bd">Up to 3 at once</span><span class="bd d">Closed Sun</span></div>
           <p class="vmore">Hongdae station exit 3, 335 m. Slots at 11:00, 12:45, 15:10, 17:00 and 19:00 — the shop confirms on KakaoTalk, usually within an hour. A ₩20,000 deposit is collected with your booking and settled to the shop in one go.</p>
           <a class="vpick" href="/book?lang=en&shop=Nail%20Yellu&amp;cat=nail" data-keep-ref data-cta="shop_nailyellu">Choose this shop <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
@@ -1051,6 +1057,7 @@
           <a class="vpick" href="/book?lang=en&shop=Reen&amp;cat=esthetic" data-keep-ref data-cta="shop_reen">Choose this shop <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
         </article>
       </div>
+      <p class="galnote" style="margin:10px 2px 0">Photos from each shop’s Google Maps or Naver Place listing · the rating shown is that shop’s own rating, not a K-Pass review.</p>
       <p class="altline">Your shop isn't here? <button type="button" id="backToLink">Send the link you saved</button> — that is the normal case.</p>
     </section>
   </div>
@@ -1120,7 +1127,7 @@
   <div class="wrap">
     <div class="kicker">Editor’s pick · Hair &amp; head spa</div>
     <h2>No salon in mind? Start here.</h2>
-    <p class="sub">The Gangnam salon we book first — one chair, English at the chair.</p>
+    <p class="sub">Our regular salon in Sinsa — one chair, English at the chair.</p>
 
     <div class="pick">
       <span class="ribbon">Recommended by us</span>
@@ -1567,7 +1574,7 @@
 </section>
 
 <section id="booking-guides"><div class="wrap"><div class="kicker">Booking guides</div><h2>Book local Seoul beauty appointments in English</h2><p class="sub">Independent booking help for Seoul salons and spas. Send a link and two times.</p><div class="two"><div class="card"><h3><a href="guides/seoul-beauty-reservation-en.html" data-keep-ref>How to book a Korean head spa without a Korean phone number</a></h3></div><div class="card"><h3><a href="guides/seoul-beauty-reservation-ja.html" hreflang="ja" data-keep-ref>韓国ヘッドスパ・美容室の予約を、日本語だけで終わらせる（日本語）</a></h3></div><div class="card"><h3><a href="guides/seoul-beauty-reservation-zh.html" hreflang="zh-Hant" data-keep-ref>韓國頭皮SPA、美髮沙龍怎麼預約？沒有韓國手機號碼也能訂到位（中文・繁體）</a></h3></div><div class="card"><h3><a href="guides/seoul-beauty-reservation-zh-hans.html" hreflang="zh-Hans" data-keep-ref>韩国头皮SPA、美发沙龙怎么预约？没有韩国手机号也能订到（中文・简体）</a></h3></div><div class="card"><h3><a href="guides/hair-salon-without-korean-phone.html" data-keep-ref>How to book a Seoul hair salon without a Korean phone number</a></h3></div><div class="card"><h3><a href="guides/head-spa-booking.html" data-keep-ref>How to book a head spa in Seoul</a></h3></div><div class="card"><h3><a href="guides/private-korean-scrub.html" data-keep-ref>How to book a private Korean body scrub in Seoul</a></h3></div><div class="card"><h3><a href="guides/korean-beauty-booking-options.html" data-keep-ref>Korean beauty booking options for tourists in Seoul</a></h3></div></div></div></section>
-<div class="trustblock" id="trustBlock"><h2>Who you are booking with</h2><ul><li><b>K-Pass Beauty</b> is a booking desk run by <b>FUKU Market</b>, a registered Korean business (No. 662-38-01061) in Seoul. We are not the salon.</li><li><b>$0 today.</b> Sending a request costs nothing. The booking fee is charged only after one of your times is confirmed — if none can be confirmed, <b>you are never charged</b>.</li><li><b>Cancel by the day before</b> and the booking fee is refunded in full. At Spa Heum the ₩50,000 deposit follows the same day-before rule.</li><li><b>Real people, 09:00–22:00 KST daily.</b> <a href="mailto:hello@kpassbeauty.com">hello@kpassbeauty.com</a> · <a href="https://instagram.com/kpassbeauty.seoul" target="_blank" rel="noopener">@kpassbeauty.seoul</a></li><li><b>Reviews, honestly.</b> We do not publish invented reviews or pay for ratings. Every rating on this site is the shop’s own Google rating, credited to its Google Maps listing.</li></ul></div>
+<div class="trustblock" id="trustBlock"><h2>Who you are booking with</h2><ul><li><b>K-Pass Beauty</b> is a booking desk run by <b>FUKU Market</b>, a registered Korean business (No. 662-38-01061) in Seoul. We are not the salon.</li><li><b>$0 today.</b> Sending a request costs nothing. The booking fee is charged only after one of your times is confirmed — if none can be confirmed, <b>you are never charged</b>.</li><li><b>Cancel by the day before</b> and the booking fee is refunded in full. At Spa Heum the ₩50,000 deposit follows the same day-before rule.</li><li><b>Real people, 09:00–22:00 KST daily.</b> <a href="mailto:hello@kpassbeauty.com">hello@kpassbeauty.com</a> · <a href="https://instagram.com/kpassbeauty.seoul" target="_blank" rel="noopener">@kpassbeauty.seoul</a></li><li><b>Reviews, honestly.</b> We do not publish invented reviews or pay for ratings. Every rating on this site is the shop’s own Google or Naver rating, credited to that listing.</li></ul></div>
 <footer>
   <div class="wrap">
     <b>K-Pass Beauty</b> — booking assistance for hair salons, personal-colour studios, head spas, nails, private Korean scrubs and K-wellness spas in Seoul.<br>

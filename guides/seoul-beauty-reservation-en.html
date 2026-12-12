@@ -401,8 +401,10 @@
   .topbar .brand i{background:var(--accent);}
 
   /* ---------- hero ---------- */
-  .hero{position:relative; overflow:hidden; display:flex; align-items:flex-end; background:#2E342E; color:#fff; isolation:isolate;}
+  .hero{position:relative; overflow:hidden; display:flex; align-items:flex-end; background:#2E342E; color:#fff; isolation:isolate; aspect-ratio:16/9;}
   .wrap > .hero{margin:0 -20px;}
+  /* 2026-12-12: 4개 국어 히어로 프레임 통일 — 모든 언어가 같은 사진을 같은 16:9 크롭으로 보여 준다 */
+  header > .hero{max-width:640px; margin-left:auto; margin-right:auto;}
   .hero-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 38%; z-index:0;}
   .hero-scrim{position:absolute; inset:0; z-index:1;
     background:linear-gradient(180deg, rgba(26,30,26,.46) 0%, rgba(26,30,26,.06) 26%, rgba(24,28,24,.52) 72%, rgba(18,22,18,.88) 100%);}
@@ -464,7 +466,7 @@
     .hero--strip .hero-inner{min-height:210px;}
   }
   @media (min-width:900px){
-    .hero{min-height:420px; align-items:flex-end;}
+    .hero{align-items:flex-end;}
     .hero-inner{max-width:960px; min-height:0; padding:30px 40px 34px;}
     .hero--strip .hero-inner{min-height:230px;}
     .hero h1{font-size:clamp(38px,3.4vw,52px); max-width:780px; margin-top:28px;}

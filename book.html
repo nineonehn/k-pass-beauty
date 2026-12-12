@@ -832,7 +832,7 @@ body.lite-mode .sh-zero{ font-size:11.5px; margin-top:5px; }
     </div>
     <div class="ptop-cell">
       <span class="k" data-i18n="pt_fee_k">Booking fee, after we confirm</span>
-      <b><span data-i18n="pt_fee_v">$4.90</span><s data-i18n="pt_fee_was">$9.90</s><em class="off" data-i18n="off_50">-50%</em></b>
+      <b><span id="ptFeeV" data-i18n="pt_fee_v">$4.90</span><s id="ptFeeWas" data-i18n="pt_fee_was">$9.90</s><em id="ptOff50" class="off" data-i18n="off_50">-50%</em></b>
       <span class="s" data-i18n="pt_fee_s">Open special at Spa Heum, MY SPRING &amp; Re &amp; Aesthetic until 8 Jan 2027 · $9.90 elsewhere</span>
     </div>
     <div class="ptop-cell" id="ptDepCell">
@@ -1354,7 +1354,7 @@ body.lite-mode .sh-zero{ font-size:11.5px; margin-top:5px; }
     <li data-i18n-html="trust_money"><b>$0 today.</b> Nothing is charged when you send a request. The booking fee is charged only after one of your times is confirmed — and if none can be confirmed, <b>you are never charged</b>.</li>
     <li data-i18n-html="trust_cancel"><b>Cancel by the day before</b> your visit: the booking fee is refunded in full. At Spa Heum the ₩50,000 deposit is refunded in full with the same day-before rule.</li>
     <li><b data-i18n="trust_contact_h">Real people, 09:00–22:00 KST daily.</b> <a href="mailto:hello@kpassbeauty.com">hello@kpassbeauty.com</a> · <a href="https://instagram.com/kpassbeauty.seoul" target="_blank" rel="noopener">@kpassbeauty.seoul</a></li>
-    <li class="tb-honest" data-i18n-html="trust_reviews"><b>Reviews, honestly.</b> We do not publish invented reviews or pay for ratings. Every rating on this site is the shop’s own Google rating, credited to its Google Maps listing.</li>
+    <li class="tb-honest" data-i18n-html="trust_reviews"><b>Reviews, honestly.</b> We do not publish invented reviews or pay for ratings. Every rating on this site is the shop’s own Google or Naver rating, credited to that listing.</li>
   </ul>
 </section>
 
@@ -2508,9 +2508,10 @@ const I18N_V2 = {
     sh_kicker:"Verified partner shop",
     pt_fee_s:"Open special at Spa Heum, MY SPRING & Re & Aesthetic until 8 Jan 2027 · $9.90 elsewhere",
     sh_badge:"Open special $4.90 · until Jan 8",
+    sh_badge_std:"Standard fee $9.90 · after we confirm",
     sh_where:"Where", sh_hours:"Hours", sh_lang:"Languages",
     sh_rate:"Shop’s Google rating · {n} Google reviews",
-    sh_credit:"Photos: the shop’s Google Maps listing. Rating is the shop’s Google rating, not a K-Pass review.",
+    sh_credit:"Photos: the shop’s own Google Maps or Naver Place listing. Rating is that shop’s own rating, not a K-Pass review.",
     sh_trust_t:"We call this venue in Korean — a real person, not a form",
     sh_trust_s:"Seoul local team · 09:00–22:00 KST · nothing charged if we can’t confirm a time",
     sh_card_k:"The Korean card you get at confirmation",
@@ -2530,6 +2531,21 @@ const I18N_V2 = {
     sh_mybom_lang:"English at the chair · private 1:1",
     sh_mybom_price:"Cut from ₩38,000 · perm and colour quoted on the day",
     sh_mybom_offer:"The <b>$4.90</b> open special applies here (regular $9.90). The cut is paid at the salon, and nothing is charged if we can’t confirm a time.",
+    sh_hyun_where:"302, 3F, 160 Sinchon-ro, Mapo-gu · 194 m from Ewha Stn exit 6",
+    sh_hyun_hours:"Mon–Fri 10:00–22:00 · Sat 10:00–19:00 · closed Sun",
+    sh_hyun_lang:"Korean call handled for you · the director reads a translated intake form",
+    sh_hyun_price:"30 min ₩50,000 · 70 min ₩133,000",
+    sh_hyun_offer:"No deposit. The course is paid at the shop; the <b>$9.90</b> booking fee is charged only after we confirm a time.",
+    sh_nail_where:"301, 3F, 5-5 Sinchon-ro 4-gil, Mapo-gu · 335 m from Hongdae Stn exit 3 (no lift)",
+    sh_nail_hours:"Mon–Sat 11:00–21:00 · closed Sun · slots 11:00, 12:45, 15:10, 17:00, 19:00",
+    sh_nail_lang:"Korean call handled for you · the shop replies on KakaoTalk, usually within an hour",
+    sh_nail_price:"Hand art ₩88,000 · feet ₩83,000",
+    sh_nail_offer:"A ₩20,000 deposit is collected with your booking and settled to the shop; the rest is paid there. The <b>$9.90</b> booking fee is charged only after we confirm a time.",
+    sh_rate_naver:"Shop’s Naver rating · {n} Naver reviews",
+    pt_offer_shop_where:"Deposit",
+    pt_offer_none:"None",
+    pt_offer_20k:"₩20,000",
+    pt_offer_shop_pay:"Course paid at the shop · fee only after we confirm",
     st1:"Course & time", st2:"Contact & pay",
     slot3_add:"+ Add a 3rd time (optional)",
     micro_1:"Step 1 of 2 · course & time — no personal details yet",
@@ -2553,9 +2569,10 @@ const I18N_V2 = {
     sh_kicker:"確認済み提携店",
     pt_fee_s:"Spa Heum・MY SPRING・Re & Aesthetic は2027/1/8までオープン記念 $4.90（他店は $9.90）",
     sh_badge:"オープン特別 $4.90・2027年1月8日まで",
+    sh_badge_std:"通常料金 $9.90・日時確定後にご請求",
     sh_where:"場所", sh_hours:"営業時間", sh_lang:"対応言語",
     sh_rate:"店舗のGoogle評価・Googleレビュー {n}件",
-    sh_credit:"写真は店舗のGoogleマップ掲載画像です。評価は店舗のGoogle評価で、K-Passのレビューではありません。",
+    sh_credit:"写真は店舗のGoogleマップまたはNaverプレイスの掲載画像です。評価は店舗のGoogleまたはNaver評価で、K-Passのレビューではありません。",
     sh_trust_t:"この店舗へは韓国語で電話します（担当者が直接）",
     sh_trust_s:"ソウルのローカルチーム・09:00–22:00 KST・確定できなければ請求なし",
     sh_card_k:"確定時にお届けする韓国語カード",
@@ -2575,6 +2592,21 @@ const I18N_V2 = {
     sh_mybom_lang:"英語対応・完全1対1",
     sh_mybom_price:"カット ₩38,000〜・パーマとカラーは当日見積もり",
     sh_mybom_offer:"ここでも<b>$4.90</b>のオープン特別が適用されます（通常 $9.90）。カット代は店舗でお支払い、日時が確定できなければ請求はありません。",
+    sh_hyun_where:"麻浦区新村路160 イデソヒスターヒルズ3階302号 · 梨大駅6番出口から194m",
+    sh_hyun_hours:"月〜金 10:00–22:00 · 土 10:00–19:00 · 日曜定休",
+    sh_hyun_lang:"韓国語の電話はこちらで · 院長は翻訳した問診票を読みます",
+    sh_hyun_price:"30分 ₩50,000 · 70分 ₩133,000",
+    sh_hyun_offer:"予約金なし。施術代は店頭でお支払い。<b>$9.90</b> の予約代行料は日時が確定してからのみ発生します。",
+    sh_nail_where:"麻浦区新村路4ギル5-5 3階301号 · 弘大入口駅3番出口から335m（エレベーターなし）",
+    sh_nail_hours:"月〜土 11:00–21:00 · 日曜定休 · 枠 11:00／12:45／15:10／17:00／19:00",
+    sh_nail_lang:"韓国語の電話はこちらで · 店はカカオトークで通常1時間以内に返信します",
+    sh_nail_price:"ハンドアート ₩88,000 · フット ₩83,000",
+    sh_nail_offer:"予約時に₩20,000の予約金を預かり店へ精算し、残りは店頭でお支払い。<b>$9.90</b> の予約代行料は日時が確定してからのみ発生します。",
+    sh_rate_naver:"店の Naver 評価 · クチコミ{n}件",
+    pt_offer_shop_where:"予約金",
+    pt_offer_none:"なし",
+    pt_offer_20k:"₩20,000",
+    pt_offer_shop_pay:"施術代は店頭払い · 手数料は確定後のみ",
     st1:"コースと日時", st2:"連絡先と支払い",
     slot3_add:"＋ 第3希望を追加（任意）",
     micro_1:"ステップ1／2・コースと日時（個人情報はまだ不要）",
@@ -2598,9 +2630,10 @@ const I18N_V2 = {
     sh_kicker:"已確認合作店家",
     pt_fee_s:"Spa Heum、MY SPRING、Re & Aesthetic 至 2027/1/8 開幕優惠 $4.90（其他店家 $9.90）",
     sh_badge:"開幕優惠 $4.90・至 2027 年 1 月 8 日",
+    sh_badge_std:"標準費用 $9.90・確認時段後收取",
     sh_where:"地點", sh_hours:"營業時間", sh_lang:"語言",
     sh_rate:"店家 Google 評分 · {n} 則 Google 評論",
-    sh_credit:"照片來自店家的 Google 地圖頁面。評分為店家的 Google 評分，不是 K-Pass 的評論。",
+    sh_credit:"照片來自店家的 Google 地圖或 Naver 頁面。評分為店家的 Google 或 Naver 評分，不是 K-Pass 的評論。",
     sh_trust_t:"我們用韓文直接打電話給這家店（真人，不是表單）",
     sh_trust_s:"首爾本地團隊 · 09:00–22:00 KST · 無法確認時不收費",
     sh_card_k:"確認後會收到的韓文卡片",
@@ -2620,6 +2653,21 @@ const I18N_V2 = {
     sh_mybom_lang:"可英語溝通 · 一對一",
     sh_mybom_price:"剪髮 ₩38,000 起 · 燙髮與染色當日報價",
     sh_mybom_offer:"本店同樣適用 <b>$4.90</b> 開幕優惠（原價 $9.90）。剪髮費用於店內支付，若無法確認時段不收任何費用。",
+    sh_hyun_where:"麻浦區新村路160 3樓302室 · 梨大站6號出口194m",
+    sh_hyun_hours:"週一至週五 10:00–22:00 · 週六 10:00–19:00 · 週日公休",
+    sh_hyun_lang:"韓文電話由我們代打 · 院長會閱讀翻譯後的問診表",
+    sh_hyun_price:"30 分鐘 ₩50,000 · 70 分鐘 ₩133,000",
+    sh_hyun_offer:"免訂金。療程費於店內支付；<b>$9.90</b> 代訂費在時段確認後才收取。",
+    sh_nail_where:"麻浦區新村路4街5-5 3樓301室 · 弘大入口站3號出口335m（無電梯）",
+    sh_nail_hours:"週一至週六 11:00–21:00 · 週日公休 · 時段 11:00／12:45／15:10／17:00／19:00",
+    sh_nail_lang:"韓文電話由我們代打 · 店家通常一小時內以 KakaoTalk 回覆",
+    sh_nail_price:"手部藝術 ₩88,000 · 足部 ₩83,000",
+    sh_nail_offer:"預約時收取 ₩20,000 訂金並結算給店家，其餘於店內支付；<b>$9.90</b> 代訂費在時段確認後才收取。",
+    sh_rate_naver:"店家的 Naver 評分 · {n} 則評論",
+    pt_offer_shop_where:"訂金",
+    pt_offer_none:"無",
+    pt_offer_20k:"₩20,000",
+    pt_offer_shop_pay:"療程費店內支付 · 代訂費確認後才收",
     st1:"課程與時間", st2:"聯絡與付款",
     slot3_add:"＋ 新增第 3 個時段（選填）",
     micro_1:"第 1／2 步 · 課程與時間（尚不需個人資料）",
@@ -2643,9 +2691,10 @@ const I18N_V2 = {
     sh_kicker:"已确认合作店家",
     pt_fee_s:"Spa Heum、MY SPRING、Re & Aesthetic 至 2027/1/8 开幕优惠 $4.90（其他店家 $9.90）",
     sh_badge:"开幕优惠 $4.90 · 截至 2027 年 1 月 8 日",
+    sh_badge_std:"标准费用 $9.90 · 确认时段后收取",
     sh_where:"地点", sh_hours:"营业时间", sh_lang:"语言",
     sh_rate:"店家 Google 评分 · {n} 条 Google 评论",
-    sh_credit:"照片来自店家的 Google 地图页面。评分为店家的 Google 评分，不是 K-Pass 的评论。",
+    sh_credit:"照片来自店家的 Google 地图或 Naver 页面。评分为店家的 Google 或 Naver 评分，不是 K-Pass 的评论。",
     sh_trust_t:"我们用韩语直接打电话给这家店（真人，不是表单）",
     sh_trust_s:"首尔本地团队 · 09:00–22:00 KST · 无法确认时不收费",
     sh_card_k:"确认后收到的韩文卡片",
@@ -2665,6 +2714,21 @@ const I18N_V2 = {
     sh_mybom_lang:"可用英语沟通 · 一对一",
     sh_mybom_price:"剪发 ₩38,000 起 · 烫发与染发当日报价",
     sh_mybom_offer:"本店同样适用 <b>$4.90</b> 开幕优惠（原价 $9.90）。剪发费用店内支付，若无法确认时段不收取任何费用。",
+    sh_hyun_where:"麻浦区新村路160 3楼302室 · 梨大站6号出口194m",
+    sh_hyun_hours:"周一至周五 10:00–22:00 · 周六 10:00–19:00 · 周日公休",
+    sh_hyun_lang:"韩文电话由我们代打 · 院长会阅读翻译后的问诊表",
+    sh_hyun_price:"30 分钟 ₩50,000 · 70 分钟 ₩133,000",
+    sh_hyun_offer:"免订金。疗程费于店内支付；<b>$9.90</b> 代订费在时段确认后才收取。",
+    sh_nail_where:"麻浦区新村路4街5-5 3楼301室 · 弘大入口站3号出口335m（无电梯）",
+    sh_nail_hours:"周一至周六 11:00–21:00 · 周日公休 · 时段 11:00／12:45／15:10／17:00／19:00",
+    sh_nail_lang:"韩文电话由我们代打 · 店家通常一小时内用 KakaoTalk 回复",
+    sh_nail_price:"手部艺术 ₩88,000 · 足部 ₩83,000",
+    sh_nail_offer:"预约时收取 ₩20,000 订金并结算给店家，其余于店内支付；<b>$9.90</b> 代订费在时段确认后才收取。",
+    sh_rate_naver:"店家的 Naver 评分 · {n} 条评论",
+    pt_offer_shop_where:"订金",
+    pt_offer_none:"无",
+    pt_offer_20k:"₩20,000",
+    pt_offer_shop_pay:"疗程费店内支付 · 代订费确认后才收",
     st1:"课程与时间", st2:"联系与付款",
     slot3_add:"＋ 新增第 3 个时段（选填）",
     micro_1:"第 1／2 步 · 课程与时间（尚不需个人资料）",
@@ -2704,7 +2768,7 @@ const I18N_V3_1212 = {
     trust_money: "<b>$0 today.</b> Sending a request costs nothing. The booking fee is charged only after one of your times is confirmed — if none can be confirmed, <b>you are never charged</b>.",
     trust_cancel: "<b>Cancel by the day before</b> and the booking fee is refunded in full. At Spa Heum the ₩50,000 deposit follows the same day-before rule.",
     trust_contact_h: "Real people, 09:00–22:00 KST daily.",
-    trust_reviews: "<b>Reviews, honestly.</b> We do not publish invented reviews or pay for ratings. Every rating on this site is the shop’s own Google rating, credited to its Google Maps listing."
+    trust_reviews: "<b>Reviews, honestly.</b> We do not publish invented reviews or pay for ratings. Every rating on this site is the shop’s own Google or Naver rating, credited to that listing."
   },
   ja: {
     sh_zero: "本日 $0・お支払いは日時が確定してから。確定できなければ請求はありません。",
@@ -2716,7 +2780,7 @@ const I18N_V3_1212 = {
     trust_money: "<b>本日 $0。</b>リクエストの送信は無料です。予約代行料は、ご希望の日時がひとつ確定したあとにのみ発生します。どの日時も確定できなければ<b>請求は一切ありません</b>。",
     trust_cancel: "<b>前日までのキャンセル</b>なら予約代行料は全額返金します。Spa Heum の予約金 ₩50,000 も、同じく前日までのキャンセルで全額返金されます。",
     trust_contact_h: "毎日 09:00–22:00 KST、担当者が対応します。",
-    trust_reviews: "<b>レビューについて。</b>やらせレビューや評価の購入は行いません。このサイトの評価はすべて各店の Google 評価で、Google マップの掲載元を明記しています。"
+    trust_reviews: "<b>レビューについて。</b>やらせレビューや評価の購入は行いません。このサイトの評価はすべて各店の Google または Naver の評価で、その掲載元を明記しています。"
   },
   "zh-Hant": {
     sh_zero: "今日 $0・付款只在時段確認後發生；若無法確認，完全不收費。",
@@ -2728,7 +2792,7 @@ const I18N_V3_1212 = {
     trust_money: "<b>今日 $0。</b>送出需求完全免費。預約手續費只在其中一個時段確認後才收取；若所有時段都無法確認，<b>完全不會收費</b>。",
     trust_cancel: "<b>最晚於前一天取消</b>，預約手續費全額退還。Spa Heum 的 ₩50,000 訂金同樣適用前一天取消全額退還。",
     trust_contact_h: "每天 09:00–22:00 KST 真人在線。",
-    trust_reviews: "<b>關於評論。</b>我們不刊登造假評論，也不購買評分。本站所有評分皆為各店自家的 Google 評分，並標明出自其 Google 地圖頁面。"
+    trust_reviews: "<b>關於評論。</b>我們不刊登造假評論，也不購買評分。本站所有評分皆為各店自家的 Google 或 Naver 評分，並標明出自該頁面。"
   },
   "zh-Hans": {
     sh_zero: "今日 $0・付款只在时段确认后发生；若无法确认，完全不收费。",
@@ -2740,7 +2804,7 @@ const I18N_V3_1212 = {
     trust_money: "<b>今日 $0。</b>提交需求完全免费。预约手续费只在其中一个时段确认后才收取；若所有时段都无法确认，<b>完全不会收费</b>。",
     trust_cancel: "<b>最晚提前一天取消</b>，预约手续费全额退还。Spa Heum 的 ₩50,000 订金同样适用提前一天取消全额退还。",
     trust_contact_h: "每天 09:00–22:00 KST 真人在线。",
-    trust_reviews: "<b>关于评价。</b>我们不刊登造假评价，也不购买评分。本站所有评分均为各店自家的 Google 评分，并注明出自其 Google 地图页面。"
+    trust_reviews: "<b>关于评价。</b>我们不刊登造假评价，也不购买评分。本站所有评分均为各店自家的 Google 或 Naver 评分，并注明出自该页面。"
   }
 };
 Object.keys(I18N_V3_1212).forEach(function (code) {
@@ -4270,7 +4334,9 @@ var STEP = 1;
 const SHOP_ALIASES = {
   "spa heum":"heum", "spaheum":"heum", "스파 헤움":"heum", "스파헤움":"heum",
   "my spring, hair":"mybom", "my spring":"mybom", "myspring":"mybom", "나의봄헤어":"mybom", "나의 봄 헤어":"mybom",
-  "reen":"reen", "re & aesthetic":"reen", "re aesthetic":"reen", "리엔에스테틱":"reen", "리엔 에스테틱":"reen", "리엔":"reen"
+  "reen":"reen", "re & aesthetic":"reen", "re aesthetic":"reen", "리엔에스테틱":"reen", "리엔 에스테틱":"reen", "리엔":"reen",
+  "hyun scalp, ewha":"hyun", "hyun scalp":"hyun", "hyunscalp":"hyun", "현스칼프":"hyun", "현스칼프 이대점":"hyun", "현스칼프 이대":"hyun",
+  "nail yellu":"nail", "nailyellu":"nail", "네일옐루":"nail"
 };
 const SHOP_KEY = (function () {
   try {
@@ -4315,6 +4381,22 @@ const SHOPS = {
     where: "sh_mybom_where", hours: "sh_mybom_hours", lang: "sh_mybom_lang",
     price: "sh_mybom_price", offer: "sh_mybom_offer",
     gallery: ["4.jpg", "2.jpg", "1.jpg"]
+  },
+  /* 2026-12-12 — 랜딩 5곳 중 사진·평점이 없던 두 곳. 현스칼프는 구글 지도 등록이 없어 네이버
+     플레이스 평가(5.0·279)를 출처와 함께 표기하고, 사진도 네이버 플레이스 실사진을 쓴다. */
+  hyun: {
+    name: "Hyun Scalp, Ewha", kr: "현스칼프 이대점", card: "현스칼프 이대점", folder: "hyun-scalp",
+    rating: "5.0", reviews: "279", rateKey: "sh_rate_naver", badgeKey: "sh_badge_std",
+    where: "sh_hyun_where", hours: "sh_hyun_hours", lang: "sh_hyun_lang",
+    price: "sh_hyun_price", offer: "sh_hyun_offer",
+    gallery: ["1.jpg", "3.jpg", "4.jpg"]
+  },
+  nail: {
+    name: "Nail Yellu", kr: "네일옐루", card: "네일옐루", folder: "nail-yellu",
+    rating: "5.0", reviews: "1", badgeKey: "sh_badge_std",
+    where: "sh_nail_where", hours: "sh_nail_hours", lang: "sh_nail_lang",
+    price: "sh_nail_price", offer: "sh_nail_offer",
+    gallery: ["1.jpg", "3.jpg", "4.jpg"]
   }
 };
 
@@ -4337,7 +4419,7 @@ function buildShopGallery(key, list) {
   box.setAttribute("data-built", key);
   list.forEach(function (f) {
     var img = new Image();
-    img.alt = SHOPS[key].name + " — photo from the shop’s Google Maps listing";
+    img.alt = SHOPS[key].name + " — photo from the shop’s own listing";
     img.decoding = "async";
     img.addEventListener("load", function () { if (img.naturalWidth > 0) box.hidden = false; });
     img.addEventListener("error", function () { if (img.parentNode) img.parentNode.removeChild(img); });
@@ -4360,10 +4442,12 @@ function applyShopMode() {
   head.hidden = false;
   /* 전용 모드에서는 분류·매장 라디오를 숨기므로 서비스 분류를 매장에 맞춰 둔다. */
   if (!radioVal("service")) {
-    const svcMap = { heum: "scrub", reen: "aesthetic", mybom: "hair" };
+    const svcMap = { heum: "scrub", reen: "aesthetic", mybom: "hair", hyun: "headspa", nail: "nail" };
     const r = document.querySelector('input[name="service"][value="' + svcMap[key] + '"]');
     if (r) { r.checked = true; clearError("service"); }
   }
+  var badgeKey = s.badgeKey || "sh_badge";
+  if ($("shBadge")) { $("shBadge").setAttribute("data-i18n", badgeKey); $("shBadge").textContent = t(badgeKey); }
   $("shKicker").textContent = t("sh_kicker");
   $("shName").textContent = s.name;
   $("shKr").textContent = s.kr;
@@ -4372,7 +4456,7 @@ function applyShopMode() {
   $("shMeta").innerHTML = rows.map(function (r) {
     return "<div><b>" + t(r[0]) + "</b> · " + t(r[1]) + "</div>";
   }).join("");
-  $("shRate").innerHTML = "<b>" + s.rating + " ★</b> " + tf("sh_rate", { n: s.reviews });
+  $("shRate").innerHTML = "<b>" + s.rating + " ★</b> " + tf(s.rateKey || "sh_rate", { n: s.reviews });
   $("shPrice").innerHTML = t(s.price);
   $("shOffer").innerHTML = t(s.offer);
   /* 초경량 모드의 가격 1줄 — 스파 헤움은 예약금 분담까지, 다른 매장은 일반 문구(2026-12-12). */
@@ -4388,12 +4472,21 @@ function syncShopOffer() {
   const key = activeShopKey();
   const depCell = $("ptDepCell"), offerCell = $("ptOfferCell");
   if (!depCell || !offerCell) return;
+  /* 현스칼프·네일옐루는 오픈특가 대상이 아니다 — 상단 수수료 칸을 정가($9.90)로 되돌린다(2026-12-12). */
+  const standardFee = (key === "hyun" || key === "nail");
+  if ($("ptFeeV")) $("ptFeeV").textContent = standardFee ? "$9.90" : t("pt_fee_v");
+  if ($("ptFeeWas")) $("ptFeeWas").hidden = standardFee;
+  if ($("ptOff50")) $("ptOff50").hidden = standardFee;
   if (!key || key === "heum") { depCell.hidden = false; offerCell.hidden = true; return; }
   depCell.hidden = true; offerCell.hidden = false;
   if (key === "reen") {
     $("ptOfferK").textContent = t("pt_offer_where");
     $("ptOfferV").textContent = t("pt_offer_discount");
     $("ptOfferS").textContent = t("pt_offer_dep");
+  } else if (key === "hyun" || key === "nail") {
+    $("ptOfferK").textContent = t("pt_offer_shop_where");
+    $("ptOfferV").textContent = (key === "hyun") ? t("pt_offer_none") : t("pt_offer_20k");
+    $("ptOfferS").textContent = t("pt_offer_shop_pay");
   } else {
     $("ptOfferK").textContent = t("pt_offer_mybom");
     $("ptOfferV").textContent = t("pt_offer_mybom_v");

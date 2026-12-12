@@ -372,8 +372,10 @@
   .topbar .brand i{background:var(--accent);}
 
   /* ---------- hero ---------- */
-  .hero{position:relative; overflow:hidden; display:flex; align-items:flex-end; background:#2E342E; color:#fff; isolation:isolate;}
+  .hero{position:relative; overflow:hidden; display:flex; align-items:flex-end; background:#2E342E; color:#fff; isolation:isolate; aspect-ratio:16/9;}
   .wrap > .hero{margin:0 -20px;}
+  /* 2026-12-12: 4개 국어 히어로 프레임 통일 — 모든 언어가 같은 사진을 같은 16:9 크롭으로 보여 준다 */
+  header > .hero{max-width:640px; margin-left:auto; margin-right:auto;}
   .hero-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 38%; z-index:0;}
   .hero-scrim{position:absolute; inset:0; z-index:1;
     background:linear-gradient(180deg, rgba(26,30,26,.46) 0%, rgba(26,30,26,.06) 26%, rgba(24,28,24,.52) 72%, rgba(18,22,18,.88) 100%);}
@@ -435,7 +437,7 @@
     .hero--strip .hero-inner{min-height:210px;}
   }
   @media (min-width:900px){
-    .hero{min-height:420px; align-items:flex-end;}
+    .hero{align-items:flex-end;}
     .hero-inner{max-width:960px; min-height:0; padding:30px 40px 34px;}
     .hero--strip .hero-inner{min-height:230px;}
     .hero h1{font-size:clamp(38px,3.4vw,52px); max-width:780px; margin-top:28px;}
@@ -775,7 +777,7 @@
         <div class="gi"><b>前日までに取消</b><span>全額返金</span></div>
       </div>
       <p class="gsub">韓国番号不要 · WhatsApp またはメールのみ · カードまたは PayPal</p>
-      <p class="proofnote">このページの評価は各店の Google 評価（Google マップの掲載元）です。購入したレビューや作り話の口コミは載せません。</p>
+      <p class="proofnote">このページの評価は各店の Google または Naver の評価（その掲載元）です。購入したレビューや作り話の口コミは載せません。</p>
     </div>
     <div class="chips">
       <span class="chip">インスタのリンクだけでOK</span>
@@ -864,7 +866,7 @@
           </div>
         </article>
       </div>
-      <p class="galnote">写真は各店の Google マップ掲載写真 · 評価は店の Google 評価で、K-Pass のクチコミではありません。</p>
+      <p class="galnote">写真は各店の Google マップまたは Naver プレイスの掲載写真 · 評価は店の Google または Naver 評価で、K-Pass のクチコミではありません。</p>
     </section>
 
     <section class="shops" id="verified-shops" aria-label="確認済みの店">
@@ -894,7 +896,8 @@
           <a class="vpick" href="/book?lang=ja&amp;shop=MY%20SPRING%2C%20HAIR&amp;cat=hair" data-keep-ref data-cta="shop_mybom">この店を選ぶ <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
         </article>
         <article class="vcard" data-cat="headspa" data-area="hongdae">
-          <div class="vtop">
+          <div class="vgal"><img src="../assets/shops/hyun-scalp/1.jpg" width="800" height="800" alt="梨大店の個室ケアルーム — トリートメントチェアと製品棚" loading="lazy" decoding="async"><img src="../assets/shops/hyun-scalp/3.jpg" width="800" height="800" alt="梨大店の個室ケアルーム — トリートメントチェアと製品棚" loading="lazy" decoding="async"><img src="../assets/shops/hyun-scalp/4.jpg" width="800" height="800" alt="梨大店の個室ケアルーム — トリートメントチェアと製品棚" loading="lazy" decoding="async"></div>
+                    <div class="vtop">
             <span class="vth" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.9c2.7 3.4 4.5 6 4.5 8.5a4.5 4.5 0 0 1-9 0c0-2.5 1.8-5.1 4.5-8.5Z"/><path d="M6.4 18.6c1.3-1.2 2.5-1.2 3.8 0s2.5 1.2 3.8 0 2.5-1.2 3.8 0"/><path d="M8.6 21.4c1-.9 1.9-.9 2.9 0s1.9.9 2.9 0"/></svg></span>
             <div style="min-width:0">
               <p class="vname">Hyun Scalp, Ewha<span class="vkr">현스칼프 이대점</span></p>
@@ -902,12 +905,14 @@
           </div>
           <p class="vmeta">ヘッドスパ・頭皮 · 麻浦 梨大</p>
           <p class="vprice">30分 ₩50,000 <small>· 70分 ₩133,000</small></p>
+          <p class="vrate"><b>5.0 ★</b> 店の Naver 評価 · クチコミ279件</p>
           <div class="vbadges"><span class="bd sage">予約金なし</span><span class="bd">院長1対1</span><span class="bd d">1日4名まで</span><span class="bd d">日曜定休</span></div>
           <p class="vmore">梨大駅6番出口から194m。頭皮診断はカウンセリングに含まれ、詳しい検査は+₩20,000。院長は記入式の問診票を読むので、到着前にこちらで翻訳します。</p>
           <a class="vpick" href="/book?lang=ja&amp;shop=Hyun%20Scalp%2C%20Ewha&amp;cat=headspa" data-keep-ref data-cta="shop_hyunscalp">この店を選ぶ <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
         </article>
         <article class="vcard" data-cat="scrub" data-area="gangnam">
-          <div class="vtop">
+          <div class="vgal"><img src="../assets/shops/spa-heum/1.jpg" width="800" height="800" alt="スパヘウムの個室施術室" loading="lazy" decoding="async"><img src="../assets/shops/spa-heum/4.jpg" width="800" height="800" alt="スパヘウムの個室施術室" loading="lazy" decoding="async"><img src="../assets/shops/spa-heum/5.jpg" width="800" height="800" alt="スパヘウムの個室施術室" loading="lazy" decoding="async"></div>
+                    <div class="vtop">
             <span class="vth" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.6"/><circle cx="9.5" cy="10.3" r=".85" fill="currentColor" stroke="none"/><circle cx="14.5" cy="10.3" r=".85" fill="currentColor" stroke="none"/><circle cx="12" cy="12.5" r=".85" fill="currentColor" stroke="none"/><circle cx="9.5" cy="14.7" r=".85" fill="currentColor" stroke="none"/><circle cx="14.5" cy="14.7" r=".85" fill="currentColor" stroke="none"/></svg></span>
             <div style="min-width:0">
               <p class="vname">Spa Heum<span class="vkr">스파 헤움</span></p>
@@ -916,12 +921,14 @@
           <p class="vmeta">韓国式垢すり · 江南 ハンティ駅7番出口から徒歩10分</p>
           <p class="paddr">ソウル江南区彦州路311 ローズ1タワー B1 102号 · 08:00–24:00</p>
           <p class="vprice">85分 ₩132,000 <small>· 100分 ₩198,000</small></p>
+          <p class="vrate"><b>4.5 ★</b> 店の Google 評価 · クチコミ59件</p>
           <div class="vbadges"><span class="bd">女性専用</span><span class="bd">08:00–24:00</span><span class="bd d">同時2部屋まで</span></div>
           <p class="vmore">個室のみ。海外からのお客様は平日12:00–17:00を優先でご案内します。強さは弱め・普通・強めから選べ、韓国語でお伝えします。</p>
           <a class="vpick" href="/book?lang=ja&amp;shop=Spa%20Heum&amp;cat=scrub" data-keep-ref data-cta="shop_heum">この店を選ぶ <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
         </article>
         <article class="vcard" data-cat="nail" data-area="hongdae">
-          <div class="vtop">
+          <div class="vgal"><img src="../assets/shops/nail-yellu/1.jpg" width="800" height="800" alt="弘大店のネイル台とポリッシュの棚" loading="lazy" decoding="async"><img src="../assets/shops/nail-yellu/3.jpg" width="800" height="800" alt="弘大店のネイル台とポリッシュの棚" loading="lazy" decoding="async"><img src="../assets/shops/nail-yellu/4.jpg" width="800" height="800" alt="弘大店のネイル台とポリッシュの棚" loading="lazy" decoding="async"></div>
+                    <div class="vtop">
             <span class="vth" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.2" y="9" width="7.6" height="11.4" rx="2.6"/><path d="M10.3 9V7.1h3.4V9"/><rect x="10.4" y="2.8" width="3.2" height="4.3" rx="1.2"/></svg></span>
             <div style="min-width:0">
               <p class="vname">Nail Yellu<span class="vkr">네일옐루</span></p>
@@ -929,6 +936,7 @@
           </div>
           <p class="vmeta">ネイルアート · 麻浦 弘大</p>
           <p class="vprice">ハンドアート ₩88,000 <small>· フット ₩83,000</small></p>
+          <p class="vrate"><b>5.0 ★</b> 店の Google 評価 · クチコミ1件</p>
           <div class="vbadges"><span class="bd sage">カカオトーク当日返信</span><span class="bd">最大3名同時</span><span class="bd d">日曜定休</span></div>
           <p class="vmore">弘大入口駅3番出口から335m。枠は11:00・12:45・15:10・17:00・19:00。店はカカオトークで通常1時間以内に確認します。予約時に₩20,000の予約金を預かり、まとめて店へ精算します。</p>
           <a class="vpick" href="/book?lang=ja&amp;shop=Nail%20Yellu&amp;cat=nail" data-keep-ref data-cta="shop_nailyellu">この店を選ぶ <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
@@ -1425,7 +1433,7 @@
   </div>
 </section>
 
-<div class="trustblock" id="trustBlock"><h2>予約する相手について</h2><ul><li><b>K-Pass Beauty</b> は、韓国・ソウルで登録済みの事業者 <b>FUKU Market</b>（事業者登録番号 662-38-01061）が運営する予約代行デスクです。サロン本体ではありません。</li><li><b>本日 $0。</b>リクエストの送信は無料です。予約代行料は、ご希望の日時がひとつ確定したあとにのみ発生します。どの日時も確定できなければ<b>請求は一切ありません</b>。</li><li><b>前日までのキャンセル</b>なら予約代行料は全額返金します。Spa Heum の予約金 ₩50,000 も、同じく前日までのキャンセルで全額返金されます。</li><li><b>毎日 09:00–22:00 KST、担当者が対応します。</b> <a href="mailto:hello@kpassbeauty.com">hello@kpassbeauty.com</a> · <a href="https://instagram.com/kpassbeauty.seoul" target="_blank" rel="noopener">@kpassbeauty.seoul</a></li><li><b>レビューについて。</b>やらせレビューや評価の購入は行いません。このサイトの評価はすべて各店の Google 評価で、Google マップの掲載元を明記しています。</li></ul></div>
+<div class="trustblock" id="trustBlock"><h2>予約する相手について</h2><ul><li><b>K-Pass Beauty</b> は、韓国・ソウルで登録済みの事業者 <b>FUKU Market</b>（事業者登録番号 662-38-01061）が運営する予約代行デスクです。サロン本体ではありません。</li><li><b>本日 $0。</b>リクエストの送信は無料です。予約代行料は、ご希望の日時がひとつ確定したあとにのみ発生します。どの日時も確定できなければ<b>請求は一切ありません</b>。</li><li><b>前日までのキャンセル</b>なら予約代行料は全額返金します。Spa Heum の予約金 ₩50,000 も、同じく前日までのキャンセルで全額返金されます。</li><li><b>毎日 09:00–22:00 KST、担当者が対応します。</b> <a href="mailto:hello@kpassbeauty.com">hello@kpassbeauty.com</a> · <a href="https://instagram.com/kpassbeauty.seoul" target="_blank" rel="noopener">@kpassbeauty.seoul</a></li><li><b>レビューについて。</b>やらせレビューや評価の購入は行いません。このサイトの評価はすべて各店の Google または Naver の評価で、その掲載元を明記しています。</li></ul></div>
 <footer>
   <div class="wrap">
     <b>K-Pass Beauty</b> — ソウルの美容室・パーソナルカラー・ヘッドスパ・ネイル・プライベート垢すり・Kウェルネススパの予約代行。<br>
