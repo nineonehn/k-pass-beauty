@@ -42,6 +42,30 @@
   }
   window.__kpbQA = __kpbQA;
 </script>
+<!-- Meta Pixel — KPB · kpassbeauty.com · Web (데이터 세트 1475312311382249, 2026-12-12)
+     · 내부 QA·테스트 트래픽(?qa=1·?test=1·localStorage.kpb_qa=1), 데모(?demo=1), 샌드박스(?pp=sandbox)는
+       로더 스크립트조차 실행하지 않는다 — 실제 방문자 수치에 섞이지 않게 하는 가드.
+     · PIXEL_ID 가 빈 문자열이면 no-op. -->
+<script>
+(function () {
+  var PIXEL_ID = "1475312311382249";
+  window.KPB_PIXEL = { id: PIXEL_ID, on: false };
+  if (!PIXEL_ID) return;
+  var q = new URLSearchParams(location.search);
+  if (q.get("qa") === "1" || q.get("test") === "1" || q.get("demo") === "1" || q.get("pp") === "sandbox") return;
+  try { if (localStorage.getItem("kpb_qa") === "1") return; } catch (e) {}
+  if (window.__kpbQA) return;
+  window.KPB_PIXEL.on = true;
+  !function (f, b, e, v, n, t, s) {
+    if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+    if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
+    t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+  }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+  fbq("init", PIXEL_ID);
+  fbq("track", "PageView");
+})();
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1475312311382249&ev=PageView&noscript=1"></noscript>
 
 <title>Book Seoul Hair Salons, Head Spas &amp; Korean Scrubs | K-Pass Beauty</title>
 <meta name="description" content="Seoul hair salons, head spas and Korean scrubs booked for visitors without a Korean phone number — five shops verified with us, free to request — the booking fee (from $4.90 in the open promo; $9.90 otherwise) is charged only after a time is confirmed, and nothing is charged if no time can be confirmed.">

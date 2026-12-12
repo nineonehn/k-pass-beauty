@@ -460,6 +460,30 @@ body.pay-mode #payLinkCard{display:block}
   }
   window.__kpbQA = __kpbQA;
 </script>
+<!-- Meta Pixel — KPB · kpassbeauty.com · Web (데이터 세트 1475312311382249, 2026-12-12)
+     · 내부 QA·테스트 트래픽(?qa=1·?test=1·localStorage.kpb_qa=1), 데모(?demo=1), 샌드박스(?pp=sandbox)는
+       로더 스크립트조차 실행하지 않는다 — 실제 방문자 수치에 섞이지 않게 하는 가드.
+     · PIXEL_ID 가 빈 문자열이면 no-op. -->
+<script>
+(function () {
+  var PIXEL_ID = "1475312311382249";
+  window.KPB_PIXEL = { id: PIXEL_ID, on: false };
+  if (!PIXEL_ID) return;
+  var q = new URLSearchParams(location.search);
+  if (q.get("qa") === "1" || q.get("test") === "1" || q.get("demo") === "1" || q.get("pp") === "sandbox") return;
+  try { if (localStorage.getItem("kpb_qa") === "1") return; } catch (e) {}
+  if (window.__kpbQA) return;
+  window.KPB_PIXEL.on = true;
+  !function (f, b, e, v, n, t, s) {
+    if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+    if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
+    t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+  }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+  fbq("init", PIXEL_ID);
+  fbq("track", "PageView");
+})();
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1475312311382249&ev=PageView&noscript=1"></noscript>
 <style id="kpb-brand-emblem">.brand .brandmark{display:block; flex:0 0 auto; border-radius:50%; object-fit:cover; border:1px solid rgba(34,32,29,.10); background:#F8F3E9;}</style>
 <style id="kpb-v2-1211">
   /* ===== 2026-12-11 2차 전환 개편 — ?shop= 전용 모드 + 2단계 마이크로 폼 =====
@@ -3615,6 +3639,14 @@ function markFormStart(ev){
   const el = ev && ev.target;
   const field = el && (el.id || el.getAttribute("name") || "") || "";
   track("form_start", { form_id: "booking", form_name: "request", start_field: field });
+  /* Meta — 폼을 처음 건드린 순간이 광고 클릭(fbclid)이 살아 있는 유일한 상단 신호다.
+     결제 링크(?pay=)는 메일·카톡에서 다른 브라우저로 열려 귀속이 끊기므로 여기서 한 번만 보낸다. */
+  fbTrack("InitiateCheckout", {
+    currency: CURRENCY,
+    content_name: fbContentName(),
+    content_type: "product",
+    num_items: 1
+  });
 }
 $("booking").addEventListener("focusin", markFormStart);
 $("booking").addEventListener("input", markFormStart);
@@ -3648,6 +3680,28 @@ let plInfo = null;
 
 function track(event, payload) {
   try { if (typeof gtag === "function") gtag("event", event, payload); } catch (e) {}
+}
+/* Meta Pixel (2026-12-12) — head 스니펫이 켜져 있을 때(window.KPB_PIXEL.on)만 fbq 로 넘긴다.
+   GA4 와 같은 지점에서 부르되, 픽셀 이벤트는 AEM 학습이 흐려지지 않도록 3개만 보낸다:
+   InitiateCheckout(폼 시작) · Lead(요청 제출) · Purchase(결제 완료). */
+function fbTrack(event, payload, opts) {
+  try {
+    if (!window.KPB_PIXEL || !window.KPB_PIXEL.on) return;
+    if (typeof window.fbq !== "function") return;
+    window.fbq("track", event, payload, opts);
+  } catch (e) {}
+}
+/* content_name — Meta 이벤트의 상품명 자리. 광고 유입의 ?shop=/?cat= 을 그대로 쓴다. */
+function fbContentName() {
+  try {
+    const sp = params.get("shop") || "";
+    const cat = params.get("cat") || "";
+    const base = /heum/i.test(sp) ? "Spa Heum"
+      : /reen/i.test(sp) ? "Re & Aesthetic"
+      : /spring|mybom/i.test(sp) ? "MY SPRING, HAIR"
+      : "K-Pass Beauty";
+    return [base, cat].filter(Boolean).join(" · ").slice(0, 100);
+  } catch (e) { return "K-Pass Beauty"; }
 }
 /* 2026-12-11 v1.3.5 — purchase 중복 발화 방지.
    GA4는 같은 transaction_id로 purchase가 두 번 들어오면 '고유하지 않은 거래 ID'로 버린다.
@@ -3924,6 +3978,16 @@ function showRequestDone(result) {
   $("formAlert").classList.remove("show");
   bar.classList.remove("show");
   $("payment").scrollIntoView({ behavior: "smooth", block: "center" });
+  /* Meta Lead — 예약 요청 제출(광고 최적화의 주 이벤트). eventID 로 새로고침 중복을 막는다. */
+  fbTrack("Lead", {
+    value: Number(result.total || 0),
+    currency: result.currency || CURRENCY,
+    content_name: fbContentName(),
+    content_type: "product",
+    content_ids: [result.bookingRef],
+    num_items: 1,
+    due_after: Number(result.total || 0)
+  }, { eventID: "lead_" + result.bookingRef });
   track("request_submitted", {
     transaction_id: result.bookingRef,
     value: 0,
@@ -4154,6 +4218,18 @@ function showPayLinkDone(out, opts) {
   const txId = (out && out.bookingRef) || PAY_REF;
   if (!revisit && !purchaseSeen(txId)) {
     markPurchaseSent(txId);
+    /* Meta Purchase — 라이브 캡처가 성공한 이 자리에서만 1회. 샌드박스·데모는 head 스니펫이 이미 꺼 둔다. */
+    if (MODE === "live" && !window.__kpbQA) {
+      fbTrack("Purchase", {
+        value: Number(amount),
+        currency: (out && out.currency) || CURRENCY,
+        content_name: fbContentName(),
+        content_type: "product",
+        content_ids: [txId],
+        num_items: 1,
+        order_id: txId
+      }, { eventID: "purchase_" + txId });
+    }
     track("purchase", {
       transaction_id: txId,
       value: Number(amount),
