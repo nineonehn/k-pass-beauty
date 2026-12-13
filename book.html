@@ -1043,8 +1043,9 @@ body.vm-open{overflow:hidden}
 
         <div id="ownFields">
           <div class="field">
-            <label class="f" for="f-salon"><span data-i18n="f_salon">Salon or spa name</span><i class="req" aria-hidden="true">*</i></label>
+            <label class="f" for="f-salon"><span data-i18n="f_salon">Salon or spa name</span></label>
             <input id="f-salon" name="salon" type="text" placeholder="e.g. Salon de Seoul, Cheongdam">
+            <p class="hint" data-i18n="hint_salon_or_link">Name or a link — either one is enough.</p>
             <p class="err" id="err-salon" role="alert"></p>
           </div>
           <div class="field">
@@ -1528,6 +1529,7 @@ const I18N = {
     v_heum:"Spa Heum · Korean scrub · Yeoksam, Gangnam · women only · private rooms · weekday 12:00–17:00 start times",
     v_blossom:"Personal Blossom · Personal color · Yangjae, Gangnam · 1:1 80 min · 2 guests 2 h · Mon–Sat 09:20–20:00",
     f_salon:"Salon or spa name", f_link:"Salon link (Instagram or Naver Map)",
+    hint_salon_or_link:"Name or a link — either one is enough.",
     hint_own:"An Instagram link is enough — we find the number and call them.",
     f_stylist:"Preferred stylist / level",
     f_area:"Preferred area (if you’d like a recommendation)",
@@ -1634,7 +1636,7 @@ const I18N = {
     bar_sub_heum: "Free to request · ₩50,000 deposit deducted at the venue",
     sum_venue_own:"Salon I found", sum_venue_reco:"Recommendation", sum_venue_mybom:"MY SPRING, HAIR", sum_venue_heum:"Spa Heum", sum_venue_blossom:"Personal Blossom",
     bar_sub: "Free to request · pay after confirmation", bar_btn: "Send",
-    err_required:"Please fill this in", err_email:"Enter a valid email address",
+    err_required:"Please fill this in", err_salon_link:"Enter the salon name or a link.", err_email:"Enter a valid email address",
     err_pick:"Please choose one", err_treat:"Pick at least one treatment",
     err_agree:"Please agree to all six", err_party:"Enter 1 or more",
     err_slot:"Add both a date and a time", err_banner:"Some details are missing — check the highlighted fields.",
@@ -1670,6 +1672,7 @@ const I18N = {
     v_heum:"Spa Heum（スパ・ヘウム）・韓国式あかすり・江南 駅三／女性専用／個室／平日 12:00–17:00は施術開始時刻",
     v_blossom:"Personal Blossom・パーソナルカラー・江南 良才／1対1 80分・2名 2時間／月〜土 09:20–20:00",
     f_salon:"店名", f_link:"店舗リンク（Instagram または NAVERマップ）",
+    hint_salon_or_link:"店名かリンク、どちらか一方で大丈夫です。",
     hint_own:"Instagramのリンクだけで大丈夫です。こちらで番号を調べて電話します。",
     f_stylist:"希望するスタイリスト・ランク",
     f_area:"ご希望のエリア（おすすめをご希望の場合）",
@@ -1776,7 +1779,7 @@ const I18N = {
     bar_sub_heum: "リクエスト無料・予約金 ₩50,000 は来店時に差し引き",
     sum_venue_own:"自分で見つけた店", sum_venue_reco:"おすすめ", sum_venue_mybom:"MY SPRING, HAIR", sum_venue_heum:"Spa Heum", sum_venue_blossom:"Personal Blossom",
     bar_sub: "リクエスト無料・確定後に支払い", bar_btn: "送信",
-    err_required:"入力してください", err_email:"メールアドレスの形式をご確認ください",
+    err_required:"入力してください", err_salon_link:"店名かリンクを入力してください。", err_email:"メールアドレスの形式をご確認ください",
     err_pick:"選択してください", err_treat:"1つ以上選択してください",
     err_agree:"6項目すべてに同意してください", err_party:"1以上を入力してください",
     err_slot:"日付と時間の両方を入力してください", err_banner:"未入力の項目があります。ハイライトされた箇所をご確認ください。",
@@ -1812,6 +1815,7 @@ const I18N = {
     v_heum:"Spa Heum・韓式搓澡・江南 驛三／女性專用／獨立包廂／平日 12:00–17:00 為療程開始時間",
     v_blossom:"Personal Blossom・個人色彩・江南 良才／一對一 80 分鐘・2 人 2 小時／週一至週六 09:20–20:00",
     f_salon:"店名", f_link:"店家連結（Instagram 或 NAVER 地圖）",
+    hint_salon_or_link:"店名或連結，填一個即可。",
     hint_own:"只要 Instagram 連結就好，我們會找到電話並致電。",
     f_stylist:"指定設計師／職級",
     f_area:"希望地區（需要推薦時）",
@@ -1918,7 +1922,7 @@ const I18N = {
     bar_sub_heum: "免費提出需求・₩50,000 訂金到店扣除",
     sum_venue_own:"自行提供的店家", sum_venue_reco:"推薦", sum_venue_mybom:"MY SPRING, HAIR", sum_venue_heum:"Spa Heum", sum_venue_blossom:"Personal Blossom",
     bar_sub: "免費提出需求・確認後付款", bar_btn: "送出",
-    err_required:"請填寫", err_email:"請輸入有效的電子郵件",
+    err_required:"請填寫", err_salon_link:"請填寫店名或連結。", err_email:"請輸入有效的電子郵件",
     err_pick:"請選擇", err_treat:"請至少選一項",
     err_agree:"請同意全部六項", err_party:"請輸入 1 以上",
     err_slot:"請同時填寫日期與時間", err_banner:"有未填寫的項目，請確認標示處。",
@@ -1954,6 +1958,7 @@ const I18N = {
     v_heum:"Spa Heum・韩式搓澡・江南 驿三／女性专用／独立包间／平日 12:00–17:00 为疗程开始时间",
     v_blossom:"Personal Blossom・个人色彩・江南 良才／一对一 80 分钟・2 人 2 小时／周一至周六 09:20–20:00",
     f_salon:"店名", f_link:"店铺链接（Instagram 或 NAVER 地图）",
+    hint_salon_or_link:"店名或链接，填一个即可。",
     hint_own:"只要 Instagram 链接就好，我们会找到电话并致电。",
     f_stylist:"指定设计师/级别",
     f_area:"希望地区（需要推荐时）",
@@ -2060,7 +2065,7 @@ const I18N = {
     bar_sub_heum: "免费提交需求・₩50,000 定金到店扣除",
     sum_venue_own:"自行提供的店铺", sum_venue_reco:"推荐", sum_venue_mybom:"MY SPRING, HAIR", sum_venue_heum:"Spa Heum", sum_venue_blossom:"Personal Blossom",
     bar_sub: "免费提交需求・确认后付款", bar_btn: "提交",
-    err_required:"请填写", err_email:"请输入有效的电子邮箱",
+    err_required:"请填写", err_salon_link:"请填写店名或链接。", err_email:"请输入有效的电子邮箱",
     err_pick:"请选择", err_treat:"请至少选一项",
     err_agree:"请同意全部六项", err_party:"请输入 1 以上",
     err_slot:"请同时填写日期和时间", err_banner:"有未填写的项目，请确认标示处。",
@@ -3443,12 +3448,26 @@ function setCell(id,val){
   el.textContent = val || "—";
   el.classList.toggle("empty", !val);
 }
+/* 링크만 보낸 손님의 미리보기 매장값 — 워커 salonFromLink() 와 같은 결론(인스타 @핸들 / 네이버맵 / 도메인).
+   서버가 최종값을 다시 채우므로 여기서는 '요약 칸이 비지 않게'만 한다. */
+function salonFromLinkPreview(link){
+  if(!link) return "";
+  let u;
+  try{ u = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(link) ? link : "https://" + link); }catch(e){ return "(from link)"; }
+  const host = u.hostname.replace(/^www\./,"").toLowerCase();
+  if(!host || host.indexOf(".") < 0) return "(from link)";
+  const seg = u.pathname.split("/").filter(Boolean);
+  const RESERVED = ["p","reel","reels","explore","stories","tv","share"];
+  if(/(^|\.)instagram\.com$/.test(host) && seg[0] && RESERVED.indexOf(seg[0].toLowerCase()) < 0) return "@" + seg[0].slice(0,60);
+  if(host === "naver.me" || host === "m.site.naver.com") return "Naver Map link";
+  return host.slice(0,80);
+}
 function updateSummary(){
   const name = $("f-name").value.trim();
   const salon = $("f-salon").value.trim();
   const v = radioVal("venue");
   let venue = venueText(v);
-  if(v==="own") venue = salon;
+  if(v==="own") venue = salon || salonFromLinkPreview($("f-link") ? $("f-link").value.trim() : "");
   const contact = contactText();
   setCell("sumName", name);
   setCell("sumVenue", venue);
@@ -3870,7 +3889,13 @@ function validate(stepOnly){
 
   if(!radioVal("service")){ setError("service","err_pick",$("grp-service")); bad++; }
   if(!radioVal("venue")){ setError("venue","err_pick",$("grp-venue")); bad++; }
-  if(radioVal("venue")==="own"){ reqText("f-salon","salon"); }
+  /* v1.4.2 (2026-12-14) — 워커 v1.4.1과 같은 계약: 매장을 직접 지정(own)하면 매장명 또는 링크 중 하나면 통과.
+     ?shop=<인스타·네이버 링크> 로 들어온 손님이 링크만 채워진 채 f-salon 인라인 오류에서 멈추던 지점. */
+  if(radioVal("venue")==="own" && !$("f-salon").value.trim() && !$("f-link").value.trim()){
+    setError("salon","err_salon_link",$("f-salon"));
+    mark($("f-link"), true);
+    bad++;
+  }
   if(!isReenBooking() && !document.querySelector('input[name="treatments"]:checked')){ setError("treatments","err_treat",$("grp-treatments")); bad++; }
 
   /* 리엔 — 일요일(휴무)·영업시간 밖 날짜는 '날짜+시간을 넣어라'보다 먼저 정확히 알려 준다. */
