@@ -311,6 +311,11 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
 /* ---------- sticky mobile bar ---------- */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:55;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));transform:translateY(115%);transition:transform .25s ease;display:none}
 .bar.show{transform:none}
+/* P2-1 (2026-12-13) — iOS 키보드가 하단 고정 바(전송/결제)를 덮지 않게 visualViewport 만큼 띄운다. */
+.bar,.stickycta{bottom:var(--kb-off,0px);transition:transform .25s ease,bottom .18s ease}
+@media (max-width:1023px){#booking input,#booking select,#booking textarea{scroll-margin-bottom:120px}}
+body.shop-mode #ownFields{display:none}
+.pl-refund{margin:14px 0 0;font-size:12.5px;line-height:1.5;color:var(--sub)}
 .bar-in{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1120px;margin:0 auto}
 .bar-txt{min-width:0}
 .bar-txt b{display:block;font-size:17px;font-weight:800;letter-spacing:-.03em}
@@ -1016,11 +1021,16 @@ body.vm-open{overflow:hidden}
           <p class="err" id="err-service" role="alert"></p>
         </div>
 
+        <!-- P0-3 (2026-12-13) — 중화권 화면에서도 이미 고른 리엔(Re & Aesthetic)은 유지한다. -->
+        <div class="notice" id="reenZhNote" hidden>
+          <b data-i18n="reen_zh_note">Re &amp; Aesthetic is selected. This shop answers in English and Japanese only for now — we’ll handle your booking in English.</b>
+          <button type="button" class="btn btn-ghost" id="reenZhBtn" style="margin-top:8px;height:38px;font-size:13px" data-i18n="reen_zh_btn">Continue in English</button>
+        </div>
         <div class="field" id="fld-venue">
           <p class="flabel" id="lbl-venue"><span data-i18n="f_venue">Which venue should we book?</span><i class="req" aria-hidden="true">*</i></p>
           <div class="venue" role="radiogroup" aria-labelledby="lbl-venue" id="grp-venue">
-            <label class="vcard"><input type="radio" name="venue" value="own" checked><span class="dot"></span><span class="vtxt" data-i18n="v_own">A salon or spa I found myself</span></label>
-            <label class="vcard"><input type="radio" name="venue" value="reco"><span class="dot"></span><span class="vtxt" data-i18n="v_reco">Not sure yet — recommend one for me</span></label>
+            <label class="vcard"><input type="radio" name="venue" value="own"><span class="dot"></span><span class="vtxt" data-i18n="v_own">A salon or spa I found myself</span></label>
+            <label class="vcard"><input type="radio" name="venue" value="reco" checked><span class="dot"></span><span class="vtxt" data-i18n="v_reco">Not sure yet — recommend one for me</span></label>
             <div class="vrow"><label class="vcard"><input type="radio" name="venue" value="mybom"><span class="dot"></span><span class="vtxt" data-i18n="v_mybom">MY SPRING, HAIR · Sinsa, Gangnam</span></label><button type="button" class="vd-info" data-shop="mybom" aria-haspopup="dialog" aria-controls="venueModal"><span data-i18n="vd_btn">Reviews &amp; details</span></button></div>
             <div class="vrow"><label class="vcard"><input type="radio" name="venue" value="heum"><span class="dot"></span><span class="vtxt" data-i18n="v_heum">Spa Heum · Korean scrub · Yeoksam, Gangnam</span></label><button type="button" class="vd-info" data-shop="heum" aria-haspopup="dialog" aria-controls="venueModal"><span data-i18n="vd_btn">Reviews &amp; details</span></button></div>
             <label class="vcard"><input type="radio" name="venue" value="blossom"><span class="dot"></span><span class="vtxt" data-i18n="v_blossom">Personal Blossom · Personal color · Yangjae, Gangnam</span></label>
@@ -1377,6 +1387,8 @@ body.vm-open{overflow:hidden}
           <p id="iaManual" data-i18n="ia_manual" hidden>Press and hold the link to copy it.</p>
         </div>
       </div>
+
+      <p class="pl-refund" data-i18n="pl_refund">Cancel by the day before your visit and the booking fee is refunded in full.</p>
 
       <div class="pay-btns" id="plBtns" style="display:block">
         <div id="plPaypal"></div>
@@ -3080,6 +3092,42 @@ Object.keys(I18N_V16_1213).forEach(function (code) {
   Object.keys(I18N_V16_1213[code]).forEach(function (k) { I18N[code][k] = I18N_V16_1213[code][k]; });
 });
 
+/* ===== 2026-12-13 CRO_AUDIT P0·P1·P2 패치 문구 (4개 국어) ===== */
+const I18N_P1213 = {
+  en: {
+    h1_general: "<span class=\"l1\">Book a verified Seoul shop.</span><span class=\"l2\">Or send your own link — we make the <em>Korean call</em>.</span>",
+    fee_from: "from {fee}",
+    reen_zh_note: "Re & Aesthetic is selected. This shop answers in English and Japanese only for now — we’ll handle your booking in English.",
+    reen_zh_btn: "Continue in English",
+    pl_refund: "Cancel by the day before your visit and the booking fee is refunded in full."
+  },
+  ja: {
+    h1_general: "<span class=\"l1\">提携サロンを予約。</span><span class=\"l2\">リンクを送っていただければ<em>韓国語の電話</em>はこちらで。</span>",
+    fee_from: "{fee}〜",
+    reen_zh_note: "Re & Aesthetic を選択中。この店舗は現在、英語・日本語でのご案内です。予約は英語で進めます。",
+    reen_zh_btn: "英語で続ける",
+    pl_refund: "前日までのキャンセルで予約代行料は全額返金されます。"
+  },
+  "zh-Hant": {
+    h1_general: "<span class=\"l1\">預約已驗證的首爾店家。</span><span class=\"l2\">或把連結傳給我們，<em>韓文電話</em>由我們來打。</span>",
+    fee_from: "{fee} 起",
+    reen_zh_note: "已選擇 Re & Aesthetic（리엔에스테틱）。此店家目前僅提供英文・日文服務，我們會以英文為您處理預約。",
+    reen_zh_btn: "以英文繼續",
+    pl_refund: "於到訪前一天前取消，預約代辦費全額退還。"
+  },
+  "zh-Hans": {
+    h1_general: "<span class=\"l1\">预约已认证的首尔店铺。</span><span class=\"l2\">或把链接发给我们，<em>韩语电话</em>由我们来打。</span>",
+    fee_from: "{fee} 起",
+    reen_zh_note: "已选择 Re & Aesthetic（리엔에스테틱）。此店家目前仅提供英文・日文服务，我们会以英文为您处理预约。",
+    reen_zh_btn: "以英文继续",
+    pl_refund: "于到访前一天前取消，预约代办费全额退还。"
+  }
+};
+Object.keys(I18N_P1213).forEach(function (code) {
+  if (!I18N[code]) return;
+  Object.keys(I18N_P1213[code]).forEach(function (k) { I18N[code][k] = I18N_P1213[code][k]; });
+});
+
 
 const COUNTRIES = ["Japan","Taiwan","Hong Kong","China","Singapore","Malaysia","Philippines","Thailand","Vietnam","Indonesia","United States","Canada","United Kingdom","Australia","New Zealand","France","Germany","Netherlands","Spain","Italy","United Arab Emirates","India","Brazil","Mexico"];
 const TIMES = [];
@@ -3138,8 +3186,20 @@ const won = function(n){ return "₩" + String(Math.round(Number(n)||0)).replace
 const krwToUsd = function(krw){ return Math.round((Number(krw)||0) / REEN_FX * 100) / 100; };
 
 /* ---------------- language ---------------- */
+/* P2-3 (2026-12-13) — 외부 게시물·숏링크가 ?lang=zh-hans 처럼 소문자로 와도 중국어 화면으로 연다. */
+function normLang(code){
+  const raw = String(code || "").trim();
+  if(I18N[raw]) return raw;
+  const lc = raw.toLowerCase();
+  if(lc === "zh-hant" || lc === "zh-tw" || lc === "zh-hk" || lc === "zh") return "zh-Hant";
+  if(lc === "zh-hans" || lc === "zh-cn" || lc === "zh-sg") return "zh-Hans";
+  if(lc === "ja" || lc === "jp" || lc === "ja-jp") return "ja";
+  if(lc === "en" || lc === "en-us" || lc === "en-gb") return "en";
+  return "";
+}
 function applyLang(code){
-  LANG = I18N[code] ? code : "en";
+  const want = normLang(code);
+  LANG = I18N[want] ? want : "en";
   document.documentElement.lang = LANG;
   /* 이 탭에서 마지막으로 고른 언어는 ?lang= 없이 재진입해도 유지한다(2026-12-12). */
   entryWrite({ lang: LANG });
@@ -3154,6 +3214,20 @@ function applyLang(code){
   updateSummary();
   syncFee();
   if(plInfo) renderPayLink(plInfo, {buttons:false});
+  /* P0-1 (2026-12-13) — H1 은 진입 방식에 맞춰 고른다.
+     · 매장 전용 모드(shop-mode)가 서 있는 화면은 기존 문구 그대로(히어로가 숨는다)
+     · 일반 진입(?shop= 없음 · 리엔+중화권처럼 전용 모드가 꺼진 경우)은 "검증 매장 먼저" 문구
+     예전에는 기본값이 own 이라, 콜드 트래픽이 "샐런 링크를 보내라" 를 읽고 매장 이름 입력(err-salon)에서 멈췄다. */
+  try {
+    const h1El = document.querySelector('h1[data-i18n-html="h1"], h1[data-i18n-html="h1_general"]');
+    if(h1El){
+      const h1Key = activeShopKey() ? "h1" : "h1_general";
+      if(h1El.getAttribute("data-i18n-html") !== h1Key){
+        h1El.setAttribute("data-i18n-html", h1Key);
+        h1El.innerHTML = t(h1Key);
+      }
+    }
+  } catch(e){}
 }
 document.querySelectorAll(".lang button").forEach(btn=>{
   btn.addEventListener("click", ()=>applyLang(btn.dataset.lang));
@@ -3261,14 +3335,12 @@ function applyReenLangVisibility(){
   card.hidden = hide;
   /* 상세 버튼도 같은 규칙으로 숨긴다(매장 요청: 중화권 화면 미노출). */
   document.querySelectorAll('.vd-info[data-shop="reen"]').forEach(function (b) { b.hidden = hide; });
-  if(hide){
-    const r = document.querySelector('input[name="venue"][value="reen"]');
-    if(r && r.checked){
-      const own = document.querySelector('input[name="venue"][value="own"]');
-      if(own) own.checked = true;
-      if(typeof syncVenue === "function") syncVenue();   /* 숨긴 뒤엔 '내가 찾은 매장' 입력칸을 다시 보여 준다 */
-    }
-  }
+  /* P0-3 (2026-12-13) — 언어를 바꿨다고 매장 선택을 지우지 않는다.
+     중화권 화면에서 리엔 카드·버튼은 숨기되(매장 요청), 이미 고른 리엔(venue=reen)은
+     그대로 두고 "영문으로 진행" 안내를 띄운다. 예전에는 own 으로 되돌려서
+     홍콩·대만 손님이 언어만 바꿔도 매장을 다시 골라야 했다. */
+  const note = $("reenZhNote");
+  if(note) note.hidden = !(hide && radioVal("venue") === "reen");
 }
 
 /* 리엔 블록 표시/숨김 + 코스 기본값 + 안내 계산 */
@@ -3433,10 +3505,14 @@ function syncFee(){
   set("barAmount", usd(0));
   /* 오픈 특가면 정가($9.90)를 취소선으로 같이 보여 준다 — 총액과 할인율을 한 행에서 읽게(2026-12-11). */
   const feeHtml = open ? usd(fee) + ' <s>' + usd(FEE_USD) + '</s>' : usd(fee);
+  /* P1-4 (2026-12-13) — 매장이 아직 정해지지 않은 첫 화면에서 우측 요약만 $9.90 이라
+     상단 스트립($4.90)과 가격이 갈렸다. 그 상태에서는 "from $4.90" 으로 통일한다. */
+  const vPending = (function(){ const vv = radioVal("venue"); return !vv || vv === "own" || vv === "reco"; })();
+  const sbFeeHtml = (!open && !PAY_REF && openFeeOn() && vPending) ? tf("fee_from", {fee: usd(OPEN_FEE_USD)}) : feeHtml;
   const setH = (id, html)=>{ const el = $(id); if(el) el.innerHTML = html; };
   setH("pbFee", feeHtml); set("pbDep", usd(depUsd)); set("pbTotal", total);
   setH("dbFee", feeHtml); set("dbDep", usd(depUsd));
-  setH("sbFee", feeHtml); set("sbDep", usd(depUsd));
+  setH("sbFee", sbFeeHtml); set("sbDep", usd(depUsd));
   /* 예약금 라벨 — 스파 헤움은 고정 문구, 리엔은 코스별 금액(원화)을 넣는다. */
   const depLabel = reen
     ? (rp ? tf("reen_dep_label", { krw: String(rp.dep).replace(/\B(?=(\d{3})+(?!\d))/g, ",") }) : t("dep_deposit"))
@@ -3521,6 +3597,7 @@ function syncVenue(){
   if(typeof syncTreatments === "function") syncTreatments();
   if(typeof buildTimes === "function") buildTimes();
   if(typeof syncReen === "function") syncReen();
+  if(typeof applyReenLangVisibility === "function") applyReenLangVisibility();   /* P0-3: 숨김·안내도 선택에 맞춰 */
   if(PRESET_SALON[v]){
     if(!radioVal("service")){
       const svc = document.querySelector('input[name="service"][value="' + (PRESET_SERVICE[v] || "") + '"]');
@@ -3696,6 +3773,10 @@ try{
       if(/^(https?:\/\/)|instagram\.|naver\.|kakao|\.com\b/i.test(preShop)){
         if(elLink && !elLink.value) elLink.value = preShop;
       }else if(elSalon && !elSalon.value){
+        /* P0-1 (2026-12-13) — 이름·링크를 직접 넘긴 진입은 "내가 찾은 매장" 으로 되돌린다.
+           기본값이 reco 로 바뀌어서 그냥 두면 매장명이 무시된 채 접수된다. */
+        var ownRadio = document.querySelector('input[name="venue"][value="own"]');
+        if(ownRadio) ownRadio.checked = true;
         elSalon.value = preShop;
       }
     }
@@ -4744,7 +4825,7 @@ const SHOPS = {
   },
   reen: {
     name: "Re & Aesthetic", kr: "리엔에스테틱", card: "리엔에스테틱", folder: "reen",
-    rating: "5.0", reviews: "514",
+    rating: "5.0", reviews: "516",
     where: "sh_reen_where", hours: "sh_reen_hours", lang: "sh_reen_lang",
     price: "sh_reen_price", offer: "sh_reen_offer",
     gallery: ["5.jpg", "3.jpg", "2.jpg"]
@@ -4814,6 +4895,15 @@ function applyShopMode() {
   }
   const s = SHOPS[key];
   head.hidden = false;
+  /* P0-1 (2026-12-13) — ?shop=Hyun/Nail 처럼 라디오 카드가 없는 매장 딥링크는
+     own + 고정 매장명으로 채워 둔다(카드가 있는 매장은 라디오를 그대로 선택).
+     own 기본 체크를 없앤 뒤에도 딥링크가 "매장을 고르라" 에서 멈추지 않게. */
+  if(!radioVal("venue")){
+    const cardKey = {heum:1, reen:1, mybom:1, blossom:1}[key] ? key : "own";
+    const vr = document.querySelector('input[name="venue"][value="' + cardKey + '"]');
+    if(vr) vr.checked = true;
+    if(cardKey === "own" && $("f-salon") && !$("f-salon").value) $("f-salon").value = s.name;
+  }
   /* 전용 모드에서는 분류·매장 라디오를 숨기므로 서비스 분류를 매장에 맞춰 둔다. */
   if (!radioVal("service")) {
     const svcMap = { heum: "scrub", reen: "aesthetic", mybom: "hair", hyun: "headspa", nail: "nail" };
@@ -4972,7 +5062,10 @@ function venuePick() {
   }
   track("venue_detail_pick", { venue: key, step: STEP });
   venueClose();
-  const target = $("secTimes");
+  /* P0-2 (2026-12-13) — 리엔은 코스가 필수다. 시간 섹션으로 보내면 코스 블록이
+     화면 위로 지나가 "Choose a course." 로 되돌아왔다. 리엔만 코스 칸으로 보낸다. */
+  const courseField = $("f-course") ? $("f-course").closest(".field") : null;
+  const target = (key === "reen") ? (courseField || $("reenFields") || $("secTimes")) : $("secTimes");
   if (target) {
     const y = target.getBoundingClientRect().top + window.scrollY - 90;
     window.scrollTo({ top: y, behavior: "smooth" });
@@ -4987,6 +5080,9 @@ document.querySelectorAll(".vd-info").forEach(function (btn) {
     venueOpen(btn.getAttribute("data-shop"));
   });
 });
+if ($("reenZhBtn")) {
+  $("reenZhBtn").addEventListener("click", function () { applyLang("en"); });   /* P0-3: 영문으로 이어서 */
+}
 if ($("venueModal")) {
   $("venueModal").addEventListener("click", function (ev) {
     if (ev.target.closest("[data-vm-close]")) venueClose();
@@ -5031,6 +5127,20 @@ function step1Next() {
   clearAllErrors();
   setStep(2, true);
 }
+
+/* P2-1 (2026-12-13) — iOS 키보드가 열리면 layout viewport 는 그대로라 position:fixed 하단 바가
+   입력칸과 전송 버튼을 덮었다. visualViewport 높이가 줄어든 만큼 --kb-off 로 올린다. */
+(function keyboardOffset(){
+  const vv = window.visualViewport;
+  if(!vv) return;
+  function syncKB(){
+    const kb = Math.round(window.innerHeight - vv.height - vv.offsetTop);
+    document.documentElement.style.setProperty("--kb-off", (kb > 60 ? Math.max(0, kb) : 0) + "px");
+  }
+  vv.addEventListener("resize", syncKB);
+  vv.addEventListener("scroll", syncKB);
+  syncKB();
+})();
 
 /* ---------------- boot ---------------- */
 document.body.classList.toggle("lite-mode", LITE);
