@@ -316,6 +316,8 @@ input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#D9A9A4;back
 @media (max-width:1023px){#booking input,#booking select,#booking textarea{scroll-margin-bottom:120px}}
 body.shop-mode #ownFields{display:none}
 .pl-refund{margin:14px 0 0;font-size:12.5px;line-height:1.5;color:var(--sub)}
+/* 2026-12-13 (#114958) — 중화권 화면 전용: 알리페이·위챗페이 수동 결제 안내. */
+.pay-alt{margin:12px 0 0;font-size:12.5px;line-height:1.5;color:var(--sub);padding:10px 12px;border-left:2px solid #E2D3AC;background:#FBF7EE;border-radius:0 8px 8px 0}
 .bar-in{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1120px;margin:0 auto}
 .bar-txt{min-width:0}
 .bar-txt b{display:block;font-size:17px;font-weight:800;letter-spacing:-.03em}
@@ -1286,6 +1288,7 @@ body.vm-open{overflow:hidden}
       </div>
 
       <p class="fee-note" id="feeNote" data-i18n="pay_fee_note">Fee after we confirm; treatment paid at the salon.</p>
+      <p class="pay-alt zh-only" hidden data-i18n="pay_alt_zh">除 PayPal・海外信用卡外，也可要求支付寶・微信支付（時段確認後，我們會透過微信或 email 提供專用收款 QR）。</p>
 
       <p class="lite-price" id="litePrice" data-i18n="lite_price">Today $0 · after we confirm $42.90 ($4.90 booking fee + ₩50,000 deposit, deducted at the spa)</p>
 
@@ -1389,6 +1392,7 @@ body.vm-open{overflow:hidden}
       </div>
 
       <p class="pl-refund" data-i18n="pl_refund">Cancel by the day before your visit and the booking fee is refunded in full.</p>
+      <p class="pay-alt zh-only" hidden data-i18n="pay_alt_zh">除 PayPal・海外信用卡外，也可要求支付寶・微信支付（時段確認後，我們會透過微信或 email 提供專用收款 QR）。</p>
 
       <div class="pay-btns" id="plBtns" style="display:block">
         <div id="plPaypal"></div>
@@ -3110,6 +3114,7 @@ const I18N_P1213 = {
   },
   "zh-Hant": {
     h1_general: "<span class=\"l1\">預約已驗證的首爾店家。</span><span class=\"l2\">或把連結傳給我們，<em>韓文電話</em>由我們來打。</span>",
+    pay_alt_zh: "除 PayPal・海外信用卡外，也可要求支付寶・微信支付（時段確認後，我們會透過微信或 email 提供專用收款 QR）。",
     fee_from: "{fee} 起",
     reen_zh_note: "已選擇 Re & Aesthetic（리엔에스테틱）。此店家目前僅提供英文・日文服務，我們會以英文為您處理預約。",
     reen_zh_btn: "以英文繼續",
@@ -3117,6 +3122,7 @@ const I18N_P1213 = {
   },
   "zh-Hans": {
     h1_general: "<span class=\"l1\">预约已认证的首尔店铺。</span><span class=\"l2\">或把链接发给我们，<em>韩语电话</em>由我们来打。</span>",
+    pay_alt_zh: "除 PayPal・海外信用卡外，也可要求支付宝・微信支付（时段确认后，我们会通过微信或 email 提供专用收款二维码）。",
     fee_from: "{fee} 起",
     reen_zh_note: "已选择 Re & Aesthetic（리엔에스테틱）。此店家目前仅提供英文・日文服务，我们会以英文为您处理预约。",
     reen_zh_btn: "以英文继续",
@@ -3214,6 +3220,11 @@ function applyLang(code){
   updateSummary();
   syncFee();
   if(plInfo) renderPayLink(plInfo, {buttons:false});
+  /* #114958 (2026-12-13) — 중화권 화면 전용 안내(알리페이·위챗페이 수동 결제)만 켠다. */
+  (function zhOnly(){
+    const zh = (LANG === "zh-Hant" || LANG === "zh-Hans");
+    document.querySelectorAll(".zh-only").forEach(function(el){ el.hidden = !zh; });
+  })();
   /* P0-1 (2026-12-13) — H1 은 진입 방식에 맞춰 고른다.
      · 매장 전용 모드(shop-mode)가 서 있는 화면은 기존 문구 그대로(히어로가 숨는다)
      · 일반 진입(?shop= 없음 · 리엔+중화권처럼 전용 모드가 꺼진 경우)은 "검증 매장 먼저" 문구
