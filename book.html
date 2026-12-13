@@ -777,6 +777,71 @@ body.lite-mode .sh-zero{ font-size:11.5px; margin-top:5px; }
   .trustblock li{ font-size:11.5px; }
 }
 </style>
+<style id="kpb-v14-1213">
+/* ===== 2026-12-13 v1.4.0 — 폼 다이어트(필수 5칸) · 업체 상세 모달 ===== */
+/* 매장 카드(label)와 칩(button)은 형제 — label 안에 버튼을 넣지 않는다(HTML·접근성).
+   칩은 카드 테두리 안쪽 아래에 겹쳐 두어 본문 폭을 줄이지 않는다. */
+.vrow{position:relative}
+.vrow>.vcard{padding-bottom:40px}
+.vd-info{position:absolute;right:12px;bottom:9px;display:inline-flex;align-items:center;gap:4px;
+  padding:4px 10px;border:1px solid #DDD8C9;border-radius:999px;background:#fff;font-family:inherit;
+  font-size:11px;font-weight:700;color:var(--ink2);cursor:pointer;white-space:nowrap;line-height:1.25}
+.vd-info:hover{border-color:#C7C1AE;color:var(--ink)}
+.vd-info:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+.vcard .vtxt{min-width:0;flex:1 1 auto}
+/* 2·3순위 — 접힌 예비 시간 */
+.slot-more{margin-top:12px}
+.slot-more>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;
+  cursor:pointer;padding:10px 13px;border:1px dashed #D8D3C6;border-radius:11px;background:#FDFCFA;
+  font-size:12.5px;font-weight:700;color:var(--ink2)}
+.slot-more>summary::-webkit-details-marker{display:none}
+.slot-more>summary::after{content:"+";font-size:17px;font-weight:400;color:var(--faint);line-height:1}
+.slot-more[open]>summary{border-style:solid;border-radius:11px 11px 0 0;background:#fff}
+.slot-more[open]>summary::after{content:"–"}
+.slot-more .slot-in{padding:2px 2px 0}
+/* 약관 — 체크박스 대신 번호 붙은 문장 */
+.agree-terms{display:grid;gap:8px}
+.agree-term{display:flex;gap:8px;margin:0;font-size:12.5px;line-height:1.5;color:var(--ink2)}
+.agree-term b{flex:0 0 auto;width:17px;height:17px;border-radius:50%;background:#EFEDE5;color:var(--ink2);
+  font-size:10.5px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+/* 연락 수단 오류 — 두 칸을 함께 보는 자리 */
+.err-block{margin:2px 0 0}
+.err-block.show{display:block}
+/* 업체 상세 모달 */
+body.vm-open{overflow:hidden}
+.vmodal{position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;padding:16px}
+.vmodal[hidden]{display:none}
+.vm-backdrop{position:absolute;inset:0;background:rgba(20,22,24,.52)}
+.vm-sheet{position:relative;width:100%;max-width:520px;max-height:88vh;overflow:auto;background:#fff;
+  border-radius:18px;padding:18px 18px 20px;box-shadow:0 24px 60px rgba(0,0,0,.24);
+  animation:vmIn .18s ease-out}
+@keyframes vmIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.vm-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:50%;
+  background:rgba(255,255,255,.94);box-shadow:0 2px 10px rgba(0,0,0,.16);
+  font-size:19px;line-height:1;color:var(--ink2);cursor:pointer}
+.vm-x:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+.vm-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:2px 0 14px}
+.vm-gal img{width:100%;height:92px;object-fit:cover;border-radius:10px;display:block;background:#F1EFE8}
+.vm-kicker{margin:0 0 4px;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sage)}
+.vm-name{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.vm-kr{margin:3px 0 0;font-size:13px;font-weight:600;color:var(--faint)}
+.vm-rate{margin:10px 0 0;font-size:13.5px;font-weight:650;color:var(--ink2)}
+.vm-rate b{color:var(--ink)}
+.vm-points{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.vm-points li{position:relative;padding-left:17px;font-size:13.5px;line-height:1.5;color:#2C3035}
+.vm-points li::before{content:"";position:absolute;left:1px;top:7px;width:6px;height:6px;border-radius:50%;background:var(--sage)}
+.vm-price{margin:13px 0 0;padding:10px 12px;border-radius:10px;background:#F7F8F4;border:1px solid var(--line2);
+  font-size:12.5px;font-weight:650;line-height:1.5;color:var(--ink2)}
+.vm-note{margin:10px 0 0;font-size:11px;line-height:1.5;color:var(--faint)}
+.vm-actions{display:grid;gap:8px;margin-top:14px}
+.vm-actions .btn{width:100%;justify-content:center;text-align:center}
+@media (max-width:640px){
+  .vmodal{align-items:flex-end;padding:0}
+  .vm-sheet{max-width:none;max-height:92vh;border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom))}
+  .vm-gal img{height:76px}
+}
+@media (prefers-reduced-motion:reduce){ .vm-sheet{animation:none} }
+</style>
 </head>
 <body>
 
@@ -885,10 +950,11 @@ body.lite-mode .sh-zero{ font-size:11.5px; margin-top:5px; }
       <button type="button" class="step-back" id="stepBack" hidden data-i18n="step_back">Back to course &amp; time</button>
 
       <!-- 1 · contact -->
+      <!-- 1 · contact — v1.4.0: 이름 + (이메일 또는 메신저) + 국적(선택) -->
       <section class="sec step2only" id="secContact">
         <p class="kicker" data-i18n="sec1_kicker">Contact</p>
         <h2 class="sec-title" data-i18n="sec1_title">How we reach you</h2>
-        <p class="sec-sub" data-i18n="sec1_sub">Only for this booking.</p>
+        <p class="sec-sub" data-i18n="sec1_sub_v14">One contact is enough — email or a messenger ID. Used only for this booking.</p>
 
         <div class="field">
           <label class="f" for="f-name"><span data-i18n="f_name">Your name</span><i class="req" aria-hidden="true">*</i></label>
@@ -897,13 +963,14 @@ body.lite-mode .sh-zero{ font-size:11.5px; margin-top:5px; }
         </div>
 
         <div class="field">
-          <label class="f" for="f-country"><span data-i18n="f_country">Country</span><i class="req" aria-hidden="true">*</i></label>
-          <select id="f-country" name="country" autocomplete="country" required></select>
-          <p class="err" id="err-country" role="alert"></p>
+          <label class="f" for="f-email"><span data-i18n="f_email">Email address</span></label>
+          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email">
+          <p class="hint" data-i18n="hint_email_v14">Email or a messenger ID — one is enough. The payment link and our reply go here.</p>
+          <p class="err" id="err-email" role="alert"></p>
         </div>
 
         <div class="field">
-          <p class="flabel" id="lbl-messenger"><span data-i18n="f_messenger">Preferred messaging app</span><i class="req" aria-hidden="true">*</i></p>
+          <p class="flabel" id="lbl-messenger"><span data-i18n="f_messenger_o">Messenger (optional)</span></p>
           <div class="opts" role="radiogroup" aria-labelledby="lbl-messenger" id="grp-messenger">
             <label class="opt"><input type="radio" name="messenger" value="WhatsApp"><span>WhatsApp</span></label>
             <label class="opt"><input type="radio" name="messenger" value="LINE"><span>LINE</span></label>
@@ -911,21 +978,23 @@ body.lite-mode .sh-zero{ font-size:11.5px; margin-top:5px; }
             <label class="opt"><input type="radio" name="messenger" value="Instagram DM"><span>Instagram DM</span></label>
             <label class="opt"><input type="radio" name="messenger" value="WeChat"><span>WeChat</span></label>
           </div>
+          <p class="hint" data-i18n="contact_hint">No email? Leave a messenger ID and we reply there.</p>
           <p class="err" id="err-messenger" role="alert"></p>
         </div>
 
         <div class="field">
-          <label class="f" for="f-msgid"><span data-i18n="f_id">Messenger ID or phone number</span><i class="req" aria-hidden="true">*</i></label>
+          <label class="f" for="f-msgid"><span data-i18n="f_id_o">Messenger ID or phone number</span></label>
           <input id="f-msgid" name="messenger_id" type="text" autocomplete="tel" placeholder="e.g. +82 10 1234 5678 or @your_id" data-i18n-ph="ph_id">
           <p class="err" id="err-msgid" role="alert"></p>
         </div>
 
         <div class="field">
-          <label class="f" for="f-email"><span data-i18n="f_email">Email address</span><i class="req" aria-hidden="true">*</i></label>
-          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
-          <p class="hint" data-i18n="hint_email">Payment link and reply go here. Nothing charged today.</p>
-          <p class="err" id="err-email" role="alert"></p>
+          <label class="f" for="f-country"><span data-i18n="f_country_o">Country (optional)</span></label>
+          <select id="f-country" name="country" autocomplete="country"></select>
+          <p class="err" id="err-country" role="alert"></p>
         </div>
+
+        <p class="err err-block" id="err-contact" role="alert"></p>
       </section>
 
       <!-- 2 · booking -->
@@ -952,10 +1021,10 @@ body.lite-mode .sh-zero{ font-size:11.5px; margin-top:5px; }
           <div class="venue" role="radiogroup" aria-labelledby="lbl-venue" id="grp-venue">
             <label class="vcard"><input type="radio" name="venue" value="own" checked><span class="dot"></span><span class="vtxt" data-i18n="v_own">A salon or spa I found myself</span></label>
             <label class="vcard"><input type="radio" name="venue" value="reco"><span class="dot"></span><span class="vtxt" data-i18n="v_reco">Not sure yet — recommend one for me</span></label>
-            <label class="vcard"><input type="radio" name="venue" value="mybom"><span class="dot"></span><span class="vtxt" data-i18n="v_mybom">MY SPRING, HAIR · Sinsa, Gangnam</span></label>
-            <label class="vcard"><input type="radio" name="venue" value="heum"><span class="dot"></span><span class="vtxt" data-i18n="v_heum">Spa Heum · Korean scrub · Yeoksam, Gangnam</span></label>
+            <div class="vrow"><label class="vcard"><input type="radio" name="venue" value="mybom"><span class="dot"></span><span class="vtxt" data-i18n="v_mybom">MY SPRING, HAIR · Sinsa, Gangnam</span></label><button type="button" class="vd-info" data-shop="mybom" aria-haspopup="dialog" aria-controls="venueModal"><span data-i18n="vd_btn">Reviews &amp; details</span></button></div>
+            <div class="vrow"><label class="vcard"><input type="radio" name="venue" value="heum"><span class="dot"></span><span class="vtxt" data-i18n="v_heum">Spa Heum · Korean scrub · Yeoksam, Gangnam</span></label><button type="button" class="vd-info" data-shop="heum" aria-haspopup="dialog" aria-controls="venueModal"><span data-i18n="vd_btn">Reviews &amp; details</span></button></div>
             <label class="vcard"><input type="radio" name="venue" value="blossom"><span class="dot"></span><span class="vtxt" data-i18n="v_blossom">Personal Blossom · Personal color · Yangjae, Gangnam</span></label>
-            <label class="vcard" id="vcReen"><input type="radio" name="venue" value="reen"><span class="dot"></span><span class="vtxt" data-i18n="v_reen">Re &amp; Aesthetic · Facial &amp; skincare · Yeoksam, Gangnam · English &amp; Japanese spoken</span></label>
+            <div class="vrow"><label class="vcard" id="vcReen"><input type="radio" name="venue" value="reen"><span class="dot"></span><span class="vtxt" data-i18n="v_reen">Re &amp; Aesthetic · Facial &amp; skincare · Yeoksam, Gangnam · English &amp; Japanese spoken</span></label><button type="button" class="vd-info" data-shop="reen" aria-haspopup="dialog" aria-controls="venueModal"><span data-i18n="vd_btn">Reviews &amp; details</span></button></div>
           </div>
           <p class="err" id="err-venue" role="alert"></p>
         </div>
@@ -1026,10 +1095,11 @@ body.lite-mode .sh-zero{ font-size:11.5px; margin-top:5px; }
       </section>
 
       <!-- 3 · times -->
+      <!-- 3 · times — v1.4.0: 1순위만 필수, 2·3순위는 접힌 '예비 시간' -->
       <section class="sec step1only" id="secTimes">
         <p class="kicker" data-i18n="sec3_kicker">Times</p>
-        <h2 class="sec-title" data-i18n="sec3_title">Two times that work for you</h2>
-        <p class="sec-sub" data-i18n="sec3_sub">First, then second. KST.</p>
+        <h2 class="sec-title" data-i18n="sec3_title">When would you like to come?</h2>
+        <p class="sec-sub" data-i18n="sec3_sub">First choice is enough. Add a backup time and we confirm faster. KST.</p>
         <p class="notice heum-window" id="heumWindow" hidden data-i18n="heum_window">Spa Heum: weekdays, 12:00–17:00 start (17:00 = start).</p>
 
         <div class="slot">
@@ -1041,26 +1111,27 @@ body.lite-mode .sh-zero{ font-size:11.5px; margin-top:5px; }
           <p class="err" id="err-slot1" role="alert"></p>
         </div>
 
-        <div class="slot">
-          <div class="slot-label"><p class="f"><span data-i18n="f_slot2">2nd choice</span><i class="req" aria-hidden="true">*</i></p><span class="opt-tag">KST</span></div>
-          <div class="slot-grid">
-            <div><label class="sr-only" for="f-d2" data-i18n="f_date">Date</label><input id="f-d2" name="date2" type="date" required></div>
-            <div><label class="sr-only" for="f-t2" data-i18n="f_time">Time</label><select id="f-t2" name="time2" required></select></div>
+        <details class="slot-more" id="slotMore">
+          <summary data-i18n="slot_more">+ Add a backup time (optional)</summary>
+          <div class="slot-in">
+            <div class="slot">
+              <div class="slot-label"><p class="f"><span data-i18n="f_slot2_o">2nd choice (optional)</span></p><span class="opt-tag">KST</span></div>
+              <div class="slot-grid">
+                <div><label class="sr-only" for="f-d2" data-i18n="f_date">Date</label><input id="f-d2" name="date2" type="date"></div>
+                <div><label class="sr-only" for="f-t2" data-i18n="f_time">Time</label><select id="f-t2" name="time2"></select></div>
+              </div>
+              <p class="err" id="err-slot2" role="alert"></p>
+            </div>
+            <div class="slot">
+              <div class="slot-label"><p class="f"><span data-i18n="f_slot3_o">3rd choice (optional)</span></p><span class="opt-tag">KST</span></div>
+              <div class="slot-grid">
+                <div><label class="sr-only" for="f-d3" data-i18n="f_date">Date</label><input id="f-d3" name="date3" type="date"></div>
+                <div><label class="sr-only" for="f-t3" data-i18n="f_time">Time</label><select id="f-t3" name="time3"></select></div>
+              </div>
+              <p class="err" id="err-slot3" role="alert"></p>
+            </div>
           </div>
-          <p class="err" id="err-slot2" role="alert"></p>
-        </div>
-
-        <button type="button" class="slot-add" id="addSlot3" data-i18n="slot3_add">+ Add a 3rd time (optional)</button>
-        <div id="slot3Wrap" hidden>
-        <div class="slot">
-          <div class="slot-label"><p class="f"><span data-i18n="f_slot3">3rd choice</span> <span class="opt-tag" data-i18n="optional">optional</span></p><span class="opt-tag">KST</span></div>
-          <div class="slot-grid">
-            <div><label class="sr-only" for="f-d3" data-i18n="f_date">Date</label><input id="f-d3" name="date3" type="date"></div>
-            <div><label class="sr-only" for="f-t3" data-i18n="f_time">Time</label><select id="f-t3" name="time3"></select></div>
-          </div>
-          <p class="err" id="err-slot3" role="alert"></p>
-        </div>
-        </div>
+        </details>
 
         <div class="field">
           <label class="f" for="f-party"><span data-i18n="f_party">Party size (number of guests)</span><i class="req" aria-hidden="true">*</i></label>
@@ -1133,24 +1204,25 @@ body.lite-mode .sh-zero{ font-size:11.5px; margin-top:5px; }
       </section>
 
       <!-- 5 · agreement -->
+      <!-- 5 · agreement — v1.4.0: 통합 동의 1개(약관 5개는 그대로 읽을 수 있게) -->
       <section class="sec step2only" id="secAgree">
         <p class="kicker" data-i18n="sec5_kicker">Agreement</p>
         <h2 class="sec-title" data-i18n="sec5_title">Before you send</h2>
         <p class="sec-sub" data-i18n="sec5_sub">Sending is free.</p>
 
         <div class="agree-top">
-          <label class="check"><input type="checkbox" id="c-all"><span data-i18n="agree_all">Agree to all (Free to request · Pay only after confirmation)</span></label>
+          <label class="check"><input type="checkbox" id="c-all"><span data-i18n="agree_one">I agree to terms 1–5 below and understand the notice in 6. Sending is free — the booking fee is charged only after we confirm a time.</span></label>
         </div>
         <details class="agree-more" id="agreeMore">
           <summary data-i18n="agree_more">Read the terms (6 items)</summary>
-        <div class="agree-list">
-          <label class="check"><input type="checkbox" name="agree" value="1"><span data-i18n="ag1">I understand that sending this request is free and the booking fee (shown above) is charged only after a time is confirmed.</span></label>
-          <label class="check"><input type="checkbox" name="agree" value="2"><span data-i18n="ag2">I understand that if none of the times I gave can be confirmed, I am not charged anything at all.</span></label>
-          <label class="check"><input type="checkbox" name="agree" value="3"><span data-i18n="ag3">I understand that once a booking is confirmed, a no-show or a cancellation within 24 hours may forfeit any deposit.</span></label>
-          <label class="check"><input type="checkbox" name="agree" value="4"><span data-i18n="ag4">For booking and visit confirmation, I agree that K-Pass Beauty may share my name, contact, party size, treatment and preferred times with the venue I’m booking.</span></label>
-          <label class="check"><input type="checkbox" name="agree" value="5"><span data-i18n="ag5">I agree that K-Pass Beauty may use my booking data in de-identified, aggregated form to improve the service and build area and category booking guides.</span></label>
-          <label class="check"><input type="checkbox" name="agree" value="6"><span data-i18n="ag6">For Spa Heum, the venue requires cancellation by the day before your visit for a 100% deposit refund — for morning slots (08:00–12:00) the day-before rule is strict.</span></label>
-        </div>
+          <div class="agree-list agree-terms">
+            <p class="agree-term"><b>1</b><span data-i18n="ag1">I understand that sending this request is free and the booking fee (shown above) is charged only after a time is confirmed.</span></p>
+            <p class="agree-term"><b>2</b><span data-i18n="ag2">I understand that if none of the times I gave can be confirmed, I am not charged anything at all.</span></p>
+            <p class="agree-term"><b>3</b><span data-i18n="ag3">I understand that once a booking is confirmed, a no-show or a cancellation within 24 hours may forfeit any deposit.</span></p>
+            <p class="agree-term"><b>4</b><span data-i18n="ag4">For booking and visit confirmation, I agree that K-Pass Beauty may share my name, contact, party size, treatment and preferred times with the venue I’m booking.</span></p>
+            <p class="agree-term"><b>5</b><span data-i18n="ag5">I agree that K-Pass Beauty may use my booking data in de-identified, aggregated form to improve the service and build area and category booking guides.</span></p>
+            <p class="agree-term"><b>6</b><span data-i18n="ag6">For Spa Heum, the venue requires cancellation by the day before your visit for a 100% deposit refund — for morning slots (08:00–12:00) the day-before rule is strict.</span></p>
+          </div>
         </details>
         <p class="err" id="err-agree" role="alert"></p>
       </section>
@@ -1381,6 +1453,26 @@ body.lite-mode .sh-zero{ font-size:11.5px; margin-top:5px; }
     <li class="tb-honest" data-i18n-html="trust_reviews"><b>Reviews, honestly.</b> We do not publish invented reviews or pay for ratings. Every rating on this site is the shop’s own Google or Naver rating, credited to that listing.</li>
   </ul>
 </section>
+
+<!-- v1.4.0 — 업체 상세 모달 (사진 · 구글 평점 · 강점 3줄 · 구글 리뷰 링크) -->
+<div class="vmodal" id="venueModal" hidden aria-hidden="true">
+  <div class="vm-backdrop" data-vm-close></div>
+  <div class="vm-sheet" role="dialog" aria-modal="true" aria-labelledby="vmName">
+    <button type="button" class="vm-x" data-vm-close aria-label="Close" data-i18n-aria="vm_close">×</button>
+    <div class="vm-gal" id="vmGal"></div>
+    <p class="vm-kicker" data-i18n="vm_kicker">Verified partner · we call them in Korean</p>
+    <h2 class="vm-name" id="vmName">Spa Heum</h2>
+    <p class="vm-kr" id="vmKr">스파 헤움</p>
+    <p class="vm-rate" id="vmRate"></p>
+    <ul class="vm-points" id="vmPoints"></ul>
+    <p class="vm-price" id="vmPrice"></p>
+    <p class="vm-note" data-i18n="vm_note">Rating and photos are the shop’s own Google Maps listing — not a K-Pass review.</p>
+    <div class="vm-actions">
+      <a class="btn btn-ghost" id="vmMaps" href="#" target="_blank" rel="noopener" data-i18n="vm_maps">See Google Maps reviews</a>
+      <button type="button" class="btn btn-primary" id="vmPick" data-i18n="vm_pick">Choose this shop</button>
+    </div>
+  </div>
+</div>
 
 <footer class="foot">
   <p class="fnote" data-i18n="foot_note">Booking desk, not a salon. Results belong to the venue.</p>
@@ -2840,6 +2932,154 @@ Object.keys(I18N_V3_1212).forEach(function (code) {
   Object.keys(I18N_V3_1212[code]).forEach(function (k) { I18N[code][k] = I18N_V3_1212[code][k]; });
 });
 
+/* 2026-12-13 v1.4.0 — 폼 다이어트·업체 상세 모달 문구 (en/ja/zh-Hant/zh-Hans) */
+const I18N_V16_1213 = {
+  en: {
+    sec1_sub_v14: "One contact is enough — email or a messenger ID. Used only for this booking.",
+    f_country_o: "Country (optional)",
+    f_messenger_o: "Messenger (optional)",
+    f_id_o: "Messenger ID or phone number",
+    hint_email_v14: "Email or a messenger ID — one is enough. The payment link and our reply go here.",
+    contact_hint: "No email? Leave a messenger ID and we reply there.",
+    err_contact: "Add an email or a messenger ID so we can send the confirmed time.",
+    sec3_title: "When would you like to come?",
+    sec3_sub: "First choice is enough. Add a backup time and we confirm faster. KST.",
+    slot_more: "Add a backup time (optional)",
+    f_slot2_o: "2nd choice (optional)",
+    f_slot3_o: "3rd choice (optional)",
+    agree_one: "I agree to terms 1–5 below and understand the notice in 6. Sending is free — the booking fee is charged only after we confirm a time.",
+    err_agree: "Please tick the agreement to send your request.",
+    vd_btn: "Reviews & details",
+    vm_kicker: "Verified partner · we call them in Korean",
+    vm_note: "Rating and photos are the shop’s own Google Maps listing (numbers checked 13 Dec 2026) — not a K-Pass review.",
+    vm_maps: "See Google Maps reviews",
+    vm_pick: "Choose this shop",
+    vm_rate: "{n} Google reviews · the shop’s own rating",
+    vm_close: "Close",
+    vm_heum_1: "A private 1:1 scrub room with its own bath — women only, no shared bathhouse.",
+    vm_heum_2: "The shop works in Korean. We make the call and pass on your pressure choice in English.",
+    vm_heum_3: "B1 Rose 1 Tower, 311 Eonju-ro, Gangnam — 10 min from Hanti Stn exit 7 · open daily from 08:00.",
+    vm_heum_p: "85 min ₩132,000 · $42.90 after we confirm ($4.90 fee + ₩50,000 deposit, deducted at the spa).",
+    vm_reen_1: "Facial and body care with a 16-course menu — ₩93,000 to ₩573,000, the shop’s own prices.",
+    vm_reen_2: "English and Japanese spoken at the shop; we also hand over the course name in Korean.",
+    vm_reen_3: "3F, 810-10 Yeoksam-dong — 3 min from Sinnonhyeon Stn exit 6 · weekdays 13:00–21:00, Saturday daytime, closed Sun.",
+    vm_reen_p: "Weekday 13:00–17:00 start: 10% off, or 20% for 2+ guests or 90 min+. Deposit is 10% of the discounted price now; the rest at the shop.",
+    vm_mybom_1: "One chair, one stylist — a private 1:1 cut and perm in Sinsa.",
+    vm_mybom_2: "English spoken at the chair: you explain the cut yourself.",
+    vm_mybom_3: "1F, 7 Gangnam-daero 146-gil — 2–3 min from Sinsa Stn · Mon/Tue/Wed/Fri/Sat 11:00–20:00, closed Thu & Sun.",
+    vm_mybom_p: "Cut from ₩38,000 · $4.90 after we confirm (regular $9.90). The cut is paid at the salon."
+  },
+  ja: {
+    sec1_sub_v14: "連絡先はどちらか一方で十分です（メールまたはメッセンジャーID）。この予約にのみ使います。",
+    f_country_o: "国（任意）",
+    f_messenger_o: "メッセンジャー（任意）",
+    f_id_o: "メッセンジャーID または電話番号",
+    hint_email_v14: "メールかメッセンジャーIDのどちらか一方で十分です。決済リンクと返信はこちらへお送りします。",
+    contact_hint: "メールがない場合はメッセンジャーIDをご記入ください。そちらに返信します。",
+    err_contact: "確認した日時をお送りするため、メールかメッセンジャーIDのいずれかをご記入ください。",
+    sec3_title: "ご希望の日時",
+    sec3_sub: "第1希望だけで十分です。予備の候補を足すと確定が早くなります（韓国時間）。",
+    slot_more: "予備の候補を追加（任意）",
+    f_slot2_o: "第2希望（任意）",
+    f_slot3_o: "第3希望（任意）",
+    agree_one: "下の1〜5の条件に同意し、6の注意事項を確認しました。送信は無料で、予約代行料は日時確定後にのみ請求されます。",
+    err_agree: "送信には同意のチェックが必要です。",
+    vd_btn: "口コミ・詳細",
+    vm_kicker: "提携店・韓国語の電話は当社が代行",
+    vm_note: "評価と写真は店舗のGoogleマップ掲載情報です（数値は2026年12月13日確認）。K-Passの口コミではありません。",
+    vm_maps: "Googleマップの口コミを見る",
+    vm_pick: "この店舗を選ぶ",
+    vm_rate: "Googleの口コミ {n} 件・店舗自身の評価",
+    vm_close: "閉じる",
+    vm_heum_1: "1対1の個室セシンルーム（専用の湯船つき）・女性専用。共同浴場はありません。",
+    vm_heum_2: "店舗は韓国語のみです。電話は当社がかけ、圧の希望は英語でお伝えします。",
+    vm_heum_3: "江南 彦州路311 ローズ1タワー地下1階102号・ハンティ駅7番出口から徒歩10分・毎日 08:00 から。",
+    vm_heum_p: "85分 ₩132,000・確定後 $42.90（予約代行料 $4.90＋予約金 ₩50,000、予約金は店舗で全額差し引き）。",
+    vm_reen_1: "フェイシャルとボディケア、全16コース・₩93,000〜₩573,000（店舗の価格そのまま）。",
+    vm_reen_2: "店舗では英語・日本語対応。コース名は韓国語でもお渡しし、伝達の食い違いを防ぎます。",
+    vm_reen_3: "駅三洞810-10 3階・新論峨駅6番出口から徒歩3分・平日 13:00–21:00、土曜は日中、日休み。",
+    vm_reen_p: "平日 13:00〜17:00 開始は10%オフ（2名以上または90分以上は20%オフ）。予約金は割引後価格の10%を先払い、残りは店舗で。",
+    vm_mybom_1: "椅子1台・スタイリスト1人。新沙の完全1対1カットとパーマ。",
+    vm_mybom_2: "席で英語対応。カットの希望をご自身で伝えられます。",
+    vm_mybom_3: "江南大路146ギル7 1階103号・新沙駅から徒歩2〜3分・月火水金土 11:00–20:00、木日休み。",
+    vm_mybom_p: "カット ₩38,000〜・確定後 $4.90（通常 $9.90）。カット代は店舗でお支払い。"
+  },
+  "zh-Hant": {
+    sec1_sub_v14: "聯絡方式擇一即可（email 或通訊軟體 ID）。僅用於本次預約。",
+    f_country_o: "國家（選填）",
+    f_messenger_o: "通訊軟體（選填）",
+    f_id_o: "通訊軟體 ID 或電話號碼",
+    hint_email_v14: "email 或通訊軟體 ID 擇一即可。付款連結與回覆會送到您留下的方式。",
+    contact_hint: "沒有 email？留下通訊軟體 ID，我們會在那裡回覆。",
+    err_contact: "請留下 email 或通訊軟體 ID，我們才能通知確認的時段。",
+    sec3_title: "希望時段",
+    sec3_sub: "填第一順位即可。加填備用時段可更快確認（韓國時間）。",
+    slot_more: "新增備用時段（選填）",
+    f_slot2_o: "第二順位（選填）",
+    f_slot3_o: "第三順位（選填）",
+    agree_one: "我同意下方第 1–5 項條款，並了解第 6 項提醒。送出免費，預約手續費僅在時段確認後收取。",
+    err_agree: "請勾選同意後送出。",
+    vd_btn: "評價・詳情",
+    vm_kicker: "合作店家・韓文電話由我們代打",
+    vm_note: "評價與照片來自店家的 Google 地圖頁面（數字為 2026 年 12 月 13 日確認）。非 K-Pass 評論。",
+    vm_maps: "查看 Google 地圖評論",
+    vm_pick: "選擇這家店",
+    vm_rate: "Google 評論 {n} 則・店家自身評分",
+    vm_close: "關閉",
+    vm_heum_1: "一對一個人的搓澡房，附專屬浴池・女性專用，沒有共用澡堂。",
+    vm_heum_2: "店家只說韓文。電話由我們代打，力道偏好我們用英文轉達。",
+    vm_heum_3: "江南 彥州路311 Rose 1 Tower 地下1樓102號・漢堤站7號出口步行10分鐘・每日 08:00 起。",
+    vm_heum_p: "85分鐘 ₩132,000・確認後 $42.90（手續費 $4.90＋訂金 ₩50,000，訂金於店內全額折抵）。",
+    vm_reen_1: "臉部與身體護理，共 16 種課程・₩93,000 至 ₩573,000（店家原價）。",
+    vm_reen_2: "店內可說英語、日語；課程名稱我們同時附上韓文，避免傳達落差。",
+    vm_reen_3: "驛三洞810-10 3樓・新論曄站6號出口步行3分鐘・平日 13:00–21:00、週六白天、週日休息。",
+    vm_reen_p: "平日下午 13:00–17:00 開始 9 折（2 人以上或 90 分鐘以上 8 折）。訂金為折扣後價格的 10%，先付；其餘於店內支付。",
+    vm_mybom_1: "一張椅子、一位設計師・新沙的完全一對一剪髮與燙髮。",
+    vm_mybom_2: "座位上可說英語，剪髮需求您自己說明。",
+    vm_mybom_3: "江南大路146街7 1樓103號・新沙站步行2–3分鐘・週一、二、三、五、六 11:00–20:00，週四、日休息。",
+    vm_mybom_p: "剪髮 ₩38,000 起・確認後 $4.90（原價 $9.90）。剪髮費用於店內支付。"
+  },
+  "zh-Hans": {
+    sec1_sub_v14: "联系方式二选一即可（email 或通讯软件 ID）。仅用于本次预约。",
+    f_country_o: "国家（选填）",
+    f_messenger_o: "通讯软件（选填）",
+    f_id_o: "通讯软件 ID 或电话号码",
+    hint_email_v14: "email 或通讯软件 ID 二选一即可。付款链接与回复会发送到您留下的方式。",
+    contact_hint: "没有 email？留下通讯软件 ID，我们在那里回复。",
+    err_contact: "请留下 email 或通讯软件 ID，我们才能通知确认的时段。",
+    sec3_title: "希望时段",
+    sec3_sub: "填第一顺位即可。加填备用时段可以更快确认（韩国时间）。",
+    slot_more: "添加备用时段（选填）",
+    f_slot2_o: "第二顺位（选填）",
+    f_slot3_o: "第三顺位（选填）",
+    agree_one: "我同意下方第 1–5 项条款，并了解第 6 项提示。提交免费，预约服务费仅在时段确认后收取。",
+    err_agree: "请勾选同意后再提交。",
+    vd_btn: "评价・详情",
+    vm_kicker: "合作店家・韩文电话由我们代打",
+    vm_note: "评价与照片来自店家的 Google 地图页面（数字为 2026 年 12 月 13 日核对）。非 K-Pass 评论。",
+    vm_maps: "查看 Google 地图评论",
+    vm_pick: "选择这家店",
+    vm_rate: "Google 评论 {n} 条・店家自身评分",
+    vm_close: "关闭",
+    vm_heum_1: "一对一独立搓澡房，配专属浴池・女性专用，没有公共澡堂。",
+    vm_heum_2: "店家只说韩文。电话由我们代打，力度偏好我们用英文转达。",
+    vm_heum_3: "江南 彦州路311 Rose 1 Tower 地下1层102号・汉堤站7号出口步行10分钟・每日 08:00 起。",
+    vm_heum_p: "85分钟 ₩132,000・确认后 $42.90（服务费 $4.90＋订金 ₩50,000，订金于店内全额折抵）。",
+    vm_reen_1: "面部与身体护理，共 16 种课程・₩93,000 至 ₩573,000（店家原价）。",
+    vm_reen_2: "店内可用英语、日语；课程名称我们同时附上韩文，避免传达落差。",
+    vm_reen_3: "驿三洞810-10 3楼・新论峨站6号出口步行3分钟・平日 13:00–21:00、周六白天、周日休息。",
+    vm_reen_p: "平日下午 13:00–17:00 开始 9 折（2 人以上或 90 分钟以上 8 折）。订金为折后价格的 10%，先付；其余店内支付。",
+    vm_mybom_1: "一把椅子、一位发型师・新沙完全一对一的剪发与烫发。",
+    vm_mybom_2: "座位上可用英语，剪发需求由您自己说明。",
+    vm_mybom_3: "江南大路146街7 1楼103号・新沙站步行2–3分钟・周一、二、三、五、六 11:00–20:00，周四、日休息。",
+    vm_mybom_p: "剪发 ₩38,000 起・确认后 $4.90（原价 $9.90）。剪发费用在店内支付。"
+  }
+};
+Object.keys(I18N_V16_1213).forEach(function (code) {
+  if (!I18N[code]) return;
+  Object.keys(I18N_V16_1213[code]).forEach(function (k) { I18N[code][k] = I18N_V16_1213[code][k]; });
+});
+
 
 const COUNTRIES = ["Japan","Taiwan","Hong Kong","China","Singapore","Malaysia","Philippines","Thailand","Vietnam","Indonesia","United States","Canada","United Kingdom","Australia","New Zealand","France","Germany","Netherlands","Spain","Italy","United Arab Emirates","India","Brazil","Mexico"];
 const TIMES = [];
@@ -3019,6 +3259,8 @@ function applyReenLangVisibility(){
   if(!card) return;
   const hide = (LANG === "zh-Hant" || LANG === "zh-Hans");
   card.hidden = hide;
+  /* 상세 버튼도 같은 규칙으로 숨긴다(매장 요청: 중화권 화면 미노출). */
+  document.querySelectorAll('.vd-info[data-shop="reen"]').forEach(function (b) { b.hidden = hide; });
   if(hide){
     const r = document.querySelector('input[name="venue"][value="reen"]');
     if(r && r.checked){
@@ -3511,7 +3753,7 @@ function firstInvalidField(){
   const err = document.querySelector(".err.show");
   if(!err) return null;
   const key = err.id.replace("err-","");
-  const map = {name:"f-name",country:"f-country",messenger:"grp-messenger",msgid:"f-msgid",email:"f-email",
+  const map = {name:"f-name",country:"f-country",contact:"f-email",messenger:"grp-messenger",msgid:"f-msgid",email:"f-email",
     service:"grp-service",venue:"grp-venue",salon:"f-salon",treatments:"grp-treatments",slot1:"f-d1",
     slot2:"f-d2",slot3:"f-d3",party:"f-party",wellness:"c-wellness",agree:"c-all",pressure:"grp-pressure",tattoo:"grp-tattoo",course:"f-course"};
   return $(map[key]) || err;
@@ -3526,12 +3768,12 @@ function validate(stepOnly){
 
   if(full){
   reqText("f-name","name");
-  reqText("f-country","country");
-  if(!radioVal("messenger")){ setError("messenger","err_pick",$("grp-messenger")); bad++; }
-  reqText("f-msgid","msgid");
+  /* v1.4.0 — 연락은 '이메일 또는 (메신저 + ID)' 하나면 된다. 국적은 선택. */
   const email = $("f-email").value.trim();
-  if(!email){ setError("email","err_required",$("f-email")); bad++; }
-  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ setError("email","err_email",$("f-email")); bad++; }
+  const msgPick = radioVal("messenger");
+  const msgId = $("f-msgid").value.trim();
+  if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ setError("email","err_email",$("f-email")); bad++; }
+  if(!email && !(msgPick && msgId)){ setError("contact","err_contact",$("grp-messenger")); bad++; }
   }
 
   if(!radioVal("service")){ setError("service","err_pick",$("grp-service")); bad++; }
@@ -3549,7 +3791,8 @@ function validate(stepOnly){
 
   const slotCheck = (dId,tId,key)=>{
     const d=$(dId).value, tv=$(tId).value;
-    if(!d && !tv && key==="slot3") return;
+    /* v1.4.0 — 1순위만 필수. 2·3순위가 비어 있으면 오류가 아니다. */
+    if(!d && !tv && key!=="slot1") return;
     const box = $("err-"+key);
     if(box && box.classList.contains("show")) return;      // 이미 안내한 오류는 그대로 둔다
     if(!d || !tv){ setError(key,"err_slot",$(dId)); bad++; }
@@ -3598,7 +3841,7 @@ function validate(stepOnly){
     if(!radioVal("tattoo")){ setError("tattoo","err_pick",$("grp-tattoo")); bad++; }
     if(!$("c-wellness").checked){ setError("wellness","err_required",$("c-wellness")); bad++; }
   }
-  if(full && agreeBoxes.some(b=>!b.checked)){ setError("agree","err_agree",$("c-all")); bad++; }
+  if(full && !(allBox && allBox.checked)){ setError("agree","err_agree",$("c-all")); bad++; }
 
   return bad;
 }
@@ -3650,6 +3893,56 @@ function markFormStart(ev){
 }
 $("booking").addEventListener("focusin", markFormStart);
 $("booking").addEventListener("input", markFormStart);
+
+/* =====================================================================
+   2026-12-13 v1.4.0 — 이탈 지점 계측 (GA4 맞춤 측정기준 5개)
+   · form_validation_error : 제출/다음 버튼에서 검증이 막힌 순간 { error_fields, step, venue }
+   · field_focus           : 주요 입력칸을 처음 건드린 순간 { field_name, venue, step } — 필드당 세션 1회
+   · venue_detail_open     : 업체 상세 모달을 열 때 { venue }  (venueOpen 안에서 발화)
+   · 기존 form_start / request_submitted / paylink_view / purchase 는 손대지 않는다.
+   ===================================================================== */
+const ERR_FIELD_NAME = {
+  msgid: "messenger_id", slot1: "date1_time1", slot2: "date2_time2", slot3: "date3_time3",
+  contact: "contact", wellness: "wellness_consent"
+};
+function invalidFieldNames() {
+  const names = [];
+  document.querySelectorAll(".err.show").forEach(function (b) {
+    const key = String((b && b.id) || "").replace(/^err-/, "");
+    if (key) names.push(ERR_FIELD_NAME[key] || key);
+  });
+  return Array.from(new Set(names));
+}
+function trackFormError(step) {
+  track("form_validation_error", {
+    error_fields: invalidFieldNames().join(","),
+    step: step,
+    venue: radioVal("venue") || ""
+  });
+}
+const FIELD_FOCUS_NAME = {
+  "f-name": "name", "f-email": "email", "f-msgid": "messenger_id", "f-salon": "salon",
+  "f-country": "country", "f-party": "party", "f-course": "course",
+  "f-d1": "date1", "f-t1": "time1", "f-d2": "date2", "f-t2": "time2",
+  "f-d3": "date3", "f-t3": "time3", "c-all": "agree"
+};
+const focusSent = {};
+function fieldFocusName(el) {
+  if (!el || !el.matches) return "";
+  if (el.name === "venue" || el.name === "service" || el.name === "treatments" ||
+      el.name === "messenger" || el.name === "pressure" || el.name === "tattoo" || el.name === "period") {
+    return el.name;
+  }
+  return FIELD_FOCUS_NAME[el.id] || "";
+}
+function trackFieldFocus(ev) {
+  const name = fieldFocusName(ev && ev.target);
+  if (!name || focusSent[name]) return;   /* 필드당 세션 1회 — GA 중복 발화 방지 */
+  focusSent[name] = 1;
+  track("field_focus", { field_name: name, venue: radioVal("venue") || "", step: STEP });
+}
+$("booking").addEventListener("focusin", trackFieldFocus);
+$("booking").addEventListener("change", trackFieldFocus);
 
 /* =========================================================================
    Real checkout — PayPal JS SDK + Cloudflare Worker (kpass-booking)
@@ -3800,7 +4093,8 @@ function collectBooking() {
     period: radioVal("period"),
     allergy: v("f-allergy"),
     wellness_consent: $("c-wellness").checked,
-    agree: Array.from(document.querySelectorAll('input[name="agree"]:checked')).map((c) => Number(c.value)),
+    /* v1.4.0 — 통합 동의 1개를 5개 동의로 기록한다(화면 라벨이 1~5를 함께 받는다). */
+    agree: $("c-all") && $("c-all").checked ? [1, 2, 3, 4, 5] : [],
     ref: v("f-ref"),
     /* 광고 유입 utm — 워커가 접수 원장에 남기고 결제 링크 URL 뒤에 다시 붙인다(2026-12-12). */
     utm: ENTRY_UTM,
@@ -3927,7 +4221,7 @@ function payLinkMailto() {
 /* ---- request submit (무료) ---- */
 async function submitRequest() {
   touched = true;
-  if (validate() > 0) { showFormErrors(); return; }
+  if (validate() > 0) { trackFormError(STEP); showFormErrors(); return; }
   $("formAlert").classList.remove("show");
 
   const btn = $("sendBtn"), lbl = $("sendBtnLbl");
@@ -4574,6 +4868,135 @@ function syncShopOffer() {
   }
 }
 
+/* =====================================================================
+   2026-12-13 v1.4.0 — 업체 상세 모달 (사진 · 구글 평점 · 강점 3줄 · 리뷰 링크)
+   · 매장 카드의 'Reviews & details'를 누르면 바텀시트로 열린다.
+   · 사진·평점은 매장의 Google Maps 등록값 그대로다. 리뷰 원문은 옮겨 오지 않는다
+     (타 플랫폼 리뷰의 무단 복제는 하지 않는다 — 링크로 보낸다).
+   · 'Choose this shop'을 눌렀을 때만 매장 라디오가 선택된다(카드 클릭과 분리).
+   ===================================================================== */
+const VENUE_INFO = {
+  heum: {
+    name: "Spa Heum", kr: "스파 헤움", folder: "spa-heum",
+    rating: "4.5", reviews: "59",
+    gallery: ["1.jpg", "4.jpg", "5.jpg"],
+    points: ["vm_heum_1", "vm_heum_2", "vm_heum_3"], price: "vm_heum_p",
+    maps: "https://www.google.com/maps/search/?api=1&query=Spa+Heum+%EC%8A%A4%ED%8C%8C%ED%97%A4%EC%9B%80+311+Eonju-ro+Gangnam-gu+Seoul"
+  },
+  reen: {
+    name: "Re & Aesthetic", kr: "리엔에스테틱", folder: "reen",
+    rating: "5.0", reviews: "516",
+    gallery: ["5.jpg", "3.jpg", "2.jpg"],
+    points: ["vm_reen_1", "vm_reen_2", "vm_reen_3"], price: "vm_reen_p",
+    maps: "https://www.google.com/maps/search/?api=1&query=Re+%26+Aesthetic+%EB%A6%AC%EC%97%94%EC%97%90%EC%8A%A4%ED%85%8C%ED%8B%B1+810-10+Yeoksam-dong+Gangnam-gu+Seoul"
+  },
+  mybom: {
+    name: "MY SPRING, HAIR", kr: "나의봄헤어", folder: "my-spring",
+    rating: "5.0", reviews: "46",
+    gallery: ["4.jpg", "2.jpg", "1.jpg"],
+    points: ["vm_mybom_1", "vm_mybom_2", "vm_mybom_3"], price: "vm_mybom_p",
+    /* 나의봄헤어는 기존에 쓰던 공식 Google Maps 링크를 그대로 쓴다(랜딩과 동일). */
+    maps: "https://maps.app.goo.gl/rNZXJ5LSqJRRkNmG9"
+  }
+};
+let vmKey = "";
+let vmLastFocus = null;
+
+function venueOpen(key) {
+  const info = VENUE_INFO[key];
+  const box = $("venueModal");
+  if (!info || !box) return;
+  vmKey = key;
+  vmLastFocus = document.activeElement;
+  if ($("vmGal")) {
+    $("vmGal").innerHTML = "";
+    info.gallery.forEach(function (f) {
+      const img = new Image();
+      img.src = "assets/shops/" + info.folder + "/" + f;
+      img.alt = info.name + " — photo from the shop’s Google Maps listing";
+      img.decoding = "async";
+      img.addEventListener("error", function () { if (img.parentNode) img.parentNode.removeChild(img); });
+      $("vmGal").appendChild(img);
+    });
+  }
+  if ($("vmName")) $("vmName").textContent = info.name;
+  if ($("vmKr")) $("vmKr").textContent = info.kr;
+  if ($("vmRate")) $("vmRate").innerHTML = "<b>" + info.rating + " ★</b> " + tf("vm_rate", { n: info.reviews });
+  if ($("vmPoints")) {
+    $("vmPoints").innerHTML = "";
+    info.points.forEach(function (k) {
+      const li = document.createElement("li");
+      li.textContent = t(k);
+      $("vmPoints").appendChild(li);
+    });
+  }
+  if ($("vmPrice")) $("vmPrice").textContent = t(info.price);
+  if ($("vmMaps")) $("vmMaps").href = info.maps;
+  box.hidden = false;
+  box.setAttribute("aria-hidden", "false");
+  document.body.classList.add("vm-open");
+  if ($("vmPick")) $("vmPick").setAttribute("data-shop", key);
+  setTimeout(function () {
+    const b = $("vmPick") || box;
+    try { b.focus({ preventScroll: true }); } catch (e) {}
+  }, 40);
+  track("venue_detail_open", { venue: key });
+}
+
+function venueClose() {
+  const box = $("venueModal");
+  if (!box || box.hidden) return;
+  box.hidden = true;
+  box.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("vm-open");
+  vmKey = "";
+  if (vmLastFocus && vmLastFocus.focus) {
+    try { vmLastFocus.focus({ preventScroll: true }); } catch (e) {}
+  }
+}
+
+function venuePick() {
+  const key = vmKey;
+  if (!key || !VENUE_INFO[key]) return;
+  const radio = document.querySelector('input[name="venue"][value="' + key + '"]');
+  if (radio) {
+    radio.checked = true;
+    radio.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+  /* 매장을 고르면 그 매장의 분야도 함께 채운다(?shop= 전용 모드와 같은 규칙).
+     스파 헤움=세신 · MY SPRING=헤어 · 리엔=에스테틱 — 비어 있을 때만 채운다. */
+  const VENUE_SVC = { heum: "scrub", mybom: "hair", reen: "aesthetic" };
+  if (!radioVal("service") && VENUE_SVC[key]) {
+    const svcRadio = document.querySelector('input[name="service"][value="' + VENUE_SVC[key] + '"]');
+    if (svcRadio) { svcRadio.checked = true; clearError("service"); }
+  }
+  track("venue_detail_pick", { venue: key, step: STEP });
+  venueClose();
+  const target = $("secTimes");
+  if (target) {
+    const y = target.getBoundingClientRect().top + window.scrollY - 90;
+    window.scrollTo({ top: y, behavior: "smooth" });
+  }
+}
+
+document.querySelectorAll(".vd-info").forEach(function (btn) {
+  /* 카드는 <label> 이다 — 버튼 클릭이 라디오 선택으로 번지지 않게 막고 모달만 연다. */
+  btn.addEventListener("click", function (ev) {
+    ev.preventDefault();
+    ev.stopPropagation();
+    venueOpen(btn.getAttribute("data-shop"));
+  });
+});
+if ($("venueModal")) {
+  $("venueModal").addEventListener("click", function (ev) {
+    if (ev.target.closest("[data-vm-close]")) venueClose();
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && !$("venueModal").hidden) venueClose();
+  });
+  if ($("vmPick")) $("vmPick").addEventListener("click", venuePick);
+}
+
 /* ---------------- 2단계 마이크로 폼 ---------------- */
 function setStep(n, emit) {
   STEP = n;
@@ -4604,7 +5027,7 @@ function setStep(n, emit) {
 
 function step1Next() {
   touched = true;
-  if (validate(1) > 0) { showFormErrors(); return; }
+  if (validate(1) > 0) { trackFormError(1); showFormErrors(); return; }
   clearAllErrors();
   setStep(2, true);
 }
@@ -4624,12 +5047,7 @@ syncVenue();
 /* 두 단계 — URL로 바로 들어와도 step 1부터 시작한다. */
 if ($("stepNext")) $("stepNext").addEventListener("click", step1Next);
 if ($("stepBack")) $("stepBack").addEventListener("click", function(){ setStep(1, true); });
-if ($("addSlot3")) $("addSlot3").addEventListener("click", function(){
-  var w = $("slot3Wrap"); if(!w) return;
-  w.hidden = false;
-  $("addSlot3").hidden = true;
-  var d = $("f-d3"); if (d && d.focus) try { d.focus({ preventScroll: true }); } catch (e) {}
-});
+/* v1.4.0 — 3순위는 <details id="slotMore"> 안으로 들어갔다(별도 버튼 없음). */
 setStep(1);
 if(params.get("demo")==="1" && !PAY_REF) fillDemo();
 updateSummary();
@@ -4637,7 +5055,7 @@ if(PAY_REF) loadPayLink();
 updateStickyCta();
 
 /* expose a tiny hook for automated checks */
-window.__preview = {validate, collectBooking, submitRequest, showRequestDone, loadPayLink, renderPayLink, showPayLinkDone, payLinkHalt, showInappNote, inappChromeIntent, syncFee, updateSummary, upsellPicks, bookedCategories, renderUpsell, pay, get lang(){return LANG;}, get mode(){return MODE;}, get api(){return API_BASE;}, get payRef(){return PAY_REF;}, get inapp(){return INAPP_BROWSER;}, get android(){return IS_ANDROID;}};
+window.__preview = {validate, collectBooking, submitRequest, venueOpen, venueClose, venuePick, get vmKey(){return vmKey;}, showRequestDone, loadPayLink, renderPayLink, showPayLinkDone, payLinkHalt, showInappNote, inappChromeIntent, syncFee, updateSummary, upsellPicks, bookedCategories, renderUpsell, pay, get lang(){return LANG;}, get mode(){return MODE;}, get api(){return API_BASE;}, get payRef(){return PAY_REF;}, get inapp(){return INAPP_BROWSER;}, get android(){return IS_ANDROID;}};
 })();
 </script>
 <script>
