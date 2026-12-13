@@ -884,7 +884,7 @@
             <p class="pk">フェイシャル・ボディケア · 日本語・英語</p>
             <h3>Re &amp; Aesthetic <span>리엔에스테틱</span></h3>
             <p class="pmeta">江南 · シンノンヒョン駅3分 · 月〜金 13:00–21:00 · 土 10:00–18:00</p>
-            <p class="prate"><b>5.0 ★</b> <span>店の Google 評価 · クチコミ514件</span></p>
+            <p class="prate"><b>5.0 ★</b> <span>店の Google 評価 · クチコミ516件</span></p>
             <p class="pprice">平日13:00–17:00 <b>10–20% OFF</b> <span>· 予約金10%</span></p>
             <a class="pbtn" href="/book?lang=ja&amp;shop=Reen&amp;cat=esthetic" data-keep-ref data-cta="card_reen">Re &amp; Aesthetic を予約 — 無料</a>
           </div>
@@ -1473,6 +1473,268 @@
     <p class="sub2">枠が取れない場合は請求なし</p>
   </div>
 </div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     2026-12-13 v1.5.0-landing — 홈 랜딩 매장 카드 상세 모달
+     사진 3장 · 매장 자신의 평점(Google/Naver) · 강점 3줄 · 리뷰 링크 · 예약 요청(/book?shop=…)
+     · /book(v1.4.0)의 모달과 같은 값·같은 문장을 쓰고, 리뷰 원문은 옮기지 않는다(링크로 보낸다).
+     · 마크업은 넣지 않고 이 스크립트가 카드(.vcard/.pcard)를 찾아 'Reviews & details' 칩을 붙인다.
+       → 배포·롤백이 이 블록 하나(추가/삭제)로 끝난다.
+     · GA4: venue_detail_open {venue} · venue_detail_pick {venue} · 기존 booking_click 은 그대로.
+     ═══════════════════════════════════════════════════════════════════════ -->
+<style id="kpb-vm-landing-1213">
+body.kpm-open{overflow:hidden}
+.kpm{position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;padding:16px}
+.kpm[hidden]{display:none}
+.kpm-bd{position:absolute;inset:0;background:rgba(18,21,26,.55)}
+.kpm-sheet{position:relative;width:100%;max-width:520px;max-height:88vh;overflow:auto;background:#fff;color:var(--ink);
+  border-radius:18px;padding:18px 18px 20px;box-shadow:0 24px 60px rgba(0,0,0,.24);animation:kpmIn .18s ease-out;
+  -webkit-overflow-scrolling:touch}
+@keyframes kpmIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.kpm-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:50%;
+  background:rgba(255,255,255,.94);box-shadow:0 2px 10px rgba(0,0,0,.16);font-size:19px;line-height:1;
+  color:var(--ink2);cursor:pointer}
+.kpm-x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kpm-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:2px 0 14px}
+.kpm-gal img{width:100%;height:92px;object-fit:cover;border-radius:10px;display:block;background:var(--soft)}
+.kpm-kicker{margin:0 0 4px;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.kpm-name{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.kpm-kr{margin:3px 0 0;font-size:13px;font-weight:600;color:var(--sub)}
+.kpm-rate{margin:10px 0 0;font-size:13.5px;font-weight:650;color:var(--ink2)}
+.kpm-rate b{color:var(--ink)}
+.kpm-points{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.kpm-points li{position:relative;padding-left:17px;font-size:13.5px;line-height:1.5;color:var(--ink2)}
+.kpm-points li::before{content:"";position:absolute;left:1px;top:7px;width:6px;height:6px;border-radius:50%;background:var(--accent2,#92A28B)}
+.kpm-price{margin:13px 0 0;padding:10px 12px;border-radius:10px;background:var(--soft,#f4f2ec);border:1px solid var(--line,#e5e8ee);
+  font-size:12.5px;font-weight:650;line-height:1.5;color:var(--ink2)}
+.kpm-note{margin:10px 0 0;font-size:11px;line-height:1.5;color:var(--sub)}
+.kpm-acts{display:grid;gap:8px;margin-top:14px}
+.kpm-acts a{display:flex;align-items:center;justify-content:center;text-align:center;height:46px;border-radius:11px;
+  text-decoration:none;font-size:13.5px;font-weight:750;letter-spacing:-.01em}
+.kpm-maps{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.kpm-cta{background:var(--ink);color:#fff;border:1.5px solid var(--ink)}
+.kpm-cta:active,.kpm-maps:active{transform:translateY(1px)}
+/* 카드에 붙는 칩 — /book 의 'Reviews & details' 와 같은 모양 */
+.kpm-chip{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;padding:5px 11px;margin:0;
+  border:1px solid #DCD7C8;border-radius:999px;background:#fff;font-family:inherit;font-size:11px;font-weight:750;
+  color:var(--ink2);cursor:pointer;line-height:1.3;white-space:nowrap}
+.kpm-chip:hover{border-color:#C3BCA8;color:var(--ink)}
+.kpm-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kpm-chip svg{width:12px;height:12px;flex:0 0 auto}
+@media (max-width:640px){
+  .kpm{align-items:flex-end;padding:0}
+  .kpm-sheet{max-width:none;max-height:92vh;border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom))}
+  .kpm-gal img{height:76px}
+}
+@media (prefers-reduced-motion:reduce){ .kpm-sheet{animation:none} }
+</style>
+<div class="kpm" id="kpmModal" hidden aria-hidden="true">
+  <div class="kpm-bd" data-kpm-close></div>
+  <div class="kpm-sheet" role="dialog" aria-modal="true" aria-labelledby="kpmName">
+    <button type="button" class="kpm-x" data-kpm-close aria-label="Close">×</button>
+    <div class="kpm-gal" id="kpmGal"></div>
+    <p class="kpm-kicker" id="kpmKicker"></p>
+    <h2 class="kpm-name" id="kpmName"></h2>
+    <p class="kpm-kr" id="kpmKr"></p>
+    <p class="kpm-rate" id="kpmRate"></p>
+    <ul class="kpm-points" id="kpmPoints"></ul>
+    <p class="kpm-price" id="kpmPrice"></p>
+    <p class="kpm-note" id="kpmNote"></p>
+    <div class="kpm-acts">
+      <a class="kpm-maps" id="kpmMaps" href="#" target="_blank" rel="noopener"></a>
+      <a class="kpm-cta" id="kpmCta" href="/book" data-cta="modal_book"></a>
+    </div>
+  </div>
+</div>
+<script>
+/* ===== v1.5.0-landing — 매장 카드 상세 모달 (2026-12-13) ===== */
+(function () {
+  'use strict';
+  if (window.__kpbVenueModal) return;
+  window.__kpbVenueModal = true;
+
+  var PAYLOAD = {"lang":"ja","t":{"kicker":"提携店・韓国語の電話は当社が代行","close":"閉じる","note":"評価と写真は店舗の Google マップまたは Naver プレイス掲載情報です（数値は2026年12月13日確認）。K-Passの口コミではありません。","rateG":"Googleの口コミ {n} 件・店舗自身の評価","rateN":"Naverの口コミ {n} 件・店舗自身の評価","mapsG":"Googleマップの口コミを見る","mapsN":"Naverマップの口コミを見る","cta":"この店を予約する — 無料","chip":"口コミ・詳細","photoAlt":"{shop} — 店舗掲載の写真"},"shops":{"heum":{"name":"Spa Heum","kr":"스파 헤움","folder":"spa-heum","rating":"4.5","reviews":"59","src":"g","photos":["1.jpg","4.jpg","5.jpg"],"maps":"https://www.google.com/maps/search/?api=1&query=Spa+Heum+%EC%8A%A4%ED%8C%8C%ED%97%A4%EC%9B%80+311+Eonju-ro+Gangnam-gu+Seoul","points":["1対1の個室セシンルーム（専用の湯船つき）・女性専用。共同浴場はありません。","店舗は韓国語のみです。電話は当社がかけ、圧の希望は英語でお伝えします。","江南 彦州路311 ローズ1タワー地下1階102号・ハンティ駅7番出口から徒歩10分・毎日 08:00 から。"],"price":"85分 ₩132,000・確定後 $42.90（予約代行料 $4.90＋予約金 ₩50,000、予約金は店舗で全額差し引き）。"},"reen":{"name":"Re & Aesthetic","kr":"리엔에스테틱","folder":"reen","rating":"5.0","reviews":"516","src":"g","photos":["5.jpg","3.jpg","2.jpg"],"maps":"https://www.google.com/maps/search/?api=1&query=Re+%26+Aesthetic+%EB%A6%AC%EC%97%94%EC%97%90%EC%8A%A4%ED%85%8C%ED%8B%B1+810-10+Yeoksam-dong+Gangnam-gu+Seoul","points":["フェイシャルとボディケア、全16コース・₩93,000〜₩573,000（店舗の価格そのまま）。","店舗では英語・日本語対応。コース名は韓国語でもお渡しし、伝達の食い違いを防ぎます。","駅三洞810-10 3階・新論峨駅6番出口から徒歩3分・平日 13:00–21:00、土曜は日中、日休み。"],"price":"平日 13:00〜17:00 開始は10%オフ（2名以上または90分以上は20%オフ）。予約金は割引後価格の10%を先払い、残りは店舗で。"},"mybom":{"name":"MY SPRING, HAIR","kr":"나의봄헤어","folder":"my-spring","rating":"5.0","reviews":"46","src":"g","photos":["4.jpg","2.jpg","1.jpg"],"maps":"https://maps.app.goo.gl/rNZXJ5LSqJRRkNmG9","points":["椅子1台・スタイリスト1人。新沙の完全1対1カットとパーマ。","席で英語対応。カットの希望をご自身で伝えられます。","江南大路146ギル7 1階103号・新沙駅から徒歩2〜3分・月火水金土 11:00–20:00、木日休み。"],"price":"カット ₩38,000〜・確定後 $4.90（通常 $9.90）。カット代は店舗でお支払い。"},"hyun":{"name":"Hyun Scalp, Ewha","kr":"현스칼프 이대점","folder":"hyun-scalp","rating":"5.0","reviews":"279","src":"n","photos":["1.jpg","3.jpg","4.jpg"],"maps":"https://map.naver.com/p/search/%ED%98%84%EC%8A%A4%EC%B9%BC%ED%94%84%20%EC%9D%B4%EB%8C%80%EC%A0%90","points":["院長1対1の個室ヘッドスパ・1日最大4名・日曜定休。","予約金なし。店舗と日時が確定した後に、手数料 $9.90 のみお支払いください。","梨大駅6番出口から194m（麻浦区新村路160 3階302号）。頭皮診断はカウンセリングに含まれ、詳しい検査は+₩20,000。問診票は到着前に当方で翻訳します。"],"price":"30分 ₩50,000・70分 ₩133,000・確定後 $9.90・予約金なし。施術料は店舗でお支払い。"},"nail":{"name":"Nail Yellu","kr":"네일옐루","folder":"nail-yellu","rating":"5.0","reviews":"1","src":"g","photos":["1.jpg","3.jpg","4.jpg"],"maps":"https://www.google.com/maps/search/?api=1&query=Nail+Yellu+%EB%84%A4%EC%9D%BC%EC%98%90%EB%A3%A8+5-5+Sinchon-ro+4-gil+Mapo-gu+Seoul","points":["弘大入口駅3番出口から335m・新村路4ギル5-5 3階（エレベーターなし）・同時3名まで。","店はカカオトークで通常1時間以内に確認します。枠は11:00・12:45・15:10・17:00・19:00。","予約時に₩20,000の予約金を預かり、まとめて店へ精算します。日曜定休。"],"price":"ハンドアート ₩88,000・フット ₩83,000・確定後 $9.90・予約金 ₩20,000は店舗で精算。"}}};
+  var T = PAYLOAD.t, SHOPS = PAYLOAD.shops, LANGCODE = PAYLOAD.lang;
+
+  function $(id) { return document.getElementById(id); }
+  function track(name, params) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, params); } catch (e) {}
+  }
+  function tf(s, vars) {
+    return String(s).replace(/\{(\w+)\}/g, function (m, k) { return (vars && vars[k] != null) ? vars[k] : m; });
+  }
+
+  /* ---- 카드 → 매장 키. 카드 안의 /book?shop= 값을 그대로 쓴다(랜딩·가이드 공통). ---- */
+  var ALIAS = {
+    'spa heum': 'heum', 'spaheum': 'heum', '스파 헤움': 'heum', '스파헤움': 'heum',
+    'my spring, hair': 'mybom', 'my spring': 'mybom', 'myspring': 'mybom', '나의봄헤어': 'mybom',
+    'reen': 'reen', 're & aesthetic': 'reen', 're aesthetic': 'reen', '리엔에스테틱': 'reen',
+    'hyun scalp, ewha': 'hyun', 'hyun scalp': 'hyun', 'hyunscalp': 'hyun', '현스칼프': 'hyun', '현스칼프 이대점': 'hyun',
+    'nail yellu': 'nail', 'nailyellu': 'nail', '네일옐루': 'nail'
+  };
+  function keyOf(link) {
+    if (!link) return '';
+    var href = link.getAttribute('href') || '';
+    var m = /[?&]shop=([^&#]+)/.exec(href);
+    if (!m) return '';
+    var raw = '';
+    try { raw = decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e) { raw = m[1]; }
+    var k = raw.toLowerCase().replace(/\s+/g, ' ').trim();
+    return ALIAS[k] || '';
+  }
+
+  /* ---- 사진 경로: 페이지에 이미 있는 매장 사진의 접두사를 재사용(랜딩 / guides 공통) ---- */
+  var IMG_BASE = 'assets/shops/';
+  (function () {
+    var probe = document.querySelector('img[src*="shops/"]');
+    if (!probe) return;
+    var s = probe.getAttribute('src') || '', i = s.indexOf('shops/');
+    if (i >= 0) IMG_BASE = s.slice(0, i + 6) + '/';
+  })();
+
+  var CHIP_SVG = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.2 12 8l4.8.5-3.6 3.2 1 4.7L10 14l-4.2 2.4 1-4.7L3.2 8.5 8 8z"/></svg>';
+  var BOOK = {};        /* key → 카드가 쓰는 /book 링크 그대로 */
+  var CARDS = [];       /* 모달을 여는 카드 */
+  var OPEN = '';
+
+  Array.prototype.forEach.call(document.querySelectorAll('.vcard, .pcard'), function (card) {
+    var link = card.querySelector('a[href^="/book"]');
+    var key = keyOf(link);
+    if (!key || !SHOPS[key]) return;
+    card.__kpmKey = key;
+    if (!BOOK[key]) BOOK[key] = link.getAttribute('href');
+    CARDS.push(card);
+    if (card.querySelector('.kpm-chip')) return;
+    var chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'kpm-chip';
+    chip.setAttribute('aria-haspopup', 'dialog');
+    chip.setAttribute('aria-controls', 'kpmModal');
+    chip.innerHTML = CHIP_SVG + '<span></span>';
+    chip.lastChild.textContent = T.chip;
+    var anchor = card.querySelector('a.vpick') || card.querySelector('a.pbtn');
+    if (anchor && anchor.parentNode === card) card.insertBefore(chip, anchor);
+    else if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(chip, anchor);
+    else card.appendChild(chip);
+    chip.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      open(key);
+    });
+  });
+
+  var lastFocus = null;
+
+  function photoUrl(folder, file) { return IMG_BASE + folder + '/' + file; }
+
+  function open(key) {
+    var s = SHOPS[key], box = $('kpmModal');
+    if (!s || !box) return;
+    lastFocus = document.activeElement;
+    OPEN = key;
+
+    var gal = $('kpmGal');
+    if (gal) {
+      gal.innerHTML = '';
+      s.photos.forEach(function (f) {
+        var img = new Image();
+        img.alt = tf(T.photoAlt, { shop: s.name });
+        img.decoding = 'async';
+        img.addEventListener('error', function () { if (img.parentNode) img.parentNode.removeChild(img); });
+        img.src = photoUrl(s.folder, f);
+        gal.appendChild(img);
+      });
+    }
+    if ($('kpmKicker')) $('kpmKicker').textContent = T.kicker;
+    if ($('kpmName')) $('kpmName').textContent = s.name;
+    if ($('kpmKr')) $('kpmKr').textContent = s.kr;
+    if ($('kpmRate')) {
+      /* 리뷰 1건은 단수형 문구가 있으면 그쪽을 쓴다(영문 '1 Google review'). */
+      var rateKey = (s.src === 'n') ? 'rateN' : 'rateG';
+      if (s.reviews === '1' && T[rateKey + '_one']) rateKey = rateKey + '_one';
+      $('kpmRate').innerHTML = '<b>' + s.rating + ' ★</b> ' + tf(T[rateKey], { n: s.reviews });
+    }
+    var ul = $('kpmPoints');
+    if (ul) {
+      ul.innerHTML = '';
+      s.points.forEach(function (p) {
+        var li = document.createElement('li');
+        li.textContent = p;
+        ul.appendChild(li);
+      });
+    }
+    if ($('kpmPrice')) $('kpmPrice').textContent = s.price;
+    if ($('kpmNote')) $('kpmNote').textContent = T.note;
+    if ($('kpmMaps')) {
+      var maps = $('kpmMaps');
+      maps.href = s.maps;
+      maps.textContent = (s.src === 'n') ? T.mapsN : T.mapsG;
+    }
+    if ($('kpmCta')) {
+      var cta = $('kpmCta');
+      var href = BOOK[key] || ('/book?lang=' + LANGCODE);
+      /* 유입 ref(?ref= 또는 세션)를 예약 링크까지 끌고 간다 — booking-tracking.js 와 같은 규칙. */
+      var ref = '';
+      try { ref = (new URLSearchParams(location.search).get('ref') || '').trim(); } catch (e) {}
+      if (!ref) { try { ref = (sessionStorage.getItem('kpb_ref') || '').trim(); } catch (e) {} }
+      if (ref && href.indexOf('ref=') === -1) href += (href.indexOf('?') === -1 ? '?' : '&') + 'ref=' + encodeURIComponent(ref.slice(0, 60));
+      cta.href = href;
+      cta.setAttribute('data-cta', 'modal_' + key);
+      cta.textContent = T.cta;
+    }
+    if ($('kpmModal')) {
+      var x = $('kpmModal').querySelector('.kpm-x');
+      if (x) x.setAttribute('aria-label', T.close);
+    }
+
+    box.hidden = false;
+    box.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('kpm-open');
+    setTimeout(function () {
+      var t = $('kpmCta') || box;
+      try { t.focus({ preventScroll: true }); } catch (e) {}
+    }, 40);
+    track('venue_detail_open', { venue: key, lang: LANGCODE, page: location.pathname });
+  }
+
+  function close() {
+    var box = $('kpmModal');
+    if (!box || box.hidden) return;
+    box.hidden = true;
+    box.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('kpm-open');
+    OPEN = '';
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  /* 카드를 눌러도 열린다(사진·이름·가격 어디든) — 링크·버튼·칩을 누를 때는 그대로 둔다. */
+  document.addEventListener('click', function (ev) {
+    var el = ev.target;
+    if (!el || !el.closest) return;
+    if (el.closest('a, button, label, input, select, textarea')) return;
+    var card = el.closest('.vcard, .pcard');
+    if (!card || !card.__kpmKey) return;
+    open(card.__kpmKey);
+  }, false);
+
+  if ($('kpmModal')) {
+    $('kpmModal').addEventListener('click', function (ev) {
+      if (ev.target.closest('[data-kpm-close]')) close();
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !$('kpmModal').hidden) close();
+    });
+    if ($('kpmCta')) {
+      $('kpmCta').addEventListener('click', function () {
+        if (OPEN) track('venue_detail_pick', { venue: OPEN, lang: LANGCODE, page: location.pathname });
+      });
+    }
+  }
+
+  /* 검증용 훅 */
+  window.__kpm = { open: open, close: close, get open_venue() { return OPEN; }, shops: SHOPS };
+})();
+</script>
 
 <script src="../booking-tracking.js?v=20261206-book" defer></script>
 <script>
