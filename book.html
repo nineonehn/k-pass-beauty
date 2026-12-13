@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <!--
-  K-Pass Beauty — one-page checkout design preview (2026-12-06)
-  · Purpose: replace "Tally form → separate PayPal page" with input + payment on one page.
-  · Local design prototype only. No live deploy, no Tally/PayPal API call. Payments are simulated.
-  · Fields mirror the live EN Tally form (tally.so/r/vXr0r0): same questions, same options, same $9.90 fee,
-    same "full refund if none of your times can be confirmed" condition.
+  K-Pass Beauty — one-page request + payment (live since 2026-12-06)
+  · Purpose: one request form and the payment step on a single page. The earlier form-builder flow
+    was retired; its public forms were closed on 2026-12-14.
+  · Entry point: https://kpassbeauty.com/book (EN · 日本語 · 繁體中文 · 简体中文).
+  · Fields: shop, date, time, name, contact (about 20 seconds) + consent; the fee is charged only after we confirm.
   · Language: EN (default) / 日本語 / 繁體中文 / 简体中文.
   · Dependencies: one web-font CDN (Pretendard) + PayPal JS SDK (loaded only on the payment step).
   · Live wiring (2026-12-06): PayPal JS SDK buttons → Cloudflare Worker `kpass-booking`

@@ -53,13 +53,8 @@
     bindBookingClick(link);
   });
 
-  // Tally kept only as the checkout fallback (if the PayPal SDK fails to load).
-  var bookingPathnames = ['/r/vXr0r0', '/r/rDPE2X', '/r/kbEZKZ', '/r/NqoMbl'];
-  document.querySelectorAll('a[href^="https://tally.so/r/"]').forEach(function (link) {
-    var bookingUrl = new URL(link.href, location.href);
-    if (bookingUrl.origin !== 'https://tally.so' || bookingPathnames.indexOf(bookingUrl.pathname) === -1) return;
-    bindBookingClick(link);
-  });
+  // Booking now lives on /book only (2026-12-06). The earlier external form links were
+  // retired and their public forms were closed on 2026-12-14, so no fallback handler is kept.
 
   // Old hosts (nineonehn.github.io/k-pass-beauty — the address printed in the hostel QR codes)
   // cannot serve root-absolute links: /book and / point at the bare host and 404. Send those
