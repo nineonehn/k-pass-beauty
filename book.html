@@ -3770,13 +3770,13 @@ try{
       syncVenue();
     } else {
       var elLink = $("f-link"), elSalon = $("f-salon");
+      /* P0-1 (2026-12-13) — 이름·링크를 직접 넘긴 진입은 "내가 찾은 매장"(own) 으로 되돌린다.
+         기본값이 reco 로 바뀌어서 그냥 두면 매장명·매장 링크가 무시된 채 접수된다. */
+      var ownRadio = document.querySelector('input[name="venue"][value="own"]');
+      if(ownRadio) ownRadio.checked = true;
       if(/^(https?:\/\/)|instagram\.|naver\.|kakao|\.com\b/i.test(preShop)){
         if(elLink && !elLink.value) elLink.value = preShop;
       }else if(elSalon && !elSalon.value){
-        /* P0-1 (2026-12-13) — 이름·링크를 직접 넘긴 진입은 "내가 찾은 매장" 으로 되돌린다.
-           기본값이 reco 로 바뀌어서 그냥 두면 매장명이 무시된 채 접수된다. */
-        var ownRadio = document.querySelector('input[name="venue"][value="own"]');
-        if(ownRadio) ownRadio.checked = true;
         elSalon.value = preShop;
       }
     }
