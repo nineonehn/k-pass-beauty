@@ -796,8 +796,8 @@
     </div>
 
     <h1>韓国ヘッドスパ・美容室の予約を、<em>日本語だけで</em>終わらせる</h1>
-    <p class="lead"><b>リクエスト無料 · 日時確定後に支払い · 提携店オープン特価 $4.90（2027年1月8日まで）</b><br>お店のリンクを送っていただければ、<b>こちらから韓国語で電話して日時を確定させ</b>、日本語の予約確認書をお送りします。お店が決まっていなければエリアを指定してください。</p>
-    <a class="btn hero-btn" href="/book?lang=ja" data-keep-ref data-cta="hero_cta" id="heroCta">リクエストを送る — 無料</a>
+    <p class="lead"><b>リクエスト無料 · 日時確定後に支払い · 提携店オープン特価 $4.90（2027年1月8日まで）</b><br><b>提携店に限らず、ソウルのどの美容室・エステ・ネイル・あかすり店でも</b>、リンクを送っていただければ<b>こちらから韓国語で電話して日時を確定させ</b>、日本語の予約確認書をお送りします。お店が決まっていなければエリアを指定してください。</p>
+    <a class="btn hero-btn" href="/book?lang=ja&amp;venue=own" data-keep-ref data-cta="hero_cta" id="heroCta">お店のリンクを送る — 無料</a>
     <div class="guar" aria-label="ご案内する保証">
       <div class="g3">
         <div class="gi"><b>枠が取れない</b><span>= $0</span></div>
@@ -844,7 +844,7 @@
               <input id="f-shoplink" type="text" inputmode="url" autocomplete="off" placeholder="instagram.com/mybom_sujung" aria-describedby="shopHint">
               <button type="button" class="paste" id="btnPaste">貼り付け</button>
             </div>
-            <a class="cta" id="entryCta" href="/book?lang=ja" data-keep-ref data-cta="entry_continue">続ける <span class="pill">$4.90 から</span></a>
+            <a class="cta" id="entryCta" href="/book?lang=ja&amp;venue=own" data-keep-ref data-cta="entry_continue">続ける <span class="pill">$4.90 から</span></a>
           </div>
           <p class="hint" id="shopHint">@ハンドル、地図のピン、店名とエリアだけでも大丈夫です。番号を調べ、韓国語のメニューを読みます。</p>
           <p class="detect" id="detect" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.6l3.9 3.9L16 5.6"/></svg><span></span></p>
@@ -1855,6 +1855,7 @@ body.kpm-open{overflow:hidden}
       var q = ['lang=' + LANG];
       var v = (link.value || '').trim();
       if (v) q.push('shop=' + encodeURIComponent(v.slice(0, 200)));
+      else q.push('venue=own');   /* 2026-12-14 — リンク未入力なら /book は「自分で見つけた店」フォームで開く */
       if (curCat) q.push('cat=' + encodeURIComponent(curCat));
       /* 2026-12-12 v3 — 지역 필터도 /book 으로 함께 넘긴다(추천 지역 라디오 프리필). */
       if (window.__kpbArea) q.push('area=' + encodeURIComponent(window.__kpbArea));

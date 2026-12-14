@@ -856,6 +856,9 @@ body.vm-open{overflow:hidden}
 .vcard .vtxt .vdeal s{ color:#8A8F86; font-weight:600; margin:0 2px; }
 .vcard .vtxt small{ display:block; font-size:11.5px; font-weight:600; color:#8A8F86; margin-top:3px; line-height:1.4; letter-spacing:-.01em; }
 @media (max-width:420px){ .vcard .vtxt .vdeal{ font-size:12px; } .vcard .vtxt small{ font-size:11px; } }
+/* 2026-12-14 v2.2 — 오퍼 1순위 '내가 찾은 매장'(own) 카드. 선택 상태 색(:has(input:checked))은 그대로 두고 테두리만 살짝 달리한다. */
+.vcard.vcard-own{ border-color:#D7E6DC; }
+.vcard .vtxt small.vown-hint{ color:#3E6B52; font-weight:700; }
 </style>
 <style id="kpb-v18-1214">
 /* ===== 2026-12-14 v1.8 — 업체 상세 모달의 'How to get there' 접이식 길찾기 =====
@@ -1136,9 +1139,10 @@ body.lite-mode{ padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
         <div class="field" id="fld-venue">
           <p class="flabel" id="lbl-venue"><span data-i18n="f_venue">Which venue should we book?</span><i class="req" aria-hidden="true">*</i></p>
           <div class="venue" role="radiogroup" aria-labelledby="lbl-venue" id="grp-venue">
-            <!-- 2026-12-14 (v1.7): 스파 헤움을 매장 선택 1순위·오픈 특가 노출. 순서만 옮기고 기본 선택(reco)·결제 흐름은 그대로. -->
+            <!-- 2026-12-14 (v2.2) — 전략 #1(승인 #118434): '내가 찾은 매장'(own)을 매장 선택 1순위로 올린다.
+                 제휴 5곳은 그 아래 그대로. 순서만 바꾸고 기본 선택(reco)·?shop= 딥링크·결제 흐름은 건드리지 않는다. -->
+            <label class="vcard vcard-own"><input type="radio" name="venue" value="own"><span class="dot"></span><span class="vtxt"><span data-i18n="v_own">A salon or spa I found myself</span><small class="vown-hint" data-i18n="v_own_hint">Any Korean shop works — paste a Naver Map, Instagram or Kakao link and we book it in Korean.</small></span></label>
             <div class="vrow vrow-heum" id="vrowHeum"><label class="vcard vcard-heum"><input type="radio" name="venue" value="heum"><span class="dot"></span><span class="vtxt" data-i18n-html="v_heum_feat">Spa Heum · Korean scrub · Yeoksam, Gangnam<b class="vdeal">$4.90 <s>$9.90</s> booking fee · 50% off · until 8 Jan 2027</b><small>Body scrub, ampoule care, massage, hair and facial · women only · private rooms · weekday 12:00–17:00 start</small></span></label><button type="button" class="vd-info" data-shop="heum" aria-haspopup="dialog" aria-controls="venueModal"><span data-i18n="vd_btn">Reviews &amp; details</span></button></div>
-            <label class="vcard"><input type="radio" name="venue" value="own"><span class="dot"></span><span class="vtxt" data-i18n="v_own">A salon or spa I found myself</span></label>
             <label class="vcard"><input type="radio" name="venue" value="reco" checked><span class="dot"></span><span class="vtxt" data-i18n="v_reco">Not sure yet — recommend one for me</span></label>
             <div class="vrow"><label class="vcard"><input type="radio" name="venue" value="mybom"><span class="dot"></span><span class="vtxt" data-i18n="v_mybom">MY SPRING, HAIR · Sinsa, Gangnam</span></label><button type="button" class="vd-info" data-shop="mybom" aria-haspopup="dialog" aria-controls="venueModal"><span data-i18n="vd_btn">Reviews &amp; details</span></button></div>
             <!-- 2026-12-14 — 퍼스널블라썸에도 다른 제휴 매장과 같은 'Reviews & details' 모달을 붙인다. -->
@@ -3664,6 +3668,27 @@ Object.keys(I18N_SWANY_1214).forEach(function (code) {
   Object.keys(I18N_SWANY_1214[code]).forEach(function (k) { I18N[code][k] = I18N_SWANY_1214[code][k]; });
 });
 
+/* 2026-12-14 v2.2 — 오퍼 1순위 '내가 찾은 매장'(own) 카드의 한 줄 안내(4개 언어).
+   전략 #1(승인 #118434): 제휴 5곳보다 '한국 어느 매장이든 링크만 주면 한국어로 예약'을 먼저 보여 준다. */
+const I18N_V21_1214 = {
+  en: {
+    v_own_hint: "Any Korean shop works — paste a Naver Map, Instagram or Kakao link and we book it in Korean."
+  },
+  ja: {
+    v_own_hint: "韓国のどの店でもOK — Naverマップ・Instagram・カカオのリンクを送るだけ。韓国語で予約します。"
+  },
+  "zh-Hant": {
+    v_own_hint: "韓國任何一家店都行 — 貼上 Naver 地圖、Instagram 或 Kakao 連結，我們用韓語幫您預約。"
+  },
+  "zh-Hans": {
+    v_own_hint: "韩国任何一家店都行 — 贴上 Naver 地图、Instagram 或 Kakao 链接，我们用韩语帮您预约。"
+  }
+};
+Object.keys(I18N_V21_1214).forEach(function (code) {
+  if (!I18N[code]) return;
+  Object.keys(I18N_V21_1214[code]).forEach(function (k) { I18N[code][k] = I18N_V21_1214[code][k]; });
+});
+
 
 const COUNTRIES = ["Japan","Taiwan","Hong Kong","China","Singapore","Malaysia","Philippines","Thailand","Vietnam","Indonesia","United States","Canada","United Kingdom","Australia","New Zealand","France","Germany","Netherlands","Spain","Italy","United Arab Emirates","India","Brazil","Mexico"];
 const TIMES = [];
@@ -4490,6 +4515,17 @@ try{
       }
     }
   }
+  /* 2026-12-14 v2.2 — 랜딩의 '내가 찾은 매장 링크 보내기' CTA(?venue=own)를 이어받는다.
+     URL로 매장을 지정한 진입(?shop=)은 그쪽이 우선 — 그때는 이 값을 쓰지 않는다.
+     이 탭에서 마지막으로 고른 매장(ENTRY.shop)보다 방금 누른 CTA가 우선이다. */
+  try{
+    var urlVenue = (params.get("venue") || "").trim();
+    var VENUE_PREFILL_OK = { own:1, reco:1, heum:1, mybom:1, blossom:1, reen:1, swany:1 };
+    if(!urlShop && urlVenue && VENUE_PREFILL_OK[urlVenue]){
+      var venueRadio = document.querySelector('input[name="venue"][value="' + urlVenue + '"]');
+      if(venueRadio){ venueRadio.checked = true; syncVenue(); }
+    }
+  }catch(e){}
   /* 2026-12-12 v3 — 랜딩의 지역 필터(?area=)를 이어받아 '추천 지역'을 미리 골라 둔다.
      매장을 이미 지정해 들어온 경우(?shop=)에는 쓰지 않는다. */
   try{

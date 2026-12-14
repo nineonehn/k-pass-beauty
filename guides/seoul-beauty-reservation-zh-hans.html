@@ -748,8 +748,8 @@
     </div>
 
     <h1>没有韩国手机号，<em>也能订到韩国的头皮SPA</em></h1>
-    <p class="lead"><b>提交需求免费 · 时段确认后才付款 · 合作店开幕优惠 $4.90（至 2027 年 1 月 8 日）</b><br>首尔的美发沙龙、头皮SPA、单间搓澡，预约只开在韩语那一边。<b>把链接发给我们，我们打韩语电话订好时段</b>，再送上中文预约凭证和给前台看的韩语小卡。</p>
-    <a class="btn hero-btn" href="/book?lang=zh-Hans" data-keep-ref data-cta="hero_cta" id="heroCta">提交预约需求 — 免费</a>
+    <p class="lead"><b>提交需求免费 · 时段确认后才付款 · 合作店开幕优惠 $4.90（至 2027 年 1 月 8 日）</b><br><b>不限合作店 — 首尔任何一家美发沙龙、头皮SPA、美甲、单间搓澡都可以。</b>把链接发给我们，<b>我们打韩语电话订好时段</b>，再送上中文预约凭证和给前台看的韩语小卡。</p>
+    <a class="btn hero-btn" href="/book?lang=zh-Hans&amp;venue=own" data-keep-ref data-cta="hero_cta" id="heroCta">发送店家链接 — 免费</a>
     <div class="guar" aria-label="我们的保证">
       <div class="g3">
         <div class="gi"><b>订不到空位</b><span>= $0</span></div>
@@ -797,7 +797,7 @@
               <input id="f-shoplink" type="text" inputmode="url" autocomplete="off" placeholder="instagram.com/mybom_sujung" aria-describedby="shopHint">
               <button type="button" class="paste" id="btnPaste">粘贴</button>
             </div>
-            <a class="cta" id="entryCta" href="/book?lang=zh-Hans" data-keep-ref data-cta="entry_continue">继续 <span class="pill">$4.90 起</span></a>
+            <a class="cta" id="entryCta" href="/book?lang=zh-Hans&amp;venue=own" data-keep-ref data-cta="entry_continue">继续 <span class="pill">$4.90 起</span></a>
           </div>
           <p class="hint" id="shopHint">只要 @账号、地图标记，或店名加区域就够。我们会找到电话，读懂韩文菜单。</p>
           <p class="detect" id="detect" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.6l3.9 3.9L16 5.6"/></svg><span></span></p>
@@ -1802,6 +1802,7 @@ body.kpm-open{overflow:hidden}
       var q = ['lang=' + LANG];
       var v = (link.value || '').trim();
       if (v) q.push('shop=' + encodeURIComponent(v.slice(0, 200)));
+      else q.push('venue=own');   /* 2026-12-14 — 未填链接时 /book 以「已找到的店」表单打开 */
       if (curCat) q.push('cat=' + encodeURIComponent(curCat));
       /* 2026-12-12 v3 — 지역 필터도 /book 으로 함께 넘긴다(추천 지역 라디오 프리필). */
       if (window.__kpbArea) q.push('area=' + encodeURIComponent(window.__kpbArea));
