@@ -880,6 +880,26 @@ body.vm-open{overflow:hidden}
 @media (max-width:359px){ .vm-dir .kpd-canvas{height:258px} }
 @media (prefers-reduced-motion:reduce){ .vm-dir-chev{transition:none} }
 </style>
+<style id="kpb-v19-1214">
+/* ===== 2026-12-14 v1.9 — 업체 상세 모달의 '리뷰에서 자주 나온 점' (스파 헤움) =====
+   · 평점은 각 플랫폼(Google·Creatrip) 자체 표기값, 키워드 수는 네이버 플레이스 '이런 점이 좋았어요'
+     집계값을 그대로 인용한다(우리가 쓴 리뷰 아님). 원문 문장은 복제하지 않고 요지만 우리 말로 적는다. */
+.vm-guest{margin:14px 0 0;padding:12px 13px 13px;border:1px solid #E8E5DC;border-radius:14px;background:#FDFCFA}
+.vm-guest[hidden]{display:none}
+.vg-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px;margin:0;font-size:12.5px;font-weight:700;line-height:1.35;color:var(--ink2)}
+.vg-row b{font-size:16px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.vg-row a{color:inherit;text-decoration:none;border-bottom:1px solid #D9D5C9}
+.vg-row a:focus-visible{outline:2px solid var(--sage);outline-offset:2px;border-radius:3px}
+.vg-kw-t{margin:11px 0 0;font-size:11px;font-weight:800;letter-spacing:.01em;color:#6F756C}
+.vg-kw{margin:7px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.vg-kw li{display:inline-flex;align-items:baseline;gap:5px;padding:4px 9px;border-radius:999px;background:#fff;border:1px solid #E4E1D6;font-size:11.5px;font-weight:650;line-height:1.3;color:#2C3035}
+.vg-kw li b{font-size:11.5px;font-weight:800;color:#2C5B4C}
+.vg-say{margin:7px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.vg-say li{position:relative;padding-left:15px;font-size:12.5px;line-height:1.5;color:#2C3035}
+.vg-say li::before{content:"";position:absolute;left:1px;top:6px;width:5px;height:5px;border-radius:50%;background:var(--sage)}
+.vg-note{margin:10px 0 0;font-size:10.5px;line-height:1.45;color:var(--faint)}
+@media (max-width:420px){ .vg-kw li{font-size:11px} .vg-say li{font-size:12px} }
+</style>
 </head>
 <body>
 
@@ -1514,6 +1534,8 @@ body.vm-open{overflow:hidden}
     <p class="vm-kr" id="vmKr">스파 헤움</p>
     <p class="vm-rate" id="vmRate"></p>
     <ul class="vm-points" id="vmPoints"></ul>
+    <!-- v1.9 (2026-12-14) — 리뷰 키워드·플랫폼 평점(스파 헤움만). 값은 VENUE_INFO.guest 에서 온다. -->
+    <div class="vm-guest" id="vmGuest" hidden></div>
     <p class="vm-price" id="vmPrice"></p>
     <p class="vm-note" data-i18n="vm_note">Rating and photos are the shop’s own Google Maps listing — not a K-Pass review.</p>
     <!-- v1.8 (2026-12-14) — 출구 → 매장 입구 길찾기. 지원 매장(heum·mybom)에서만 뜨고, 펼칠 때 iframe 이 읽힌다. -->
@@ -3233,6 +3255,65 @@ Object.keys(I18N_V18_1214).forEach(function (code) {
   Object.keys(I18N_V18_1214[code]).forEach(function (k) { I18N[code][k] = I18N_V18_1214[code][k]; });
 });
 
+/* 2026-12-14 v1.9 — 업체 상세 모달의 '리뷰에서 자주 나온 점'(스파 헤움) 4개 언어.
+   · 평점: Creatrip 4.8 / 59건 (creatrip.com/en/spot/14805 schema.org aggregateRating, 2026-12-14 실측)
+   · 키워드 수: 네이버 플레이스 '이런 점이 좋았어요' 135명 참여 집계(2026-11-30 실측)
+   · 리뷰 원문은 옮기지 않는다 — 요지만 우리 말로. 숫자·출처·확인일을 문구에 같이 둔다. */
+const I18N_V19_1214 = {
+  en: {
+    vg_rate: "{n} reviews on Creatrip · the platform’s own rating",
+    vg_kw_t: "What guests mention most · Naver reviews",
+    vg_kw_src: "{n} responses · checked 30 Nov 2026",
+    vg_kw_1: "Clean facilities", vg_kw_2: "Friendly staff", vg_kw_3: "Skilled scrub therapists",
+    vg_kw_4: "Well-managed space", vg_kw_5: "Good water quality",
+    vg_say_t: "From their reviews — summarised, no review text copied",
+    vg_say_1: "Cleanliness and kindness come up most: the space is kept clean, and staff check how you are doing.",
+    vg_say_2: "They praise the scrub itself — the therapist’s hands, the milk scrub, and how the skin feels afterwards. You can set how firm the pressure is.",
+    vg_say_3: "Popular with regulars: book a week or two ahead; evening slots go first.",
+    vg_note: "Both ratings are each platform’s own figure for this shop’s listing — Google and Creatrip — not a K-Pass review. We write no reviews and pay for none."
+  },
+  ja: {
+    vg_rate: "Creatrip の口コミ {n} 件・プラットフォーム自身の評価",
+    vg_kw_t: "実際の口コミで多い点・Naver 口コミ",
+    vg_kw_src: "回答 {n} 件・2026年11月30日確認",
+    vg_kw_1: "施設が清潔", vg_kw_2: "スタッフが親切", vg_kw_3: "あかすり（セシン）の技術が高い",
+    vg_kw_4: "館内の管理が行き届いている", vg_kw_5: "水質管理が良い",
+    vg_say_t: "口コミの要約です（原文の転載はしていません）",
+    vg_say_1: "いちばん多いのは清潔さと親切さ。館内はきれいに保たれ、体調や希望をこまめに確認してくれるという声です。",
+    vg_say_2: "施術そのものへの評価が多く、担当者の手つき、ミルクスクラブ、終わったあとの肌の感触が挙げられています。圧の強さも希望を伝えられます。",
+    vg_say_3: "常連客の人気店。1〜2週間前の予約がおすすめで、夜の時間帯から埋まりやすいようです。",
+    vg_note: "評価はいずれも各プラットフォーム（Google・Creatrip）がこの店舗のページに掲載している数字で、K-Passの口コミではありません。当社は口コミを書かず、依頼もしていません。"
+  },
+  "zh-Hant": {
+    vg_rate: "Creatrip {n} 則評論・平台自身的評分",
+    vg_kw_t: "旅客最常提到的重點・Naver 評論",
+    vg_kw_src: "{n} 人回應・2026年11月30日確認",
+    vg_kw_1: "環境乾淨", vg_kw_2: "服務親切", vg_kw_3: "搓澡師傅手技好",
+    vg_kw_4: "館內管理完善", vg_kw_5: "水質管理好",
+    vg_say_t: "評論重點整理（未轉載原文）",
+    vg_say_1: "最常提到的是乾淨與親切：環境維持得很整潔，工作人員會不時確認你的狀況。",
+    vg_say_2: "多數人肯定搓澡本身——師傅的手技、牛奶搓澡，以及做完後的肌膚觸感；力道也能事先說明。",
+    vg_say_3: "熟客很多的人氣店：建議提前一到兩週預約，晚間時段最先客滿。",
+    vg_note: "兩項評分都是各平台（Google・Creatrip）在該店家頁面刊載的數字，並非 K-Pass 的評論。我們不撰寫評論，也不購買評分。"
+  },
+  "zh-Hans": {
+    vg_rate: "Creatrip {n} 条评论・平台自身的评分",
+    vg_kw_t: "旅客最常提到的重点・Naver 评论",
+    vg_kw_src: "{n} 人回应・2026年11月30日核对",
+    vg_kw_1: "环境干净", vg_kw_2: "服务亲切", vg_kw_3: "搓澡师傅手法好",
+    vg_kw_4: "店内管理完善", vg_kw_5: "水质管理好",
+    vg_say_t: "评论重点整理（未转载原文）",
+    vg_say_1: "最常提到的是干净与亲切：环境保持得很整洁，工作人员会不时确认你的状况。",
+    vg_say_2: "多数人肯定搓澡本身——师傅的手法、牛奶搓澡，以及做完后的肌肤触感；力度也能事先说明。",
+    vg_say_3: "老顾客很多的热门店：建议提前一到两周预约，晚间时段最先满。",
+    vg_note: "两项评分都是各平台（Google・Creatrip）在店家页面刊载的数字，并非 K-Pass 的评论。我们不写评论，也不购买评分。"
+  }
+};
+Object.keys(I18N_V19_1214).forEach(function (code) {
+  if (!I18N[code]) return;
+  Object.keys(I18N_V19_1214[code]).forEach(function (k) { I18N[code][k] = I18N_V19_1214[code][k]; });
+});
+
 
 const COUNTRIES = ["Japan","Taiwan","Hong Kong","China","Singapore","Malaysia","Philippines","Thailand","Vietnam","Indonesia","United States","Canada","United Kingdom","Australia","New Zealand","France","Germany","Netherlands","Spain","Italy","United Arab Emirates","India","Brazil","Mexico"];
 const TIMES = [];
@@ -3340,6 +3421,8 @@ function applyLang(code){
   } catch(e){}
   /* v1.8 (2026-12-14) — 모달이 열려 있으면 길찾기 라벨·위젯 언어도 함께 바꾼다. */
   syncDirectionsLang();
+  /* v1.9 (2026-12-14) — 리뷰 키워드도 언어에 맞춰 다시 그린다. */
+  syncGuest();
 }
 document.querySelectorAll(".lang button").forEach(btn=>{
   btn.addEventListener("click", ()=>applyLang(btn.dataset.lang));
@@ -5103,6 +5186,17 @@ const VENUE_INFO = {
     rating: "4.5", reviews: "59",
     gallery: ["1.jpg", "4.jpg", "5.jpg"],
     points: ["vm_heum_1", "vm_heum_2", "vm_heum_3"], price: "vm_heum_p",
+    /* v1.9 (2026-12-14) — 리뷰에서 자주 나온 점. 값·출처·확인일을 여기에 같이 둔다.
+       · rating2 4.8 / reviews2 59 = Creatrip 스파 헤움 페이지 schema.org aggregateRating(2026-12-14 실측)
+       · kw 수치 = 네이버 플레이스 '이런 점이 좋았어요' 참여 135명 집계(2026-11-30 실측).
+         수치는 리뷰가 쌓이면 늘어나므로 화면에도 확인일을 함께 적는다(I18N vg_kw_src). */
+    guest: {
+      platform: "Creatrip", rating2: "4.8", reviews2: "59",
+      url: "https://creatrip.com/en/spot/14805",
+      kwSrc: "135",
+      kw: [["vg_kw_1", "140"], ["vg_kw_2", "135"], ["vg_kw_3", "92"], ["vg_kw_4", "77"], ["vg_kw_5", "67"]],
+      say: ["vg_say_1", "vg_say_2", "vg_say_3"]
+    },
     maps: "https://www.google.com/maps/search/?api=1&query=Spa+Heum+%EC%8A%A4%ED%8C%8C%ED%97%A4%EC%9B%80+311+Eonju-ro+Gangnam-gu+Seoul"
   },
   reen: {
@@ -5211,6 +5305,29 @@ function syncDirectionsLang() {
   if (vmDirApp) vmDirApp.setLang(LANG);
 }
 
+function syncGuest() {
+  const box = $("vmGuest");
+  if (!box) return;
+  const info = vmKey ? VENUE_INFO[vmKey] : null;
+  const g = info && info.guest;
+  if (!g) { box.hidden = true; box.innerHTML = ""; return; }
+  box.hidden = false;
+  let html = '<p class="vg-row"><a href="' + g.url + '" target="_blank" rel="noopener"><b>' +
+    g.rating2 + ' ★</b> ' + tf("vg_rate", { n: g.reviews2 }) + '</a></p>';
+  html += '<p class="vg-kw-t">' + t("vg_kw_t") + ' · ' + tf("vg_kw_src", { n: g.kwSrc }) + '</p>';
+  html += '<ul class="vg-kw">';
+  g.kw.forEach(function (pair) {
+    html += '<li><b>' + pair[1] + '</b><span>' + t(pair[0]) + '</span></li>';
+  });
+  html += '</ul>';
+  html += '<p class="vg-kw-t">' + t("vg_say_t") + '</p>';
+  html += '<ul class="vg-say">';
+  g.say.forEach(function (k) { html += '<li>' + t(k) + '</li>'; });
+  html += '</ul>';
+  html += '<p class="vg-note">' + t("vg_note") + '</p>';
+  box.innerHTML = html;
+}
+
 function venueOpen(key) {
   const info = VENUE_INFO[key];
   const box = $("venueModal");
@@ -5240,6 +5357,7 @@ function venueOpen(key) {
     });
   }
   if ($("vmPrice")) $("vmPrice").textContent = t(info.price);
+  syncGuest();
   if ($("vmMaps")) $("vmMaps").href = info.maps;
   syncDirections(key);
   box.hidden = false;
