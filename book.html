@@ -900,6 +900,56 @@ body.vm-open{overflow:hidden}
 .vg-note{margin:10px 0 0;font-size:10.5px;line-height:1.45;color:var(--faint)}
 @media (max-width:420px){ .vg-kw li{font-size:11px} .vg-say li{font-size:12px} }
 </style>
+<style id="kpb-v20-1214">
+/* ===== 2026-12-14 v2.0 — 광고 착지(lite) 폼 감산 + 결함 ① 핫픽스 =====
+   진단: handoffs/✂️-k-pass-이탈-원인-및-감산-진단/REPORT.md 2.2b·2.3 ①
+   ① 빈 값으로 전송하면 showFormErrors() 가 첫 오류(이름=step2only)를 보고 setStep(2) 를 불러
+      body[data-step="2"] .step1only{display:none} 이 방금 비워 둔 날짜·시간 섹션을 숨겼다.
+      lite 는 두 단계가 아니라 한 장의 폼이므로, 어떤 단계 값에서도 step1only 를 숨기지 않는다.
+      (JS setStep 도 lite 에서 data-step 을 1로 고정한다 — 이중 안전장치) */
+body.lite-mode[data-step] .step1only{ display:block !important; }
+body.lite-mode[data-step="2"] #stepCta{ display:none; }
+/* ② 광고 착지에서 실제로 쓰지 않는 칸 — 메신저 5종·ID·국가·예비시간·인원·시술 체크(매장이 자동 선택) */
+body.lite-mode [data-lite-hide]{ display:none !important; }
+body.lite-mode #secBooking{ display:none !important; }        /* 시술은 매장 선택으로 이미 채워진다 */
+/* 리엔을 lite 로 열 때(?lite=1&shop=Re…) 는 코스 선택이 필수라 섹션을 남긴다. */
+body.lite-mode.reen-on #secBooking{ display:block !important; }
+body.lite-mode #trustBlock{ display:none !important; }        /* 접수 뒤 스크롤 아래 — 같은 내용은 상단 신뢰 1줄·약관·환불 줄에 있다 */
+/* ③ 약관 섹션 머리는 접고 '동의 1줄 + 약관 보기'만 남긴다 */
+body.lite-mode #secAgree > .kicker,
+body.lite-mode #secAgree > .sec-title,
+body.lite-mode #secAgree > .sec-sub,
+body.lite-mode #secTimes > .kicker,
+body.lite-mode #secTimes > .sec-title,
+body.lite-mode #secTimes > .sec-sub{ display:none !important; }
+/* ④ 결제 카드의 '확정 안 되면 0원' 한 줄은 lite 에서도 보이게 둔다(전송 버튼 바로 위) */
+body.lite-mode .refund{ display:flex !important; margin:10px 0 2px; }
+body.lite-mode .details .sec{padding:11px 0;}
+body.lite-mode .qs{ margin-top:2px; }
+body.lite-mode #heumWindow{ display:none !important; }   /* 평일·시각 창구는 칩 아래 안내 1줄이 이미 말한다 */
+/* ⑥ 중복되는 머리·꼬리는 lite 에서 덜어낸다 — 칸 이름은 각 입력칸 라벨이 이미 말한다 */
+body.lite-mode #secContact > .kicker,
+body.lite-mode #secContact > .sec-title{ display:none !important; }
+body.lite-mode #shZero,
+body.lite-mode #shKr{ display:none !important; }        /* '$0 today'는 결제 카드의 환불 줄·CTA 문구와 중복 */
+body.lite-mode .foot .fnote{ display:none !important; } /* 사업자 정보·연락처 줄은 그대로 둔다 */
+body.lite-mode{ padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
+/* ⑤ 날짜·시간 — 네이티브 피커 2개 대신 다음 영업일의 대표 시각 3칩 + 직접 고르기 */
+.qs{ margin-top:10px }
+.qs-head{ display:flex; align-items:center; justify-content:space-between; gap:8px }
+.qs-head .flabel{ margin:0 }
+.qs-row{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px }
+.qs-chip{ flex:1 1 30%; min-width:0; min-height:48px; display:flex; flex-direction:column; align-items:center;
+  justify-content:center; gap:1px; padding:6px 6px; border:1px solid var(--line); border-radius:12px; background:#fff;
+  font-family:inherit; font-size:14px; font-weight:800; color:var(--ink); cursor:pointer; line-height:1.2 }
+.qs-chip b{ font-size:10.5px; font-weight:700; color:var(--sub); letter-spacing:0; white-space:nowrap }
+.qs-chip:active{ transform:scale(.985) }
+.qs-chip.is-on{ border-color:var(--sage); background:var(--sage-soft); color:var(--sage-ink); box-shadow:inset 0 0 0 1px var(--sage) }
+.qs-chip.is-on b{ color:var(--sage-ink) }
+.qs-other{ display:inline-flex; align-items:center; gap:5px; margin-top:0; padding:5px 9px; border:1px dashed #D8D3C6;
+  border-radius:9px; background:#FDFCFA; font-family:inherit; font-size:11.5px; font-weight:700; color:var(--ink2); cursor:pointer; white-space:nowrap }
+.qs-other.is-on{ border-style:solid; border-color:var(--sage); color:var(--sage-ink); background:var(--sage-soft) }
+</style>
 </head>
 <body>
 
@@ -1023,11 +1073,11 @@ body.vm-open{overflow:hidden}
         <div class="field">
           <label class="f" for="f-email"><span data-i18n="f_email">Email address</span></label>
           <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email">
-          <p class="hint" data-i18n="hint_email_v14">Email or a messenger ID — one is enough. The payment link and our reply go here.</p>
+          <p class="hint" id="hintEmail" data-i18n="hint_email_v14">Email or a messenger ID — one is enough. The payment link and our reply go here.</p>
           <p class="err" id="err-email" role="alert"></p>
         </div>
 
-        <div class="field">
+        <div class="field" data-lite-hide>
           <p class="flabel" id="lbl-messenger"><span data-i18n="f_messenger_o">Messenger (optional)</span></p>
           <div class="opts" role="radiogroup" aria-labelledby="lbl-messenger" id="grp-messenger">
             <label class="opt"><input type="radio" name="messenger" value="WhatsApp"><span>WhatsApp</span></label>
@@ -1040,13 +1090,13 @@ body.vm-open{overflow:hidden}
           <p class="err" id="err-messenger" role="alert"></p>
         </div>
 
-        <div class="field">
+        <div class="field" data-lite-hide>
           <label class="f" for="f-msgid"><span data-i18n="f_id_o">Messenger ID or phone number</span></label>
           <input id="f-msgid" name="messenger_id" type="text" autocomplete="tel" placeholder="e.g. +82 10 1234 5678 or @your_id" data-i18n-ph="ph_id">
           <p class="err" id="err-msgid" role="alert"></p>
         </div>
 
-        <div class="field">
+        <div class="field" data-lite-hide>
           <label class="f" for="f-country"><span data-i18n="f_country_o">Country (optional)</span></label>
           <select id="f-country" name="country" autocomplete="country"></select>
           <p class="err" id="err-country" role="alert"></p>
@@ -1143,7 +1193,7 @@ body.vm-open{overflow:hidden}
           <div class="notice" id="reenQuote" hidden></div>
         </div>
 
-        <div class="field" id="treatField">
+        <div class="field" id="treatField" data-lite-hide>
           <p class="flabel" id="lbl-treatments"><span data-i18n="f_treatments">Desired treatments (pick any)</span><i class="req" aria-hidden="true">*</i></p>
           <div class="opts" role="group" aria-labelledby="lbl-treatments" id="grp-treatments">
             <label class="opt" data-svc="hair" data-primary="1"><input type="checkbox" name="treatments" value="Haircut"><span data-i18n="t1">Haircut</span></label>
@@ -1167,7 +1217,20 @@ body.vm-open{overflow:hidden}
         <p class="sec-sub" data-i18n="sec3_sub">First choice is enough. Add a backup time and we confirm faster. KST.</p>
         <p class="notice heum-window" id="heumWindow" hidden data-i18n="heum_window">Spa Heum: weekdays, 12:00–17:00 start (17:00 = start).</p>
 
-        <div class="slot">
+        <!-- v2.0 (2026-12-14) 광고 착지(lite) — 날짜·시간을 한 번에.
+             네이티브 피커 2개(날짜 1 + 시간 1)를 없애고 다음 영업일의 대표 시각 3개를 칩으로 보여 준다.
+             고른 값은 아래 f-d1/f-t1 에 그대로 들어가므로 검증·전송·워커 계약은 그대로다. -->
+        <div class="qs" id="quickSlots" hidden>
+          <div class="qs-head">
+            <p class="flabel" id="lbl-quick"><span data-i18n="qs_label">Pick a date &amp; time</span><i class="req" aria-hidden="true">*</i></p>
+            <button type="button" class="qs-other" id="qsOther" aria-expanded="false" aria-controls="slotManual" data-i18n="qs_other">Another date or time</button>
+          </div>
+          <div class="qs-row" id="qsRow" role="group" aria-labelledby="lbl-quick"></div>
+          <p class="hint" id="qsHint" data-i18n="qs_hint">Weekdays only, 12:00–17:00 start · KST. We call the shop in Korean to confirm.</p>
+          <p class="err" id="err-quick" role="alert"></p>
+        </div>
+
+        <div class="slot" id="slotManual">
           <div class="slot-label"><p class="f"><span data-i18n="f_slot1">1st choice</span><i class="req" aria-hidden="true">*</i></p><span class="opt-tag">KST</span></div>
           <div class="slot-grid">
             <div><label class="sr-only" for="f-d1" data-i18n="f_date">Date</label><input id="f-d1" name="date1" type="date" required></div>
@@ -1176,7 +1239,7 @@ body.vm-open{overflow:hidden}
           <p class="err" id="err-slot1" role="alert"></p>
         </div>
 
-        <details class="slot-more" id="slotMore">
+        <details class="slot-more" id="slotMore" data-lite-hide>
           <summary data-i18n="slot_more">+ Add a backup time (optional)</summary>
           <div class="slot-in">
             <div class="slot">
@@ -1198,7 +1261,7 @@ body.vm-open{overflow:hidden}
           </div>
         </details>
 
-        <div class="field">
+        <div class="field" data-lite-hide>
           <label class="f" for="f-party"><span data-i18n="f_party">Party size (number of guests)</span><i class="req" aria-hidden="true">*</i></label>
           <input id="f-party" name="party" type="number" min="1" max="12" step="1" value="1" inputmode="numeric" style="max-width:132px">
           <p class="err" id="err-party" role="alert"></p>
@@ -1276,7 +1339,7 @@ body.vm-open{overflow:hidden}
         <p class="sec-sub" data-i18n="sec5_sub">Sending is free.</p>
 
         <div class="agree-top">
-          <label class="check"><input type="checkbox" id="c-all"><span data-i18n="agree_one">I agree to terms 1–5 below and understand the notice in 6. Sending is free — the booking fee is charged only after we confirm a time.</span></label>
+          <label class="check"><input type="checkbox" id="c-all"><span id="agreeOneTxt" data-i18n="agree_one">I agree to terms 1–5 below and understand the notice in 6. Sending is free — the booking fee is charged only after we confirm a time.</span></label>
         </div>
         <details class="agree-more" id="agreeMore">
           <summary data-i18n="agree_more">Read the terms (6 items)</summary>
@@ -3255,6 +3318,47 @@ Object.keys(I18N_V18_1214).forEach(function (code) {
   Object.keys(I18N_V18_1214[code]).forEach(function (k) { I18N[code][k] = I18N_V18_1214[code][k]; });
 });
 
+/* 2026-12-14 v2.0 — 광고 착지(lite)의 날짜·시간 칩 문구 (en/ja/zh-Hant/zh-Hans).
+   칩의 요일·날짜는 Intl.DateTimeFormat 으로 언어에 맞춰 만들고, 여기서는 고정 문구만 둔다. */
+const I18N_V20_1214 = {
+  en: {
+    qs_label: "Pick a date & time",
+    qs_other: "Another date or time",
+    qs_other_hide: "Back to the quick times",
+    qs_hint: "Weekdays only, 12:00–17:00 start · KST. We call the shop in Korean to confirm.",
+    hint_email_lite: "We send the payment link and our reply here.",
+    agree_one_lite: "I agree to the terms below. Sending is free — the fee comes only after we confirm a time."
+  },
+  ja: {
+    qs_label: "日時を選ぶ",
+    qs_other: "別の日時を選ぶ",
+    qs_other_hide: "候補の時間に戻る",
+    qs_hint: "平日のみ・12:00〜17:00 開始（韓国時間）。韓国語で店に電話して確認します。",
+    hint_email_lite: "決済リンクと返信はこちらへお送りします。",
+    agree_one_lite: "下の条件に同意します。送信は無料で、代行料は日時確定後にのみ請求されます。"
+  },
+  "zh-Hant": {
+    qs_label: "選擇日期與時間",
+    qs_other: "選擇其他日期時間",
+    qs_other_hide: "回到推薦時間",
+    qs_hint: "僅限平日、12:00–17:00 開始（韓國時間）。我們會以韓語致電店家確認。",
+    hint_email_lite: "付款連結與回覆會寄到這裡。",
+    agree_one_lite: "我同意以下條款。送出免費，手續費僅在時段確認後收取。"
+  },
+  "zh-Hans": {
+    qs_label: "选择日期与时间",
+    qs_other: "选择其他日期时间",
+    qs_other_hide: "回到推荐时间",
+    qs_hint: "仅限平日、12:00–17:00 开始（韩国时间）。我们会用韩语致电店家确认。",
+    hint_email_lite: "付款链接与回复会发送到这里。",
+    agree_one_lite: "我同意以下条款。提交免费，手续费仅在时段确认后收取。"
+  }
+};
+Object.keys(I18N_V20_1214).forEach(function (code) {
+  if (!I18N[code]) return;
+  Object.keys(I18N_V20_1214[code]).forEach(function (k) { I18N[code][k] = I18N_V20_1214[code][k]; });
+});
+
 /* 2026-12-14 v1.9 — 업체 상세 모달의 '리뷰에서 자주 나온 점'(스파 헤움) 4개 언어.
    · 평점: Creatrip 4.8 / 59건 (creatrip.com/en/spot/14805 schema.org aggregateRating, 2026-12-14 실측)
    · 키워드 수: 네이버 플레이스 '이런 점이 좋았어요' 135명 참여 집계(2026-11-30 실측)
@@ -3423,6 +3527,8 @@ function applyLang(code){
   syncDirectionsLang();
   /* v1.9 (2026-12-14) — 리뷰 키워드도 언어에 맞춰 다시 그린다. */
   syncGuest();
+  /* v2.0 (2026-12-14) — lite 날짜·시간 칩의 요일·날짜 표기도 언어를 따라간다. */
+  try { buildQuickSlots(); } catch (e) {}
 }
 document.querySelectorAll(".lang button").forEach(btn=>{
   btn.addEventListener("click", ()=>applyLang(btn.dataset.lang));
@@ -3541,6 +3647,7 @@ function applyReenLangVisibility(){
 /* 리엔 블록 표시/숨김 + 코스 기본값 + 안내 계산 */
 function syncReen(){
   const on = isReenBooking();
+  try { document.body.classList.toggle("reen-on", !!on); } catch(e){}   /* lite 에서 리엔 코스 칸을 살린다 */
   const box = $("reenFields");
   if(box) box.hidden = !on;
   if($("treatField")) $("treatField").hidden = on;      // 리엔은 코스 선택으로 대체
@@ -3815,6 +3922,8 @@ function syncVenue(){
     if(typeof syncWellness === "function") syncWellness();
     if(typeof syncPersonalTreatment === "function") syncPersonalTreatment();
   }
+  /* v2.0 (2026-12-14) — 매장이 바뀌면 lite 칩의 후보 날짜도 따라 바뀐다(스파 헤움=평일만). */
+  if(typeof buildQuickSlots === "function") buildQuickSlots();
   updateSummary();
 }
 document.querySelectorAll('input[name="venue"]').forEach(r=>r.addEventListener("change", syncVenue));
@@ -4040,21 +4149,39 @@ function clearAllErrors(){
   $("formAlert").classList.remove("show");
 }
 function firstInvalidField(){
-  const err = document.querySelector(".err.show");
+  /* 2026-12-14 v2.0 — '먼저 보이는' 오류부터 보여 준다.
+     예전에는 DOM 순서상 첫 .err.show 를 골라서, 화면 순서(예: lite 의 날짜·시간 → 이름)와
+     어긋나 엉뚝한 칸으로 스크롤됐다. 화면상 가장 위에 있는 '보이는' 오류를 고른다. */
+  const shown = Array.prototype.slice.call(document.querySelectorAll(".err.show"))
+    .filter(el => el.getClientRects().length > 0)
+    .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+  const err = shown[0] || document.querySelector(".err.show");
   if(!err) return null;
   const key = err.id.replace("err-","");
   const map = {name:"f-name",country:"f-country",contact:"f-email",messenger:"grp-messenger",msgid:"f-msgid",email:"f-email",
     service:"grp-service",venue:"grp-venue",salon:"f-salon",treatments:"grp-treatments",slot1:"f-d1",
-    slot2:"f-d2",slot3:"f-d3",party:"f-party",wellness:"c-wellness",agree:"c-all",pressure:"grp-pressure",tattoo:"grp-tattoo",course:"f-course"};
-  return $(map[key]) || err;
+    slot2:"f-d2",slot3:"f-d3",party:"f-party",wellness:"c-wellness",agree:"c-all",pressure:"grp-pressure",tattoo:"grp-tattoo",course:"f-course",
+    quick:"qsRow"};
+  let target = $(map[key]) || err;
+  /* 칩 줄(qsRow)·라디오 그룹처럼 '컨테이너'를 가리키면 그 안의 첫 버튼·입력칸으로 커서를 옮긴다 */
+  if (target && target.tagName && !/^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(target.tagName)) {
+    const inner = target.querySelector("button, input, select, textarea");
+    if (inner) target = inner;
+  }
+  return target;
 }
 
 function validate(stepOnly){
   clearAllErrors();
   let bad = 0;
   const reqText = (id,key)=>{ const el=$(id); if(!el.value.trim()){ setError(key,"err_required",el); bad++; return false;} return true; };
-  /* 2단계 마이크로 폼 — stepOnly===1 이면 개인정보·약관은 아직 묻지 않는다. */
-  const full = (stepOnly !== 1);
+  /* 2단계 마이크로 폼 — stepOnly===1 이면 개인정보·약관은 아직 묻지 않는다.
+     2026-12-14 v2.0 — 광고 착지(lite)는 단계 자체가 없으므로 '1단계 검사'도 전체 검사로 본다
+     (data-step 이 1로 고정이라 살아 있는 재검사가 validate(1) 로 들어온다). */
+  const liteNow = document.body.classList.contains("lite-mode");
+  const full = (stepOnly !== 1) || liteNow;
+  /* 2026-12-14 v2.0 — 광고 착지(lite)에서는 화면에 없는 칸을 요구하지 않는다.
+     메신저·국가·예비시간·인원·시술 체크는 lite 에서 숨겼다(시술은 매장 선택으로 자동 체크). */
 
   if(full){
   reqText("f-name","name");
@@ -4063,7 +4190,12 @@ function validate(stepOnly){
   const msgPick = radioVal("messenger");
   const msgId = $("f-msgid").value.trim();
   if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ setError("email","err_email",$("f-email")); bad++; }
-  if(!email && !(msgPick && msgId)){ setError("contact","err_contact",$("grp-messenger")); bad++; }
+  if(!email && !(msgPick && msgId)){
+    /* lite 는 메신저 칸이 없으므로 이메일 칸에 바로 표시한다(숨은 그룹으로 스크롤하지 않게). */
+    if(liteNow){ setError("email","err_required",$("f-email")); }
+    else { setError("contact","err_contact",$("grp-messenger")); }
+    bad++;
+  }
   }
 
   if(!radioVal("service")){ setError("service","err_pick",$("grp-service")); bad++; }
@@ -4075,7 +4207,7 @@ function validate(stepOnly){
     mark($("f-link"), true);
     bad++;
   }
-  if(!isReenBooking() && !document.querySelector('input[name="treatments"]:checked')){ setError("treatments","err_treat",$("grp-treatments")); bad++; }
+  if(!liteNow && !isReenBooking() && !document.querySelector('input[name="treatments"]:checked')){ setError("treatments","err_treat",$("grp-treatments")); bad++; }
 
   /* 리엔 — 일요일(휴무)·영업시간 밖 날짜는 '날짜+시간을 넣어라'보다 먼저 정확히 알려 준다. */
   if(isReenBooking()){
@@ -4087,7 +4219,9 @@ function validate(stepOnly){
 
   const slotCheck = (dId,tId,key)=>{
     const d=$(dId).value, tv=$(tId).value;
-    /* v1.4.0 — 1순위만 필수. 2·3순위가 비어 있으면 오류가 아니다. */
+    /* v1.4.0 — 1순위만 필수. 2·3순위가 비어 있으면 오류가 아니다.
+       lite 는 날짜·시간을 칩으로 받는다 — 1순위 검사는 아래 칩 블록이 맡는다. */
+    if(liteNow && key === "slot1") return;
     if(!d && !tv && key!=="slot1") return;
     const box = $("err-"+key);
     if(box && box.classList.contains("show")) return;      // 이미 안내한 오류는 그대로 둔다
@@ -4129,7 +4263,7 @@ function validate(stepOnly){
   }
 
   const party = Number($("f-party").value);
-  if(!$("f-party").value || !(party>=1)){ setError("party","err_party",$("f-party")); bad++; }
+  if(!liteNow && (!$("f-party").value || !(party>=1))){ setError("party","err_party",$("f-party")); bad++; }
 
   /* 2026-12-09 전략 1 — 압력·타투·웰니스 동의는 요청 단계에서 선택(확정 전 매장 확인). */
   if(false && needsWellness()){
@@ -4139,7 +4273,18 @@ function validate(stepOnly){
   }
   if(full && !(allBox && allBox.checked)){ setError("agree","err_agree",$("c-all")); bad++; }
 
+  /* lite — 날짜·시간이 비어 있으면 칩 줄에 바로 알려 준다(숨은 피커가 아니라 보이는 곳에). */
+  if(liteNow && soleMissingSlot()){ setError("quick","err_slot",$("qsRow")); bad++; }
+  /* lite 에서 수동 피커(날짜·시간)에 오류가 생겼으면 그 칸을 펼쳐 보여 준다 */
+  if(liteNow && $("err-slot1") && $("err-slot1").classList.contains("show")) showQuickManual(true);
+
   return bad;
+}
+/* lite — 칩(또는 직접 고른 값)이 아직 없나? */
+function soleMissingSlot(){
+  const d = $("f-d1") ? $("f-d1").value : "";
+  const tv = $("f-t1") ? $("f-t1").value : "";
+  return !d || !tv;
 }
 
 /* 스파 헤움: 주말 날짜를 고르면 그 자리에서 안내(제출 전에도) */
@@ -4404,12 +4549,17 @@ function showFormErrors() {
   alertBox.classList.add("show");
   const target = firstInvalidField();
   if (target) {
-    /* 오류가 다른 단계에 있으면 그 단계로 돌아가 보여 준다. */
+    /* 오류가 다른 단계에 있으면 그 단계로 돌아가 보여 준다.
+       2026-12-14 v2.0 — lite(광고 착지)는 한 장의 폼이다. 단계를 바꾸면 그 순간 다른 섹션이
+       숨어 오류가 보이지 않는 곳에 붙었으므로(REPORT 2.3 ①) lite 에서는 단계를 옮기지 않는다. */
     try {
+      const liteNow = document.body.classList.contains("lite-mode");
       const inStep1 = target.closest && target.closest(".step1only");
       const inStep2 = target.closest && target.closest(".step2only");
-      if (inStep1 && document.body.getAttribute("data-step") !== "1") setStep(1);
-      if (inStep2 && document.body.getAttribute("data-step") !== "2") setStep(2);
+      if (!liteNow) {
+        if (inStep1 && document.body.getAttribute("data-step") !== "1") setStep(1);
+        if (inStep2 && document.body.getAttribute("data-step") !== "2") setStep(2);
+      }
     } catch (e) {}
     const y = target.getBoundingClientRect().top + window.scrollY - 120;
     window.scrollTo({ top: y, behavior: "smooth" });
@@ -4940,7 +5090,9 @@ function updateStickyCta(){
   const lite = document.body.classList.contains("lite-mode");
   const main = lite ? $("sendBtn") : $("stepCta");
   const mainInView = main ? (main.getBoundingClientRect().top < window.innerHeight - 24) : false;
-  const show = !!inStep1 && !mainInView;
+  /* v2.0 — lite 는 data-step 이 1로 고정되므로 보낸 뒤에는 완료 패널을 보고 직접 숨긴다. */
+  const doneShown = !!($("donePanel") && !$("donePanel").hidden);
+  const show = !!inStep1 && !mainInView && !doneShown;
   stickyCta.classList.toggle("show", show);
   stickyCta.setAttribute("aria-hidden", String(!show));
 }
@@ -4950,6 +5102,24 @@ window.addEventListener("resize", queueStickyCta);
 window.addEventListener("load", updateStickyCta);
 if(stickyCtaBtn) stickyCtaBtn.addEventListener("click", function(){
   track("cta_click", { button_id: "sticky_book", step: STEP, venue: radioVal("venue") || "", lang: LANG });
+  /* v2.0 (2026-12-14) — 광고 착지(lite)의 첫 화면 CTA 는 '스크롤'이 아니라 다음 할 일로 데려간다.
+     예전에는 카드 위로만 스크롤해서 광고 착지의 유일한 버튼을 눌러도 아무 일도 없었다(REPORT 2.3 ②). */
+  if(document.body.classList.contains("lite-mode")){
+    const firstEmpty = (function(){
+      if(!($("f-d1") && $("f-d1").value) || !($("f-t1") && $("f-t1").value)) return $("qsRow") || $("f-d1");
+      if($("f-name") && !$("f-name").value) return $("f-name");
+      if($("f-email") && !$("f-email").value) return $("f-email");
+      if($("c-all") && !$("c-all").checked) return $("c-all");
+      return $("sendBtn");
+    })();
+    if(firstEmpty){
+      const y = firstEmpty.getBoundingClientRect().top + window.scrollY - 120;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      setTimeout(function(){ if(firstEmpty.focus){ try { firstEmpty.focus({ preventScroll: true }); } catch(e){} } }, 420);
+    }
+    setTimeout(updateStickyCta, 60);
+    return;
+  }
   const card = document.querySelector(".details") || $("booking");
   if(!card) return;
   window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - 84, behavior: "smooth" });
@@ -5444,17 +5614,141 @@ if ($("vmDir")) {
   });
 }
 
+/* ===== 2026-12-14 v2.0 — 광고 착지(lite)의 날짜·시간 칩 =====
+   문제(REPORT 2.3 ③): 날짜 <input type=date> + 시간 <select> 두 개라 iOS에서 탭이 3~4번 들고,
+   주말 날짜를 고르면 'weekday only' 오류가 나중에야 뜬다.
+   해결: 다음 영업일의 대표 시작 시각을 칩으로 먼저 보여 주고(1탭), 다른 시간은 '직접 고르기'로 펼친다.
+   고른 값은 그대로 f-d1/f-t1 에 들어가므로 검증·전송·워커 계약은 손대지 않는다. */
+const QS_TIMES = ["12:00", "14:00"];
+function qsLocale() {
+  return LANG === "ja" ? "ja-JP" : LANG === "zh-Hant" ? "zh-TW" : LANG === "zh-Hans" ? "zh-CN" : "en-US";
+}
+function qsDayLabel(isoDate) {
+  try {
+    const d = new Date(isoDate + "T00:00:00");
+    const wd = new Intl.DateTimeFormat(qsLocale(), { weekday: "short" }).format(d);
+    const md = new Intl.DateTimeFormat(qsLocale(), { month: "short", day: "numeric" }).format(d);
+    return wd + " · " + md;
+  } catch (e) { return shortDate(isoDate); }
+}
+/* 내일부터의 영업일 — 스파 헤움은 평일만(다른 매장은 주말도 가능). */
+function qsDates(n) {
+  const out = [];
+  const weekdaysOnly = isHeumBooking();
+  for (let off = 1; off <= 30 && out.length < n; off++) {
+    const v = kstTodayIso(off);
+    if (weekdaysOnly && isWeekendValue(v)) continue;
+    out.push(v);
+  }
+  return out;
+}
+function buildQuickSlots() {
+  const wrap = $("quickSlots"), row = $("qsRow");
+  if (!wrap || !row) return;
+  if (!document.body.classList.contains("lite-mode")) {
+    wrap.hidden = true;
+    if ($("slotManual")) $("slotManual").hidden = false;
+    return;
+  }
+  wrap.hidden = false;
+  const dates = qsDates(2), combos = [];
+  /* 다음 영업일 12:00·14:00 + 그다음 영업일 12:00 — 한 칩에 날짜와 시각이 같이 있어 1탭으로 끝난다. */
+  if (dates[0]) { combos.push([dates[0], "12:00"], [dates[0], "14:00"]); }
+  if (dates[1]) { combos.push([dates[1], "12:00"]); }
+  row.textContent = "";
+  combos.forEach(function (c) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "qs-chip";
+    b.setAttribute("data-date", c[0]);
+    b.setAttribute("data-time", c[1]);
+    const dEl = document.createElement("b"); dEl.textContent = qsDayLabel(c[0]);
+    const tEl = document.createElement("span"); tEl.textContent = c[1];
+    b.appendChild(dEl); b.appendChild(tEl);
+    b.addEventListener("click", function () { quickPick(c[0], c[1]); });
+    row.appendChild(b);
+  });
+  const hint = $("qsHint");
+  if (hint) hint.hidden = !isHeumBooking();
+  syncQuickFromFields();
+  const d = $("f-d1") ? $("f-d1").value : "", tv = $("f-t1") ? $("f-t1").value : "";
+  if (!d && !tv && document.body.getAttribute("data-qs-manual") !== "1") {
+    if ($("slotManual")) $("slotManual").hidden = true;
+  }
+  syncQuickOther();
+}
+function quickPick(dateIso, time) {
+  if ($("f-d1")) $("f-d1").value = dateIso;
+  buildTimes();                                   /* 매장 기준 시간 목록을 다시 만든 뒤 값을 넣는다 */
+  if ($("f-t1")) $("f-t1").value = time;
+  clearError("quick");
+  if ($("slotManual")) $("slotManual").hidden = true;
+  document.body.removeAttribute("data-qs-manual");
+  syncQuickFromFields();
+  updateSummary();
+  if (touched) validate(STEP);
+}
+function showQuickManual(on) {
+  if (!$("slotManual")) return;
+  $("slotManual").hidden = !on;
+  if (on) document.body.setAttribute("data-qs-manual", "1");
+  else document.body.removeAttribute("data-qs-manual");
+  syncQuickOther();
+}
+function syncQuickOther() {
+  const o = $("qsOther");
+  if (!o) return;
+  const open = !!($("slotManual") && !$("slotManual").hidden);
+  o.classList.toggle("is-on", open);
+  o.setAttribute("aria-expanded", String(open));
+  o.textContent = t(open ? "qs_other_hide" : "qs_other");
+}
+/* 손으로 고른 날짜·시간과 칩의 선택 상태를 맞춘다 */
+function syncQuickFromFields() {
+  const d = $("f-d1") ? $("f-d1").value : "";
+  const tv = $("f-t1") ? $("f-t1").value : "";
+  let onChip = false;
+  Array.prototype.forEach.call(document.querySelectorAll("#qsRow .qs-chip"), function (b) {
+    const on = !!(d && tv) && b.getAttribute("data-date") === d && b.getAttribute("data-time") === tv;
+    b.classList.toggle("is-on", on);
+    b.setAttribute("aria-pressed", String(on));
+    if (on) onChip = true;
+  });
+  if (onChip && $("slotManual")) {
+    $("slotManual").hidden = true;
+    document.body.removeAttribute("data-qs-manual");
+  }
+  if (d && tv) clearError("quick");
+  syncQuickOther();
+}
+if ($("qsOther")) $("qsOther").addEventListener("click", function () {
+  const open = !!($("slotManual") && $("slotManual").hidden);
+  showQuickManual(open);
+  if (open && $("f-d1")) setTimeout(function () { try { $("f-d1").focus({ preventScroll: true }); } catch (e) {} }, 60);
+});
+["f-d1", "f-t1"].forEach(function (id) {
+  if (!$(id)) return;
+  $(id).addEventListener("change", function () {
+    if (document.body.classList.contains("lite-mode")) syncQuickFromFields();
+  });
+});
+
 /* ---------------- 2단계 마이크로 폼 ---------------- */
 function setStep(n, emit) {
   STEP = n;
-  document.body.setAttribute("data-step", String(n));
+  /* 2026-12-14 v2.0 — 광고 착지(lite)는 두 단계로 나누지 않는다.
+     예전: 빈 값 전송 → showFormErrors 가 step2only(이름)를 보고 setStep(2) → data-step="2" 가
+     .step1only(날짜·시간)를 숨겼다(REPORT 2.3 ①). lite 에서는 data-step 을 1로 고정해
+     어떤 단계 값에서도 섹션이 사라지지 않게 한다(같은 이유의 CSS 가드가 한 겹 더 있다). */
+  const liteStep = document.body.classList.contains("lite-mode");
+  document.body.setAttribute("data-step", liteStep ? "1" : String(n));
   if ($("microNum")) $("microNum").textContent = String(n);
   if ($("microTxt")) $("microTxt").textContent = (n === 1) ? t("micro_1") : t("micro_2");
   if ($("stepBack")) $("stepBack").hidden = (n !== 2);
   const c1 = $("stepChip1"), c2 = $("stepChip2");
   if (c1) c1.classList.toggle("is-on", n === 1);
   if (c2) c2.classList.toggle("is-on", n === 2);
-  if (n === 2) {
+  if (n === 2 && !liteStep) {
     const card = document.querySelector(".details");
     if (card) {
       const y = card.getBoundingClientRect().top + window.scrollY - 84;
@@ -5495,6 +5789,12 @@ function step1Next() {
 
 /* ---------------- boot ---------------- */
 document.body.classList.toggle("lite-mode", LITE);
+/* v2.0 (2026-12-14) — 광고 착지(lite)에서는 숨어 버린 메신저 칸을 문구가 언급하지 않게,
+   동의 문장도 짧은 것으로 바꿔 단다(문구 자체는 I18N_V20_1214 에 4개 언어로 있다). */
+if (LITE) {
+  if ($("hintEmail")) $("hintEmail").setAttribute("data-i18n", "hint_email_lite");
+  if ($("agreeOneTxt")) $("agreeOneTxt").setAttribute("data-i18n", "agree_one_lite");
+}
 applyLang(params.get("lang") || String(entryRead().lang || "") || "en");
 syncVenue();
 /* 안전·거절 조건은 상단 폼에서 빼서 맨 아래 접힌 안내로 옮긴다(2026-12-11). */
@@ -5510,10 +5810,30 @@ if ($("stepNext")) $("stepNext").addEventListener("click", step1Next);
 if ($("stepBack")) $("stepBack").addEventListener("click", function(){ setStep(1, true); });
 /* v1.4.0 — 3순위는 <details id="slotMore"> 안으로 들어갔다(별도 버튼 없음). */
 setStep(1);
+/* v2.0 (2026-12-14) — lite 날짜·시간 칩(다음 영업일 12:00·14:00 등)을 부팅 때 한 번 그린다. */
+buildQuickSlots();
 if(params.get("demo")==="1" && !PAY_REF) fillDemo();
 updateSummary();
 if(PAY_REF) loadPayLink();
 updateStickyCta();
+
+/* ===== 2026-12-14 v2.1 — /book 직접 착지의 referral_visit (GA4) =====
+   문제: referral_visit 은 랜딩(index.html + booking-tracking.js)에만 있어서, 광고·직링크로
+   /book?ref=meta_book_jp_25d 에 바로 들어온 유입은 이 이벤트가 아예 없었다(대시보드에서 /book
+   직착지 광고가 통째로 빠짐). 랜딩과 같은 이벤트 이름·파라미터로 여기서도 1회 심는다.
+   · 값: URL ?ref= 우선, 없으면 이 탭의 직전 값(kpass_preview_ref) — 랜딩이 kpb_ref 를 쓰는 것과 같은 방식.
+   · 제외: 내부 크로스셀 코드(upsell_thankyou)·결제 링크 화면(?pay=)·QA/테스트(__kpbQA).
+   · 호출 지점: 부팅 끝 — PAY_REF·ref 초기화가 끝난 뒤여야 const TDZ 에 걸리지 않는다. */
+(function trackReferralVisit(){
+  try {
+    if (window.__kpbQA) return;            /* QA·테스트 트래픽은 수치에서 뺀다(gtag 도 한 번 더 막는다) */
+    if (PAY_REF) return;                   /* 결제 링크 화면은 '방문 유입'이 아니다 */
+    if (!ref || refSource) return;         /* 내부 크로스셀(upsell_thankyou) 코드는 귀속 코드가 아니다 */
+    if (window.__kpbRefVisitSent) return;
+    window.__kpbRefVisitSent = true;
+    track("referral_visit", { ref_code: String(ref).slice(0, 60), page: location.pathname });
+  } catch (e) {}
+})();
 
 /* expose a tiny hook for automated checks */
 window.__preview = {validate, collectBooking, submitRequest, venueOpen, venueClose, venuePick, get vmKey(){return vmKey;}, showRequestDone, loadPayLink, renderPayLink, showPayLinkDone, payLinkHalt, showInappNote, inappChromeIntent, syncFee, updateSummary, upsellPicks, bookedCategories, renderUpsell, pay, get lang(){return LANG;}, get mode(){return MODE;}, get api(){return API_BASE;}, get payRef(){return PAY_REF;}, get inapp(){return INAPP_BROWSER;}, get android(){return IS_ANDROID;}};
@@ -5531,7 +5851,19 @@ window.__preview = {validate, collectBooking, submitRequest, venueOpen, venueClo
   var active = 0, last = Date.now(), marks = [10,30,60,120,300], sent = {}, exited = false;
   var maxPct = 0, deepest = '';
   var sections = Array.prototype.slice.call(document.querySelectorAll('.sec, .pay-card, .summary'));
-  var names = ['contact','booking','times','extras','agree','pay','summary'];
+  /* 2026-12-14 v2.0 — 섹션 이름표를 DOM 순서가 아니라 id 로 맞춘다.
+     예전: names 배열 7개(contact,booking,times,extras,agree,pay,summary) vs 매칭 요소 8개
+     → index 6(payLinkCard)이 summary 로, index 7(숨은 .summary)이 'block_7' 로 찍혔다
+     (2일 dwell_time 64건 중 21건이 block_7). */
+  var SECTION_NAME = { secContact:'contact', secBooking:'booking', secTimes:'times', secWellness:'extras',
+                       secAgree:'agree', payment:'pay', payLinkCard:'pay' };
+  function sectionName(el, i){
+    if(!el) return '';
+    if(el.id && SECTION_NAME[el.id]) return SECTION_NAME[el.id];
+    if(el.id) return el.id;
+    if(el.classList && el.classList.contains('summary')) return 'summary';
+    return 'section_' + i;
+  }
   function pct(){
     var h = document.documentElement.scrollHeight - window.innerHeight;
     return h <= 0 ? 100 : Math.max(0, Math.min(100, Math.round(window.scrollY / h * 100)));
@@ -5540,8 +5872,9 @@ window.__preview = {validate, collectBooking, submitRequest, venueOpen, venueClo
     var p = pct(); if (p > maxPct) maxPct = p;
     var line = (window.scrollY || 0) + window.innerHeight * 0.55;
     sections.forEach(function(s, i){
+      if(!s || !s.getClientRects().length) return;      /* 숨은 섹션은 이름을 만들지 않는다 */
       var r = s.getBoundingClientRect(), top = r.top + window.scrollY;
-      if (top <= line && line <= top + r.height) deepest = names[i] || ('block_' + i);
+      if (top <= line && line <= top + r.height) deepest = sectionName(s, i);
     });
   }
   function tick(){
