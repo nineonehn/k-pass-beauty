@@ -355,7 +355,7 @@
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important; animation:none!important;}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","@id":"https://kpassbeauty.com/#service","name":"K-Pass Beauty","serviceType":"English-language appointment booking assistance for Seoul hair salons, head spas and Korean body scrubs","url":"https://kpassbeauty.com/","areaServed":{"@type":"City","name":"Seoul","address":{"@type":"PostalAddress","addressCountry":"KR"}},"provider":{"@type":"Organization","@id":"https://kpassbeauty.com/#organization","name":"K-Pass Beauty","url":"https://kpassbeauty.com/","address":{"@type":"PostalAddress","addressCountry":"KR"}},"description":"Send the Seoul venue you found — hair salon, head spa or Korean scrub room — and we call the venue in Korean, confirm a time and send an English voucher. No Korean phone number needed. Venue prices are paid to the venue; sending a request is free, and the booking fee ($4.90 USD in the open promo at our partner venues Spa Heum and MY SPRING until 8 Jan 2027; $9.90 otherwise) is charged only after a time is confirmed — nothing is charged if none of the times you gave can be confirmed.","availableLanguage":[{"@type":"Language","name":"English","alternateName":"en"},{"@type":"Language","name":"Japanese","alternateName":"ja"},{"@type":"Language","name":"Traditional Chinese","alternateName":"zh-Hant"},{"@type":"Language","name":"Simplified Chinese","alternateName":"zh-Hans"}],"offers":{"@type":"Offer","@id":"https://kpassbeauty.com/#offer","name":"Booking request fee","url":"https://kpassbeauty.com/book","price":"4.90","priceCurrency":"USD","priceValidUntil":"2027-01-08","availability":"https://schema.org/InStock","description":"Open promo $4.90 USD per booking request at Spa Heum and MY SPRING until 8 Jan 2027 (regular $9.90; other salons $9.90). Free to request; the booking fee is paid by card or PayPal through the link we send once a time is confirmed (no PayPal account or sign-in needed). Nothing is charged if none of the requested times can be confirmed."},"potentialAction":{"@type":"ReserveAction","target":{"@type":"EntryPoint","urlTemplate":"https://kpassbeauty.com/book","actionPlatform":["https://schema.org/DesktopWebPlatform","https://schema.org/MobileWebPlatform"],"inLanguage":["en","ja","zh-Hant","zh-Hans"]}}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","@id":"https://kpassbeauty.com/#service","name":"K-Pass Beauty","serviceType":"English-language appointment booking assistance for Seoul hair salons, head spas and Korean body scrubs","url":"https://kpassbeauty.com/","areaServed":{"@type":"City","name":"Seoul","address":{"@type":"PostalAddress","addressCountry":"KR"}},"provider":{"@type":"Organization","@id":"https://kpassbeauty.com/#organization","name":"K-Pass Beauty","url":"https://kpassbeauty.com/","address":{"@type":"PostalAddress","addressCountry":"KR"}},"description":"Send the Seoul venue you found — hair salon, head spa or Korean scrub room — and we call the venue in Korean, confirm a time and send an English voucher. No Korean phone number needed. Venue prices are paid to the venue; sending a request is free, and the booking fee ($4.90 USD in the open promo at our partner venues Spa Heum, MY SPRING, Re & Aesthetic and Swany Esthetic until 8 Jan 2027; $9.90 otherwise) is charged only after a time is confirmed — nothing is charged if none of the times you gave can be confirmed.","availableLanguage":[{"@type":"Language","name":"English","alternateName":"en"},{"@type":"Language","name":"Japanese","alternateName":"ja"},{"@type":"Language","name":"Traditional Chinese","alternateName":"zh-Hant"},{"@type":"Language","name":"Simplified Chinese","alternateName":"zh-Hans"}],"offers":{"@type":"Offer","@id":"https://kpassbeauty.com/#offer","name":"Booking request fee","url":"https://kpassbeauty.com/book","price":"4.90","priceCurrency":"USD","priceValidUntil":"2027-01-08","availability":"https://schema.org/InStock","description":"Open promo $4.90 USD per booking request at Spa Heum, MY SPRING, Re & Aesthetic and Swany Esthetic until 8 Jan 2027 (regular $9.90; other salons $9.90). Free to request; the booking fee is paid by card or PayPal through the link we send once a time is confirmed (no PayPal account or sign-in needed). Nothing is charged if none of the requested times can be confirmed."},"potentialAction":{"@type":"ReserveAction","target":{"@type":"EntryPoint","urlTemplate":"https://kpassbeauty.com/book","actionPlatform":["https://schema.org/DesktopWebPlatform","https://schema.org/MobileWebPlatform"],"inLanguage":["en","ja","zh-Hant","zh-Hans"]}}}]}</script>
 <style>
   /* --- language switch bar: 4 languages (2026-11-28) ---
      Desktop: inline pill next to the brand. <=430px: full-width row,
@@ -832,7 +832,7 @@
 .trustline span{ background:none; border:0; border-left:1px solid var(--line); border-radius:0; padding:0 0 0 10px; }
 .trustline span:first-child{ border-left:0; padding-left:0; }
 .vs .vstag{ background:none; border:0; border-left:2px solid var(--ink); border-radius:0; padding:1px 0 1px 8px; }
-.vs .ours .vstag{ color:var(--ink); }
+.vs .ours .vstag{ color:var(--ink); background:none; border:0; border-left:2px solid var(--ink); }
 .vs-close{ background:none; border:0; border-top:1px solid var(--line); border-radius:0; padding:14px 0 0; }
 
 /* 히어로 아래 '정직한 평가' 1줄 — 상자가 아닌 각주형 텍스트 */
@@ -920,7 +920,7 @@
     </div>
 
     <section class="partners" id="partners" aria-label="Partner shops">
-      <div class="shops-head"><h2>Two shops we call every day</h2><p>Real photos and each shop’s own Google rating. You pay the shop’s price at the counter.</p></div>
+      <div class="shops-head"><h2>Three shops we call every day</h2><p>Each shop’s own Google rating. You pay the shop’s price at the counter.</p></div>
       <div class="pcards">
         <article class="pcard" id="pHeum">
           <div class="gal" data-gal="spa-heum" hidden></div>
@@ -945,8 +945,19 @@
             <a class="pbtn" href="/book?lang=en&shop=Reen&amp;cat=esthetic" data-keep-ref data-cta="card_reen">Book Re &amp; Aesthetic — free</a>
           </div>
         </article>
+        <article class="pcard zh-hide" id="pSwany">
+          <div class="pbody">
+            <p class="pk">Facial &amp; healing therapy · Myeongdong</p>
+            <h3>Swany Esthetic <span>스와니 에스테틱</span></h3>
+            <p class="pmeta">Myeongdong · Myeongdong Stn 4 min · Mon–Fri 13:00–17:00 start</p>
+            <p class="prate"><b>5.0 ★</b> <span>Shop’s Google rating · 1,149 Google reviews</span></p>
+            <p class="pdeal"><b>$4.90</b> <s>$9.90</s> booking fee · <b>50% off</b> · until 8 Jan 2027</p>
+            <p class="pprice">5 courses ₩150,000–₩400,000 <span>· 10% deposit, the rest at the shop</span></p>
+            <a class="pbtn" href="/book?lang=en&shop=Swany%20Esthetic&amp;cat=esthetic" data-keep-ref data-cta="card_swany">Book Swany Esthetic — free</a>
+          </div>
+        </article>
       </div>
-      <p class="galnote">Photos from each shop’s Google Maps listing · rating shown is the shop’s Google rating, not a K-Pass review.</p>
+      <p class="galnote">Photos, where shown, come from each shop’s Google Maps listing · the rating is the shop’s Google rating, not a K-Pass review.</p>
     </section>
 
     <div class="shops-head" id="linkHead"><h2>Looking for another salon?</h2><p>Paste its Instagram or Naver link — we make the Korean call.</p></div>
@@ -993,7 +1004,7 @@
             <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.6l3.9 3.9L16 5.6"/></svg>Shop price, paid there</span>
             <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.6l3.9 3.9L16 5.6"/></svg>Pay after we confirm</span>
           </div>
-          <p class="fineprint mod-fine">$4.90 open special at Spa Heum, MY SPRING &amp; Re &amp; Aesthetic until 8 Jan 2027 · $9.90 otherwise</p>
+          <p class="fineprint mod-fine">$4.90 open special at Spa Heum, MY SPRING, Re &amp; Aesthetic &amp; Swany Esthetic until 8 Jan 2027 · $9.90 otherwise</p>
         </div>
 
         <div class="panel" id="panelShops" hidden>
@@ -1366,7 +1377,7 @@
       <div class="fee ours">
         <div class="flabel">Our booking fee — once, after we confirm</div>
         <div class="fnum">$4.90 <s>$9.90</s> <em class="off">-50%</em></div>
-        <p>Open special at Spa Heum, MY SPRING &amp; Re &amp; Aesthetic until 8 Jan 2027 · $9.90 elsewhere. Includes the Korean call, voucher, Korean card, map links and rebooking.</p>
+        <p>Open special at Spa Heum, MY SPRING, Re &amp; Aesthetic &amp; Swany Esthetic until 8 Jan 2027 · $9.90 elsewhere. Includes the Korean call, voucher, Korean card, map links and rebooking.</p>
       </div>
       <div class="fee">
         <div class="flabel">Spa Heum only — venue deposit</div>

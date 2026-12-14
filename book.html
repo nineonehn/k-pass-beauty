@@ -1030,7 +1030,7 @@ body.lite-mode{ padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
     <div class="ptop-cell">
       <span class="k" data-i18n="pt_fee_k">Booking fee, after we confirm</span>
       <b><span id="ptFeeV" data-i18n="pt_fee_v">$4.90</span><s id="ptFeeWas" data-i18n="pt_fee_was">$9.90</s><em id="ptOff50" class="off" data-i18n="off_50">-50%</em></b>
-      <span class="s" data-i18n="pt_fee_s">Open special at Spa Heum, MY SPRING &amp; Re &amp; Aesthetic until 8 Jan 2027 · $9.90 elsewhere</span>
+      <span class="s" data-i18n="pt_fee_s">Open special at Spa Heum, MY SPRING, Re &amp; Aesthetic &amp; Swany until 8 Jan 2027 · $9.90 elsewhere</span>
     </div>
     <div class="ptop-cell" id="ptDepCell">
       <span class="k" id="ptDepK" data-i18n="pt_dep_k">Spa Heum only · deposit</span>
@@ -1129,6 +1129,10 @@ body.lite-mode{ padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
           <b data-i18n="reen_zh_note">Re &amp; Aesthetic is selected. This shop answers in English and Japanese only for now — we’ll handle your booking in English.</b>
           <button type="button" class="btn btn-ghost" id="reenZhBtn" style="margin-top:8px;height:38px;font-size:13px" data-i18n="reen_zh_btn">Continue in English</button>
         </div>
+        <div class="notice" id="swanyZhNote" hidden>
+          <b data-i18n="swany_zh_note">Swany Esthetic is selected. This shop answers in English and Japanese only for now — we’ll handle your booking in English.</b>
+          <button type="button" class="btn btn-ghost" id="swanyZhBtn" style="margin-top:8px;height:38px;font-size:13px" data-i18n="swany_zh_btn">Continue in English</button>
+        </div>
         <div class="field" id="fld-venue">
           <p class="flabel" id="lbl-venue"><span data-i18n="f_venue">Which venue should we book?</span><i class="req" aria-hidden="true">*</i></p>
           <div class="venue" role="radiogroup" aria-labelledby="lbl-venue" id="grp-venue">
@@ -1139,6 +1143,8 @@ body.lite-mode{ padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
             <div class="vrow"><label class="vcard"><input type="radio" name="venue" value="mybom"><span class="dot"></span><span class="vtxt" data-i18n="v_mybom">MY SPRING, HAIR · Sinsa, Gangnam</span></label><button type="button" class="vd-info" data-shop="mybom" aria-haspopup="dialog" aria-controls="venueModal"><span data-i18n="vd_btn">Reviews &amp; details</span></button></div>
             <label class="vcard"><input type="radio" name="venue" value="blossom"><span class="dot"></span><span class="vtxt" data-i18n="v_blossom">Personal Blossom · Personal color · Yangjae, Gangnam</span></label>
             <div class="vrow"><label class="vcard" id="vcReen"><input type="radio" name="venue" value="reen"><span class="dot"></span><span class="vtxt" data-i18n="v_reen">Re &amp; Aesthetic · Facial &amp; skincare · Yeoksam, Gangnam · English &amp; Japanese spoken</span></label><button type="button" class="vd-info" data-shop="reen" aria-haspopup="dialog" aria-controls="venueModal"><span data-i18n="vd_btn">Reviews &amp; details</span></button></div>
+            <!-- 2026-12-14 — Swany Esthetic 명동. 영어·일본어 노출, 중화권 화면에서는 카드·상세 숨김(리엔과 같은 방식). -->
+            <div class="vrow" id="vcSwany"><label class="vcard"><input type="radio" name="venue" value="swany"><span class="dot"></span><span class="vtxt" data-i18n-html="v_swany_feat">Swany Esthetic · Facial &amp; healing therapy · Myeongdong<b class="vdeal">$4.90 <s>$9.90</s> booking fee · 50% off · until 8 Jan 2027</b><small>5 signature courses · weekday 13:00–17:00 start · English &amp; Japanese spoken</small></span></label><button type="button" class="vd-info" data-shop="swany" aria-haspopup="dialog" aria-controls="venueModal"><span data-i18n="vd_btn">Reviews &amp; details</span></button></div>
           </div>
           <p class="err" id="err-venue" role="alert"></p>
         </div>
@@ -1193,6 +1199,26 @@ body.lite-mode{ padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
           <div class="notice" id="reenQuote" hidden></div>
         </div>
 
+        <!-- Swany Esthetic (스와니 에스테틱 명동) — 코스 5종 · 예약금 10% (2026-12-14) -->
+        <div id="swanyFields" hidden>
+          <div class="vnote">
+            <b>Swany Esthetic · Myeongdong</b>
+            <ul>
+              <li data-i18n="sw_addr">4F #407 Arnuvo Centum, 21 Myeongdong 7-gil, Jung-gu · 4 min from Myeongdong Stn exit 6</li>
+              <li data-i18n="sw_hours">Mon–Fri 13:00–17:00 start · closed Sat &amp; Sun · English &amp; Japanese spoken</li>
+              <li data-i18n="sw_dep_rule">Deposit: 10% of the course price now, the rest paid at the venue.</li>
+              <li data-i18n="sw_cancel">Full deposit refund if you cancel by the day before. Same-day cancellation or no-show: the deposit is not refunded.</li>
+            </ul>
+          </div>
+          <div class="field">
+            <label class="f" for="f-scourse"><span data-i18n="sw_course">Course — 5 signature courses</span><i class="req" aria-hidden="true">*</i></label>
+            <select id="f-scourse" name="course_swany"></select>
+            <p class="hint" data-i18n="sw_course_hint">Prices are the shop’s own. Nothing is added on top.</p>
+            <p class="err" id="err-scourse" role="alert"></p>
+          </div>
+          <div class="notice" id="swanyQuote" hidden></div>
+        </div>
+
         <div class="field" id="treatField" data-lite-hide>
           <p class="flabel" id="lbl-treatments"><span data-i18n="f_treatments">Desired treatments (pick any)</span><i class="req" aria-hidden="true">*</i></p>
           <div class="opts" role="group" aria-labelledby="lbl-treatments" id="grp-treatments">
@@ -1216,6 +1242,7 @@ body.lite-mode{ padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
         <h2 class="sec-title" data-i18n="sec3_title">When would you like to come?</h2>
         <p class="sec-sub" data-i18n="sec3_sub">First choice is enough. Add a backup time and we confirm faster. KST.</p>
         <p class="notice heum-window" id="heumWindow" hidden data-i18n="heum_window">Spa Heum: weekdays, 12:00–17:00 start (17:00 = start).</p>
+        <p class="notice heum-window" id="swanyWindow" hidden data-i18n="sw_window">Swany Esthetic: weekdays, 13:00–17:00 start (17:00 = start). Closed Sat &amp; Sun.</p>
 
         <!-- v2.0 (2026-12-14) 광고 착지(lite) — 날짜·시간을 한 번에.
              네이티브 피커 2개(날짜 1 + 시간 1)를 없애고 다음 영업일의 대표 시각 3개를 칩으로 보여 준다.
@@ -3418,6 +3445,195 @@ Object.keys(I18N_V19_1214).forEach(function (code) {
   Object.keys(I18N_V19_1214[code]).forEach(function (k) { I18N[code][k] = I18N_V19_1214[code][k]; });
 });
 
+/* ============================================================
+   2026-12-14 — Swany Esthetic 명동 전용 문구(영·일·번체·간체).
+   매장 확정: 코스 5종 · 예약금 10% · 오픈 특가 $4.90(2027-01-08까지) · 평일 13:00~17:00 시작 ·
+   전날까지 예약금 100% 환불/당일·노쇼 환불 없음.
+   코스명은 메뉴판 표기 그대로 두고 주변 설명만 고객 언어로 옮긴다. 중화권 화면에서는 카드 자체를 숨긴다.
+   ============================================================ */
+const I18N_SWANY_1214 = {
+  en: {
+    v_swany: "Swany Esthetic · Facial & healing therapy · Myeongdong · English & Japanese spoken",
+    v_swany_feat: "Swany Esthetic · Facial & healing therapy · Myeongdong<b class=\"vdeal\">$4.90 <s>$9.90</s> booking fee · 50% off · until 8 Jan 2027</b><small>5 signature courses · weekday 13:00–17:00 start · English & Japanese spoken</small>",
+    sum_venue_swany: "Swany Esthetic (Myeongdong)",
+    pick_date_first: "Pick a date first",
+    swany_zh_note: "Swany Esthetic is selected. This shop answers in English and Japanese only for now — we’ll handle your booking in English.",
+    swany_zh_btn: "Continue in English",
+    sw_addr: "4F #407 Arnuvo Centum, 21 Myeongdong 7-gil, Jung-gu · 4 min from Myeongdong Stn exit 6",
+    sw_hours: "Mon–Fri 13:00–17:00 start · closed Sat & Sun · English & Japanese spoken",
+    sw_dep_rule: "Deposit: 10% of the course price now, the rest paid at the venue.",
+    sw_cancel: "Full deposit refund if you cancel by the day before. Same-day cancellation or no-show: the deposit is not refunded.",
+    sw_course: "Course — 5 signature courses",
+    sw_course_hint: "Prices are the shop’s own. Nothing is added on top.",
+    sw_window: "Swany Esthetic: weekdays, 13:00–17:00 start (17:00 = start). Closed Sat & Sun.",
+    swany_pick: "Choose a course",
+    swany_list: "Course price",
+    swany_dep: "Deposit now (10%)",
+    swany_bal: "Pay at the venue (90%)",
+    swany_dep_label: "Swany deposit (₩{krw}, 10% of the course)",
+    swany_dep_body: "Paid once after we confirm, together with the fee. It is deducted from your course at the venue — you pay the remaining ₩{bal} there.",
+    swany_price_note: "{total} after confirmation (fee {fee} + deposit {dep}) · rest at the venue",
+    swany_fee_note: "{fee} is our booking fee and {dep} is the Swany Esthetic deposit (10% of the course, ₩{krw}). The deposit is deducted from your course when you pay at the venue.",
+    swany_bar: "Free to request · 10% deposit deducted at the venue",
+    swany_done_note: "The ₩{krw} deposit is deducted from your course at Swany Esthetic.",
+    swany_pt_k: "Swany Esthetic · deposit 10%",
+    swany_pt_s: "10% of the course price; the rest at the venue.",
+    err_swany_closed: "Swany Esthetic is closed on Saturdays and Sundays — choose Monday to Friday.",
+    err_swany_hours: "Swany Esthetic takes weekday 13:00–17:00 start times only.",
+    err_swany_party: "Swany Esthetic takes up to 3 guests per time slot — for 4 or more, message us first.",
+    vm_swany_1: "Facial and healing therapy courses, 80–120 minutes — ₩150,000 to ₩400,000, the shop’s own prices.",
+    vm_swany_2: "English and Japanese spoken at the shop; we also hand over the course name in Korean.",
+    vm_swany_3: "4F #407 Arnuvo Centum, 21 Myeongdong 7-gil — 4 min from Myeongdong Stn exit 6 · weekdays 13:00–17:00 start, closed Sat & Sun.",
+    vm_swany_p: "Deposit is 10% of the course price now; the rest at the shop. Free deposit refund until the day before.",
+    sh_swany_where: "4F #407 Arnuvo Centum, Myeongdong 7-gil · 4 min from Myeongdong Stn exit 6",
+    sh_swany_hours: "Mon–Fri 13:00–17:00 start · closed Sat & Sun",
+    sh_swany_lang: "English & Japanese spoken",
+    sh_swany_price: "5 courses ₩150,000–₩400,000",
+    sh_swany_offer: "Deposit <b>10%</b> of the course price · free refund until the day before",
+    sh_credit_noimg: "Rating is the shop’s own Google rating, not a K-Pass review.",
+    pt_offer_swany_where: "Weekday 13:00–17:00",
+    pt_offer_swany_v: "Deposit 10%",
+    pt_offer_swany_s: "10% of the course price; the rest at the shop",
+    pt_fee_s: "Open special at Spa Heum, MY SPRING, Re & Aesthetic & Swany until 8 Jan 2027 · $9.90 elsewhere"
+  },
+  ja: {
+    v_swany: "Swany Esthetic（明洞）・フェイシャル・ヒーリング · 日本語・英語",
+    v_swany_feat: "Swany Esthetic（明洞）・フェイシャル・ヒーリング<b class=\"vdeal\">$4.90 <s>$9.90</s> 予約代行料 · 50%オフ · 2027年1月8日まで</b><small>看板コース5種 · 平日 13:00–17:00 開始 · 日本語・英語対応</small>",
+    sum_venue_swany: "Swany Esthetic（明洞）",
+    pick_date_first: "先に日付を選択",
+    swany_zh_note: "Swany Esthetic を選択中。この店舗は現在、英語・日本語でのご案内です。予約は英語で進めます。",
+    swany_zh_btn: "英語で続ける",
+    sw_addr: "ソウル市中区明洞7キル21 アルヌボセンタム4階407号・明洞駅6番出口から徒歩4分",
+    sw_hours: "月〜金 13:00–17:00 開始・土日休み・日本語・英語対応",
+    sw_dep_rule: "予約金はコース料金の10%を先払い、残りは店舗でお支払いください。",
+    sw_cancel: "前日までのキャンセルは予約金を全額返金します。当日キャンセル・無断キャンセルは返金されません。",
+    sw_course: "コース — 看板コース5種",
+    sw_course_hint: "料金は店舗の定価です。上乗せはありません。",
+    sw_window: "Swany Esthetic：平日 13:00〜17:00 開始（17:00 は開始枠）。土日休み。",
+    swany_pick: "コースを選択",
+    swany_list: "コース料金",
+    swany_dep: "予約金（10%）",
+    swany_bal: "店舗でお支払い（90%）",
+    swany_dep_label: "Swany 予約金（₩{krw}・コース料金の10%）",
+    swany_dep_body: "日時確定後に代行料と一緒に一度だけお支払いします。来店時のコース料金から全額差し引かれ、残り ₩{bal} を店舗でお支払いください。",
+    swany_price_note: "確定後 {total}（代行料 {fee}＋予約金 {dep}）・残りは店舗で",
+    swany_fee_note: "{fee} は予約代行料、{dep} は Swany Esthetic の予約金（コース料金の10%、₩{krw}）です。予約金は来店時のコース料金から差し引かれます。",
+    swany_bar: "申込無料・予約金10%は来店時に差し引き",
+    swany_done_note: "₩{krw} の予約金は Swany Esthetic のコース料金から差し引かれます。",
+    swany_pt_k: "Swany Esthetic・予約金10%",
+    swany_pt_s: "コース料金の10%。残りは店舗で。",
+    err_swany_closed: "Swany Esthetic は土日休みです。月〜金からお選びください。",
+    err_swany_hours: "Swany Esthetic の受付は平日 13:00〜17:00 開始です。",
+    err_swany_party: "Swany Esthetic は1枠3名までです。4名以上の場合は先にご連絡ください。",
+    vm_swany_1: "フェイシャルとヒーリングのコース、80〜120分・₩150,000〜₩400,000（店舗の価格そのまま）。",
+    vm_swany_2: "店舗では英語・日本語対応。コース名は韓国語でもお渡しし、伝達の食い違いを防ぎます。",
+    vm_swany_3: "明洞7キル21 アルヌボセンタム4階407号・明洞駅6番出口から徒歩4分・平日 13:00–17:00 開始、土日休み。",
+    vm_swany_p: "予約金はコース料金の10%を先払い、残りは店舗で。前日までのキャンセルは予約金を全額返金します。",
+    sh_swany_where: "明洞7キル21 アルヌボセンタム4階407号・明洞駅6番出口から徒歩4分",
+    sh_swany_hours: "月〜金 13:00–17:00 開始・土日休み",
+    sh_swany_lang: "英語・日本語対応",
+    sh_swany_price: "全5コース ₩150,000〜₩400,000",
+    sh_swany_offer: "予約金はコース料金の<b>10%</b>・前日までのキャンセルは全額返金",
+    sh_credit_noimg: "評価は店舗のGoogle評価で、K-Passのレビューではありません。",
+    pt_offer_swany_where: "平日 13:00–17:00",
+    pt_offer_swany_v: "予約金10%",
+    pt_offer_swany_s: "コース料金の10%・残りは店舗で",
+    pt_fee_s: "Spa Heum・MY SPRING・Re & Aesthetic・Swany は2027年1月8日までオープン記念 $4.90（他店は $9.90）"
+  },
+  "zh-Hant": {
+    v_swany: "Swany Esthetic（明洞）・臉部與療癒護理 · 英語、日語",
+    v_swany_feat: "Swany Esthetic（明洞）・臉部與療癒護理<b class=\"vdeal\">$4.90 <s>$9.90</s> 預約代辦費 · 五折 · 至 2027 年 1 月 8 日</b><small>5 種招牌課程 · 平日 13:00–17:00 開始 · 可英語、日語溝通</small>",
+    sum_venue_swany: "Swany Esthetic（明洞）",
+    pick_date_first: "請先選擇日期",
+    swany_zh_note: "已選擇 Swany Esthetic（스와니에스테틱）。此店家目前僅提供英文・日文服務，我們會以英文為您處理預約。",
+    swany_zh_btn: "以英文繼續",
+    sw_addr: "首爾市中區明洞7街21 阿爾努博中心4樓407號・明洞站6號出口步行4分鐘",
+    sw_hours: "週一至週五 13:00–17:00 開始・週六日休息・可英語、日語溝通",
+    sw_dep_rule: "訂金為課程價格的10%，先付；其餘於店內支付。",
+    sw_cancel: "到訪前一天前取消，訂金全額退還。當天取消或未來店，訂金不退還。",
+    sw_course: "課程 — 5 種招牌課程",
+    sw_course_hint: "價格為店家原價，不另加收費用。",
+    sw_window: "Swany Esthetic：平日 13:00–17:00 開始（17:00 為開始時間）。週六日休息。",
+    swany_pick: "請選擇課程",
+    swany_list: "課程價格",
+    swany_dep: "現在支付訂金（10%）",
+    swany_bal: "於店內支付（90%）",
+    swany_dep_label: "Swany 訂金（₩{krw}・課程價格的10%）",
+    swany_dep_body: "時段確認後與代辦費一併支付一次。訂金於到店支付課程費時全額扣除，餘額 ₩{bal} 於店內支付。",
+    swany_price_note: "確認後 {total}（代辦費 {fee}＋訂金 {dep}）・餘額於店內支付",
+    swany_fee_note: "{fee} 為預約代辦費，{dep} 為 Swany Esthetic 訂金（課程價格的10%，₩{krw}）。訂金於到店支付課程費時扣除。",
+    swany_bar: "免費提出・10% 訂金到店扣除",
+    swany_done_note: "₩{krw} 訂金將於 Swany Esthetic 的課程費中扣除。",
+    swany_pt_k: "Swany Esthetic・訂金10%",
+    swany_pt_s: "課程價格的10%，其餘於店內支付。",
+    err_swany_closed: "Swany Esthetic 週六日休息，請選擇週一至週五。",
+    err_swany_hours: "Swany Esthetic 僅接受平日 13:00–17:00 開始的時段。",
+    err_swany_party: "Swany Esthetic 每個時段最多 3 人，4 人以上請先與我們聯繫。",
+    vm_swany_1: "臉部與療癒護理課程，80–120 分鐘・₩150,000 至 ₩400,000（店家原價）。",
+    vm_swany_2: "店內可說英語、日語；課程名稱我們同時附上韓文，避免傳達落差。",
+    vm_swany_3: "明洞7街21 阿爾努博中心4樓407號・明洞站6號出口步行4分鐘・平日 13:00–17:00 開始，週六日休息。",
+    vm_swany_p: "訂金為課程價格的10%，先付；其餘於店內支付。到訪前一天前取消，訂金全額退還。",
+    sh_swany_where: "明洞7街21 阿爾努博中心4樓407號・明洞站6號出口步行4分鐘",
+    sh_swany_hours: "週一至週五 13:00–17:00 開始・週六日休息",
+    sh_swany_lang: "可英語、日語溝通",
+    sh_swany_price: "5 種課程 ₩150,000–₩400,000",
+    sh_swany_offer: "訂金為課程價格的<b>10%</b>・到訪前一天前取消全額退還",
+    sh_credit_noimg: "評分為店家自身的 Google 評分，並非 K-Pass 的評論。",
+    pt_offer_swany_where: "平日下午 13:00–17:00",
+    pt_offer_swany_v: "訂金10%",
+    pt_offer_swany_s: "課程價格的10%・其餘店內支付",
+    pt_fee_s: "Spa Heum・MY SPRING・Re & Aesthetic・Swany 至 2027/1/8 開幕優惠 $4.90（其他店家 $9.90）"
+  },
+  "zh-Hans": {
+    v_swany: "Swany Esthetic（明洞）・面部与疗愈护理 · 英语、日语",
+    v_swany_feat: "Swany Esthetic（明洞）・面部与疗愈护理<b class=\"vdeal\">$4.90 <s>$9.90</s> 预约代办费 · 五折 · 至 2027 年 1 月 8 日</b><small>5 种招牌课程 · 平日 13:00–17:00 开始 · 可用英语、日语</small>",
+    sum_venue_swany: "Swany Esthetic（明洞）",
+    pick_date_first: "请先选择日期",
+    swany_zh_note: "已选择 Swany Esthetic（스와니에스테틱）。此店家目前仅提供英文・日文服务，我们会以英文为您处理预约。",
+    swany_zh_btn: "以英文继续",
+    sw_addr: "首尔市中区明洞7街21 阿尔努博中心4楼407号・明洞站6号出口步行4分钟",
+    sw_hours: "周一至周五 13:00–17:00 开始・周六日休息・可用英语、日语",
+    sw_dep_rule: "定金为课程价格的10%，先付；其余店内支付。",
+    sw_cancel: "到访前一天前取消，定金全额退还。当天取消或未到店，定金不退还。",
+    sw_course: "课程 — 5 种招牌课程",
+    sw_course_hint: "价格为店家原价，不额外加收费用。",
+    sw_window: "Swany Esthetic：平日 13:00–17:00 开始（17:00 为开始时间）。周六日休息。",
+    swany_pick: "请选择课程",
+    swany_list: "课程价格",
+    swany_dep: "现在支付定金（10%）",
+    swany_bal: "店内支付（90%）",
+    swany_dep_label: "Swany 定金（₩{krw}・课程价格的10%）",
+    swany_dep_body: "时段确认后与代办费一并支付一次。定金于到店支付课程费时全额扣除，余额 ₩{bal} 店内支付。",
+    swany_price_note: "确认后 {total}（代办费 {fee}＋定金 {dep}）・余额店内支付",
+    swany_fee_note: "{fee} 为预约代办费，{dep} 为 Swany Esthetic 定金（课程价格的10%，₩{krw}）。定金于到店支付课程费时扣除。",
+    swany_bar: "免费提交・10% 定金到店扣除",
+    swany_done_note: "₩{krw} 定金将于 Swany Esthetic 的课程费中扣除。",
+    swany_pt_k: "Swany Esthetic・定金10%",
+    swany_pt_s: "课程价格的10%，其余店内支付。",
+    err_swany_closed: "Swany Esthetic 周六日休息，请选择周一至周五。",
+    err_swany_hours: "Swany Esthetic 仅接受平日 13:00–17:00 开始的时段。",
+    err_swany_party: "Swany Esthetic 每个时段最多 3 人，4 人以上请先与我们联系。",
+    vm_swany_1: "面部与疗愈护理课程，80–120 分钟・₩150,000 至 ₩400,000（店家原价）。",
+    vm_swany_2: "店内可用英语、日语；课程名称我们同时附上韩文，避免传达落差。",
+    vm_swany_3: "明洞7街21 阿尔努博中心4楼407号・明洞站6号出口步行4分钟・平日 13:00–17:00 开始，周六日休息。",
+    vm_swany_p: "定金为课程价格的10%，先付；其余店内支付。到访前一天前取消，定金全额退还。",
+    sh_swany_where: "明洞7街21 阿尔努博中心4楼407号・明洞站6号出口步行4分钟",
+    sh_swany_hours: "周一至周五 13:00–17:00 开始・周六日休息",
+    sh_swany_lang: "可用英语、日语",
+    sh_swany_price: "5 种课程 ₩150,000–₩400,000",
+    sh_swany_offer: "定金为课程价格的<b>10%</b>・到访前一天前取消全额退还",
+    sh_credit_noimg: "评分为店家自身的 Google 评分，并非 K-Pass 的评论。",
+    pt_offer_swany_where: "平日下午 13:00–17:00",
+    pt_offer_swany_v: "定金10%",
+    pt_offer_swany_s: "课程价格的10%・其余店内支付",
+    pt_fee_s: "Spa Heum・MY SPRING・Re & Aesthetic・Swany 至 2027/1/8 开业优惠 $4.90（其余店家 $9.90）"
+  }
+};
+Object.keys(I18N_SWANY_1214).forEach(function (code) {
+  if (!I18N[code]) return;
+  Object.keys(I18N_SWANY_1214[code]).forEach(function (k) { I18N[code][k] = I18N_SWANY_1214[code][k]; });
+});
+
 
 const COUNTRIES = ["Japan","Taiwan","Hong Kong","China","Singapore","Malaysia","Philippines","Thailand","Vietnam","Indonesia","United States","Canada","United Kingdom","Australia","New Zealand","France","Germany","Netherlands","Spain","Italy","United Arab Emirates","India","Brazil","Mexico"];
 const TIMES = [];
@@ -3497,7 +3713,7 @@ function applyLang(code){
   document.querySelectorAll("[data-i18n-html]").forEach(el=>{ el.innerHTML = t(el.dataset.i18nHtml); });
   document.querySelectorAll("[data-i18n-ph]").forEach(el=>{ el.placeholder = t(el.dataset.i18nPh); });
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.lang===LANG)));
-  buildCountry(); buildTimes(); buildCourseOptions(); applyReenLangVisibility();
+  buildCountry(); buildTimes(); buildCourseOptions(); buildSwanyCourseOptions(); applyReenLangVisibility(); syncSwany();
   applyShopMode();
   if(touched){ validate(STEP); }
   renderUpsell();
@@ -3548,16 +3764,20 @@ function buildCountry(){
 function buildTimes(){
   const heum = isHeumBooking();
   const reen = isReenBooking();
+  const swany = isSwanyBooking();
   const dateOf = { "f-t1":"f-d1", "f-t2":"f-d2", "f-t3":"f-d3" };
   document.querySelectorAll("select[id^='f-t']").forEach(sel=>{
     const prev = sel.value;
-    /* 리엔: 고른 날짜의 영업시간에서 시작 시각을 만든다(평일 13:00~20:30 · 토 10:00~17:30 · 일 없음). */
-    const list = reen ? reenTimesFor($(dateOf[sel.id]) ? $(dateOf[sel.id]).value : "") : (heum ? HEUM_TIME_VALUES : TIMES);
+    /* 리엔: 고른 날짜의 영업시간에서 시작 시각을 만든다(평일 13:00~20:30 · 토 10:00~17:30 · 일 없음).
+       스와니: 평일 13:00~17:00 시작만(토·일 없음). */
+    const list = reen ? reenTimesFor($(dateOf[sel.id]) ? $(dateOf[sel.id]).value : "")
+      : swany ? swanyTimesFor($(dateOf[sel.id]) ? $(dateOf[sel.id]).value : "")
+      : (heum ? HEUM_TIME_VALUES : TIMES);
     sel.innerHTML = "";
     const o = document.createElement("option");
-    o.value = ""; o.textContent = reen && !list.length ? t("reen_pick") : t("ph_time"); sel.appendChild(o);
+    o.value = ""; o.textContent = (reen || swany) && !list.length ? t("pick_date_first") : t("ph_time"); sel.appendChild(o);
     list.forEach(v=>{ const op=document.createElement("option"); op.value=v; op.textContent=v; sel.appendChild(op); });
-    if (!heum && !reen){
+    if (!heum && !reen && !swany){
       const un = document.createElement("option"); un.value="unsure"; un.textContent=t("time_unsure"); sel.appendChild(un);
     }
     sel.value = list.indexOf(prev) >= 0 ? prev : "";
@@ -3679,6 +3899,118 @@ function renderReenQuote(){
   box.innerHTML = rows.join("<br>");
 }
 
+/* ---------------- Swany Esthetic 명동 — 코스 5종·예약금 10% (2026-12-14) ----------------
+   매장 확정(#117903 · 2026-12-13 현장 미팅 + 원장님 회신):
+     · 주력 5종만 게시(P1·P2·V1·V2·V3). 메뉴판에 'Medical' 이 든 코스 2종은 의료법 리스크로 제외.
+     · 예약금 = 코스 가격의 10%(원화 선결제), 잔액은 매장에서 결제.
+     · 대행료는 오픈 특가 $4.90(2027-01-08 23:59 KST까지, 이후 $9.90) — 스파 헤움·리엔과 같은 특가.
+     · 예약 창구: 평일 13:00~17:00 '시작' 기준, 토·일 휴무.
+     · 취소: 방문 전날까지 예약금 100% 환불, 당일 취소·노쇼는 환불 없음.
+   이 화면의 숫자는 안내용이고, 최종 금액은 서버(kpass-booking)가 같은 규칙으로 다시 계산한다.
+   코스명은 메뉴판 표기 그대로 쓴다(효과·의료 표현을 덧붙이지 않는다). */
+const SWANY_COURSES = [
+  { code:"P1", name:"RARA Peel NanoMist",              min:80,  max:80,  krw:150000, cat:"facial" },
+  { code:"P2", name:"Glowreset Facial (plasma + LDM)", min:80,  max:80,  krw:150000, cat:"facial" },
+  { code:"V1", name:"VVIP Healing Therapy 01",         min:120, max:120, krw:250000, cat:"wellness" },
+  { code:"V2", name:"VVIP Healing Therapy 02",         min:120, max:120, krw:300000, cat:"wellness" },
+  { code:"V3", name:"VVIP Healing Therapy 03",         min:120, max:120, krw:400000, cat:"wellness" }
+];
+const SWANY_BY_CODE = {};
+SWANY_COURSES.forEach(function(c){ SWANY_BY_CODE[c.code] = c; });
+const SWANY_DEP_RATE = 0.10;
+
+function isSwanyBooking(){ return radioVal("venue") === "swany"; }
+
+/* 영업: 평일(월~금) 13:00~17:00 시작만. 토·일 닫음(실장님 구두 확인 2026-12-13). */
+function swanyWindow(dateStr){
+  if(!dateStr) return null;
+  const d = new Date(dateStr + "T00:00:00");
+  if(isNaN(d.getTime())) return null;
+  const wd = d.getDay();
+  if(wd === 0 || wd === 6) return null;
+  return { from: 13*60, to: 17*60 };
+}
+function swanyTimesFor(dateStr){
+  const w = swanyWindow(dateStr);
+  if(!w) return [];
+  const out = [];
+  for(let m = w.from; m <= w.to; m += 30) out.push(pad(Math.floor(m/60)) + ":" + pad(m % 60));
+  return out;
+}
+function buildSwanyCourseOptions(){
+  const sel = $("f-scourse");
+  if(!sel) return;
+  const prev = sel.value;
+  sel.innerHTML = "";
+  const head = document.createElement("option");
+  head.value = ""; head.textContent = t("swany_pick"); sel.appendChild(head);
+  SWANY_COURSES.forEach(function(c){
+    const op = document.createElement("option");
+    op.value = c.code;
+    op.textContent = c.code + " · " + c.name + " · " + reenDurationText(c) + " · " + won(c.krw);
+    sel.appendChild(op);
+  });
+  sel.value = SWANY_BY_CODE[prev] ? prev : "";
+}
+function swanyPlanClient(){
+  const sel = $("f-scourse");
+  const course = sel ? SWANY_BY_CODE[sel.value] : null;
+  if(!course) return null;
+  const price = course.krw;
+  const dep = Math.round(price * SWANY_DEP_RATE);
+  return { course: course, price: price, dep: dep, depUsd: krwToUsd(dep), bal: price - dep };
+}
+
+/* 매장 블록 표시/숨김 + 코스 기본값 + 금액 안내 */
+function syncSwany(){
+  const on = isSwanyBooking();
+  const box = $("swanyFields");
+  if(box) box.hidden = !on;
+  const win = $("swanyWindow");
+  if(win) win.hidden = !on;
+  const party = $("f-party");
+  /* 1타임 3명까지(매장 확정) — 다른 매장은 기존 상한 12명 그대로. */
+  if(party) party.setAttribute("max", on ? "3" : "12");
+  if(on){
+    if($("treatField")) $("treatField").hidden = true;
+    if(!radioVal("service")){
+      const svc = document.querySelector('input[name="service"][value="aesthetic"]');
+      if(svc){ svc.checked = true; clearError("service"); }
+    }
+    if($("f-scourse") && !$("f-scourse").options.length) buildSwanyCourseOptions();
+    if($("f-scourse")) $("f-scourse").value = SWANY_BY_CODE[$("f-scourse").value] ? $("f-scourse").value : "";
+  } else if(!isReenBooking()) {
+    if($("treatField")) $("treatField").hidden = false;
+  }
+  renderSwanyQuote();
+  applySwanyLangVisibility();
+}
+function renderSwanyQuote(){
+  const box = $("swanyQuote");
+  if(!box) return;
+  if(!isSwanyBooking()){ box.hidden = true; return; }
+  const p = swanyPlanClient();
+  if(!p){ box.hidden = true; return; }
+  box.hidden = false;
+  const rows = [];
+  rows.push("<b>" + p.course.code + " · " + p.course.name + "</b> <span class=\"muted\">" + reenDurationText(p.course) + "</span>");
+  rows.push(t("swany_list") + " <b>" + won(p.price) + "</b> <span class=\"muted\">(≈$" + Number(krwToUsd(p.price)).toFixed(2) + ")</span>");
+  rows.push(t("swany_dep") + " <b>" + won(p.dep) + "</b> <span class=\"muted\">(≈$" + Number(p.depUsd).toFixed(2) + ")</span> · " + t("swany_bal") + " <b>" + won(p.bal) + "</b>");
+  box.innerHTML = rows.join("<br>");
+}
+
+/* 중화권 화면에서는 스와니 카드·상세 버튼을 숨긴다(매장 요청) — 리엔과 같은 방식.
+   이미 고른 스와니는 지우지 않고 "영문으로 진행" 안내만 띄운다. */
+function applySwanyLangVisibility(){
+  const card = $("vcSwany");
+  if(!card) return;
+  const hide = (LANG === "zh-Hant" || LANG === "zh-Hans");
+  card.hidden = hide;
+  document.querySelectorAll('.vd-info[data-shop="swany"]').forEach(function (b) { b.hidden = hide; });
+  const note = $("swanyZhNote");
+  if(note) note.hidden = !(hide && radioVal("venue") === "swany");
+}
+
 /* ---------------- dates ----------------
    2026-12-12 KPASS-SALES-05 — 날짜 입력의 하한은 '한국 시간 오늘'이다.
    손님 기기 시간대(중국 UTC+8 등)로 계산하면 하루 전 날짜가 통과해 매장이 받을 수 없는 요청이 만들어진다. */
@@ -3715,6 +4047,7 @@ function venueText(v){
   if(v==="heum") return t("sum_venue_heum");
   if(v==="blossom") return t("sum_venue_blossom");
   if(v==="reen") return t("sum_venue_reen");
+  if(v==="swany") return t("sum_venue_swany");
   return "";
 }
 function serviceText(){
@@ -3766,6 +4099,7 @@ function updateSummary(){
   $("sumHint").hidden = !!any;
   syncFee();
   if(typeof renderReenQuote === "function") renderReenQuote();
+  if(typeof renderSwanyQuote === "function") renderSwanyQuote();
 }
 
 /* ---------------- conditional blocks ---------------- */
@@ -3803,13 +4137,17 @@ function feeUsd(){
 }
 function payTotal(heum){ return feeUsd() + (heum ? DEPOSIT_USD : 0); }
 /* 오픈 특가 대상 매장이면서 종료 시각(2027-01-08 23:59:59 KST) 전일 때만 $4.90. */
-function isOpenPrice(){ return (isHeumBooking() || isMySpringBooking() || isReenBooking()) && openFeeOn(); }
+function isOpenPrice(){ return (isHeumBooking() || isMySpringBooking() || isReenBooking() || isSwanyBooking()) && openFeeOn(); }
 function syncFee(){
   const heum = isHeumBooking();
   const reen = isReenBooking();
+  const swany = isSwanyBooking();
   const rp = reen ? reenPlanClient() : null;
-  const depUsd = heum ? DEPOSIT_USD : (rp ? rp.depUsd : 0);
-  const hasDep = heum || !!rp;
+  const sp = swany ? swanyPlanClient() : null;
+  const depUsd = heum ? DEPOSIT_USD : (rp ? rp.depUsd : (sp ? sp.depUsd : 0));
+  const hasDep = heum || !!rp || !!sp;
+  const depKrwNum = reen ? (rp ? rp.dep : 0) : swany ? (sp ? sp.dep : 0) : 0;
+  const depKrwTxt = String(depKrwNum).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   const open = isOpenPrice();
   const fee = feeUsd();
   const total = usd(fee + depUsd);
@@ -3829,25 +4167,30 @@ function syncFee(){
   setH("pbFee", feeHtml); set("pbDep", usd(depUsd)); set("pbTotal", total);
   setH("dbFee", feeHtml); set("dbDep", usd(depUsd));
   setH("sbFee", sbFeeHtml); set("sbDep", usd(depUsd));
-  /* 예약금 라벨 — 스파 헤움은 고정 문구, 리엔은 코스별 금액(원화)을 넣는다. */
+  /* 예약금 라벨 — 스파 헤움은 고정 문구, 리엔·스와니는 코스별 금액(원화)을 넣는다. */
   const depLabel = reen
     ? (rp ? tf("reen_dep_label", { krw: String(rp.dep).replace(/\B(?=(\d{3})+(?!\d))/g, ",") }) : t("dep_deposit"))
+    : swany
+    ? (sp ? tf("swany_dep_label", { krw: depKrwTxt }) : t("dep_deposit"))
     : t("dep_deposit");
   ["pbDepLbl","dbDepLbl","plDepLbl","sbDepLbl"].forEach(function(id){ const el = $(id); if(el) el.textContent = depLabel; });
-  if($("depBoxT")) $("depBoxT").textContent = reen ? (rp ? tf("reen_dep_label", { krw: String(rp.dep).replace(/\B(?=(\d{3})+(?!\d))/g, ",") }) : "") : t("dep_title");
-  if($("depBoxB")) $("depBoxB").textContent = reen ? (rp ? tf("reen_dep_body", { bal: String(rp.bal).replace(/\B(?=(\d{3})+(?!\d))/g, ",") }) : "") : t("dep_body");
+  if($("depBoxT")) $("depBoxT").textContent = reen ? (rp ? tf("reen_dep_label", { krw: String(rp.dep).replace(/\B(?=(\d{3})+(?!\d))/g, ",") }) : "") : swany ? (sp ? tf("swany_dep_label", { krw: depKrwTxt }) : "") : t("dep_title");
+  if($("depBoxB")) $("depBoxB").textContent = reen ? (rp ? tf("reen_dep_body", { bal: String(rp.bal).replace(/\B(?=(\d{3})+(?!\d))/g, ",") }) : "") : swany ? (sp ? tf("swany_dep_body", { bal: String(sp.bal).replace(/\B(?=(\d{3})+(?!\d))/g, ",") }) : "") : t("dep_body");
   if($("dbDepNote")) $("dbDepNote").textContent = reen
     ? (rp ? tf("reen_done_note", { krw: String(rp.dep).replace(/\B(?=(\d{3})+(?!\d))/g, ",") }) : t("done_dep_note"))
+    : swany ? (sp ? tf("swany_done_note", { krw: depKrwTxt }) : t("done_dep_note"))
     : t("done_dep_note");
   /* 표기 분리(2026-12-11): 오늘 $0 / 확정 후 총액과 할인을 한 줄에서 읽히게. */
   set("priceNote", reen ? (rp ? tf("reen_price_note", {total: total, fee: usd(fee), dep: usd(depUsd)}) : tf("price_note_after", {total: total}))
+                      : swany ? (sp ? tf("swany_price_note", {total: total, fee: usd(fee), dep: usd(depUsd)}) : tf("price_note_after", {total: total}))
                       : heum ? tf("price_note_heum", {total: total, fee: usd(fee), dep: usd(DEPOSIT_USD)})
                       : open ? tf("price_note_open", {total: total})
                     : tf("price_note_after", {total: total}));
   set("feeNote", reen ? (rp ? tf("reen_fee_note", {fee: usd(fee), dep: usd(depUsd), krw: String(rp.dep).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}) : t("pay_fee_note"))
+                      : swany ? (sp ? tf("swany_fee_note", {fee: usd(fee), dep: usd(depUsd), krw: depKrwTxt}) : t("pay_fee_note"))
                       : heum ? tf("pay_fee_note_heum", {fee: usd(fee), dep: usd(DEPOSIT_USD)})
                       : open ? t("pay_fee_note_open") : t("pay_fee_note"));
-  set("barSub", reen ? t("reen_bar") : heum ? t("bar_sub_heum") : open ? t("bar_sub_open") : t("bar_sub"));
+  set("barSub", reen ? t("reen_bar") : swany ? t("swany_bar") : heum ? t("bar_sub_heum") : open ? t("bar_sub_open") : t("bar_sub"));
   set("sendBtnLbl", t("send_request"));
   set("doneTitle", t("done_title"));
   /* 상단 가격 3칸의 예약금 칸 — 스파 헤움 고정 문구 / 리엔은 선택 코스 금액 */
@@ -3857,6 +4200,10 @@ function syncFee(){
       ptK.textContent = t("reen_pt_k");
       ptV.textContent = won(rp.dep) + " · " + usd(rp.depUsd);
       ptS.textContent = t("reen_pt_s");
+    } else if(swany && sp){
+      ptK.textContent = t("swany_pt_k");
+      ptV.textContent = won(sp.dep) + " · " + usd(sp.depUsd);
+      ptS.textContent = t("swany_pt_s");
     } else {
       ptK.textContent = t("pt_dep_k");
       ptV.textContent = "$38.00 · ₩50,000";
@@ -3913,6 +4260,7 @@ function syncVenue(){
   if(typeof syncTreatments === "function") syncTreatments();
   if(typeof buildTimes === "function") buildTimes();
   if(typeof syncReen === "function") syncReen();
+  if(typeof syncSwany === "function") syncSwany();
   if(typeof applyReenLangVisibility === "function") applyReenLangVisibility();   /* P0-3: 숨김·안내도 선택에 맞춰 */
   if(PRESET_SALON[v]){
     if(!radioVal("service")){
@@ -4078,7 +4426,9 @@ try{
       "personal blossom":"blossom", "personalblossom":"blossom", "personal-blossom":"blossom",
       "퍼스널 블라썸":"blossom", "퍼스널블라썸":"blossom",
       "reen":"reen", "re & aesthetic":"reen", "re aesthetic":"reen", "re&aesthetic":"reen",
-      "re-and-aesthetic":"reen", "리엔에스테틱":"reen", "리엔 에스테틱":"reen", "리엔":"reen" };
+      "re-and-aesthetic":"reen", "리엔에스테틱":"reen", "리엔 에스테틱":"reen", "리엔":"reen",
+      "swany":"swany", "swany esthetic":"swany", "swany esthetic, myeongdong":"swany",
+      "스와니":"swany", "스와니 에스테틱":"swany", "스와니에스테틱":"swany" };
     var preVenue = PRE_SHOP_VENUE[preShop.toLowerCase().replace(/\s+/g, " ").trim()] || "";
     var preRadio = preVenue ? document.querySelector('input[name="venue"][value="' + preVenue + '"]') : null;
     if(preRadio){
@@ -4161,6 +4511,7 @@ function firstInvalidField(){
   const map = {name:"f-name",country:"f-country",contact:"f-email",messenger:"grp-messenger",msgid:"f-msgid",email:"f-email",
     service:"grp-service",venue:"grp-venue",salon:"f-salon",treatments:"grp-treatments",slot1:"f-d1",
     slot2:"f-d2",slot3:"f-d3",party:"f-party",wellness:"c-wellness",agree:"c-all",pressure:"grp-pressure",tattoo:"grp-tattoo",course:"f-course",
+    scourse:"f-scourse",
     quick:"qsRow"};
   let target = $(map[key]) || err;
   /* 칩 줄(qsRow)·라디오 그룹처럼 '컨테이너'를 가리키면 그 안의 첫 버튼·입력칸으로 커서를 옮긴다 */
@@ -4207,7 +4558,15 @@ function validate(stepOnly){
     mark($("f-link"), true);
     bad++;
   }
-  if(!liteNow && !isReenBooking() && !document.querySelector('input[name="treatments"]:checked')){ setError("treatments","err_treat",$("grp-treatments")); bad++; }
+  if(!liteNow && !isReenBooking() && !isSwanyBooking() && !document.querySelector('input[name="treatments"]:checked')){ setError("treatments","err_treat",$("grp-treatments")); bad++; }
+
+  /* 스와니 — 토·일 휴무·평일 13:00~17:00 밖은 날짜·시간보다 먼저 정확히 알려 준다. */
+  if(isSwanyBooking()){
+    [["f-d1","slot1"],["f-d2","slot2"],["f-d3","slot3"]].forEach(([dId,key])=>{
+      const d = $(dId) ? $(dId).value : "";
+      if(d && !swanyWindow(d)){ setError(key,"err_swany_closed",$(dId)); bad++; }
+    });
+  }
 
   /* 리엔 — 일요일(휴무)·영업시간 밖 날짜는 '날짜+시간을 넣어라'보다 먼저 정확히 알려 준다. */
   if(isReenBooking()){
@@ -4262,8 +4621,21 @@ function validate(stepOnly){
     });
   }
 
+  /* 스와니 — 코스 필수, 평일 13:00~17:00 시작만(서버도 같은 규칙). */
+  if(isSwanyBooking()){
+    if(!$("f-scourse") || !$("f-scourse").value){ setError("scourse","err_course",$("f-scourse")); bad++; }
+    [["f-d1","f-t1","slot1"],["f-d2","f-t2","slot2"],["f-d3","f-t3","slot3"]].forEach(([dId,tId,key])=>{
+      const d = $(dId) ? $(dId).value : "", tv = $(tId) ? $(tId).value : "";
+      if(!d || !tv) return;
+      if(!swanyWindow(d)) return;                            // 주말은 위에서 이미 안내
+      if(swanyTimesFor(d).indexOf(tv) < 0){ setError(key,"err_swany_hours",$(tId)); bad++; }
+    });
+  }
+
   const party = Number($("f-party").value);
   if(!liteNow && (!$("f-party").value || !(party>=1))){ setError("party","err_party",$("f-party")); bad++; }
+  /* 스와니는 1타임 3명까지 — 4명 이상은 서버가 거절하기 전에 화면에서 먼저 알려 준다. */
+  if(isSwanyBooking() && party > 3){ setError("party","err_swany_party",$("f-party")); bad++; }
 
   /* 2026-12-09 전략 1 — 압력·타투·웰니스 동의는 요청 단계에서 선택(확정 전 매장 확인). */
   if(false && needsWellness()){
@@ -4299,15 +4671,16 @@ function soleMissingSlot(){
   });
 });
 
-/* 리엔: 날짜를 바꾸면 그 날 영업시간(평일 13:00~ · 토 10:00~ · 일 없음)으로 시작 시각 목록을 다시 만든다. */
+/* 리엔·스와니: 날짜를 바꾸면 그 날 영업시간에 맞춰 시작 시각 목록을 다시 만든다. */
 ["f-d1","f-d2","f-d3"].forEach(function(id){
   const el = $(id);
   if(!el) return;
   el.addEventListener("change", function(){
-    if(isReenBooking()) buildTimes();
+    if(isReenBooking() || isSwanyBooking()) buildTimes();
   });
 });
 if($("f-course")) $("f-course").addEventListener("change", function(){ updateSummary(); });
+if($("f-scourse")) $("f-scourse").addEventListener("change", function(){ updateSummary(); });
 
 /* live clearing once the user has tried to submit */
 let touched = false;
@@ -4461,9 +4834,10 @@ function itemsFor(fee, deposit, venueName, depositKrw) {
   const out = [{ item_id: "kpass_booking_fee", item_name: "K-Pass Beauty booking fee", price: Number(fee) || 0, quantity: 1 }];
   if (Number(deposit) > 0) {
     const reen = venueName === "Re & Aesthetic";
+    const swany = venueName === "Swany Esthetic";
     const krw = Number(depositKrw) > 0 ? Number(depositKrw) : 50000;
     out.push({
-      item_id: reen ? "reen_deposit" : "spa_heum_deposit",
+      item_id: reen ? "reen_deposit" : swany ? "swany_deposit" : "spa_heum_deposit",
       item_name: (venueName || "Spa Heum") + " venue deposit (" + String(krw).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + " KRW)",
       price: Number(deposit),
       quantity: 1
@@ -4475,6 +4849,10 @@ function items() {
   if (isReenBooking()) {
     const rp = reenPlanClient();
     return itemsFor(feeUsd(), rp ? rp.depUsd : 0, "Re & Aesthetic", rp ? rp.dep : 0);
+  }
+  if (isSwanyBooking()) {
+    const sp = swanyPlanClient();
+    return itemsFor(feeUsd(), sp ? sp.depUsd : 0, "Swany Esthetic", sp ? sp.dep : 0);
   }
   return itemsFor(feeUsd(), isHeumBooking() ? DEPOSIT_USD : 0);
 }
@@ -4505,26 +4883,32 @@ function collectBooking() {
   const reenNow = isReenBooking();
   const courseEl = $("f-course");
   const reenCourse = reenNow && courseEl ? REEN_BY_CODE[courseEl.value] || null : null;
+  /* 스와니 — 코스 코드만 보낸다(코스명·금액·예약금은 서버 표가 기준). */
+  const swanyNow = isSwanyBooking();
+  const swanySel = $("f-scourse");
+  const swanyCourse = swanyNow && swanySel ? SWANY_BY_CODE[swanySel.value] || null : null;
   return {
     name: v("f-name"),
     country: v("f-country"),
     messenger: radioVal("messenger"),
     messenger_id: v("f-msgid"),
     email: v("f-email"),
-    /* 리엔은 서비스 분류가 에스테틱으로 고정이고, 코스 코드를 함께 보낸다(금액은 서버가 다시 계산). */
-    service: reenNow ? "aesthetic" : radioVal("service"),
+    /* 리엔·스와니는 서비스 분류가 에스테틱으로 고정이고, 코스 코드를 함께 보낸다(금액은 서버가 다시 계산). */
+    service: (reenNow || swanyNow) ? "aesthetic" : radioVal("service"),
     /* 검증 매장: 스파 헤움은 venue=heum으로 보내(서버가 예약금 분기를 판별),
        퍼스널블라썸은 아직 워커 계약(own·reco·mybom·heum)에 없어 own + 고정 매장명으로 보낸다.
-       리엔은 venue=reen + 코스 코드(course)로 보낸다 — 코스명·금액은 서버 표가 기준이다. */
-    venue: reenNow ? "reen" : (radioVal("venue") === "heum" ? "heum" : (PRESET_SALON[radioVal("venue")] ? "own" : radioVal("venue"))),
-    salon: reenNow ? "Re & Aesthetic" : (radioVal("venue") === "heum" ? "Spa Heum" : (PRESET_SALON[radioVal("venue")] ? PRESET_SALON[radioVal("venue")] : v("f-salon"))),
+       리엔·스와니는 각자 venue 값(reen·swany) + 코스 코드로 보낸다. */
+    venue: swanyNow ? "swany" : reenNow ? "reen" : (radioVal("venue") === "heum" ? "heum" : (PRESET_SALON[radioVal("venue")] ? "own" : radioVal("venue"))),
+    salon: swanyNow ? "Swany Esthetic" : reenNow ? "Re & Aesthetic" : (radioVal("venue") === "heum" ? "Spa Heum" : (PRESET_SALON[radioVal("venue")] ? PRESET_SALON[radioVal("venue")] : v("f-salon"))),
     salon_link: v("f-link"),
     stylist: v("f-stylist"),
     area: radioVal("area"),
-    treatments: reenNow
+    treatments: swanyNow
+      ? (swanyCourse ? [swanyCourse.name] : [])
+      : reenNow
       ? (reenCourse ? [reenCourse.name] : [])
       : Array.from(document.querySelectorAll('input[name="treatments"]:checked')).map((c) => treatmentValue(c.value)),
-    course: reenCourse ? reenCourse.code : "",
+    course: swanyCourse ? swanyCourse.code : (reenCourse ? reenCourse.code : ""),
     date1: v("f-d1"), time1: v("f-t1"),
     date2: v("f-d2"), time2: v("f-t2"),
     date3: v("f-d3"), time3: v("f-t3"),
@@ -4706,11 +5090,17 @@ function showRequestDone(result) {
   if ($("doneRef")) $("doneRef").textContent = result.bookingRef || "—";
   if ($("dbFee")) $("dbFee").textContent = usd(result.fee || 0);
   if ($("dbDep")) $("dbDep").textContent = usd(result.deposit || 0);
-  const hasDep = !!(result.spaHeum || result.reen);
+  const hasDep = !!(result.spaHeum || result.reen || result.swany);
   if ($("dbDepRow")) $("dbDepRow").hidden = !hasDep;
   if ($("dbDepNote")) $("dbDepNote").hidden = !hasDep;
   if (result.reen && $("dbDepNote")) {
     $("dbDepNote").textContent = tf("reen_done_note", { krw: String(result.depositKrw || 0).replace(/\B(?=(\d{3})+(?!\d))/g, ",") });
+  }
+  if (result.swany && $("dbDepNote")) {
+    $("dbDepNote").textContent = tf("swany_done_note", { krw: String(result.depositKrw || 0).replace(/\B(?=(\d{3})+(?!\d))/g, ",") });
+  }
+  if (result.swany && $("dbDepLbl")) {
+    $("dbDepLbl").textContent = tf("swany_dep_label", { krw: String(result.depositKrw || 0).replace(/\B(?=(\d{3})+(?!\d))/g, ",") });
   }
   if ($("payBtns")) $("payBtns").hidden = true;
   if ($("sendNote")) $("sendNote").hidden = true;
@@ -4752,6 +5142,7 @@ function venueLabel(info) {
   if (low === "mybom" || /my\s*spring|나의\s*봄/i.test(v)) return "MY SPRING, HAIR";
   if (low === "blossom") return "Personal Blossom";
   if (low === "reen" || (info && info.reen)) return "Re & Aesthetic";
+  if (low === "swany" || /swany|스와니/i.test(v)) return "Swany Esthetic";
   if (low === "reco") return t("sum_venue_reco");
   if (low === "own") return t("sum_venue_own");
   return v || "—";
@@ -4835,7 +5226,8 @@ function renderPayLink(info, opts) {
   plInfo = info;
   const heum = !!info.spaHeum;
   const reen = !!info.reen;
-  const hasDep = heum || reen;
+  const swany = !!info.swany;
+  const hasDep = heum || reen || swany;
   if ($("plSlot")) $("plSlot").textContent = info.confirmedSlot || (info.times && info.times[0]) || "—";
   if ($("plVenue")) $("plVenue").textContent = venueLabel(info);
   if ($("plService")) $("plService").textContent = serviceLabel(info);
@@ -4847,8 +5239,11 @@ function renderPayLink(info, opts) {
   if ($("plTotal")) $("plTotal").textContent = usd(info.total);
   if ($("plDepRow")) $("plDepRow").hidden = !hasDep;
   if (reen && $("plDepLbl")) $("plDepLbl").textContent = tf("reen_dep_label", { krw: String(info.depositKrw || 0).replace(/\B(?=(\d{3})+(?!\d))/g, ",") });
+  if (swany && $("plDepLbl")) $("plDepLbl").textContent = tf("swany_dep_label", { krw: String(info.depositKrw || 0).replace(/\B(?=(\d{3})+(?!\d))/g, ",") });
   if ($("plFeeNote")) $("plFeeNote").textContent = reen
     ? tf("reen_fee_note", { fee: usd(info.fee), dep: usd(info.deposit), krw: String(info.depositKrw || 0).replace(/\B(?=(\d{3})+(?!\d))/g, ",") })
+    : swany
+    ? tf("swany_fee_note", { fee: usd(info.fee), dep: usd(info.deposit), krw: String(info.depositKrw || 0).replace(/\B(?=(\d{3})+(?!\d))/g, ",") })
     : heum
     ? tf("pay_fee_note_heum", { fee: usd(info.fee), dep: usd(DEPOSIT_USD) })
     : info.openPrice ? t("pay_fee_note_open") : t("pay_fee_note");
@@ -5175,6 +5570,8 @@ const SHOP_ALIASES = {
   "spa heum":"heum", "spaheum":"heum", "스파 헤움":"heum", "스파헤움":"heum",
   "my spring, hair":"mybom", "my spring":"mybom", "myspring":"mybom", "나의봄헤어":"mybom", "나의 봄 헤어":"mybom",
   "reen":"reen", "re & aesthetic":"reen", "re aesthetic":"reen", "리엔에스테틱":"reen", "리엔 에스테틱":"reen", "리엔":"reen",
+  "swany":"swany", "swany esthetic":"swany", "swany esthetic, myeongdong":"swany", "swany esthetic myeongdong":"swany",
+  "스와니":"swany", "스와니 에스테틱":"swany", "스와니에스테틱":"swany", "스와니 에스테틱 명동":"swany",
   "hyun scalp, ewha":"hyun", "hyun scalp":"hyun", "hyunscalp":"hyun", "현스칼프":"hyun", "현스칼프 이대점":"hyun", "현스칼프 이대":"hyun",
   "nail yellu":"nail", "nailyellu":"nail", "네일옐루":"nail"
 };
@@ -5194,6 +5591,8 @@ const SHOP_KEY = (function () {
 function liteOn() {
   var q = "";
   try { q = String(params.get("lite") || "").trim().toLowerCase(); } catch (e) {}
+  /* 2026-12-14 — 스와니는 코스 선택이 필수라 초경량 모드에서 뺄 수 없다(?lite=1 이어도 전체 폼). */
+  try { if (SHOP_KEY === "swany") return false; } catch (e) {}
   if (q === "1" || q === "true" || q === "on") return true;
   if (q === "0" || q === "false" || q === "off") return false;
   try { return SHOP_KEY === "heum"; } catch (e) { return false; }
@@ -5237,6 +5636,14 @@ const SHOPS = {
     where: "sh_nail_where", hours: "sh_nail_hours", lang: "sh_nail_lang",
     price: "sh_nail_price", offer: "sh_nail_offer",
     gallery: ["1.jpg", "3.jpg", "4.jpg"]
+  },
+  /* 2026-12-14 — 스와니 에스테틱 명동. 아직 매장 제공 사진이 없어 갤러리는 비운다(카드만 뜨다). */
+  swany: {
+    name: "Swany Esthetic", kr: "스와니 에스테틱", card: "스와니 에스테틱", folder: "swany",
+    rating: "5.0", reviews: "1,149",
+    where: "sh_swany_where", hours: "sh_swany_hours", lang: "sh_swany_lang",
+    price: "sh_swany_price", offer: "sh_swany_offer",
+    gallery: []
   }
 };
 
@@ -5248,6 +5655,7 @@ function activeShopKey() {
   try { key = SHOP_KEY || ""; } catch (e) { return ""; }
   if (!key || PAY_REF) return "";
   if (key === "reen" && (LANG === "zh-Hant" || LANG === "zh-Hans")) return "";
+  if (key === "swany" && (LANG === "zh-Hant" || LANG === "zh-Hans")) return "";
   return key;
 }
 
@@ -5284,14 +5692,14 @@ function applyShopMode() {
      own + 고정 매장명으로 채워 둔다(카드가 있는 매장은 라디오를 그대로 선택).
      own 기본 체크를 없앤 뒤에도 딥링크가 "매장을 고르라" 에서 멈추지 않게. */
   if(!radioVal("venue")){
-    const cardKey = {heum:1, reen:1, mybom:1, blossom:1}[key] ? key : "own";
+    const cardKey = {heum:1, reen:1, mybom:1, blossom:1, swany:1}[key] ? key : "own";
     const vr = document.querySelector('input[name="venue"][value="' + cardKey + '"]');
     if(vr) vr.checked = true;
     if(cardKey === "own" && $("f-salon") && !$("f-salon").value) $("f-salon").value = s.name;
   }
   /* 전용 모드에서는 분류·매장 라디오를 숨기므로 서비스 분류를 매장에 맞춰 둔다. */
   if (!radioVal("service")) {
-    const svcMap = { heum: "scrub", reen: "aesthetic", mybom: "hair", hyun: "headspa", nail: "nail" };
+    const svcMap = { heum: "scrub", reen: "aesthetic", mybom: "hair", hyun: "headspa", nail: "nail", swany: "aesthetic" };
     const r = document.querySelector('input[name="service"][value="' + svcMap[key] + '"]');
     if (r) { r.checked = true; clearError("service"); }
   }
@@ -5306,6 +5714,13 @@ function applyShopMode() {
     return "<div><b>" + t(r[0]) + "</b> · " + t(r[1]) + "</div>";
   }).join("");
   $("shRate").innerHTML = "<b>" + s.rating + " ★</b> " + tf(s.rateKey || "sh_rate", { n: s.reviews });
+  /* 사진이 없는 매장(스와니)은 '사진은 매장 목록에서' 문장을 빼고 평점 설명만 남긴다. */
+  var credit = document.querySelector(".sh-credit");
+  if (credit) {
+    var ck = (key === "swany") ? "sh_credit_noimg" : "sh_credit";
+    credit.setAttribute("data-i18n", ck);
+    credit.textContent = t(ck);
+  }
   $("shPrice").innerHTML = t(s.price);
   $("shOffer").innerHTML = t(s.offer);
   /* 초경량 모드의 가격 1줄 — 스파 헤움은 예약금 분담까지, 다른 매장은 일반 문구(2026-12-12). */
@@ -5332,6 +5747,10 @@ function syncShopOffer() {
     $("ptOfferK").textContent = t("pt_offer_where");
     $("ptOfferV").textContent = t("pt_offer_discount");
     $("ptOfferS").textContent = t("pt_offer_dep");
+  } else if (key === "swany") {
+    $("ptOfferK").textContent = t("pt_offer_swany_where");
+    $("ptOfferV").textContent = t("pt_offer_swany_v");
+    $("ptOfferS").textContent = t("pt_offer_swany_s");
   } else if (key === "hyun" || key === "nail") {
     $("ptOfferK").textContent = t("pt_offer_shop_where");
     $("ptOfferV").textContent = (key === "hyun") ? t("pt_offer_none") : t("pt_offer_20k");
@@ -5375,6 +5794,15 @@ const VENUE_INFO = {
     gallery: ["5.jpg", "3.jpg", "2.jpg"],
     points: ["vm_reen_1", "vm_reen_2", "vm_reen_3"], price: "vm_reen_p",
     maps: "https://www.google.com/maps/search/?api=1&query=Re+%26+Aesthetic+%EB%A6%AC%EC%97%94%EC%97%90%EC%8A%A4%ED%85%8C%ED%8B%B1+810-10+Yeoksam-dong+Gangnam-gu+Seoul"
+  },
+  /* 2026-12-14 — 스와니 에스테틱 명동. 매장 제공 사진이 오기 전까지 갤러리는 비운다.
+     평점은 매장 Google 등록값(2026-12-11 조회, 5.0·1,149) — 리뷰 원문은 옮기지 않고 링크로 보낸다. */
+  swany: {
+    name: "Swany Esthetic", kr: "스와니 에스테틱", folder: "swany",
+    rating: "5.0", reviews: "1,149",
+    gallery: [],
+    points: ["vm_swany_1", "vm_swany_2", "vm_swany_3"], price: "vm_swany_p",
+    maps: "https://www.google.com/maps/search/?api=1&query=Swany+Esthetic+%EC%8A%A4%EC%99%80%EB%8B%88+%EC%97%90%EC%8A%A4%ED%85%8C%ED%8B%B1+21+Myeongdong+7-gil+Jung-gu+Seoul"
   },
   mybom: {
     name: "MY SPRING, HAIR", kr: "나의봄헤어", folder: "my-spring",
@@ -5526,6 +5954,13 @@ function venueOpen(key) {
       $("vmPoints").appendChild(li);
     });
   }
+  /* 사진이 없는 매장(스와니)은 모달 하단 문장에서 '사진'을 빼고 평점만 설명한다. */
+  const noteEl = document.querySelector("#venueModal .vm-note");
+  if (noteEl) {
+    const nk = (info.gallery && info.gallery.length) ? "vm_note" : "sh_credit_noimg";
+    noteEl.setAttribute("data-i18n", nk);
+    noteEl.textContent = t(nk);
+  }
   if ($("vmPrice")) $("vmPrice").textContent = t(info.price);
   syncGuest();
   if ($("vmMaps")) $("vmMaps").href = info.maps;
@@ -5563,7 +5998,7 @@ function venuePick() {
   }
   /* 매장을 고르면 그 매장의 분야도 함께 채운다(?shop= 전용 모드와 같은 규칙).
      스파 헤움=세신 · MY SPRING=헤어 · 리엔=에스테틱 — 비어 있을 때만 채운다. */
-  const VENUE_SVC = { heum: "scrub", mybom: "hair", reen: "aesthetic" };
+  const VENUE_SVC = { heum: "scrub", mybom: "hair", reen: "aesthetic", swany: "aesthetic" };
   if (!radioVal("service") && VENUE_SVC[key]) {
     const svcRadio = document.querySelector('input[name="service"][value="' + VENUE_SVC[key] + '"]');
     if (svcRadio) { svcRadio.checked = true; clearError("service"); }
@@ -5573,7 +6008,7 @@ function venuePick() {
   /* P0-2 (2026-12-13) — 리엔은 코스가 필수다. 시간 섹션으로 보내면 코스 블록이
      화면 위로 지나가 "Choose a course." 로 되돌아왔다. 리엔만 코스 칸으로 보낸다. */
   const courseField = $("f-course") ? $("f-course").closest(".field") : null;
-  const target = (key === "reen") ? (courseField || $("reenFields") || $("secTimes")) : $("secTimes");
+  const target = (key === "reen" || key === "swany") ? (courseField || $(key === "reen" ? "reenFields" : "swanyFields") || $("secTimes")) : $("secTimes");
   if (target) {
     const y = target.getBoundingClientRect().top + window.scrollY - 90;
     window.scrollTo({ top: y, behavior: "smooth" });
@@ -5590,6 +6025,9 @@ document.querySelectorAll(".vd-info").forEach(function (btn) {
 });
 if ($("reenZhBtn")) {
   $("reenZhBtn").addEventListener("click", function () { applyLang("en"); });   /* P0-3: 영문으로 이어서 */
+}
+if ($("swanyZhBtn")) {
+  $("swanyZhBtn").addEventListener("click", function () { applyLang("en"); });
 }
 if ($("venueModal")) {
   $("venueModal").addEventListener("click", function (ev) {
@@ -5620,6 +6058,10 @@ if ($("vmDir")) {
    해결: 다음 영업일의 대표 시작 시각을 칩으로 먼저 보여 주고(1탭), 다른 시간은 '직접 고르기'로 펼친다.
    고른 값은 그대로 f-d1/f-t1 에 들어가므로 검증·전송·워커 계약은 손대지 않는다. */
 const QS_TIMES = ["12:00", "14:00"];
+/* 스와니는 평일 13:00~17:00 시작만 — 칩도 그 창구 안에서 만든다. */
+function qsTimesFor(){
+  return isSwanyBooking() ? ["13:00", "15:00"] : QS_TIMES;
+}
 function qsLocale() {
   return LANG === "ja" ? "ja-JP" : LANG === "zh-Hant" ? "zh-TW" : LANG === "zh-Hans" ? "zh-CN" : "en-US";
 }
@@ -5634,7 +6076,7 @@ function qsDayLabel(isoDate) {
 /* 내일부터의 영업일 — 스파 헤움은 평일만(다른 매장은 주말도 가능). */
 function qsDates(n) {
   const out = [];
-  const weekdaysOnly = isHeumBooking();
+  const weekdaysOnly = isHeumBooking() || isSwanyBooking();
   for (let off = 1; off <= 30 && out.length < n; off++) {
     const v = kstTodayIso(off);
     if (weekdaysOnly && isWeekendValue(v)) continue;
@@ -5652,9 +6094,11 @@ function buildQuickSlots() {
   }
   wrap.hidden = false;
   const dates = qsDates(2), combos = [];
-  /* 다음 영업일 12:00·14:00 + 그다음 영업일 12:00 — 한 칩에 날짜와 시각이 같이 있어 1탭으로 끝난다. */
-  if (dates[0]) { combos.push([dates[0], "12:00"], [dates[0], "14:00"]); }
-  if (dates[1]) { combos.push([dates[1], "12:00"]); }
+  /* 다음 영업일 12:00·14:00 + 그다음 영업일 12:00 — 한 칩에 날짜와 시각이 같이 있어 1탭으로 끝난다.
+     스와니는 13:00·15:00 으로 만든다(평일 13:00~17:00 시작 창구). */
+  const qsT = qsTimesFor();
+  if (dates[0]) { combos.push([dates[0], qsT[0]], [dates[0], qsT[1]]); }
+  if (dates[1]) { combos.push([dates[1], qsT[0]]); }
   row.textContent = "";
   combos.forEach(function (c) {
     const b = document.createElement("button");
@@ -5669,7 +6113,12 @@ function buildQuickSlots() {
     row.appendChild(b);
   });
   const hint = $("qsHint");
-  if (hint) hint.hidden = !isHeumBooking();
+  if (hint) {
+    hint.hidden = !(isHeumBooking() || isSwanyBooking());
+    /* 스파 헤움은 12:00~17:00, 스와니는 13:00~17:00 창구다 — 문구도 매장에 맞춘다. */
+    if (isSwanyBooking()) { hint.setAttribute("data-i18n", "sw_window"); hint.textContent = t("sw_window"); }
+    else { hint.setAttribute("data-i18n", "qs_hint"); hint.textContent = t("qs_hint"); }
+  }
   syncQuickFromFields();
   const d = $("f-d1") ? $("f-d1").value : "", tv = $("f-t1") ? $("f-t1").value : "";
   if (!d && !tv && document.body.getAttribute("data-qs-manual") !== "1") {
