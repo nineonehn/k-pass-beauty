@@ -1141,7 +1141,8 @@ body.lite-mode{ padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
             <label class="vcard"><input type="radio" name="venue" value="own"><span class="dot"></span><span class="vtxt" data-i18n="v_own">A salon or spa I found myself</span></label>
             <label class="vcard"><input type="radio" name="venue" value="reco" checked><span class="dot"></span><span class="vtxt" data-i18n="v_reco">Not sure yet — recommend one for me</span></label>
             <div class="vrow"><label class="vcard"><input type="radio" name="venue" value="mybom"><span class="dot"></span><span class="vtxt" data-i18n="v_mybom">MY SPRING, HAIR · Sinsa, Gangnam</span></label><button type="button" class="vd-info" data-shop="mybom" aria-haspopup="dialog" aria-controls="venueModal"><span data-i18n="vd_btn">Reviews &amp; details</span></button></div>
-            <label class="vcard"><input type="radio" name="venue" value="blossom"><span class="dot"></span><span class="vtxt" data-i18n="v_blossom">Personal Blossom · Personal color · Yangjae, Gangnam</span></label>
+            <!-- 2026-12-14 — 퍼스널블라썸에도 다른 제휴 매장과 같은 'Reviews & details' 모달을 붙인다. -->
+            <div class="vrow"><label class="vcard"><input type="radio" name="venue" value="blossom"><span class="dot"></span><span class="vtxt" data-i18n="v_blossom">Personal Blossom · Personal color · Yangjae, Gangnam</span></label><button type="button" class="vd-info" data-shop="blossom" aria-haspopup="dialog" aria-controls="venueModal"><span data-i18n="vd_btn">Reviews &amp; details</span></button></div>
             <div class="vrow"><label class="vcard" id="vcReen"><input type="radio" name="venue" value="reen"><span class="dot"></span><span class="vtxt" data-i18n="v_reen">Re &amp; Aesthetic · Facial &amp; skincare · Yeoksam, Gangnam · English &amp; Japanese spoken</span></label><button type="button" class="vd-info" data-shop="reen" aria-haspopup="dialog" aria-controls="venueModal"><span data-i18n="vd_btn">Reviews &amp; details</span></button></div>
             <!-- 2026-12-14 — Swany Esthetic 명동. 영어·일본어 노출, 중화권 화면에서는 카드·상세 숨김(리엔과 같은 방식). -->
             <div class="vrow" id="vcSwany"><label class="vcard"><input type="radio" name="venue" value="swany"><span class="dot"></span><span class="vtxt" data-i18n-html="v_swany_feat">Swany Esthetic · Facial &amp; healing therapy · Myeongdong<b class="vdeal">$4.90 <s>$9.90</s> booking fee · 50% off · until 8 Jan 2027</b><small>5 signature courses · weekday 13:00–17:00 start · English &amp; Japanese spoken</small></span></label><button type="button" class="vd-info" data-shop="swany" aria-haspopup="dialog" aria-controls="venueModal"><span data-i18n="vd_btn">Reviews &amp; details</span></button></div>
@@ -3485,6 +3486,14 @@ const I18N_SWANY_1214 = {
     vm_swany_2: "English and Japanese spoken at the shop; we also hand over the course name in Korean.",
     vm_swany_3: "4F #407 Arnuvo Centum, 21 Myeongdong 7-gil — 4 min from Myeongdong Stn exit 6 · weekdays 13:00–17:00 start, closed Sat & Sun.",
     vm_swany_p: "Deposit is 10% of the course price now; the rest at the shop. Free deposit refund until the day before.",
+    /* 2026-12-14 — 퍼스널블라썸 모달(값은 네이버 플레이스·네이버 예약에서 확인한 것만). */
+    vm_blossom_1: "Personal colour analysis in Yangjae — 1:1 and 80 minutes; 2 guests 2 h and 3 guests 3 h on the shop’s Naver booking.",
+    vm_blossom_2: "The shop arranges the translation — a translator on site, a pocket translator, or an interpreter when the time can be coordinated. We pass on your booking in Korean.",
+    vm_blossom_3: "3F #301 Aesa Building, 11 Nonhyeon-ro 17-gil, Yangjae — Yangjae Citizens’ Forest Stn exit 2, 954 m (about 15 min on foot, or a village bus) · Mon–Sat 09:20–20:00, closed Sun.",
+    vm_blossom_p: "Courses ₩49,000–₩310,000 on the shop’s Naver booking (checked 7 Dec 2026), paid at the shop. We confirm the slot with the shop first.",
+    vm_rate_naver: "{n} Naver visitor reviews · the shop’s own rating",
+    vm_note_naver: "Rating is the shop’s own Naver Place visitor rating (checked 14 Dec 2026) — not a K-Pass review.",
+    vm_maps_naver: "See the shop’s Naver Place page",
     sh_swany_where: "4F #407 Arnuvo Centum, Myeongdong 7-gil · 4 min from Myeongdong Stn exit 6",
     sh_swany_hours: "Mon–Fri 13:00–17:00 start · closed Sat & Sun",
     sh_swany_lang: "English & Japanese spoken",
@@ -3529,6 +3538,13 @@ const I18N_SWANY_1214 = {
     vm_swany_2: "店舗では英語・日本語対応。コース名は韓国語でもお渡しし、伝達の食い違いを防ぎます。",
     vm_swany_3: "明洞7キル21 アルヌボセンタム4階407号・明洞駅6番出口から徒歩4分・平日 13:00–17:00 開始、土日休み。",
     vm_swany_p: "予約金はコース料金の10%を先払い、残りは店舗で。前日までのキャンセルは予約金を全額返金します。",
+    vm_blossom_1: "良才のパーソナルカラー診断 — 1対1・80分。2名2時間・3名3時間は店舗のNaver予約によります。",
+    vm_blossom_2: "通訳は店舗が手配します（現場の翻訳機・ポケット翻訳機、日程調整が合えば通訳スタッフ）。ご予約は韓国語で店舗にお伝えします。",
+    vm_blossom_3: "良才 論峴路17キル11 エサビル3階301号 — 良才市民の森駅2番出口から954m（徒歩約15分・村バス利用可）／月〜土 09:20–20:00・日曜定休。",
+    vm_blossom_p: "コース 49,000〜310,000ウォン（店舗のNaver予約・2026年12月7日確認）。お支払いは店舗で。空きは店舗に確認してからご連絡します。",
+    vm_rate_naver: "Naverの訪問者レビュー {n} 件・店舗自身の評価",
+    vm_note_naver: "評価は店舗のNaverプレイスの訪問者評価です（2026年12月14日確認）。K-Passのレビューではありません。",
+    vm_maps_naver: "店舗のNaverプレイスを見る",
     sh_swany_where: "明洞7キル21 アルヌボセンタム4階407号・明洞駅6番出口から徒歩4分",
     sh_swany_hours: "月〜金 13:00–17:00 開始・土日休み",
     sh_swany_lang: "英語・日本語対応",
@@ -3573,6 +3589,13 @@ const I18N_SWANY_1214 = {
     vm_swany_2: "店內可說英語、日語；課程名稱我們同時附上韓文，避免傳達落差。",
     vm_swany_3: "明洞7街21 阿爾努博中心4樓407號・明洞站6號出口步行4分鐘・平日 13:00–17:00 開始，週六日休息。",
     vm_swany_p: "訂金為課程價格的10%，先付；其餘於店內支付。到訪前一天前取消，訂金全額退還。",
+    vm_blossom_1: "良才的個人色彩鑑定 — 一對一 80 分鐘；2 人 2 小時、3 人 3 小時依店家 Naver 預約頁。",
+    vm_blossom_2: "口譯由店家安排：現場翻譯機、手持翻譯機，或時間可配合時安排口譯人員。我們以韓文向店家送出您的預約。",
+    vm_blossom_3: "良才 論峴路17街 11 Aesa大樓 3樓 301號 — 良才市民之林站 2 號出口 954 公尺（步行約 15 分鐘，亦可搭社區巴士）／週一至週六 09:20–20:00，週日公休。",
+    vm_blossom_p: "課程 49,000–310,000 韓元（店家 Naver 預約頁，2026 年 12 月 7 日確認），於店內支付。我們會先向店家確認時段。",
+    vm_rate_naver: "Naver 訪客評論 {n} 則・店家自身評分",
+    vm_note_naver: "評分為店家 Naver 頁面的訪客評分（2026 年 12 月 14 日確認），並非 K-Pass 的評論。",
+    vm_maps_naver: "查看店家的 Naver 頁面",
     sh_swany_where: "明洞7街21 阿爾努博中心4樓407號・明洞站6號出口步行4分鐘",
     sh_swany_hours: "週一至週五 13:00–17:00 開始・週六日休息",
     sh_swany_lang: "可英語、日語溝通",
@@ -3617,6 +3640,13 @@ const I18N_SWANY_1214 = {
     vm_swany_2: "店内可用英语、日语；课程名称我们同时附上韩文，避免传达落差。",
     vm_swany_3: "明洞7街21 阿尔努博中心4楼407号・明洞站6号出口步行4分钟・平日 13:00–17:00 开始，周六日休息。",
     vm_swany_p: "定金为课程价格的10%，先付；其余店内支付。到访前一天前取消，定金全额退还。",
+    vm_blossom_1: "良才的个人色彩鉴定 — 一对一 80 分钟；2 人 2 小时、3 人 3 小时依店家 Naver 预约页。",
+    vm_blossom_2: "口译由店家安排：现场翻译机、手持翻译机，或时间可配合时安排口译人员。我们以韩文向店家提交您的预约。",
+    vm_blossom_3: "良才 论岘路17街 11 Aesa大楼 3楼 301号 — 良才市民之林站 2 号出口 954 米（步行约 15 分钟，也可乘社区巴士）／周一至周六 09:20–20:00，周日休息。",
+    vm_blossom_p: "课程 49,000–310,000 韩元（店家 Naver 预约页，2026 年 12 月 7 日确认），于店内支付。我们会先向店家确认时段。",
+    vm_rate_naver: "Naver 访客评论 {n} 条・店家自身评分",
+    vm_note_naver: "评分为店家 Naver 页面的访客评分（2026 年 12 月 14 日确认），并非 K-Pass 的评论。",
+    vm_maps_naver: "查看店家的 Naver 页面",
     sh_swany_where: "明洞7街21 阿尔努博中心4楼407号・明洞站6号出口步行4分钟",
     sh_swany_hours: "周一至周五 13:00–17:00 开始・周六日休息",
     sh_swany_lang: "可用英语、日语",
@@ -4110,6 +4140,8 @@ const PRESET_SALON = { heum: "Spa Heum", blossom: "Personal Blossom" };
 /* 매장 카드로 들어올 때 미리 골라 둘 대표 시술 (2026-12-12) — 네 제휴 매장 전부 적용. */
 const VENUE_DEFAULT_TREAT = { heum: "Scrub", mybom: "Haircut" };
 const PRESET_SERVICE = { heum: "scrub", blossom: "personal" };
+/* 2026-12-14 — 매장 카드 → 위 'Service category' 대표 분야. 카드를 고르면 이 값으로 맞춘다. */
+const VENUE_SERVICE = { heum: "scrub", mybom: "hair", blossom: "personal", reen: "aesthetic", swany: "aesthetic" };
 
 /* ---------------- Spa Heum deposit (2026-12-08) --------------
    이중 감지: 스파 헤움 카드(venue=heum)를 골랐거나, '내가 찾은 매장'(own)에
@@ -4241,6 +4273,15 @@ function syncVenue(){
   const heumNow = isHeumBooking();
   const win = $("heumWindow");
   if(win) win.hidden = !heumNow;
+  /* 2026-12-14 v2.1 — 매장 라디오를 고르면 위 'Service category'도 그 매장의 대표 분야로 맞춘다.
+     예전에는 분류가 비어 있을 때만 채워서, 'Private Korean scrub'을 고른 뒤 스와니·블라썸을 눌러도
+     위 분류가 그대로 남았다(IMG_8004·IMG_8005 실측). '내가 찾은 매장'(own)과 '추천'(reco)은
+     손님이 고른 분류를 지킨다. */
+  const wantSvc = VENUE_SERVICE[v];
+  if(wantSvc){
+    const svcRadio = document.querySelector('input[name="service"][value="' + wantSvc + '"]');
+    if(svcRadio && !svcRadio.checked){ svcRadio.checked = true; clearError("service"); }
+  }
   /* 매장 카드·?shop= 로 들어오면 그 매장의 대표 시술을 미리 골라 둔다.
      2026-12-12 — 예전에는 스파 헤움(Scrub)만 채워서, MY SPRING(나의봄헤어)으로 들어온 손님이
      첫 CTA 에서 'Pick at least one treatment' 로 멈췄다. 퍼스널컬러 코스가 남아 있으면
@@ -5637,13 +5678,14 @@ const SHOPS = {
     price: "sh_nail_price", offer: "sh_nail_offer",
     gallery: ["1.jpg", "3.jpg", "4.jpg"]
   },
-  /* 2026-12-14 — 스와니 에스테틱 명동. 아직 매장 제공 사진이 없어 갤러리는 비운다(카드만 뜨다). */
+  /* 2026-12-14 — 스와니 에스테틱 명동. 매장 Google 지도 등록 사진에서 깔끔한 3장(리셉션·시술실·LED 관리)만
+     골라 assets/shops/swany/ 에 넣었다. 나머지(접수대 거울에 찍힌 사람·스톡 포스터·복합 이미지)는 뺐다. */
   swany: {
     name: "Swany Esthetic", kr: "스와니 에스테틱", card: "스와니 에스테틱", folder: "swany",
     rating: "5.0", reviews: "1,149",
     where: "sh_swany_where", hours: "sh_swany_hours", lang: "sh_swany_lang",
     price: "sh_swany_price", offer: "sh_swany_offer",
-    gallery: []
+    gallery: ["1.jpg", "2.jpg", "3.jpg"]
   }
 };
 
@@ -5714,10 +5756,10 @@ function applyShopMode() {
     return "<div><b>" + t(r[0]) + "</b> · " + t(r[1]) + "</div>";
   }).join("");
   $("shRate").innerHTML = "<b>" + s.rating + " ★</b> " + tf(s.rateKey || "sh_rate", { n: s.reviews });
-  /* 사진이 없는 매장(스와니)은 '사진은 매장 목록에서' 문장을 빼고 평점 설명만 남긴다. */
+  /* 사진이 없는 매장은 '사진은 매장 목록에서' 문장을 빼고 평점 설명만 남긴다. */
   var credit = document.querySelector(".sh-credit");
   if (credit) {
-    var ck = (key === "swany") ? "sh_credit_noimg" : "sh_credit";
+    var ck = (s.gallery && s.gallery.length) ? "sh_credit" : "sh_credit_noimg";
     credit.setAttribute("data-i18n", ck);
     credit.textContent = t(ck);
   }
@@ -5795,14 +5837,25 @@ const VENUE_INFO = {
     points: ["vm_reen_1", "vm_reen_2", "vm_reen_3"], price: "vm_reen_p",
     maps: "https://www.google.com/maps/search/?api=1&query=Re+%26+Aesthetic+%EB%A6%AC%EC%97%94%EC%97%90%EC%8A%A4%ED%85%8C%ED%8B%B1+810-10+Yeoksam-dong+Gangnam-gu+Seoul"
   },
-  /* 2026-12-14 — 스와니 에스테틱 명동. 매장 제공 사진이 오기 전까지 갤러리는 비운다.
+  /* 2026-12-14 — 스와니 에스테틱 명동. 매장 Google 지도 등록 사진 3장(리셉션·시술실·LED 관리).
      평점은 매장 Google 등록값(2026-12-11 조회, 5.0·1,149) — 리뷰 원문은 옮기지 않고 링크로 보낸다. */
   swany: {
     name: "Swany Esthetic", kr: "스와니 에스테틱", folder: "swany",
     rating: "5.0", reviews: "1,149",
-    gallery: [],
+    gallery: ["1.jpg", "2.jpg", "3.jpg"],
     points: ["vm_swany_1", "vm_swany_2", "vm_swany_3"], price: "vm_swany_p",
     maps: "https://www.google.com/maps/search/?api=1&query=Swany+Esthetic+%EC%8A%A4%EC%99%80%EB%8B%88+%EC%97%90%EC%8A%A4%ED%85%8C%ED%8B%B1+21+Myeongdong+7-gil+Jung-gu+Seoul"
+  },
+  /* 2026-12-14 — 퍼스널블라썸(양재). 매장 제공 사진이 아직 없어 갤러리는 비우고, 평점은 매장 네이버
+     플레이스 방문자 리뷰(5.0·262건, 2026-12-14 실측)를 출처와 함께 적는다. 주소·통역·가격은
+     REPLIED_PARTNERS_STATUS.md ⑱(논현로17길 11 애사빌딩 3층 301호 · 통역 3가지 · 네이버 예약
+     15개 상품 49,000~310,000원)에서 확인된 값만 쓴다. */
+  blossom: {
+    name: "Personal Blossom", kr: "퍼스널블라썸", folder: "blossom",
+    rating: "5.0", reviews: "262", rateKey: "vm_rate_naver", noteKey: "vm_note_naver",
+    gallery: [],
+    points: ["vm_blossom_1", "vm_blossom_2", "vm_blossom_3"], price: "vm_blossom_p",
+    maps: "https://naver.me/Go2KrNtX", mapsKey: "vm_maps_naver"
   },
   mybom: {
     name: "MY SPRING, HAIR", kr: "나의봄헤어", folder: "my-spring",
@@ -5934,7 +5987,9 @@ function venueOpen(key) {
   vmLastFocus = document.activeElement;
   if ($("vmGal")) {
     $("vmGal").innerHTML = "";
-    info.gallery.forEach(function (f) {
+    /* 사진이 없는 매장(퍼스널블라썸)은 빈 사진 칸을 남기지 않는다. */
+    $("vmGal").hidden = !(info.gallery && info.gallery.length);
+    (info.gallery || []).forEach(function (f) {
       const img = new Image();
       img.src = "assets/shops/" + info.folder + "/" + f;
       img.alt = info.name + " — photo from the shop’s Google Maps listing";
@@ -5945,7 +6000,11 @@ function venueOpen(key) {
   }
   if ($("vmName")) $("vmName").textContent = info.name;
   if ($("vmKr")) $("vmKr").textContent = info.kr;
-  if ($("vmRate")) $("vmRate").innerHTML = "<b>" + info.rating + " ★</b> " + tf("vm_rate", { n: info.reviews });
+  /* 평점 출처는 매장마다 다르다 — 기본은 Google, 퍼스널블라썸은 네이버(rateKey). */
+  if ($("vmRate")) {
+    const rateTxt = tf(info.rateKey || "vm_rate", { n: info.reviews });
+    $("vmRate").innerHTML = info.rating ? ("<b>" + info.rating + " ★</b> " + rateTxt) : rateTxt;
+  }
   if ($("vmPoints")) {
     $("vmPoints").innerHTML = "";
     info.points.forEach(function (k) {
@@ -5954,16 +6013,22 @@ function venueOpen(key) {
       $("vmPoints").appendChild(li);
     });
   }
-  /* 사진이 없는 매장(스와니)은 모달 하단 문장에서 '사진'을 빼고 평점만 설명한다. */
+  /* 사진이 없는 매장(퍼스널블라썸)은 모달 하단 문장에서 '사진'을 빼고 평점만 설명한다. */
   const noteEl = document.querySelector("#venueModal .vm-note");
   if (noteEl) {
-    const nk = (info.gallery && info.gallery.length) ? "vm_note" : "sh_credit_noimg";
+    const nk = info.noteKey || ((info.gallery && info.gallery.length) ? "vm_note" : "sh_credit_noimg");
     noteEl.setAttribute("data-i18n", nk);
     noteEl.textContent = t(nk);
   }
   if ($("vmPrice")) $("vmPrice").textContent = t(info.price);
   syncGuest();
-  if ($("vmMaps")) $("vmMaps").href = info.maps;
+  if ($("vmMaps")) {
+    $("vmMaps").href = info.maps;
+    /* 링크 문구도 출처를 따라간다 — 네이버만 등록된 매장은 네이버 페이지로 보낸다. */
+    const mk = info.mapsKey || "vm_maps";
+    $("vmMaps").setAttribute("data-i18n", mk);
+    $("vmMaps").textContent = t(mk);
+  }
   syncDirections(key);
   box.hidden = false;
   box.setAttribute("aria-hidden", "false");
@@ -5996,13 +6061,8 @@ function venuePick() {
     radio.checked = true;
     radio.dispatchEvent(new Event("change", { bubbles: true }));
   }
-  /* 매장을 고르면 그 매장의 분야도 함께 채운다(?shop= 전용 모드와 같은 규칙).
-     스파 헤움=세신 · MY SPRING=헤어 · 리엔=에스테틱 — 비어 있을 때만 채운다. */
-  const VENUE_SVC = { heum: "scrub", mybom: "hair", reen: "aesthetic", swany: "aesthetic" };
-  if (!radioVal("service") && VENUE_SVC[key]) {
-    const svcRadio = document.querySelector('input[name="service"][value="' + VENUE_SVC[key] + '"]');
-    if (svcRadio) { svcRadio.checked = true; clearError("service"); }
-  }
+  /* 매장을 고르면 위 분류도 그 매장의 대표 분야로 맞춘다 — 방금 보낸 change 이벤트가 syncVenue 를
+     거치면서 VENUE_SERVICE 규칙으로 처리하므로 여기서 따로 채우지 않는다(2026-12-14 v2.1). */
   track("venue_detail_pick", { venue: key, step: STEP });
   venueClose();
   /* P0-2 (2026-12-13) — 리엔은 코스가 필수다. 시간 섹션으로 보내면 코스 블록이
