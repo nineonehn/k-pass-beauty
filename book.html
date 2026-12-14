@@ -857,6 +857,25 @@ body.vm-open{overflow:hidden}
 .vcard .vtxt small{ display:block; font-size:11.5px; font-weight:600; color:#8A8F86; margin-top:3px; line-height:1.4; letter-spacing:-.01em; }
 @media (max-width:420px){ .vcard .vtxt .vdeal{ font-size:12px; } .vcard .vtxt small{ font-size:11px; } }
 </style>
+<style id="kpb-v18-1214">
+/* ===== 2026-12-14 v1.8 — 업체 상세 모달의 'How to get there' 접이식 길찾기 =====
+   /directions/ 위젯(출구 → 매장 입구, 4개 언어)을 iframe 으로 넣는다.
+   heum·mybom 만 노출(reen 은 경로 화면이 없다). 펼치기 전에는 src 가 없어 추가 요청 0건. */
+.vm-dir{margin:14px 0 0;border:1px solid #E8E5DC;border-radius:14px;background:#FDFCFA;overflow:hidden}
+.vm-dir[hidden]{display:none}
+.vm-dir>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;
+  cursor:pointer;padding:11px 13px;font-family:inherit;font-size:12.5px;font-weight:750;line-height:1.35;color:var(--ink2)}
+.vm-dir>summary::-webkit-details-marker{display:none}
+.vm-dir>summary::marker{content:""}
+.vm-dir>summary:focus-visible{outline:2px solid var(--sage);outline-offset:-2px}
+.vm-dir-sum{min-width:0}
+.vm-dir-chev{flex:0 0 auto;font-size:16px;font-weight:400;color:var(--faint);line-height:1;transition:transform .18s}
+.vm-dir[open]>summary{background:#fff;border-bottom:1px solid #EDEAE2}
+.vm-dir[open] .vm-dir-chev{transform:rotate(45deg)}
+.vm-dir-body{background:#fff}
+.vm-dir iframe{display:block;width:100%;height:600px;border:0;background:#fff}
+@media (prefers-reduced-motion:reduce){ .vm-dir-chev{transition:none} }
+</style>
 </head>
 <body>
 
@@ -1493,6 +1512,16 @@ body.vm-open{overflow:hidden}
     <ul class="vm-points" id="vmPoints"></ul>
     <p class="vm-price" id="vmPrice"></p>
     <p class="vm-note" data-i18n="vm_note">Rating and photos are the shop’s own Google Maps listing — not a K-Pass review.</p>
+    <!-- v1.8 (2026-12-14) — 출구 → 매장 입구 길찾기. 지원 매장(heum·mybom)에서만 뜨고, 펼칠 때 iframe 이 읽힌다. -->
+    <details class="vm-dir" id="vmDir" hidden>
+      <summary>
+        <span class="vm-dir-sum" id="vmDirSum" data-i18n="vm_dir_heum">How to get there · 10 min from Hanti Stn, Exit 7</span>
+        <span class="vm-dir-chev" aria-hidden="true">+</span>
+      </summary>
+      <div class="vm-dir-body">
+        <iframe id="vmDirFrame" title="Getting there — from the subway exit to the shop entrance" loading="lazy" referrerpolicy="no-referrer"></iframe>
+      </div>
+    </details>
     <div class="vm-actions">
       <a class="btn btn-ghost" id="vmMaps" href="#" target="_blank" rel="noopener" data-i18n="vm_maps">See Google Maps reviews</a>
       <button type="button" class="btn btn-primary" id="vmPick" data-i18n="vm_pick">Choose this shop</button>
@@ -3169,6 +3198,35 @@ Object.keys(I18N_V17_1214).forEach(function (code) {
   Object.keys(I18N_V17_1214[code]).forEach(function (k) { I18N[code][k] = I18N_V17_1214[code][k]; });
 });
 
+/* 2026-12-14 v1.8 — 업체 상세 모달의 길찾기 접이식 라벨(4개 언어).
+   거리·시간은 /directions/ 위젯과 같은 값이다(한티 7번·673m·10분 / 신사 3번·140m·3분). */
+const I18N_V18_1214 = {
+  en: {
+    vm_dir_heum: "How to get there · 10 min from Hanti Stn, Exit 7",
+    vm_dir_mybom: "How to get there · 3 min from Sinsa Stn, Exit 3",
+    vm_dir_title: "Getting there — from the subway exit to the shop entrance"
+  },
+  ja: {
+    vm_dir_heum: "行き方・ハンティ駅7番出口から徒歩約10分",
+    vm_dir_mybom: "行き方・新沙駅3番出口から徒歩約3分",
+    vm_dir_title: "行き方 — 地下鉄の出口から店の入口まで"
+  },
+  "zh-Hant": {
+    vm_dir_heum: "怎麼走・漢堤站 7 號出口步行約 10 分鐘",
+    vm_dir_mybom: "怎麼走・新沙站 3 號出口步行約 3 分鐘",
+    vm_dir_title: "怎麼走 — 從地鐵出口到店門口"
+  },
+  "zh-Hans": {
+    vm_dir_heum: "怎么走・汉堤站 7 号出口步行约 10 分钟",
+    vm_dir_mybom: "怎么走・新沙站 3 号出口步行约 3 分钟",
+    vm_dir_title: "怎么走 — 从地铁出口到店门口"
+  }
+};
+Object.keys(I18N_V18_1214).forEach(function (code) {
+  if (!I18N[code]) return;
+  Object.keys(I18N_V18_1214[code]).forEach(function (k) { I18N[code][k] = I18N_V18_1214[code][k]; });
+});
+
 
 const COUNTRIES = ["Japan","Taiwan","Hong Kong","China","Singapore","Malaysia","Philippines","Thailand","Vietnam","Indonesia","United States","Canada","United Kingdom","Australia","New Zealand","France","Germany","Netherlands","Spain","Italy","United Arab Emirates","India","Brazil","Mexico"];
 const TIMES = [];
@@ -3274,6 +3332,8 @@ function applyLang(code){
       }
     }
   } catch(e){}
+  /* v1.8 (2026-12-14) — 모달이 열려 있으면 길찾기 라벨·위젯 언어도 함께 바꾼다. */
+  syncDirectionsLang();
 }
 document.querySelectorAll(".lang button").forEach(btn=>{
   btn.addEventListener("click", ()=>applyLang(btn.dataset.lang));
@@ -5058,6 +5118,50 @@ const VENUE_INFO = {
 let vmKey = "";
 let vmLastFocus = null;
 
+/* 2026-12-14 v1.8 — 모달 안 '출구 → 매장 입구' 길찾기(/directions/ 정적 시제품).
+   · 지원 매장만: heum(한티역 7번 → 스파 헤움) · mybom(신사역 3번 → 나의봄헤어). reen 은 경로 화면이 없다.
+   · iframe 은 펼칠 때 처음 읽는다(그 전 추가 요청 0건). 닫아도 다시 읽지 않는다.
+   · 위젯이 postMessage 로 높이·단계를 보내고, 화면 언어는 부모가 그 자리에서 바꾼다. */
+const DIRECTION_SHOPS = { heum: 1, mybom: 1 };
+function directionsUrl(key, lang) {
+  return "/directions/?shop=" + encodeURIComponent(key) +
+    "&lang=" + encodeURIComponent(lang || LANG) + "&embed=1";
+}
+function syncDirections(key) {
+  const det = $("vmDir"), frame = $("vmDirFrame"), sum = $("vmDirSum");
+  if (!det || !frame) return;
+  const ok = !!(key && DIRECTION_SHOPS[key]);
+  det.hidden = !ok;
+  if (!ok) {
+    det.open = false;
+    det.removeAttribute("data-shop");
+    frame.removeAttribute("src");
+    frame.style.height = "";
+    return;
+  }
+  det.setAttribute("data-shop", key);
+  det.open = false;                    /* 모달을 다시 열면 접힌 채로 — 읽지도 않는다 */
+  frame.removeAttribute("src");
+  frame.style.height = "";
+  frame.setAttribute("title", t("vm_dir_title"));
+  if (sum) { sum.setAttribute("data-i18n", "vm_dir_" + key); sum.textContent = t("vm_dir_" + key); }
+}
+function syncDirectionsLang() {
+  const det = $("vmDir");
+  if (!det || det.hidden) return;
+  const key = det.getAttribute("data-shop");
+  const sum = $("vmDirSum"), frame = $("vmDirFrame");
+  if (sum && key) { sum.setAttribute("data-i18n", "vm_dir_" + key); sum.textContent = t("vm_dir_" + key); }
+  if (!frame) return;
+  frame.setAttribute("title", t("vm_dir_title"));
+  /* 이미 떠 있는 위젯은 다시 읽지 않고 그 자리에서 언어만 바꾼다(보던 단계가 유지된다). */
+  if (frame.getAttribute("src")) {
+    try {
+      frame.contentWindow.postMessage({ source: "kpass-parent", type: "lang", lang: LANG }, location.origin);
+    } catch (e) {}
+  }
+}
+
 function venueOpen(key) {
   const info = VENUE_INFO[key];
   const box = $("venueModal");
@@ -5088,6 +5192,7 @@ function venueOpen(key) {
   }
   if ($("vmPrice")) $("vmPrice").textContent = t(info.price);
   if ($("vmMaps")) $("vmMaps").href = info.maps;
+  syncDirections(key);
   box.hidden = false;
   box.setAttribute("aria-hidden", "false");
   document.body.classList.add("vm-open");
@@ -5158,6 +5263,37 @@ if ($("venueModal")) {
   });
   if ($("vmPick")) $("vmPick").addEventListener("click", venuePick);
 }
+/* v1.8 (2026-12-14) — 길찾기 접이식: 펼칠 때 그제서야 iframe 을 읽는다. */
+if ($("vmDir")) {
+  $("vmDir").addEventListener("toggle", function () {
+    const det = $("vmDir"), frame = $("vmDirFrame");
+    const key = det.getAttribute("data-shop");
+    if (!det.open || !key || !DIRECTION_SHOPS[key] || !frame) return;
+    if (!frame.getAttribute("src")) {
+      frame.setAttribute("src", directionsUrl(key, LANG));
+      track("directions_open", { venue: key, lang: LANG });
+    }
+    /* 펼친 자리를 모달 위쪽으로 — iframe 이 600px 이라 아래 버튼이 밀리지 않게. */
+    try {
+      const sheet = det.closest(".vm-sheet");
+      if (sheet) sheet.scrollTo({ top: Math.max(0, det.offsetTop - 10), behavior: "smooth" });
+    } catch (e) {}
+  });
+}
+/* v1.8 — /directions/ 위젯이 보내는 높이·단계. 같은 출처의 그 iframe 에서 온 것만 받는다. */
+window.addEventListener("message", function (ev) {
+  const d = ev.data;
+  if (!d || d.source !== "kpass-directions") return;
+  if (ev.origin !== location.origin) return;
+  const frame = $("vmDirFrame");
+  if (!frame || ev.source !== frame.contentWindow) return;
+  if (d.type === "height" && d.height > 0) {
+    /* 카드 문구 길이가 언어마다 달라 위젯이 알려 준 높이로 맞춘다. */
+    frame.style.height = Math.max(420, Math.min(760, Math.round(d.height))) + "px";
+  } else if (d.type === "step") {
+    track("directions_step", { venue: d.shop, step: d.step, total: d.total, lang: d.lang });
+  }
+});
 
 /* ---------------- 2단계 마이크로 폼 ---------------- */
 function setStep(n, emit) {

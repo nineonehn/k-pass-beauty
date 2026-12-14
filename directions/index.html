@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF9F5">
+<meta name="robots" content="noindex,follow">
+<title>Getting there — K-Pass Beauty</title>
+<!--
+  K-Pass Beauty — 출구 → 매장 입구 길찾기 (2026-12-14, /book v1.8 업체 상세 모달에 iframe 으로 들어간다)
+  파라미터: ?shop=heum|mybom  ?lang=en|ja|zh-Hant|zh-Hans  ?step=0..4  ?embed=1(매장 전환 탭 숨김)
+  의존성 0 — 이미지·CDN·웹폰트 없이 Canvas 2D 로만 그린다. 데이터 출처는 directions.js 끝 VENUE 주석.
+-->
+<meta property="og:title" content="Getting there — K-Pass Beauty">
+<meta property="og:description" content="Step-by-step walking directions from the subway exit to the salon entrance.">
+<link rel="stylesheet" href="directions.css">
+<style>
+  html,body{margin:0;background:#F6F4EC;color:#17181A;
+    font-family:"Noto Sans CJK KR","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Liberation Sans","DejaVu Sans",Arial,sans-serif}
+  .wrap{max-width:430px;margin:0 auto;padding:12px 12px 24px}
+  body.embed{background:#fff}
+  body.embed .wrap{padding:0;max-width:none}
+  body.embed .kpd{border:0;border-radius:0}
+  /* 모달 iframe 안에서는 캔버스 높이를 고정한다.
+     clamp(232px,44vh,340px)은 iframe 높이에 의존하는데, 부모가 위젯이 알려 준 높이로 iframe 을
+     맞추면(높이 → vh → 높이) 피드백으로 캔버스가 바닥값까지 줄었다(2026-12-14 실측). */
+  body.embed .kpd-canvas{height:300px}
+  @media (max-width:339px){ body.embed .kpd-canvas{height:258px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="host"></div>
+</div>
+
+<script src="directions.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var shop = q.get('shop') === 'mybom' ? 'mybom' : 'heum';
+  var lang = ['en', 'ja', 'zh-Hant', 'zh-Hans'].indexOf(q.get('lang')) >= 0 ? q.get('lang') : 'en';
+  var step = parseInt(q.get('step'), 10);
+  var embed = q.get('embed') === '1';
+
+  if (embed) document.body.classList.add('embed');
+  document.documentElement.setAttribute('lang', lang);
+
+  var app = KPassDirections.mount(document.getElementById('host'), {
+    shop: shop, lang: lang,
+    step: isNaN(step) ? 0 : step,
+    tabs: !embed
+  });
+  window.__kpd = app;
+})();
+</script>
+</body>
+</html>

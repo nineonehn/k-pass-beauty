@@ -1,0 +1,100 @@
+/* K-Pass Beauty — 구간 길찾기 프리뷰 (kpd-)
+   2026-12-14 시제품. 의존성 0 (CDN·웹폰트·이미지 없음).
+   /book 토큰을 그대로 쓴다 — --ink #17181A · --sage #2C5B4C · --paper #FAF9F5.
+   모든 클래스는 kpd- 접두사로 /book CSS와 부딪히지 않는다. */
+
+.kpd{
+  --kink:#17181A; --kink2:#33373C; --ksub:#6B6F66; --kfaint:#8A8F86;
+  --kline:#E8E5DC; --kline2:#F1EFE8; --kpaper:#FAF9F5; --kcard:#fff;
+  --ksage:#2C5B4C; --ksage-soft:#EEF4F0; --ksage-line:#DCE9E1;
+  --kfont:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Apple SD Gothic Neo","Hiragino Sans","Yu Gothic","Noto Sans KR","Noto Sans CJK KR","Noto Sans JP","Noto Sans CJK JP","PingFang TC","PingFang SC","Microsoft YaHei","Liberation Sans","DejaVu Sans",Arial,sans-serif;
+  position:relative;
+  width:100%;
+  margin:0;
+  font-family:var(--kfont);
+  color:var(--kink);
+  background:var(--kcard);
+  border:1px solid var(--kline);
+  border-radius:20px;
+  overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+  letter-spacing:-.012em;
+}
+.kpd *{box-sizing:border-box}
+.kpd [hidden]{display:none!important}
+
+/* ── 헤더(시제품 전용 딥링크 탭). /book 안에서는 hidden ── */
+.kpd-tabs{display:flex;gap:6px;padding:8px 10px;background:var(--kpaper);border-bottom:1px solid var(--kline)}
+.kpd-tab{flex:1;appearance:none;border:1px solid transparent;background:#fff;color:var(--ksub);
+  font:inherit;font-size:12px;font-weight:750;padding:8px 6px;border-radius:10px;cursor:pointer;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpd-tab[aria-pressed="true"]{color:#fff;background:var(--kink);border-color:var(--kink)}
+
+/* ── 무대(3D 캔버스) ── */
+.kpd-stage{position:relative;background:#F6F4EC;touch-action:pan-y}
+.kpd-canvas{display:block;width:100%;height:clamp(232px,44vh,340px);background:#F6F4EC}
+
+/* 상단 한 줄 — 매장 이름표(왼쪽)와 언어 알약(오른쪽)을 같은 flex 줄에 둔다.
+   2026-12-14: 두 요소를 각각 absolute 로 띄웠더니 이름표가 언어 알약 밑으로 파고들었다
+   ("MY SPRING, HAIR · Sinsa, Gangn…"이 EN 알약에 가림). 이제 이름표가 남는 폭만 쓰고
+   2줄까지 접힌다 — 알약은 절대 가리지 않는다. */
+.kpd-top{position:absolute;left:8px;right:8px;top:8px;display:flex;align-items:flex-start;gap:6px;
+  pointer-events:none}
+.kpd-badge{display:inline-flex;align-items:flex-start;gap:6px;flex:0 1 auto;min-width:0;max-width:100%;
+  padding:6px 10px;border-radius:14px;background:rgba(255,255,255,.92);
+  border:1px solid rgba(232,229,220,.9);box-shadow:0 1px 2px rgba(23,24,26,.06);
+  font-size:11px;font-weight:750;color:var(--kink2);line-height:1.3;pointer-events:auto}
+.kpd-badge i{width:7px;height:7px;border-radius:50%;background:var(--ksage);flex:0 0 auto;margin-top:4px}
+.kpd-badge-t{min-width:0;overflow-wrap:anywhere}
+
+.kpd-langs{display:flex;gap:3px;padding:3px;border-radius:999px;margin-left:auto;flex:0 0 auto;
+  background:rgba(255,255,255,.92);border:1px solid rgba(232,229,220,.9);box-shadow:0 1px 2px rgba(23,24,26,.06);
+  pointer-events:auto}
+.kpd-langs button{appearance:none;border:0;background:transparent;color:var(--ksub);
+  font:inherit;font-size:10.5px;font-weight:750;padding:4px 6px;border-radius:999px;cursor:pointer;line-height:1}
+.kpd-langs button[aria-pressed="true"]{background:var(--kink);color:#fff}
+
+.kpd-hint{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:10px;font-weight:650;
+  color:#7C8078;pointer-events:none;transition:opacity .3s}
+
+/* ── 단계 카드 ── */
+.kpd-card{padding:12px 14px 14px;background:#fff}
+.kpd-dots{display:flex;align-items:center;gap:6px;margin:0 0 9px}
+.kpd-dot{appearance:none;border:0;padding:0;height:4px;flex:1;border-radius:99px;background:var(--kline);
+  cursor:pointer;transition:background .25s}
+.kpd-dot.done{background:var(--ksage-line)}
+.kpd-dot.on{background:var(--ksage)}
+.kpd-kicker{margin:0;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ksage)}
+.kpd-title{margin:5px 0 0;font-size:17.5px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.kpd-body{margin:6px 0 0;font-size:13.5px;line-height:1.55;color:#2C3035}
+.kpd-body b{font-weight:750;color:var(--kink)}
+.kpd-body .kr{color:var(--kfaint);font-weight:650}
+
+.kpd-row{display:flex;gap:7px;margin:11px 0 0}
+.kpd-btn{appearance:none;font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:42px;border-radius:12px;cursor:pointer;font-size:13.5px;font-weight:750;border:1px solid transparent;
+  transition:transform .12s,opacity .12s}
+.kpd-btn:active{transform:scale(.985)}
+.kpd-btn[disabled]{opacity:.34;pointer-events:none}
+.kpd-prev{flex:0 0 42%;background:#fff;color:var(--kink);border-color:#DCD9D0}
+.kpd-next{flex:1;background:var(--kink);color:#fff;box-shadow:0 10px 22px -12px rgba(23,24,26,.6)}
+.kpd-next.kpd-go{background:var(--ksage);box-shadow:0 10px 22px -12px rgba(44,91,76,.65)}
+
+.kpd-maps{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0 0}
+.kpd-map{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;border-radius:11px;
+  border:1px solid var(--kline);background:var(--kpaper);color:var(--kink2);
+  font-size:12px;font-weight:750;text-decoration:none}
+.kpd-map svg{width:13px;height:13px;flex:0 0 auto}
+.kpd-map.kpd-naver{background:#F2FBF4;border-color:#D8EBDA;color:#0B7A38}
+
+.kpd-src{margin:10px 0 0;font-size:10.5px;line-height:1.5;color:var(--kfaint)}
+.kpd-src b{color:#6E7268;font-weight:750}
+
+@media (max-width:359px){
+  .kpd-title{font-size:16px}
+  .kpd-body{font-size:13px}
+  .kpd-canvas{height:clamp(210px,40vh,300px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .kpd-hint,.kpd-dot,.kpd-btn{transition:none}
+}
