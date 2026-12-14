@@ -849,6 +849,14 @@ body.vm-open{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){ .vm-sheet{animation:none} }
 </style>
+<style id="kpb-v17-1214">
+/* ===== 2026-12-14 v1.7 — 스파 헤움 1순위 카드: 오픈 특가 한 줄 + 대표 구성 ===== */
+.vrow-heum .vcard-heum{ border-color:#C9DDD1; background:#FBFDFB; box-shadow:0 2px 0 0 rgba(44,91,76,.18); }
+.vcard .vtxt .vdeal{ display:block; margin-top:5px; font-size:12.5px; font-weight:800; letter-spacing:-.01em; color:#1F4A3C; }
+.vcard .vtxt .vdeal s{ color:#8A8F86; font-weight:600; margin:0 2px; }
+.vcard .vtxt small{ display:block; font-size:11.5px; font-weight:600; color:#8A8F86; margin-top:3px; line-height:1.4; letter-spacing:-.01em; }
+@media (max-width:420px){ .vcard .vtxt .vdeal{ font-size:12px; } .vcard .vtxt small{ font-size:11px; } }
+</style>
 </head>
 <body>
 
@@ -1031,10 +1039,11 @@ body.vm-open{overflow:hidden}
         <div class="field" id="fld-venue">
           <p class="flabel" id="lbl-venue"><span data-i18n="f_venue">Which venue should we book?</span><i class="req" aria-hidden="true">*</i></p>
           <div class="venue" role="radiogroup" aria-labelledby="lbl-venue" id="grp-venue">
+            <!-- 2026-12-14 (v1.7): 스파 헤움을 매장 선택 1순위·오픈 특가 노출. 순서만 옮기고 기본 선택(reco)·결제 흐름은 그대로. -->
+            <div class="vrow vrow-heum" id="vrowHeum"><label class="vcard vcard-heum"><input type="radio" name="venue" value="heum"><span class="dot"></span><span class="vtxt" data-i18n-html="v_heum_feat">Spa Heum · Korean scrub · Yeoksam, Gangnam<b class="vdeal">$4.90 <s>$9.90</s> booking fee · 50% off · until 8 Jan 2027</b><small>Body scrub, ampoule care, massage, hair and facial · women only · private rooms · weekday 12:00–17:00 start</small></span></label><button type="button" class="vd-info" data-shop="heum" aria-haspopup="dialog" aria-controls="venueModal"><span data-i18n="vd_btn">Reviews &amp; details</span></button></div>
             <label class="vcard"><input type="radio" name="venue" value="own"><span class="dot"></span><span class="vtxt" data-i18n="v_own">A salon or spa I found myself</span></label>
             <label class="vcard"><input type="radio" name="venue" value="reco" checked><span class="dot"></span><span class="vtxt" data-i18n="v_reco">Not sure yet — recommend one for me</span></label>
             <div class="vrow"><label class="vcard"><input type="radio" name="venue" value="mybom"><span class="dot"></span><span class="vtxt" data-i18n="v_mybom">MY SPRING, HAIR · Sinsa, Gangnam</span></label><button type="button" class="vd-info" data-shop="mybom" aria-haspopup="dialog" aria-controls="venueModal"><span data-i18n="vd_btn">Reviews &amp; details</span></button></div>
-            <div class="vrow"><label class="vcard"><input type="radio" name="venue" value="heum"><span class="dot"></span><span class="vtxt" data-i18n="v_heum">Spa Heum · Korean scrub · Yeoksam, Gangnam</span></label><button type="button" class="vd-info" data-shop="heum" aria-haspopup="dialog" aria-controls="venueModal"><span data-i18n="vd_btn">Reviews &amp; details</span></button></div>
             <label class="vcard"><input type="radio" name="venue" value="blossom"><span class="dot"></span><span class="vtxt" data-i18n="v_blossom">Personal Blossom · Personal color · Yangjae, Gangnam</span></label>
             <div class="vrow"><label class="vcard" id="vcReen"><input type="radio" name="venue" value="reen"><span class="dot"></span><span class="vtxt" data-i18n="v_reen">Re &amp; Aesthetic · Facial &amp; skincare · Yeoksam, Gangnam · English &amp; Japanese spoken</span></label><button type="button" class="vd-info" data-shop="reen" aria-haspopup="dialog" aria-controls="venueModal"><span data-i18n="vd_btn">Reviews &amp; details</span></button></div>
           </div>
@@ -3137,6 +3146,27 @@ const I18N_P1213 = {
 Object.keys(I18N_P1213).forEach(function (code) {
   if (!I18N[code]) return;
   Object.keys(I18N_P1213[code]).forEach(function (k) { I18N[code][k] = I18N_P1213[code][k]; });
+});
+
+/* 2026-12-14 v1.7 — 매장 선택 1순위(스파 헤움) 카드 문구.
+   헤드스파는 스파 헤움 공식 코스(바디·헤어·페이셜)에 없다 — 2026-12-08 정정 사실을 그대로 둔다. */
+const I18N_V17_1214 = {
+  en: {
+    v_heum_feat: "Spa Heum · Korean scrub · Yeoksam, Gangnam<b class=\"vdeal\">$4.90 <s>$9.90</s> booking fee · 50% off · until 8 Jan 2027</b><small>Body scrub, ampoule care, massage, hair &amp; facial · women only · private rooms · weekday 12:00–17:00 start</small>"
+  },
+  ja: {
+    v_heum_feat: "Spa Heum（スパ・ヘウム）・韓国式あかすり・江南 駅三<b class=\"vdeal\">$4.90 <s>$9.90</s> 予約代行料・50%オフ・2027年1月8日まで</b><small>ボディスクラブ・アンプルケア・マッサージ・ヘア・フェイシャル／女性専用・個室／平日 12:00–17:00は施術開始時刻</small>"
+  },
+  "zh-Hant": {
+    v_heum_feat: "Spa Heum・韓式搓澡・江南 驛三<b class=\"vdeal\">$4.90 <s>$9.90</s> 代訂費・5折・至 2027年1月8日</b><small>身體搓澡・安瓶保養・按摩・髮絲・臉部保養／女性專用・獨立包廂／平日 12:00–17:00 為療程開始時間</small>"
+  },
+  "zh-Hans": {
+    v_heum_feat: "Spa Heum・韩式搓澡・江南 驿三<b class=\"vdeal\">$4.90 <s>$9.90</s> 代订费・5折・至 2027年1月8日</b><small>身体搓澡・安瓶保养・按摩・发丝・脸部保养／女性专用・独立包间／平日 12:00–17:00 为疗程开始时间</small>"
+  }
+};
+Object.keys(I18N_V17_1214).forEach(function (code) {
+  if (!I18N[code]) return;
+  Object.keys(I18N_V17_1214[code]).forEach(function (k) { I18N[code][k] = I18N_V17_1214[code][k]; });
 });
 
 
