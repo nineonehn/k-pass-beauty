@@ -886,6 +886,8 @@
     opts = opts || {};
     var shopKey = VENUE[opts.shop] ? opts.shop : 'heum';
     var lang = LANGS.indexOf(opts.lang) >= 0 ? opts.lang : 'en';
+    /* /book 모달에 인라인으로 마운트될 때는 부모 문서의 lang 을 건드리지 않는다. */
+    var standalone = opts.standalone !== false;
     var venue = VENUE[shopKey];
     var scene = SCENE[shopKey];
     var step = clamp(parseInt(opts.step, 10) || 0, 0, venue.steps.length - 1);
@@ -997,6 +999,11 @@
       if (hint && state.step > 0) hint.style.opacity = '0';
       canvas.setAttribute('aria-label', st.t[lang] + ' — ' + st.b[lang].replace(/<[^>]+>/g, ''));
       postToParent('step', { step: state.step + 1, total: n, shop: shopKey, lang: lang });
+      /* 인라인 마운트용 콜백 — 단계가 실제로 바뀐 때만 알린다(언어 전환은 제외). */
+      if (typeof opts.onStep === 'function' && lastSent !== state.step) {
+        lastSent = state.step;
+        try { opts.onStep({ step: state.step + 1, total: n, shop: shopKey, lang: lang }); } catch (e) {}
+      }
     }
 
     function renderLang() {
@@ -1012,6 +1019,7 @@
     }
 
     var state = { step: step };
+    var lastSent = -1;
 
     function go(i) {
       var next = clamp(i, 0, venue.steps.length - 1);
@@ -1028,7 +1036,7 @@
       b.textContent = L === 'en' ? 'EN' : L === 'ja' ? '日本語' : L === 'zh-Hant' ? '繁體' : '简体';
       b.addEventListener('click', function () {
         lang = L;
-        document.documentElement.setAttribute('lang', L);
+        if (standalone) document.documentElement.setAttribute('lang', L);
         renderLang();
       });
       langsBox.appendChild(b);
