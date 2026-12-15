@@ -953,6 +953,24 @@ body.lite-mode{ padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
   border-radius:9px; background:#FDFCFA; font-family:inherit; font-size:11.5px; font-weight:700; color:var(--ink2); cursor:pointer; white-space:nowrap }
 .qs-other.is-on{ border-style:solid; border-color:var(--sage); color:var(--sage-ink); background:var(--sage-soft) }
 </style>
+<style id="kpb-v23-1215">
+/* ===== 2026-12-15 v2.3 — ① own(내가 찾은 매장) 자체 예약금 안내 1줄 ② 결제수단 배지(Visa·Mastercard·PayPal) =====
+   ① 결제 구조는 그대로: 요청 $0 → 확정 후 대행료. 매장이 자체 선입금을 요구하는 경우만 실비를 사전 안내한다는 한 줄.
+   ② PayPal 카드 결제가 Visa·Mastercard를 받는다는 사실만 배지로 가볍게 알린다(Apple Pay·Stripe 문구 없음). */
+.own-dep{margin:0 0 4px;padding:10px 12px;border:1px solid #E7E0CF;border-radius:11px;background:#FDFBF4;
+  font-size:12px;line-height:1.55;color:var(--ink2);font-weight:600;letter-spacing:-.01em}
+.paymethods{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:10px 0 0}
+.paymethods .pm-lbl{margin-right:1px;font-size:11.5px;font-weight:700;color:var(--faint)}
+.paymethods .pm-b{padding:3px 8px;border:1px solid #E6E1D4;border-radius:999px;background:#fff;
+  font-size:11px;font-weight:800;letter-spacing:.01em;color:#4A4740;white-space:nowrap}
+@media (max-width:420px){
+  .own-dep{font-size:11.5px;padding:9px 11px;line-height:1.5}
+  /* 라벨은 한 줄 차지, 배지 3개는 아래 한 줄 — EN 라벨이 길어도 2줄로 흘러내리지 않는다. */
+  .paymethods{gap:5px;margin-top:9px}
+  .paymethods .pm-lbl{flex:0 0 100%;text-align:center;margin:0 0 1px;font-size:11px}
+  .paymethods .pm-b{font-size:10.5px;padding:3px 7px}
+}
+</style>
 </head>
 <body>
 
@@ -1155,6 +1173,8 @@ body.lite-mode{ padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
         </div>
 
         <div id="ownFields">
+          <!-- 2026-12-15 v2.3 — 매장 자체 예약금(선입금) 안내 1줄. own 을 고른 화면에서만 보인다(4개 국어). -->
+          <p class="own-dep" data-i18n="own_dep_note">Some shops ask for their own deposit up front. We tell you the exact amount before you pay — and if a shop asks for none, you pay only our booking fee.</p>
           <div class="field">
             <label class="f" for="f-salon"><span data-i18n="f_salon">Salon or spa name</span></label>
             <input id="f-salon" name="salon" type="text" placeholder="e.g. Salon de Seoul, Cheongdam">
@@ -1436,6 +1456,10 @@ body.lite-mode{ padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
       </div>
 
       <p class="fee-note" id="feeNote" data-i18n="pay_fee_note">Fee after we confirm; treatment paid at the salon.</p>
+      <!-- 2026-12-15 v2.3 — 결제수단 배지(Apple Pay 제외) -->
+      <div class="paymethods" aria-label="Payment methods">
+        <span class="pm-lbl" data-i18n="pm_lead">Pay after a time is confirmed</span><span class="pm-b">Visa</span><span class="pm-b">Mastercard</span><span class="pm-b">PayPal</span>
+      </div>
       <p class="pay-alt zh-only" hidden data-i18n="pay_alt_zh">除 PayPal・海外信用卡外，也可要求支付寶・微信支付（時段確認後，我們會透過微信或 email 提供專用收款 QR）。</p>
 
       <p class="lite-price" id="litePrice" data-i18n="lite_price">Today $0 · after we confirm $42.90 ($4.90 booking fee + ₩50,000 deposit, deducted at the spa)</p>
@@ -1523,6 +1547,10 @@ body.lite-mode{ padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
       </div>
 
       <p class="fee-note" id="plFeeNote" data-i18n="pay_fee_note">Fee after we confirm; treatment paid at the salon.</p>
+      <!-- 2026-12-15 v2.3 — 결제수단 배지(Apple Pay 제외) -->
+      <div class="paymethods" aria-label="Payment methods">
+        <span class="pm-b">Visa</span><span class="pm-b">Mastercard</span><span class="pm-b">PayPal</span>
+      </div>
 
       <!-- in-app browser (Instagram / TikTok): payments break inside the webview -->
       <div class="inapp-note" id="inappNote" hidden role="note">
@@ -1743,7 +1771,7 @@ const I18N = {
     refund_sub: "We only ask for the booking fee after one of your times is confirmed. If none of them work, the request simply closes and nothing is charged.",
     pay_fee_note: "The booking fee is charged only after we confirm your time. The treatment is paid at the salon’s listed price when you visit — we never add to it.",
     pay_card:"Pay $9.90 with card",
-    methods:"Card, Apple Pay or PayPal. No PayPal account needed.",
+    methods:"Card (Visa, Mastercard) or PayPal. No PayPal account needed.",
     flow1: "Send the request — free", flow2: "We call the shop in Korean and confirm a time", flow3: "Pay the booking fee, get the English voucher",
     preview_note: "Nothing is charged when you send the request. The booking fee (shown above) is charged only after a time is confirmed and is refunded in full if the venue cancels.",
     pp_title: "Pay — PayPal or card",
@@ -1800,7 +1828,7 @@ const I18N = {
     m_title:"Checkout opens here",
     m_body: "In the live version the payment link opens on this page once your time is confirmed — no second form.",
     m_fee:"Booking fee", m_method:"Payment method", m_match:"Matched by", m_refund:"If no time works",
-    m_refund_val:"100% refund", m_card:"Card / Apple Pay", m_back:"Back to the form", m_demo:"Continue (preview)",
+    m_refund_val:"100% refund", m_card:"Visa / Mastercard", m_back:"Back to the form", m_demo:"Continue (preview)",
     m_done_title: "Request ready — nothing charged",
     m_done_body: "In the live version your request would now be with us, with nothing charged. We confirm in the order requests arrive and send a payment link.",
     m_close:"Close preview",
@@ -1886,7 +1914,7 @@ const I18N = {
     refund_sub: "日時が確定してから予約代行料をご案内します。いずれも不可の場合はリクエストを終了し、請求は発生しません。",
     pay_fee_note: "予約代行料は日時が確定した後にのみ請求されます。施術代は来店時に店舗の表示価格をお支払いください。上乗せはありません。",
     pay_card:"カードで $9.90 を支払う",
-    methods:"カード・Apple Pay・PayPal。PayPalアカウントは不要です。",
+    methods:"Card (Visa, Mastercard) or PayPal. No PayPal account needed.",
     flow1: "リクエストを送る（無料）", flow2: "韓国語で店舗に電話し日時を確認", flow3: "予約代行料を支払い、英語のバウチャーを受取",
     preview_note: "リクエスト送信時に請求はありません。予約代行料（上記）は日時確定後にのみ請求され、店舗都合でキャンセルになった場合は全額返金します。",
     pp_title: "お支払い — PayPal またはカード",
@@ -1943,7 +1971,7 @@ const I18N = {
     m_title:"ここで決済画面が開きます",
     m_body: "本番では、日時が確定した時点でこの場所にお支払いリンクが開きます。別フォームはありません。",
     m_fee:"予約代行料", m_method:"お支払い方法", m_match:"照合メール", m_refund:"全滅の場合",
-    m_refund_val:"全額返金", m_card:"カード / Apple Pay", m_back:"入力に戻る", m_demo:"続ける（プレビュー）",
+    m_refund_val:"全額返金", m_card:"Visa / Mastercard", m_back:"入力に戻る", m_demo:"続ける（プレビュー）",
     m_done_title: "リクエスト準備完了 — 請求なし",
     m_done_body: "本番では、この時点でご依頼が届き、請求は発生しません。受付順に確定し、お支払いリンクをお送りします。",
     m_close:"プレビューを閉じる",
@@ -2029,7 +2057,7 @@ const I18N = {
     refund_sub: "時段確認後才會請您支付代辦費；皆無法安排時，需求直接結束，不會扣款。",
     pay_fee_note: "預約代辦費在時段確認後才會收取。療程費於到店時依店家標價支付，我們不會加價。",
     pay_card:"以信用卡支付 $9.90",
-    methods:"信用卡、Apple Pay 或 PayPal，無需 PayPal 帳號。",
+    methods:"信用卡（Visa、Mastercard）或 PayPal，無需 PayPal 帳號。",
     flow1: "送出需求（免費）", flow2: "我們以韓語致電店家並確認時段", flow3: "支付預約代辦費，取得英文憑證",
     preview_note: "送出需求時不會扣款。預約代辦費（如上）在時段確認後才收取，若店家取消則全額退還。",
     pp_title: "付款 — PayPal 或信用卡",
@@ -2086,7 +2114,7 @@ const I18N = {
     m_title:"付款頁面在此開啟",
     m_body: "正式版本會在時段確認後於此開啟付款連結，不需再填其他表單。",
     m_fee:"預約代辦費", m_method:"付款方式", m_match:"核對信箱", m_refund:"皆無法安排時",
-    m_refund_val:"全額退還", m_card:"信用卡 / Apple Pay", m_back:"回到表單", m_demo:"繼續（預覽）",
+    m_refund_val:"全額退還", m_card:"Visa / Mastercard", m_back:"回到表單", m_demo:"繼續（預覽）",
     m_done_title: "需求就緒 — 未扣款",
     m_done_body: "正式版本此時已收到您的需求，且不會扣款。我們依受理順序確認後寄出付款連結。",
     m_close:"關閉預覽",
@@ -2172,7 +2200,7 @@ const I18N = {
     refund_sub: "时段确认后才会请您支付代办费；均无法安排时，需求直接结束，不会扣款。",
     pay_fee_note: "预约代办费在时段确认后才会收取。项目费于到店时按店家标价支付，我们不会加价。",
     pay_card:"用银行卡支付 $9.90",
-    methods:"银行卡、Apple Pay 或 PayPal，无需 PayPal 账户。",
+    methods:"银行卡（Visa、Mastercard）或 PayPal，无需 PayPal 账户。",
     flow1: "提交需求（免费）", flow2: "我们用韩语致电店家并确认时段", flow3: "支付预约代办费，取得英文凭证",
     preview_note: "提交需求时不会扣款。预约代办费（如上）在时段确认后才收取，若店家取消则全额退款。",
     pp_title: "付款 — PayPal 或信用卡",
@@ -2229,7 +2257,7 @@ const I18N = {
     m_title:"支付页面在此打开",
     m_body: "正式版本会在时段确认后于此处打开付款链接，无需再填其他表单。",
     m_fee:"预约代办费", m_method:"支付方式", m_match:"核对邮箱", m_refund:"均无法安排时",
-    m_refund_val:"全额退款", m_card:"银行卡 / Apple Pay", m_back:"回到表单", m_demo:"继续（预览）",
+    m_refund_val:"全额退款", m_card:"Visa / Mastercard", m_back:"回到表单", m_demo:"继续（预览）",
     m_done_title: "需求就绪 — 未扣款",
     m_done_body: "正式版本此时已收到您的需求，且不会扣款。我们按受理顺序确认后发送付款链接。",
     m_close:"关闭预览",
@@ -3089,7 +3117,7 @@ const I18N_V3_1212 = {
     trust_org: "<b>K-Pass Beauty</b> 是由韓國首爾立案登記的 <b>FUKU Market</b>（營業登記號 662-38-01061）經營的代訂服務台，並非沙龍本身。",
     trust_money: "<b>今日 $0。</b>送出需求完全免費。預約手續費只在其中一個時段確認後才收取；若所有時段都無法確認，<b>完全不會收費</b>。",
     trust_cancel: "<b>最晚於前一天取消</b>，預約手續費全額退還。Spa Heum 的 ₩50,000 訂金同樣適用前一天取消全額退還。",
-    trust_contact_h: "每天 09:00–22:00 KST 真人在線。",
+    trust_contact_h: "每天 09:00–22:00 KST 真人線上為您服務。",
     trust_reviews: "<b>關於評論。</b>我們不刊登造假評論，也不購買評分。本站所有評分皆為各店自家的 Google 或 Naver 評分，並標明出自該頁面。"
   },
   "zh-Hans": {
@@ -3687,6 +3715,30 @@ const I18N_V21_1214 = {
 Object.keys(I18N_V21_1214).forEach(function (code) {
   if (!I18N[code]) return;
   Object.keys(I18N_V21_1214[code]).forEach(function (k) { I18N[code][k] = I18N_V21_1214[code][k]; });
+});
+
+/* 2026-12-15 v2.3 — own(매장 자체 예약금) 안내 1줄 + 결제수단 배지 라벨. 4개 국어 동시 반영. */
+const I18N_V23_1215 = {
+  en: {
+    own_dep_note: "Some shops ask for their own deposit up front. We tell you the exact amount before you pay — and if a shop asks for none, you pay only our booking fee.",
+    pm_lead: "Pay after a time is confirmed"
+  },
+  ja: {
+    own_dep_note: "店舗が独自の予約金（前払い）を求める場合は、お支払い前に実際の金額をお伝えします。予約金が不要な店舗は、予約代行料のみです。",
+    pm_lead: "確定後にお支払い"
+  },
+  "zh-Hant": {
+    own_dep_note: "店家若要求先付自家訂金，我們會在付款前告知實際金額；店家不收訂金時，只收預約代辦費。",
+    pm_lead: "時段確認後付款"
+  },
+  "zh-Hans": {
+    own_dep_note: "店家若要求先付自家订金，我们会在付款前告知实际金额；店家不收订金时，只收预约代办费。",
+    pm_lead: "时段确认后付款"
+  }
+};
+Object.keys(I18N_V23_1215).forEach(function (code) {
+  if (!I18N[code]) return;
+  Object.keys(I18N_V23_1215[code]).forEach(function (k) { I18N[code][k] = I18N_V23_1215[code][k]; });
 });
 
 
