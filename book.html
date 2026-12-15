@@ -957,6 +957,8 @@ body.lite-mode{ padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
 /* ===== 2026-12-15 v2.3 — ① own(내가 찾은 매장) 자체 예약금 안내 1줄 ② 결제수단 배지(Visa·Mastercard·PayPal) =====
    ① 결제 구조는 그대로: 요청 $0 → 확정 후 대행료. 매장이 자체 선입금을 요구하는 경우만 실비를 사전 안내한다는 한 줄.
    ② PayPal 카드 결제가 Visa·Mastercard를 받는다는 사실만 배지로 가볍게 알린다(Apple Pay·Stripe 문구 없음). */
+.own-cat{margin:0 0 8px;font-size:11.5px;line-height:1.5;color:var(--sub);font-weight:600;letter-spacing:-.01em}
+.own-cat b{color:var(--ink2);font-weight:800}
 .own-dep{margin:0 0 4px;padding:10px 12px;border:1px solid #E7E0CF;border-radius:11px;background:#FDFBF4;
   font-size:12px;line-height:1.55;color:var(--ink2);font-weight:600;letter-spacing:-.01em}
 .paymethods{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:10px 0 0}
@@ -1174,6 +1176,8 @@ body.lite-mode{ padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
 
         <div id="ownFields">
           <!-- 2026-12-15 v2.3 — 매장 자체 예약금(선입금) 안내 1줄. own 을 고른 화면에서만 보인다(4개 국어). -->
+          <!-- 2026-12-15 (승인 #120539) — 자유 링크(own)는 비의료 뷰티·웰니스 전용. 의료기관 대행 리스크 차단 1줄. -->
+          <p class="own-cat" data-i18n="own_cat_note">Hair, spa, aesthetic, nail &amp; personal colour only — medical clinics (dermatology, plastic surgery) are excluded.</p>
           <p class="own-dep" data-i18n="own_dep_note">Some shops ask for their own deposit up front. We tell you the exact amount before you pay — and if a shop asks for none, you pay only our booking fee.</p>
           <div class="field">
             <label class="f" for="f-salon"><span data-i18n="f_salon">Salon or spa name</span></label>
@@ -1425,7 +1429,7 @@ body.lite-mode{ padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
         <div class="price">
           <div class="amount"><span id="priceAmount">$0.00</span><small data-i18n="due_today">due today</small></div>
           <div class="price-meta">
-            <span class="note" id="priceNote" data-i18n="price_note_after">$9.90 after confirmation · $4.90 at Spa Heum &amp; MY SPRING</span>
+            <span class="note" id="priceNote" data-i18n="price_note_after">$9.90 after confirmation · $4.90 at Spa Heum, MY SPRING, Re &amp; Aesthetic &amp; Swany</span>
             <span class="regular" id="priceRegular" hidden></span>
           </div>
         </div>
@@ -2517,7 +2521,7 @@ const I18N_V14 = {
   en: {
     price_note_open: "{total} after confirmation (50% off $9.90)",
     price_note_heum: "{total} after confirmation (fee {fee} + deposit {dep})",
-    price_note_after: "{total} after confirmation · $4.90 at Spa Heum & MY SPRING",
+    price_note_after: "{total} after confirmation · $4.90 at Spa Heum, MY SPRING, Re & Aesthetic & Swany",
     dep_title: "Spa Heum deposit: ₩50,000",
     heum_window: "Spa Heum: weekdays, 12:00–17:00 start (17:00 = start).",
     lead: "Free to send. Pay after we confirm.",
@@ -2573,7 +2577,7 @@ const I18N_V14 = {
   ja: {
     price_note_open: "{total}（確定後・通常 $9.90 の50%オフ）",
     price_note_heum: "{total}（確定後・代行料 {fee}＋予約金 {dep}）",
-    price_note_after: "{total}（確定後）・Spa Heum・MY SPRING は $4.90",
+    price_note_after: "{total}（確定後）・Spa Heum・MY SPRING・Re & Aesthetic・Swany は $4.90",
     dep_title: "Spa Heum 予約金：₩50,000",
     heum_window: "Spa Heum：平日 12:00〜17:00 開始（17:00 は開始枠）。",
     lead: "送信は無料。確定後に支払います。",
@@ -2629,7 +2633,7 @@ const I18N_V14 = {
   "zh-Hant": {
     price_note_open: "{total}（確認後・原價 $9.90 五折）",
     price_note_heum: "{total}（確認後・代辦費 {fee}＋訂金 {dep}）",
-    price_note_after: "{total}（確認後）・Spa Heum・MY SPRING 為 $4.90",
+    price_note_after: "{total}（確認後）・Spa Heum・MY SPRING・Re & Aesthetic・Swany 為 $4.90",
     dep_title: "Spa Heum 訂金：₩50,000",
     heum_window: "Spa Heum：僅平日 12:00–17:00 開始（17:00 為開始，非最後入場）。",
     lead: "送出免費。確認後才付款。",
@@ -2685,7 +2689,7 @@ const I18N_V14 = {
   "zh-Hans": {
     price_note_open: "{total}（确认后・原价 $9.90 五折）",
     price_note_heum: "{total}（确认后・代办费 {fee}＋定金 {dep}）",
-    price_note_after: "{total}（确认后）・Spa Heum・MY SPRING 为 $4.90",
+    price_note_after: "{total}（确认后）・Spa Heum・MY SPRING・Re & Aesthetic・Swany 为 $4.90",
     dep_title: "Spa Heum 定金：₩50,000",
     heum_window: "Spa Heum：仅平日 12:00–17:00 开始（17:00 为开始，非最后入场）。",
     lead: "提交免费。确认后付款。",
@@ -3735,6 +3739,33 @@ const I18N_V23_1215 = {
 Object.keys(I18N_V23_1215).forEach(function (code) {
   if (!I18N[code]) return;
   Object.keys(I18N_V23_1215[code]).forEach(function (k) { I18N[code][k] = I18N_V23_1215[code][k]; });
+});
+
+/* 2026-12-15 (승인 #120539) — own 영역 2줄.
+   · own_cat_note: 자유 링크는 비의료 뷰티·웰니스 전용(피부과·성형외과 등 의료기관 제외).
+   · own_dep_note: 매장 자체 예약금의 실제 이탈 지점(Naver Pay 결제 불가 · 한국 계좌 선입금)을 덧붙인다.
+     금액 규칙(요청 $0 · 제휴 $4.90 · 비제휴 $9.90)과 결제수단(카드/PayPal)은 변경 없음. */
+const I18N_V24_1215 = {
+  en: {
+    own_cat_note: "Hair, spa, aesthetic, nail & personal colour only — medical clinics (dermatology, plastic surgery) are excluded.",
+    own_dep_note: "Some shops ask for their own deposit up front, and many take it only by Korean bank transfer or Naver Pay (NPay), which a card issued abroad cannot pay. We tell you the exact amount before you pay — and if a shop asks for none, you pay only our booking fee."
+  },
+  ja: {
+    own_cat_note: "※美容室・スパ・エステ・ネイル・パーソナルカラー専用（美容クリニック・皮膚科医院など医療機関は対象外）",
+    own_dep_note: "店舗が独自の予約金（前払い）を求める場合があり、その多くは韓国口座への振込かNaver Pay（NPay）のみで、海外発行カードでは支払えません。お支払い前に実際の金額をお伝えし、予約金が不要な店舗は予約代行料のみです。"
+  },
+  "zh-Hant": {
+    own_cat_note: "※僅限美髮、SPA、皮膚管理、美甲與個人色彩鑑定（不含醫美診所、皮膚科醫院等醫療機構）",
+    own_dep_note: "店家若要求先付自家訂金，多數只收韓國帳戶轉帳或 Naver Pay（NPay），海外發行的信用卡無法支付。我們會在付款前告知實際金額；店家不收訂金時，只收預約代辦費。"
+  },
+  "zh-Hans": {
+    own_cat_note: "※仅限美发、SPA、皮肤管理、美甲与个人色彩鉴定（不含医美诊所、皮肤科医院等医疗机构）",
+    own_dep_note: "店家若要求先付自家订金，多数只收韩国账户转账或 Naver Pay（NPay），海外发行的信用卡无法支付。我们会在付款前告知实际金额；店家不收订金时，只收预约代办费。"
+  }
+};
+Object.keys(I18N_V24_1215).forEach(function (code) {
+  if (!I18N[code]) return;
+  Object.keys(I18N_V24_1215[code]).forEach(function (k) { I18N[code][k] = I18N_V24_1215[code][k]; });
 });
 
 
