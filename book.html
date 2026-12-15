@@ -5923,9 +5923,15 @@ function syncShopOffer() {
   if (!depCell || !offerCell) return;
   /* 현스칼프·네일옐루는 오픈특가 대상이 아니다 — 상단 수수료 칸을 정가($9.90)로 되돌린다(2026-12-12). */
   const standardFee = (key === "hyun" || key === "nail" || key === "blossom");
-  if ($("ptFeeV")) $("ptFeeV").textContent = standardFee ? "$9.90" : t("pt_fee_v");
-  if ($("ptFeeWas")) $("ptFeeWas").hidden = standardFee;
-  if ($("ptOff50")) $("ptOff50").hidden = standardFee;
+  /* 2026-12-15 — 매장이 아직 정해지지 않은 화면(own·reco)에서는 특가가 어느 매장에나 적용되는 것처럼
+     보이지 않게 "from $4.90" 으로 적는다(승인 카드의 '전매장 $4.90 문구 금지'). */
+  const feePending = !key;
+  if ($("ptFeeV")) {
+    $("ptFeeV").textContent = standardFee ? "$9.90"
+      : feePending ? tf("fee_from", { fee: usd(OPEN_FEE_USD) }) : t("pt_fee_v");
+  }
+  if ($("ptFeeWas")) $("ptFeeWas").hidden = standardFee || feePending;
+  if ($("ptOff50")) $("ptOff50").hidden = standardFee || feePending;
   if (!key || key === "heum") { depCell.hidden = false; offerCell.hidden = true; return; }
   depCell.hidden = true; offerCell.hidden = false;
   if (key === "reen") {
