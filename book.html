@@ -2863,11 +2863,10 @@ const I18N_V2 = {
     sh_nail_hours:"Mon–Sat 11:00–21:00 · closed Sun · slots 11:00, 12:45, 15:10, 17:00, 19:00",
     sh_nail_lang:"Korean call handled for you · the shop replies on KakaoTalk, usually within an hour",
     sh_nail_price:"Hand art ₩88,000 · feet ₩83,000",
-    sh_nail_offer:"A ₩20,000 deposit is collected with your booking and settled to the shop; the rest is paid there. The <b>$9.90</b> booking fee is charged only after we confirm a time.",
+    sh_nail_offer:"Only the <b>$9.90</b> booking fee is charged, and only once we confirm a time — no deposit is collected in advance. The nail art is paid at the shop on the day.",
     sh_rate_naver:"Shop’s Naver rating · {n} Naver reviews",
     pt_offer_shop_where:"Deposit",
     pt_offer_none:"None",
-    pt_offer_20k:"₩20,000",
     pt_offer_shop_pay:"Course paid at the shop · fee only after we confirm",
     st1:"Course & time", st2:"Contact & pay",
     slot3_add:"+ Add a 3rd time (optional)",
@@ -2925,11 +2924,10 @@ const I18N_V2 = {
     sh_nail_hours:"月〜土 11:00–21:00 · 日曜定休 · 枠 11:00／12:45／15:10／17:00／19:00",
     sh_nail_lang:"韓国語の電話はこちらで · 店はカカオトークで通常1時間以内に返信します",
     sh_nail_price:"ハンドアート ₩88,000 · フット ₩83,000",
-    sh_nail_offer:"予約時に₩20,000の予約金を預かり店へ精算し、残りは店頭でお支払い。<b>$9.90</b> の予約代行料は日時が確定してからのみ発生します。",
+    sh_nail_offer:"お支払いは日時確定後の<b>$9.90</b>の予約代行料のみ。事前の予約金はいただきません。施術代は当日店頭でお支払いください。",
     sh_rate_naver:"店の Naver 評価 · クチコミ{n}件",
     pt_offer_shop_where:"予約金",
     pt_offer_none:"なし",
-    pt_offer_20k:"₩20,000",
     pt_offer_shop_pay:"施術代は店頭払い · 手数料は確定後のみ",
     st1:"コースと日時", st2:"連絡先と支払い",
     slot3_add:"＋ 第3希望を追加（任意）",
@@ -2987,11 +2985,10 @@ const I18N_V2 = {
     sh_nail_hours:"週一至週六 11:00–21:00 · 週日公休 · 時段 11:00／12:45／15:10／17:00／19:00",
     sh_nail_lang:"韓文電話由我們代打 · 店家通常一小時內以 KakaoTalk 回覆",
     sh_nail_price:"手部藝術 ₩88,000 · 足部 ₩83,000",
-    sh_nail_offer:"預約時收取 ₩20,000 訂金並結算給店家，其餘於店內支付；<b>$9.90</b> 代訂費在時段確認後才收取。",
+    sh_nail_offer:"僅收取時段確認後的 <b>$9.90</b> 代辦費，事前不收訂金；美甲費用當天在店內支付。",
     sh_rate_naver:"店家的 Naver 評分 · {n} 則評論",
     pt_offer_shop_where:"訂金",
     pt_offer_none:"無",
-    pt_offer_20k:"₩20,000",
     pt_offer_shop_pay:"療程費店內支付 · 代訂費確認後才收",
     st1:"課程與時間", st2:"聯絡與付款",
     slot3_add:"＋ 新增第 3 個時段（選填）",
@@ -3049,11 +3046,10 @@ const I18N_V2 = {
     sh_nail_hours:"周一至周六 11:00–21:00 · 周日公休 · 时段 11:00／12:45／15:10／17:00／19:00",
     sh_nail_lang:"韩文电话由我们代打 · 店家通常一小时内用 KakaoTalk 回复",
     sh_nail_price:"手部艺术 ₩88,000 · 足部 ₩83,000",
-    sh_nail_offer:"预约时收取 ₩20,000 订金并结算给店家，其余于店内支付；<b>$9.90</b> 代订费在时段确认后才收取。",
+    sh_nail_offer:"仅收取时段确认后的 <b>$9.90</b> 代办费，事前不收订金；美甲费用当天在店内支付。",
     sh_rate_naver:"店家的 Naver 评分 · {n} 条评论",
     pt_offer_shop_where:"订金",
     pt_offer_none:"无",
-    pt_offer_20k:"₩20,000",
     pt_offer_shop_pay:"疗程费店内支付 · 代订费确认后才收",
     st1:"课程与时间", st2:"联系与付款",
     slot3_add:"＋ 新增第 3 个时段（选填）",
@@ -3751,6 +3747,11 @@ const $ = (id)=>document.getElementById(id);
 const t = (k)=> (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k;
 const tf = (k, vars)=>{ let s = t(k); if(vars){ Object.keys(vars).forEach(function(x){ s = s.split("{"+x+"}").join(vars[x]); }); } return s; };
 
+/* 2026-12-15 — 프로토타입 키 방어. `?shop=toString`·`?shop=constructor`·`?shop=__proto__` 가 들어오면
+   obj[k] 가 객체의 프로토타입 멤버(함수·Object.prototype)를 돌려줘 shop-mode·SHOPS 조회가 TypeError 로 깨졌다.
+   매장 키를 사전(dictionary)에서 찾는 곳은 전부 이 hasOwn 을 거친다. */
+const hasOwn = (obj, key)=> !!obj && Object.prototype.hasOwnProperty.call(obj, key);
+
 /* ---------------- money (2026-12-08) ----------------
    일반 매장 $9.90 · 스파 헤움 $9.90 + 예약금 $38.00(₩50,000).
    5만 원 환산: ₩50,000 ÷ 1,312.8원/$ = $38.09 → $38.00 고정(12/05 예약금 PayPal 링크와 동일).
@@ -3942,6 +3943,8 @@ function reenPctFor(date, time, party, course){
   if(mins < 13*60 || mins > 17*60) return 0;
   return (course.max >= 90 || Number(party) >= 2) ? 20 : 10;
 }
+/* 2026-12-15 — 정가는 1인 코스가 × 인원(party). 서버 reenPlan() 과 같은 식(2인 = 코스 2개).
+   서버 v1.4.3 이전에는 1인 가격에 20% 할인만 걸어 2인 예약금이 1인보다 적어지는 역전이 있었다. */
 function reenPlanClient(){
   const sel = $("f-course");
   const course = sel ? REEN_BY_CODE[sel.value] : null;
@@ -3949,10 +3952,11 @@ function reenPlanClient(){
   const date = $("f-d1").value, time = $("f-t1").value;
   const party = Number($("f-party").value) || 1;
   const pct = reenPctFor(date, time, party, course);
-  const price = course.krw;
+  const unit = course.krw;
+  const price = unit * party;
   const disc = Math.round(price * (100 - pct) / 100);
   const dep = Math.round(disc / 10);
-  return { course: course, pct: pct, price: price, disc: disc, dep: dep, depUsd: krwToUsd(dep), bal: disc - dep };
+  return { course: course, party: party, unit: unit, pct: pct, price: price, disc: disc, dep: dep, depUsd: krwToUsd(dep), bal: disc - dep };
 }
 
 /* 중화권 화면에서는 리엔 카드를 숨긴다(매장 요청). 다른 매장 카드는 그대로. */
@@ -3995,11 +3999,13 @@ function renderReenQuote(){
   if(!p){ box.hidden = true; return; }
   box.hidden = false;
   const rows = [];
+  /* 2인 이상은 정가가 인원수만큼 늘어난다 — 왜 두 배인지 한눈에 보이게 단가×인원을 같이 적는다(2026-12-15). */
+  const unitNote = p.party > 1 ? " <span class=\"muted\">(" + won(p.unit) + " × " + p.party + ")</span>" : "";
   rows.push("<b>" + p.course.code + " · " + p.course.name + "</b> <span class=\"muted\">" + reenDurationText(p.course) + "</span>");
   if(p.pct > 0){
-    rows.push(t("reen_list") + " <s>" + won(p.price) + "</s> → <b>" + won(p.disc) + "</b> <em>" + tf("reen_off", {pct: p.pct}) + "</em> <span class=\"muted\">(≈$" + Number(krwToUsd(p.disc)).toFixed(2) + ")</span>");
+    rows.push(t("reen_list") + " <s>" + won(p.price) + "</s> → <b>" + won(p.disc) + "</b> <em>" + tf("reen_off", {pct: p.pct}) + "</em> <span class=\"muted\">(≈$" + Number(krwToUsd(p.disc)).toFixed(2) + ")</span>" + unitNote);
   } else {
-    rows.push(t("reen_list") + " <b>" + won(p.price) + "</b> <span class=\"muted\">(≈$" + Number(krwToUsd(p.price)).toFixed(2) + ")</span>");
+    rows.push(t("reen_list") + " <b>" + won(p.price) + "</b> <span class=\"muted\">(≈$" + Number(krwToUsd(p.price)).toFixed(2) + ")</span>" + unitNote);
   }
   rows.push(t("reen_dep") + " <b>" + won(p.dep) + "</b> <span class=\"muted\">(≈$" + Number(p.depUsd).toFixed(2) + ")</span> · " + t("reen_bal") + " <b>" + won(p.bal) + "</b>");
   if(p.pct === 0) rows.push("<span class=\"muted\">" + t("reen_nodisc") + "</span>");
@@ -4063,9 +4069,12 @@ function swanyPlanClient(){
   const sel = $("f-scourse");
   const course = sel ? SWANY_BY_CODE[sel.value] : null;
   if(!course) return null;
-  const price = course.krw;
+  /* 2026-12-15 — 정가·예약금(10%) 모두 1인 코스가 × 인원(party). 서버 swanyPlan() 과 같은 식. */
+  const party = Number($("f-party").value) || 1;
+  const unit = course.krw;
+  const price = unit * party;
   const dep = Math.round(price * SWANY_DEP_RATE);
-  return { course: course, price: price, dep: dep, depUsd: krwToUsd(dep), bal: price - dep };
+  return { course: course, party: party, unit: unit, price: price, dep: dep, depUsd: krwToUsd(dep), bal: price - dep };
 }
 
 /* 매장 블록 표시/숨김 + 코스 기본값 + 금액 안내 */
@@ -4100,8 +4109,9 @@ function renderSwanyQuote(){
   if(!p){ box.hidden = true; return; }
   box.hidden = false;
   const rows = [];
+  const unitNote = p.party > 1 ? " <span class=\"muted\">(" + won(p.unit) + " × " + p.party + ")</span>" : "";
   rows.push("<b>" + p.course.code + " · " + p.course.name + "</b> <span class=\"muted\">" + reenDurationText(p.course) + "</span>");
-  rows.push(t("swany_list") + " <b>" + won(p.price) + "</b> <span class=\"muted\">(≈$" + Number(krwToUsd(p.price)).toFixed(2) + ")</span>");
+  rows.push(t("swany_list") + " <b>" + won(p.price) + "</b> <span class=\"muted\">(≈$" + Number(krwToUsd(p.price)).toFixed(2) + ")</span>" + unitNote);
   rows.push(t("swany_dep") + " <b>" + won(p.dep) + "</b> <span class=\"muted\">(≈$" + Number(p.depUsd).toFixed(2) + ")</span> · " + t("swany_bal") + " <b>" + won(p.bal) + "</b>");
   box.innerHTML = rows.join("<br>");
 }
@@ -4547,7 +4557,7 @@ try{
       "re-and-aesthetic":"reen", "리엔에스테틱":"reen", "리엔 에스테틱":"reen", "리엔":"reen",
       "swany":"swany", "swany esthetic":"swany", "swany esthetic, myeongdong":"swany",
       "스와니":"swany", "스와니 에스테틱":"swany", "스와니에스테틱":"swany" };
-    var preVenue = PRE_SHOP_VENUE[preShop.toLowerCase().replace(/\s+/g, " ").trim()] || "";
+    var preVenue = (function(){ var k = preShop.toLowerCase().replace(/\s+/g, " ").trim(); return hasOwn(PRE_SHOP_VENUE, k) ? PRE_SHOP_VENUE[k] : ""; })();
     var preRadio = preVenue ? document.querySelector('input[name="venue"][value="' + preVenue + '"]') : null;
     if(preRadio){
       preRadio.checked = true;
@@ -5709,7 +5719,7 @@ const SHOP_KEY = (function () {
     var s = (params.get("shop") || "").toLowerCase().replace(/\s+/g, " ").trim();
     /* ?shop= 이 없으면 이 탭에서 마지막으로 고른 매장을 쓴다(2026-12-12). URL 이 있으면 URL 우선. */
     if (!s) s = String((entryRead().shop) || "").toLowerCase().replace(/\s+/g, " ").trim();
-    return SHOP_ALIASES[s] || "";
+    return hasOwn(SHOP_ALIASES, s) ? (SHOP_ALIASES[s] || "") : "";
   } catch (e) { return ""; }
 })();
 
@@ -5783,7 +5793,10 @@ function activeShopKey() {
   /* 부팅 프리필 구간에서는 SHOP_KEY 가 아직 초기화 전(TDZ)이다 — 그때는 전용 모드 없음으로 본다.
      (2026-12-12: 이 예외가 프리필 전체를 중단시켜 ?cat= 만으로 들어온 손님의 분야가 비어 있었다.) */
   try { key = SHOP_KEY || ""; } catch (e) { return ""; }
+  /* 2026-12-15 — 프로토타입 키(constructor·__proto__ 등)나 모르는 키는 전용 모드를 켜지 않는다.
+     SHOPS 는 부팅 초 TDZ 일 수 있으므로 try 로 감싼다(그때는 전용 모드 없음). */
   if (!key || PAY_REF) return "";
+  try { if (!hasOwn(SHOPS, key)) return ""; } catch (e) { return ""; }
   if (key === "reen" && (LANG === "zh-Hant" || LANG === "zh-Hans")) return "";
   if (key === "swany" && (LANG === "zh-Hant" || LANG === "zh-Hans")) return "";
   return key;
@@ -5816,7 +5829,8 @@ function applyShopMode() {
     if ($("litePrice")) $("litePrice").innerHTML = t("lite_price_other");
     syncShopOffer(); return;
   }
-  const s = SHOPS[key];
+  const s = hasOwn(SHOPS, key) ? SHOPS[key] : null;
+  if (!s) { head.hidden = true; document.body.classList.remove("shop-mode"); return; }
   head.hidden = false;
   /* P0-1 (2026-12-13) — ?shop=Hyun/Nail 처럼 라디오 카드가 없는 매장 딥링크는
      own + 고정 매장명으로 채워 둔다(카드가 있는 매장은 라디오를 그대로 선택).
@@ -5883,7 +5897,7 @@ function syncShopOffer() {
     $("ptOfferS").textContent = t("pt_offer_swany_s");
   } else if (key === "hyun" || key === "nail") {
     $("ptOfferK").textContent = t("pt_offer_shop_where");
-    $("ptOfferV").textContent = (key === "hyun") ? t("pt_offer_none") : t("pt_offer_20k");
+    $("ptOfferV").textContent = t("pt_offer_none");
     $("ptOfferS").textContent = t("pt_offer_shop_pay");
   } else {
     $("ptOfferK").textContent = t("pt_offer_mybom");
