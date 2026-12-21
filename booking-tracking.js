@@ -19,6 +19,31 @@
     }
   }
 
+  // 2026-12-15 P0-c — GA4 로 결제 참조 토큰(?pay=)을 보내지 않는다.
+  // 2026-12-18 P0-03 — 고객이 입력한 ?shop= 원문(URL·핸들·연락처)도 보내지 않는다.
+  // 분석에는 경로·언어·공식 매장 코드·카테고리·지역·유입 코드(토큰)만 남긴다.
+  // 실제 이동은 link.href 그대로이므로 예약 처리에는 영향이 없다.
+  function reportUrl(href) {
+    try {
+      var u = new URL(href, location.href);
+      var sp = u.searchParams, out = [];
+      var lang = sp.get('lang') || '', venue = sp.get('venue') || '', cat = sp.get('cat') || '',
+          area = sp.get('area') || '', lite = sp.get('lite') || '';
+      if (/^(en|ja|ko|zh|zh-hant|zh-hans|zh-tw|zh-cn|zh-hk)$/i.test(lang)) out.push('lang=' + encodeURIComponent(lang));
+      if (/^(own|reco|heum|mybom|blossom|reen|swany|hyun|nail|unni1|vog2|unni3)$/.test(venue)) out.push('venue=' + encodeURIComponent(venue));
+      if (/^(hair|headspa|scrub|nail|lash|esthetic|personal|wellness|any)$/.test(cat)) out.push('cat=' + encodeURIComponent(cat));
+      if (/^[a-z0-9_-]{1,20}$/i.test(area)) out.push('area=' + encodeURIComponent(area));
+      if (lite === '1') out.push('lite=1');
+      ['ref', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+        var v = sp.get(k) || '';
+        if (/^[A-Za-z0-9._~%-]{1,60}$/.test(v)) out.push(k + '=' + encodeURIComponent(v));
+      });
+      return u.origin + u.pathname + (out.length ? '?' + out.join('&') : '');
+    } catch (error) {
+      return String(href || '').split('?')[0];
+    }
+  }
+
   function carryRef(link) {
     if (!ref) return;
     var url = new URL(link.href, location.href);
@@ -40,7 +65,7 @@
         button_id: link.id || link.getAttribute('data-cta') || 'cta',
         button_label: label,
         link_text: label,
-        link_url: link.href,
+        link_url: reportUrl(link.href),
         transport_type: 'beacon'
       });
     });

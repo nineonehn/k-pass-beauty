@@ -1,0 +1,8 @@
+# kpassbeauty.com — 짧은 바이오 링크 (2026-12-17 배포)
+# 인스타그램 바이오: https://kpassbeauty.com/ig
+# 스레드 바이오:     https://kpassbeauty.com/th
+# 302(임시) — 유입 경로 측정(UTM·ref)을 붙여 /book으로 보낸다.
+/ig https://kpassbeauty.com/book?utm_source=ig_bio&utm_medium=social&ref=ig_bio 302
+/ig/ https://kpassbeauty.com/book?utm_source=ig_bio&utm_medium=social&ref=ig_bio 302
+/th https://kpassbeauty.com/book?utm_source=threads_bio&utm_medium=social&ref=threads_bio 302
+/th/ https://kpassbeauty.com/book?utm_source=threads_bio&utm_medium=social&ref=threads_bio 302

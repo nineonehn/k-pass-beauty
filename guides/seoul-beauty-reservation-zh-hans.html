@@ -28,10 +28,33 @@
 <meta name="twitter:image:alt" content="首尔美发沙龙、头皮SPA、搓澡只收韩语预约。没有韩国号码，电话我们来打，中文确认单送到你手上。">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-75QNHCLDK6"></script>
 <script>
+  /* 2026-12-16 GA4 청정화 — 로컬(localhost·127.0.0.1) 실행에서는 gtag 를 전송하지 않는다. */
+  var __kpbLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
+  function gtag(){ if (!__kpbLocal) dataLayer.push(arguments); }
+  /* 2026-12-18 P0-03 — GA4 에 고객이 입력한 ?shop= 원문(URL·핸들·연락처)을 보내지 않는다.
+     경로·언어·공식 매장 코드·카테고리·지역·유입 코드(토큰)만 남긴다. */
+  function kpbReportUrl(href){
+    try {
+      var u = new URL(href || location.href, location.href);
+      var sp = u.searchParams, out = [];
+      var lang = sp.get("lang") || "", venue = sp.get("venue") || "", cat = sp.get("cat") || "",
+          area = sp.get("area") || "", lite = sp.get("lite") || "";
+      if (/^(en|ja|ko|zh|zh-hant|zh-hans|zh-tw|zh-cn|zh-hk)$/i.test(lang)) out.push("lang=" + encodeURIComponent(lang));
+      if (/^(own|reco|heum|mybom|blossom|reen|swany|hyun|nail|unni1|vog2|unni3)$/.test(venue)) out.push("venue=" + encodeURIComponent(venue));
+      if (/^(hair|headspa|scrub|nail|lash|esthetic|personal|wellness|any)$/.test(cat)) out.push("cat=" + encodeURIComponent(cat));
+      if (/^[a-z0-9_-]{1,20}$/i.test(area)) out.push("area=" + encodeURIComponent(area));
+      if (lite === "1") out.push("lite=1");
+      ["ref","utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){
+        var v = sp.get(k) || "";
+        if (/^[A-Za-z0-9._~%-]{1,60}$/.test(v)) out.push(k + "=" + encodeURIComponent(v));
+      });
+      return u.origin + u.pathname + (out.length ? "?" + out.join("&") : "");
+    } catch (e) { return location.origin + location.pathname; }
+  }
+  window.__kpbReportUrl = kpbReportUrl;
   gtag('js', new Date());
-  gtag('config', 'G-75QNHCLDK6');
+  gtag('config', 'G-75QNHCLDK6', { page_location: kpbReportUrl() });
 </script><!-- Meta Pixel — KPB · kpassbeauty.com · Web (데이터 세트 1475312311382249, 2026-12-12)
      · 내부 QA·테스트 트래픽(?qa=1·?test=1·localStorage.kpb_qa=1), 데모(?demo=1), 샌드박스(?pp=sandbox)는
        로더 스크립트조차 실행하지 않는다 — 실제 방문자 수치에 섞이지 않게 하는 가드.
@@ -69,7 +92,7 @@
     margin:0; background:var(--bg); color:var(--ink);
     font-family:"PingFang SC","Noto Sans SC","Source Han Sans SC","Microsoft YaHei","Hiragino Sans GB",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
     line-height:1.62; font-size:16px; letter-spacing:-.02em;
-    padding-bottom:calc(86px + env(safe-area-inset-bottom));
+    padding-bottom:calc(118px + env(safe-area-inset-bottom));
     max-width:100%; overflow-x:hidden; overflow-wrap:break-word;
   }
   .wrap{max-width:640px; width:100%; margin:0 auto; padding:0 20px;}
@@ -184,7 +207,7 @@
   html:lang(zh-Hans) .qa-item p{word-break:normal; overflow-wrap:anywhere;}
   @media (min-width:600px){
     .two{grid-template-columns:1fr 1fr;}
-    body{padding-bottom:96px;}
+    body{padding-bottom:118px;}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important; animation:none!important;}}
 </style>
@@ -515,6 +538,7 @@
     color:#4F4A3E; font-family:inherit; font-size:12.5px; font-weight:750; cursor:pointer; letter-spacing:-.01em;}
   .entry .paste:hover{background:#EAE3D4;}
   .entry .hint{margin-top:8px; font-size:12.5px; line-height:1.5; color:var(--sub);}
+  .entry .hint[data-alert]{color:#9B3B28; font-weight:700;}
   .entry .cta{width:100%; height:54px; border-radius:14px; background:var(--ink); color:#fff; text-decoration:none;
     font-size:16px; font-weight:750; letter-spacing:-.02em; display:flex; align-items:center; justify-content:center; gap:9px;
     box-shadow:0 12px 26px -16px rgba(34,32,29,.7); transition:background .15s, transform .12s;}
@@ -727,15 +751,13 @@
 .trustblock a{ color:var(--ink2); font-weight:700; text-decoration:none; border-bottom:1px solid rgba(18,21,26,.25); }
 </style>
 </head><body>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"韩国头皮SPA、美发沙龙怎么预约？没有韩国手机号也能订到（首尔・2026）","description":"首尔头皮SPA和美发店预约卡壳的四个地方、付款前该确认的12件事、实际价格的四档区间，以及不会韩语、没有韩国号码时把时段订下来的方法。","inLanguage":"zh-Hans","datePublished":"2026-11-28","dateModified":"2026-12-11","mainEntityOfPage":{"@type":"WebPage","@id":"https://kpassbeauty.com/guides/seoul-beauty-reservation-zh-hans"},"author":{"@type":"Organization","name":"K-Pass Beauty","url":"https://kpassbeauty.com/"},"publisher":{"@type":"Organization","name":"K-Pass Beauty","url":"https://kpassbeauty.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"除了代订费，还要另外付定金吗？","acceptedAnswer":{"@type":"Answer","text":"店家若要定金，我们会先确认怎么处理，并在安排前告诉你。定金和代订费分开计算，按店家规则办理。"}},{"@type":"Question","name":"可以挑有中文或英文服务人员的店吗？","acceptedAnswer":{"@type":"Answer","text":"不少店打着语言服务的招牌，但当天现场是哪位发型师或护理师值班并不固定。我们只转述店家确认过的内容；真正可靠的是给前台看的韩语确认卡，即使现场没人听得懂你的语言也能沟通。"}},{"@type":"Question","name":"当天在店里临时出了状况怎么办？","acceptedAnswer":{"@type":"Answer","text":"发消息给我们，我们会在你还站在现场的时候打电话给店家。"}},{"@type":"Question","name":"两个人可以同一间包间吗？","acceptedAnswer":{"@type":"Answer","text":"包间形式各家不同，头皮SPA多为一人一间。把需求写进委托里，我们会就这个条件向店家确认。"}},{"@type":"Question","name":"取消或不到场会怎样？","acceptedAnswer":{"@type":"Answer","text":"有些店家会没收定金，并拒绝之后的预约。行程有变，请尽早告诉我们。"}}]}]}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"韩国头皮SPA、美发沙龙怎么预约？没有韩国手机号也能订到（首尔・2026）","description":"首尔头皮SPA和美发店预约卡壳的四个地方、付款前该确认的12件事、实际价格的四档区间，以及不会韩语、没有韩国号码时把时段订下来的方法。","inLanguage":"zh-Hans","datePublished":"2026-11-28","dateModified":"2026-12-16","mainEntityOfPage":{"@type":"WebPage","@id":"https://kpassbeauty.com/guides/seoul-beauty-reservation-zh-hans"},"author":{"@type":"Organization","name":"K-Pass Beauty","url":"https://kpassbeauty.com/"},"publisher":{"@type":"Organization","name":"K-Pass Beauty","url":"https://kpassbeauty.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"除了代订费，还要另外付定金吗？","acceptedAnswer":{"@type":"Answer","text":"店家如果要定金，我们会先确认怎么处理，并在安排之前告诉你。定金和代订费分开计算，按店家规则办理。"}},{"@type":"Question","name":"可以挑有中文或英文服务人员的店吗？","acceptedAnswer":{"@type":"Answer","text":"很多店都打着语言服务的招牌，但当天是谁值班并不固定。我们只转述店家确认过的内容。真正可靠的是那张韩语确认卡——就算前台没人听得懂你的语言，看卡也能懂。"}},{"@type":"Question","name":"当天在店里出了状况怎么办？","acceptedAnswer":{"@type":"Answer","text":"发消息给我们，我们会在你还站在现场的时候打给店家。"}},{"@type":"Question","name":"两个人想同一间包间？","acceptedAnswer":{"@type":"Answer","text":"包间形式各家不同，多数是一人一间。把需求写进委托里，我们会就这个条件去问。"}},{"@type":"Question","name":"预约了不到场会怎样？","acceptedAnswer":{"@type":"Answer","text":"有些店会没收定金，并拒绝之后的预约。行程有变，请尽早告诉我们。"}},{"@type":"Question","name":"还不知道要选哪家店，可以帮我推荐吗？","acceptedAnswer":{"@type":"Answer","text":"可以。在表单里选“还没决定，希望得到推荐”，再选希望地区（弘大/新村/延南、明洞/乙支路/钟路、圣水/建大、江南/狎鸥亭/汉南，或“酒店附近推荐均可”）。我们会在那个地区推荐 2〜3 家已验证、对外国人友好的店家，并把合适的那家订下来。手续费不变。"}},{"@type":"Question","name":"可以用微信联系吗？","acceptedAnswer":{"@type":"Answer","text":"可以。表单的\"偏好的联系方式\"里选 WeChat，填上微信号就行，我们会用微信跟你确认时段和细节。微信仅用于联系。代订费请在提交表单后通过 PayPal 支付。"}}]}]}</script>
 
 <header id="top">
   <div class="wrap">
     <div class="brandrow">
       <a class="brand" href="#top" data-keep-ref><img class="brandmark" src="../assets/brand-emblem-96.png" srcset="../assets/brand-emblem-96.png 1x, ../assets/brand-emblem-192.png 2x" width="24" height="24" alt="" decoding="async"> K-Pass Beauty · Seoul</a>
-      <nav class="langbar" aria-label="Language"><a href="/" hreflang="en" data-keep-ref>English</a><a href="seoul-beauty-reservation-ja.html" hreflang="ja" data-keep-ref>日本語</a><a href="seoul-beauty-reservation-zh.html" hreflang="zh-Hant" data-keep-ref>繁體中文</a><a href="seoul-beauty-reservation-zh-hans.html" hreflang="zh-Hans" data-keep-ref aria-current="page">简体中文</a></nav>
+      <nav class="langbar" aria-label="Language"><a href="/" hreflang="en" data-keep-ref>English</a><a href="seoul-beauty-reservation-ja" hreflang="ja" data-keep-ref>日本語</a><a href="seoul-beauty-reservation-zh" hreflang="zh-Hant" data-keep-ref>繁體中文</a><a href="seoul-beauty-reservation-zh-hans" hreflang="zh-Hans" data-keep-ref aria-current="page">简体中文</a></nav>
     </div>
 
     <div class="hero hero--strip">
@@ -767,7 +789,7 @@
       <span class="chip">可微信联系 · 提交需求免费</span>
     </div>
     <div class="cats" role="tablist" aria-label="服务类别">
-      <button type="button" class="cat" role="tab" aria-selected="true" data-cat="hair" data-label="美发沙龙"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.4" cy="17.6" r="2.7"/><circle cx="17.6" cy="17.6" r="2.7"/><path d="M8.4 15.5 18.2 4.6"/><path d="M15.6 15.5 5.8 4.6"/></svg></i><span>美发</span></button>
+      <button type="button" class="cat" role="tab" aria-selected="false" data-cat="hair" data-label="美发沙龙"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.4" cy="17.6" r="2.7"/><circle cx="17.6" cy="17.6" r="2.7"/><path d="M8.4 15.5 18.2 4.6"/><path d="M15.6 15.5 5.8 4.6"/></svg></i><span>美发</span></button>
       <button type="button" class="cat" role="tab" aria-selected="false" data-cat="headspa" data-label="头皮SPA"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.9c2.7 3.4 4.5 6 4.5 8.5a4.5 4.5 0 0 1-9 0c0-2.5 1.8-5.1 4.5-8.5Z"/><path d="M6.4 18.6c1.3-1.2 2.5-1.2 3.8 0s2.5 1.2 3.8 0 2.5-1.2 3.8 0"/><path d="M8.6 21.4c1-.9 1.9-.9 2.9 0s1.9.9 2.9 0"/></svg></i><span>头皮SPA</span></button>
       <button type="button" class="cat" role="tab" aria-selected="false" data-cat="scrub" data-label="韩式搓澡"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.6"/><circle cx="9.5" cy="10.3" r=".85" fill="currentColor" stroke="none"/><circle cx="14.5" cy="10.3" r=".85" fill="currentColor" stroke="none"/><circle cx="12" cy="12.5" r=".85" fill="currentColor" stroke="none"/><circle cx="9.5" cy="14.7" r=".85" fill="currentColor" stroke="none"/><circle cx="14.5" cy="14.7" r=".85" fill="currentColor" stroke="none"/></svg></i><span>搓澡</span></button>
       <button type="button" class="cat" role="tab" aria-selected="false" data-cat="nail" data-label="美甲"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.2" y="9" width="7.6" height="11.4" rx="2.6"/><path d="M10.3 9V7.1h3.4V9"/><rect x="10.4" y="2.8" width="3.2" height="4.3" rx="1.2"/></svg></i><span>美甲</span></button>
@@ -803,14 +825,14 @@
           <p class="detect" id="detect" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.6l3.9 3.9L16 5.6"/></svg><span></span></p>
           <div class="catline">
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h14M3 10h14M3 13.5h9"/></svg>
-            <span>类别： <b id="catNow">美发沙龙</b> · 用上方图标切换</span>
+            <span>类别： <b id="catNow">未选择</b> · 用上方图标切换</span>
           </div>
           <div class="trust">
             <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.6l3.9 3.9L16 5.6"/></svg>订不到时段不收费</span>
             <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.6l3.9 3.9L16 5.6"/></svg>疗程费按店家原价</span>
             <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.6l3.9 3.9L16 5.6"/></svg>信用卡或 PayPal</span>
           </div>
-          <p class="fineprint mod-fine">Spa Heum・MY SPRING・Re &amp; Aesthetic・Swany 开幕优惠 $4.90（至 1月8日）· 原价 $9.90 · 订不到时段不收费</p>
+          <p class="fineprint mod-fine">Spa Heum・MY SPRING・Re &amp; Aesthetic・Swany・Unni Hair×VOG Hair 弘大 1–3 号店 开幕优惠 $4.90（7 家・至 1月8日）· 原价 $9.90 · 订不到时段不收费</p>
         </div>
 
         <div class="panel" id="panelShops" hidden>
@@ -836,14 +858,26 @@
             <a class="pbtn" href="/book?lang=zh-Hans&amp;shop=Spa%20Heum&amp;cat=scrub" data-keep-ref data-cta="card_heum">预约 Spa Heum — 免费</a>
           </div>
         </article>
+        <article class="pcard" id="pMySpring">
+          <div class="gal" data-gal="my-spring" hidden></div>
+          <div class="pbody">
+            <p class="pk">美发 · 一对一私人 · 现场英语直接沟通</p>
+            <h3>MY SPRING, HAIR <span>나의봄헤어</span></h3>
+            <p class="pmeta">江南新沙 · 新沙站步行 2–3 分钟 · 周一・二・三・五・六 11:00–20:00（周四、周日公休）</p>
+            <p class="prate"><b>5.0 ★</b> <span>店家的 Google 评分 · 46 条 Google 评论</span></p>
+            <p class="pdeal"><b>$4.90</b> <s>$9.90</s> 代订费 · <b>5折</b> · 至 2027 年 1 月 8 日</p>
+            <p class="pprice">剪发 ₩38,000 起 <span>· 烫发与染发按当天发长计价 · 无定金</span></p>
+            <a class="pbtn" href="/book?lang=zh-Hans&amp;shop=MY%20SPRING%2C%20HAIR&amp;cat=hair" data-keep-ref data-cta="card_mybom">预约 MY SPRING, HAIR — 免费</a>
+          </div>
+        </article>
       </div>
-      <p class="galnote">照片取自店家的 Google 地图或 Naver 页面 · 评分是店家自己的 Google 或 Naver 评分，不是 K-Pass 的评论。</p>
+      <p class="galnote">照片为店家页面或店家提供的店内照片 · 评分是店家自己的 Google 或 Naver 评分，不是 K-Pass 的评论。</p>
     </section>
 
     <section class="shops" id="verified-shops" aria-label="確認済みの店">
       <div class="shops-head">
         <h2>我们亲自确认的店家</h2>
-        <p>4 家 · 价格与营业时间已于 2026 年 11–12 月向店家确认</p>
+        <p>6 家 · 价格与营业时间已于 2026 年 11–12 月向店家确认</p>
       </div>
       <div class="kfilters" id="kFilters" role="group" aria-label="区域" data-tpl-one="{n} 家" data-tpl-many="{n} 家"><div class="kf-row"><span class="kf-lbl">区域</span><div class="kf-chips"><button type="button" class="kfchip is-on" data-farea="all">全部</button><button type="button" class="kfchip" data-farea="gangnam">江南</button><button type="button" class="kfchip" data-farea="hongdae">弘大・新村</button><button type="button" class="kfchip" data-farea="myeongdong">明洞・钟路</button><button type="button" class="kfchip" data-farea="seongsu">圣水</button></div><span class="kf-count" id="kfCount"></span></div></div><p class="kfempty" id="kfEmpty" hidden><b>{what}</b> 目前还没有已确认的合作店家。没关系 — 把您找到的店家链接发给我们，我们用韩文打电话预约。 <button type="button" class="kf-empty-btn" id="kfGoLink">发送店家链接</button></p>
       <div class="cards">
@@ -882,7 +916,7 @@
           <a class="vpick" href="/book?lang=zh-Hans&amp;shop=Hyun%20Scalp%2C%20Ewha&amp;cat=headspa" data-keep-ref data-cta="shop_hyunscalp">选择这家店 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
         </article>
         <article class="vcard" data-cat="scrub" data-area="gangnam">
-          <div class="vgal"><img src="../assets/shops/spa-heum/1.jpg" width="800" height="800" alt="Spa Heum 的独立护理室" loading="lazy" decoding="async"><img src="../assets/shops/spa-heum/4.jpg" width="800" height="800" alt="Spa Heum 的独立护理室" loading="lazy" decoding="async"><img src="../assets/shops/spa-heum/5.jpg" width="800" height="800" alt="Spa Heum 的独立护理室" loading="lazy" decoding="async"></div>
+          <div class="vgal"><img src="../assets/shops/spa-heum/room-scrub-bed.jpg" width="1200" height="900" alt="包间内的搓澡床与专属浴池" loading="lazy" decoding="async"><img src="../assets/shops/spa-heum/room-bath.jpg" width="1200" height="900" alt="包间浴池与托盘上的迎宾茶" loading="lazy" decoding="async"><img src="../assets/shops/spa-heum/room-sauna.jpg" width="1200" height="900" alt="一人用桑拿舱" loading="lazy" decoding="async"></div>
                     <div class="vtop">
             <span class="vth" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.6"/><circle cx="9.5" cy="10.3" r=".85" fill="currentColor" stroke="none"/><circle cx="14.5" cy="10.3" r=".85" fill="currentColor" stroke="none"/><circle cx="12" cy="12.5" r=".85" fill="currentColor" stroke="none"/><circle cx="9.5" cy="14.7" r=".85" fill="currentColor" stroke="none"/><circle cx="14.5" cy="14.7" r=".85" fill="currentColor" stroke="none"/></svg></span>
             <div style="min-width:0">
@@ -911,6 +945,37 @@
           <div class="vbadges"><span class="bd sage">KakaoTalk 当天回复</span><span class="bd">最多 3 人同时</span><span class="bd d">周日公休</span></div>
           <p class="vmore">弘大入口站 3 号出口 335m。时段 11:00、12:45、15:10、17:00、19:00。店家会在 KakaoTalk 确认，通常一小时内。不收订金：时段确认后仅付 $9.90 代办费，美甲费用当天在店内支付。</p>
           <a class="vpick" href="/book?lang=zh-Hans&amp;shop=Nail%20Yellu&amp;cat=nail" data-keep-ref data-cta="shop_nailyellu">选择这家店 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
+        </article>
+        <!-- 2026-12-18 — Element Spa（明洞）· ロイヤルホテル地下1階. 店舗提供の写真がまだないため写真は入れない. -->
+        <article class="vcard" data-cat="esthetic" data-area="myeongdong">
+          <div class="vtop">
+            <span class="vth" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.1" y="5.6" width="9.8" height="2.8" rx="1.3"/><path d="M5.9 10.2h12.2v7.1a2.8 2.8 0 0 1-2.8 2.8H8.7a2.8 2.8 0 0 1-2.8-2.8z"/><path d="m18.6 3.5.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z"/></svg></span>
+            <div style="min-width:0">
+              <p class="vname">Element Spa（明洞）<span class="vkr">엘레먼트 스파</span></p>
+            </div>
+          </div>
+          <p class="vmeta">水疗・美容 · 芳香疗愈 · 中区 明洞</p>
+          <p class="vprice">Aroma Healing Therapy 60m ₩180,000 <small>· 店内支付</small></p>
+          <p class="vrate"><b>4.8 ★</b> 店家的 Google 评价 · 评论 37 条</p>
+          <div class="vbadges"><span class="bd clay">店内 5% 折扣</span><span class="bd">订金 每人 ₩50,000</span><span class="bd">1 个课程</span><span class="bd d">每日 10:30–21:00</span><span class="bd d">最后开始 19:00</span></div>
+          <p class="vmore">首尔中区明洞街61 首尔皇家酒店 地下1层。明洞的水疗・美容 — 芳香疗愈与美容护理（无医疗行为）。K-Pass 预约于店内享 5% 折扣；订金每人 ₩50,000（时段确认后收取，店内结账时扣除）；到访前 24 小时可免费取消。课程将于店家 Naver 预约价目确认后追加。预约服务费 $9.90。</p>
+          <a class="vpick" href="/book?lang=zh-Hans&amp;shop=Element%20Spa&amp;cat=esthetic" data-keep-ref data-cta="shop_element">选择这家店 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
+        </article>
+
+        <!-- 2026-12-19 — Arden Spa（江南）· 首尔江南皇宫大酒店 3 楼. 照片为店家提供的实际照片. -->
+        <article class="vcard" data-cat="esthetic" data-area="gangnam">
+          <div class="vthumb"><img src="assets/shops/arden/treatment-room.webp" width="1200" height="1200" alt="Arden Spa — 疗程室" loading="lazy" decoding="async"></div>
+          <div class="vtop">
+            <span class="vth" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.1" y="5.6" width="9.8" height="2.8" rx="1.3"/><path d="M5.9 10.2h12.2v7.1a2.8 2.8 0 0 1-2.8 2.8H8.7a2.8 2.8 0 0 1-2.8-2.8z"/><path d="m18.6 3.5.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z"/></svg></span>
+            <div style="min-width:0">
+              <p class="vname">Arden Spa（江南）<span class="vkr">아덴스파</span></p>
+            </div>
+          </div>
+          <p class="vmeta">水疗・美容 · 神经修复・长寿 · 江南 论岘</p>
+          <p class="vprice">5 个代表课程 ₩145,000–₩690,000 <small>· 店内支付 · K-Pass 85 折</small></p>
+          <div class="vbadges"><span class="bd clay">店内 85 折</span><span class="bd">订金 每人 ₩50,000</span><span class="bd d">每日 10:00–20:30</span><span class="bd d">同时最多 4 人</span></div>
+          <p class="vmore">首尔江南皇宫大酒店 3 楼（首尔江南区论岘路640）。独立包房，5 个代表课程为含 VAT 的店家标价。K-Pass 15% 折扣于店内结账时适用；订金每人 ₩50,000，时段确认后收取并于店内抵扣。预约服务费 $9.90。</p>
+          <a class="vpick" href="/book?lang=zh-Hans&amp;shop=Arden%20Spa&amp;cat=esthetic" data-keep-ref data-cta="shop_arden">选择这家店 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
         </article>
       </div>
       <p class="altline">找不到你的店家？ <button type="button" id="backToLink">发送你保存的链接</button> — 这才是最常见的情况。</p>
@@ -947,9 +1012,9 @@
 
       <div class="card ours">
         <span class="vstag">做法 B · K-Pass Beauty</span>
-        <h3>两个时段，一次提交</h3>
+        <h3>先填一个时段，最多加两个备用</h3>
         <ul>
-          <li>把店家链接和两个能配合的日期时段发过来（表单可用中文填写，确认单为英文；有第三个时段也可以一起给）</li>
+          <li>把店家链接和希望的日期时段发过来（第一个必填，最多可再加两个备用时段；表单可用中文填写，确认单为英文）</li>
           <li>我们用韩语打电话给店家，把时段订下来</li>
           <li>你会收到英文预约确认，以及一张给前台看的韩语确认卡</li>
           <li class="no">不用韩国号码、不用韩国信用卡、不用打韩语电话</li>
@@ -1300,7 +1365,7 @@
     <h2>三个步骤，全程不用说韩语</h2>
     <p class="sub">这是为了那种情况：你想去的那家店，只接韩语电话、Kakao 或私信。预约表单是简体中文界面，直接按中文填写就行，确认单为英文；给前台看的韩语确认卡会替你把话说完。</p>
     <ol class="steps">
-      <li><b>把链接发给我们</b><span>Instagram 帖子、Naver 地图地点、Kakao 地图链接、截图都行——或者只要店名和最近的地铁站。附上两个能配合的日期时段（有第三个也可以一起给）、人数、想做的项目（不确定就写"帮我推荐"），以及护理师该知道的事。还没决定要去哪家店也没关系。只要选好希望地区，我们就会推荐已验证、对外国人友好的店家并代为预约。</span></li>
+      <li><b>把链接发给我们</b><span>Instagram 帖子、Naver 地图地点、Kakao 地图链接、截图都行——或者只要店名和最近的地铁站。附上希望的日期时段（第一个必填，最多可再加两个备用时段）、人数、想做的项目（不确定就写"帮我推荐"），以及护理师该知道的事。还没决定要去哪家店也没关系。只要选好希望地区，我们就会推荐已验证、对外国人友好的店家并代为预约。</span></li>
       <li><b>我们用韩语打给店家，把时段订下来</b><span>第一个时段满了，就接着问下一个。我们按受理顺序确认，时段确定后再发送付款链接与凭证（每天 09:00–22:00 KST）。</span></li>
       <li><b>你会收到凭证</b><span>英文预约确认、写给出租车司机看的韩语地址、Naver 和 Kakao 地图链接，还有一张给前台看的韩语确认卡——店员不需要会英文。</span></li>
     </ol>
@@ -1390,6 +1455,7 @@
         </div>
       </div>
     </div>
+    <div class="note"><a href="https://chatgpt.com/b/kpassbeauty-com" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700;text-decoration:underline;">在 ChatGPT 上询问 K-Pass Beauty</a></div>
   </div>
 </section>
 
@@ -1398,12 +1464,12 @@
     <div class="kicker">相关指南</div>
     <h2>首尔预约指南</h2>
     <div class="two">
-      <div class="card"><h3><a href="seoul-beauty-reservation-zh.html" hreflang="zh-Hant" data-keep-ref>繁體中文版：沒有韓國手機號碼，也能訂到韓國的頭皮SPA</a></h3></div>
-      <div class="card"><h3><a href="seoul-beauty-reservation-en.html" hreflang="en" data-keep-ref>英语版：How to book a Korean head spa without a Korean phone number</a></h3></div>
-      <div class="card"><h3><a href="seoul-beauty-reservation-ja.html" hreflang="ja" data-keep-ref>日本語版：韓国ヘッドスパ・美容室の予約を日本語だけで終わらせる</a></h3></div>
-      <div class="card"><h3><a href="hair-salon-without-korean-phone.html" data-keep-ref>英语指南：How to book a Seoul hair salon without a Korean phone number</a></h3></div>
-      <div class="card"><h3><a href="private-korean-scrub.html" data-keep-ref>英语指南：How to book a private Korean body scrub in Seoul</a></h3></div>
-      <div class="card"><h3><a href="head-spa-booking.html" data-keep-ref>英语指南：How to book a head spa in Seoul</a></h3></div>
+      <div class="card"><h3><a href="seoul-beauty-reservation-zh" hreflang="zh-Hant" data-keep-ref>繁體中文版：沒有韓國手機號碼，也能訂到韓國的頭皮SPA</a></h3></div>
+      <div class="card"><h3><a href="seoul-beauty-reservation-en" hreflang="en" data-keep-ref>英语版：How to book a Korean head spa without a Korean phone number</a></h3></div>
+      <div class="card"><h3><a href="seoul-beauty-reservation-ja" hreflang="ja" data-keep-ref>日本語版：韓国ヘッドスパ・美容室の予約を日本語だけで終わらせる</a></h3></div>
+      <div class="card"><h3><a href="hair-salon-without-korean-phone" data-keep-ref>英语指南：How to book a Seoul hair salon without a Korean phone number</a></h3></div>
+      <div class="card"><h3><a href="private-korean-scrub" data-keep-ref>英语指南：How to book a private Korean body scrub in Seoul</a></h3></div>
+      <div class="card"><h3><a href="head-spa-booking" data-keep-ref>英语指南：How to book a head spa in Seoul</a></h3></div>
     </div>
   </div>
 </section>
@@ -1455,9 +1521,11 @@ body.kpm-open{overflow:hidden}
   border-radius:18px;padding:18px 18px 20px;box-shadow:0 24px 60px rgba(0,0,0,.24);animation:kpmIn .18s ease-out;
   -webkit-overflow-scrolling:touch}
 @keyframes kpmIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.kpm-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:50%;
-  background:rgba(255,255,255,.94);box-shadow:0 2px 10px rgba(0,0,0,.16);font-size:19px;line-height:1;
-  color:var(--ink2);cursor:pointer}
+/* 2026-12-18 — 닫기 버튼을 sticky 로: 시트를 스크롤해도 사진 위에 떠서 사라지지 않는다 */
+.kpm-x{position:sticky;top:8px;z-index:6;display:flex;align-items:center;justify-content:center;
+  margin:-8px -8px -32px auto;width:40px;height:40px;border:0;border-radius:50%;
+  background:rgba(255,255,255,.96);box-shadow:0 2px 10px rgba(0,0,0,.2),0 0 0 1px rgba(18,21,26,.08);
+  font-size:21px;line-height:1;color:var(--ink2);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .kpm-x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .kpm-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:2px 0 14px}
 .kpm-gal img{width:100%;height:92px;object-fit:cover;border-radius:10px;display:block;background:var(--soft)}
@@ -1472,12 +1540,27 @@ body.kpm-open{overflow:hidden}
 .kpm-price{margin:13px 0 0;padding:10px 12px;border-radius:10px;background:var(--soft,#f4f2ec);border:1px solid var(--line,#e5e8ee);
   font-size:12.5px;font-weight:650;line-height:1.5;color:var(--ink2)}
 .kpm-note{margin:10px 0 0;font-size:11px;line-height:1.5;color:var(--sub)}
+
+/* 2026-12-18 ⑦-1 (#130851) — 스파 헤움 상세 모달 CTA 바로 위: 요청 $0 → 확정 후 $42.90 → 매장 잔액 분리 */
+.kpm-sep{margin:10px 0 0;padding:10px 12px;border-radius:10px;border:1px solid var(--line,#e5e8ee);background:#fff}
+.kpm-sep[hidden]{display:none}
+.kps-flow{display:flex;align-items:stretch;gap:5px}
+.kps-step{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:1px}
+.kps-arr{align-self:center;font-size:12px;font-weight:800;color:var(--accent,#2C5B4C);line-height:1}
+.kps-k{font-size:10px;font-weight:700;line-height:1.3;color:var(--sub,#6B6F66)}
+.kps-v{font-size:14.5px;font-weight:800;line-height:1.25;color:var(--ink,#17181A);letter-spacing:-.02em;white-space:nowrap}
+.kps-break{margin:7px 0 0;padding-top:7px;border-top:1px solid var(--line,#e5e8ee);font-size:11.5px;line-height:1.5;font-weight:700;color:var(--ink2,#33373C)}
+.kps-rest{margin:3px 0 0;font-size:11px;line-height:1.45;color:var(--sub,#6B6F66)}
+.kps-see{margin:4px 0 0;font-size:10.5px;line-height:1.45;color:#8A8F86}
 .kpm-acts{display:grid;gap:8px;margin-top:14px}
 .kpm-acts a{display:flex;align-items:center;justify-content:center;text-align:center;height:46px;border-radius:11px;
   text-decoration:none;font-size:13.5px;font-weight:750;letter-spacing:-.01em}
 .kpm-maps{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
 .kpm-cta{background:var(--ink);color:#fff;border:1.5px solid var(--ink)}
 .kpm-cta:active,.kpm-maps:active{transform:translateY(1px)}
+.kpm-close{display:flex;align-items:center;justify-content:center;width:100%;height:42px;margin:0;padding:0;border:0;
+  background:none;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--sub);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.kpm-close:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 /* 카드에 붙는 칩 — /book 의 'Reviews & details' 와 같은 모양 */
 .kpm-chip{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;padding:5px 11px;margin:0;
   border:1px solid #DCD7C8;border-radius:999px;background:#fff;font-family:inherit;font-size:11px;font-weight:750;
@@ -1487,8 +1570,15 @@ body.kpm-open{overflow:hidden}
 .kpm-chip svg{width:12px;height:12px;flex:0 0 auto}
 @media (max-width:640px){
   .kpm{align-items:flex-end;padding:0}
-  .kpm-sheet{max-width:none;max-height:92vh;border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom))}
+  /* 2026-12-18 — 스레드·인스타 iOS 인앱 브라우저는 상단 75~85px 시트 바가 웹뷰를 덮는다.
+     100dvh 는 그 바 뒤까지 포함하므로 바 높이만큼 빼서 모달 위쪽·닫기 버튼이 절대 가리지 않게 한다. */
+  .kpm-sheet{max-width:none;max-height:82vh;max-height:calc(100dvh - 88px - env(safe-area-inset-top, 0px));border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+  .kpm-x{top:8px;margin:-6px -6px -34px auto}
   .kpm-gal img{height:76px}
+  /* 같은 인앱의 하단 툴바(뒤로·공유·새로고침)가 하단 액션·닫기를 덮지 않게 그만큼 띄운다 */
+  html.kpm-inapp .kpm{padding-bottom:88px}
+  html.kpm-inapp .kpm-sheet{max-height:82vh;max-height:calc(100dvh - 176px - env(safe-area-inset-top, 0px))}
+  html.kpm-inapp .ks-sheet{bottom:88px}
 }
 @media (prefers-reduced-motion:reduce){ .kpm-sheet{animation:none} }
 </style>
@@ -1504,9 +1594,11 @@ body.kpm-open{overflow:hidden}
     <ul class="kpm-points" id="kpmPoints"></ul>
     <p class="kpm-price" id="kpmPrice"></p>
     <p class="kpm-note" id="kpmNote"></p>
+    <div class="kpm-sep" id="kpmSep" hidden></div>
     <div class="kpm-acts">
       <a class="kpm-maps" id="kpmMaps" href="#" target="_blank" rel="noopener"></a>
       <a class="kpm-cta" id="kpmCta" href="/book" data-cta="modal_book"></a>
+      <button type="button" class="kpm-close" id="kpmClose" data-kpm-close></button>
     </div>
   </div>
 </div>
@@ -1517,8 +1609,17 @@ body.kpm-open{overflow:hidden}
   if (window.__kpbVenueModal) return;
   window.__kpbVenueModal = true;
 
-  var PAYLOAD = {"lang":"zh-Hans","t":{"kicker":"合作店家・韩文电话由我们代打","close":"关闭","note":"评价与照片来自店家的 Google 地图或 Naver Place 页面（数字为 2026 年 12 月 13 日核对）。非 K-Pass 评论。","rateG":"Google 评论 {n} 条・店家自身评分","rateN":"Naver 评论 {n} 条・店家自身评分","mapsG":"查看 Google 地图评论","mapsN":"查看 Naver 地图评论","cta":"预约这家店 — 免费","chip":"评论・详情","photoAlt":"{shop} — 店家刊载照片"},"shops":{"heum":{"name":"Spa Heum","kr":"스파 헤움","folder":"spa-heum","rating":"4.5","reviews":"59","src":"g","photos":["1.jpg","4.jpg","5.jpg"],"maps":"https://www.google.com/maps/search/?api=1&query=Spa+Heum+%EC%8A%A4%ED%8C%8C%ED%97%A4%EC%9B%80+311+Eonju-ro+Gangnam-gu+Seoul","points":["一对一独立搓澡房，配专属浴池・女性专用，没有公共澡堂。","店家只说韩文。电话由我们代打，力度偏好我们用英文转达。","江南 彦州路311 Rose 1 Tower 地下1层102号・汉堤站7号出口步行10分钟・每日 08:00 起。"],"price":"85分钟 ₩132,000・确认后 $42.90（服务费 $4.90＋订金 ₩50,000，订金于店内全额折抵）。"},"reen":{"name":"Re & Aesthetic","kr":"리엔에스테틱","folder":"reen","rating":"5.0","reviews":"516","src":"g","photos":["5.jpg","3.jpg","2.jpg"],"maps":"https://www.google.com/maps/search/?api=1&query=Re+%26+Aesthetic+%EB%A6%AC%EC%97%94%EC%97%90%EC%8A%A4%ED%85%8C%ED%8B%B1+810-10+Yeoksam-dong+Gangnam-gu+Seoul","points":["面部与身体护理，共 16 种课程・₩93,000 至 ₩573,000（店家原价）。","店内可用英语、日语；课程名称我们同时附上韩文，避免传达落差。","驿三洞810-10 3楼・新论峨站6号出口步行3分钟・平日 13:00–21:00、周六白天、周日休息。"],"price":"平日下午 13:00–17:00 开始 9 折（2 人以上或 90 分钟以上 8 折）。订金为折后价格的 10%，先付；其余店内支付。"},"mybom":{"name":"MY SPRING, HAIR","kr":"나의봄헤어","folder":"my-spring","rating":"5.0","reviews":"46","src":"g","photos":["4.jpg","2.jpg","1.jpg"],"maps":"https://maps.app.goo.gl/rNZXJ5LSqJRRkNmG9","points":["一把椅子、一位发型师・新沙完全一对一的剪发与烫发。","座位上可用英语，剪发需求由您自己说明。","江南大路146街7 1楼103号・新沙站步行2–3分钟・周一、二、三、五、六 11:00–20:00，周四、日休息。"],"price":"剪发 ₩38,000 起・确认后 $4.90（原价 $9.90）。剪发费用在店内支付。"},"hyun":{"name":"Hyun Scalp, Ewha","kr":"현스칼프 이대점","folder":"hyun-scalp","rating":"5.0","reviews":"279","src":"n","photos":["1.jpg","3.jpg","4.jpg"],"maps":"https://map.naver.com/p/search/%ED%98%84%EC%8A%A4%EC%B9%BC%ED%94%84%20%EC%9D%B4%EB%8C%80%EC%A0%90","points":["院长一对一的独立头皮 SPA 房・每天最多 4 位・周日休息。","免订金。与店家确认时间之后，才支付 $9.90 服务费。","梨大站 6 号出口步行 194 米（麻浦区新村路 160 号 3 楼 302 号）。头皮诊断含在咨询内，详细检查 +₩20,000；问诊表我们会在您抵达前翻译。"],"price":"30 分钟 ₩50,000・70 分钟 ₩133,000・确认后 $9.90・免订金。课程费用在店内支付。"},"nail":{"name":"Nail Yellu","kr":"네일옐루","folder":"nail-yellu","rating":"5.0","reviews":"1","src":"g","photos":["1.jpg","3.jpg","4.jpg"],"maps":"https://www.google.com/maps/search/?api=1&query=Nail+Yellu+%EB%84%A4%EC%9D%BC%EC%98%90%EB%A3%A8+5-5+Sinchon-ro+4-gil+Mapo-gu+Seoul","points":["弘大入口站 3 号出口步行 335 米・新村路 4 街 5-5 号 3 楼（无电梯）・最多同时 3 位。","店家通过 KakaoTalk 确认，通常一小时内回复。时段为 11:00・12:45・15:10・17:00・19:00。","不收订金：时段确认后仅付 $9.90 代办费，美甲费用当天在店内支付。周日休息。"],"price":"手部艺术 ₩88,000・足部 ₩83,000・确认后 $9.90・免订金，美甲费用在店内支付。"}}};
+  /* 2026-12-18 — 스레드·인스타 등 iOS 인앱 브라우저는 상·하단 툴바가 웹뷰를 덮는다.
+     CSS 는 html.kpm-inapp 일 때만 모달을 툴바 안쪽으로 들인다(일반 브라우저 화면은 그대로). */
+  var UA = navigator.userAgent || '';
+  if (/Instagram|Threads|Barcelona|FBAN|FBAV|FB_IAB|Line\/|KAKAOTALK|NAVER\(inapp|DaumApps|Snapchat|TikTok|musical_ly|MicroMessenger|WhatsApp|Telegram|; wv\)/i.test(UA)) {
+    document.documentElement.classList.add('kpm-inapp');
+  }
+
+  var PAYLOAD = {"lang":"zh-Hans","t":{"kicker":"合作店家・韩文电话由我们代打","close":"关闭","note":"评价与照片来自店家的 Google 地图或 Naver Place 页面（数字为 2026 年 12 月 13 日核对）。非 K-Pass 评论。","rateG":"Google 评论 {n} 条・店家自身评分","rateN":"Naver 评论 {n} 条・店家自身评分","mapsG":"查看 Google 地图评论","mapsN":"查看 Naver 地图评论","cta":"预约这家店 — 免费","chip":"评论・详情","photoAlt":"{shop} — 店家刊载照片"},"shops":{"heum":{"name":"Spa Heum","kr":"스파 헤움","folder":"spa-heum","rating":"4.5","reviews":"59","src":"g","photos":["room-scrub-bed.jpg","room-bath.jpg","room-sauna.jpg"],"note":"照片为店家提供的实际包间照片（2026 年 12 月），评分为店家的 Google 评分，非 K-Pass 评论。","maps":"https://www.google.com/maps/search/?api=1&query=Spa+Heum+%EC%8A%A4%ED%8C%8C%ED%97%A4%EC%9B%80+311+Eonju-ro+Gangnam-gu+Seoul","points":["一对一独立搓澡房，配专属浴池・女性专用，没有公共澡堂。","店家只说韩文。电话由我们代打，力度偏好我们用英文转达。","江南 彦州路311 Rose 1 Tower 地下1层102号・汉堤站7号出口步行10分钟・每日 08:00 起。"],"price":"85分钟 ₩132,000"},"reen":{"name":"Re & Aesthetic","kr":"리엔에스테틱","folder":"reen","rating":"5.0","reviews":"516","src":"g","photos":["5.jpg","3.jpg","2.jpg"],"maps":"https://www.google.com/maps/search/?api=1&query=Re+%26+Aesthetic+%EB%A6%AC%EC%97%94%EC%97%90%EC%8A%A4%ED%85%8C%ED%8B%B1+810-10+Yeoksam-dong+Gangnam-gu+Seoul","points":["面部与身体护理，共 16 种课程・₩93,000 至 ₩573,000（店家原价）。","店内可用英语、日语；课程名称我们同时附上韩文，避免传达落差。","驿三洞810-10 3楼・新论峨站6号出口步行3分钟・平日 13:00–21:00、周六白天、周日休息。"],"price":"平日下午 13:00–17:00 开始 9 折（2 人以上或 90 分钟以上 8 折）。订金为折后价格的 10%，先付；其余店内支付。"},"mybom":{"name":"MY SPRING, HAIR","kr":"나의봄헤어","folder":"my-spring","rating":"5.0","reviews":"46","src":"g","photos":["4.jpg","2.jpg","1.jpg"],"maps":"https://maps.app.goo.gl/rNZXJ5LSqJRRkNmG9","points":["一把椅子、一位发型师・新沙完全一对一的剪发与烫发。","座位上可用英语，剪发需求由您自己说明。","江南大路146街7 1楼103号・新沙站步行2–3分钟・周一、二、三、五、六 11:00–20:00，周四、日休息。"],"price":"剪发 ₩38,000 起・确认后 $4.90（原价 $9.90）。剪发费用在店内支付。"},"hyun":{"name":"Hyun Scalp, Ewha","kr":"현스칼프 이대점","folder":"hyun-scalp","rating":"5.0","reviews":"279","src":"n","photos":["1.jpg","3.jpg","4.jpg"],"maps":"https://map.naver.com/p/search/%ED%98%84%EC%8A%A4%EC%B9%BC%ED%94%84%20%EC%9D%B4%EB%8C%80%EC%A0%90","points":["院长一对一的独立头皮 SPA 房・每天最多 4 位・周日休息。","免订金。与店家确认时间之后，才支付 $9.90 服务费。","梨大站 6 号出口步行 194 米（麻浦区新村路 160 号 3 楼 302 号）。头皮诊断含在咨询内，详细检查 +₩20,000；问诊表我们会在您抵达前翻译。"],"price":"30 分钟 ₩50,000・70 分钟 ₩133,000・确认后 $9.90・免订金。课程费用在店内支付。"},"nail":{"name":"Nail Yellu","kr":"네일옐루","folder":"nail-yellu","rating":"5.0","reviews":"1","src":"g","photos":["1.jpg","3.jpg","4.jpg"],"maps":"https://www.google.com/maps/search/?api=1&query=Nail+Yellu+%EB%84%A4%EC%9D%BC%EC%98%90%EB%A3%A8+5-5+Sinchon-ro+4-gil+Mapo-gu+Seoul","points":["弘大入口站 3 号出口步行 335 米・新村路 4 街 5-5 号 3 楼（无电梯）・最多同时 3 位。","店家通过 KakaoTalk 确认，通常一小时内回复。时段为 11:00・12:45・15:10・17:00・19:00。","不收订金：时段确认后仅付 $9.90 代办费，美甲费用当天在店内支付。周日休息。"],"price":"手部艺术 ₩88,000・足部 ₩83,000・确认后 $9.90・免订金，美甲费用在店内支付。"},"arden":{"name":"Arden Spa（江南）","kr":"아덴스파","folder":"arden","rating":"","reviews":"","src":"g","photos":["treatment-room.webp","tea-tray.webp"],"note":"照片为店家提供的实际照片（2026 年 12 月）。非 K-Pass 评论。","maps":"https://www.google.com/maps/search/?api=1&query=Arden+Spa+Imperial+Palace+Seoul+640+Eonju-ro+Gangnam-gu+Seoul","points":["位于江南论岘的首尔江南皇宫大酒店 3 楼 — 水疗・美容，独立包房与 Arden Spa Longevity 疗程。","代表课程 5 种：Discovery 35 Neuro Relaxation（35 分・₩145,000）· Vagus Nerve Brain Head Spa（60 分・₩270,000）· Longevity Neuro-Skin Contour（75 分・₩350,000）· Neuro Recovery Ritual（90 分・₩435,000）· Neuro Recovery Couple（90 分・2 人・₩690,000）。","每日 10:00–20:30（最后入场 20:30・营业至 22:00）· 同时最多 4 人 · K-Pass 预约贵宾享店家标价（含 VAT）85 折，店内适用。"],"price":"标价为店家价格（含 VAT）；K-Pass 预约贵宾店内享 85 折。订金每人 ₩50,000，时段确认后收取并于店内抵扣。使用日 24 小时前免费取消，24 小时内或未到店订金不退。预约服务费 $9.90。"},"element":{"name":"Element Spa（明洞）","kr":"엘레먼트 스파","folder":"element","rating":"4.8","reviews":"37","src":"g","photos":[],"note":"尚无店家照片。评价为店家自身的 Google 评价（2026 年 12 月 18 日确认），并非 K-Pass 的评论。","maps":"https://www.google.com/maps/search/?api=1&query=Element+Spa+Royal+Hotel+Seoul+61+Myeongdong-gil+Jung-gu+Seoul","points":["明洞的水疗・美容 — 首尔皇家酒店 地下1层（首尔中区明洞街61）。芳香疗愈与美容护理，无医疗行为。","Aroma Healing Therapy 60m — 60 分钟・₩180,000（店家标价）。课程将于店家 Naver 预约价目确认后追加。","每日 10:30–21:00（最后开始 19:00・120 分钟 18:30・150 分钟 18:00）· K-Pass 店内 5% 折扣・订金每人 ₩50,000（店内结账时扣除）。"],"price":"课程价格为店家标价；K-Pass 预约于店内享 5% 折扣。订金每人 ₩50,000，时段确认后收取，于店内结账时全额扣除。到访前 24 小时可免费取消；24 小时内取消或未到店，订金不退还。预约服务费 $9.90。"}}}
   var T = PAYLOAD.t, SHOPS = PAYLOAD.shops, LANGCODE = PAYLOAD.lang;
+  /* 2026-12-18 ⑦-1 (#130851) — 스파 헤움 상세 모달 CTA 바로 위 요금 분리 표기 */
+  var HEUM_SEP_HTML = '<div class="kps-flow"><span class="kps-step"><span class="kps-k">提交需求</span><b class="kps-v">$0</b></span><span class="kps-arr" aria-hidden="true">→</span><span class="kps-step"><span class="kps-k">确认后</span><b class="kps-v">$42.90</b></span><span class="kps-arr" aria-hidden="true">→</span><span class="kps-step"><span class="kps-k">店内</span><b class="kps-v">余额</b></span></div><p class="kps-break">预约代办费 $4.90 ＋ 订金 $38（₩50,000）· 全额从 Spa Heum 店内消费扣除</p><p class="kps-rest">疗程费（扣除订金后的余额）于当日店内支付。</p><p class="kps-see">付款前，您可以先查看预约代办费、订金，以及到店需支付的金额。</p>';
 
   function $(id) { return document.getElementById(id); }
   function track(name, params) {
@@ -1534,7 +1635,9 @@ body.kpm-open{overflow:hidden}
     'my spring, hair': 'mybom', 'my spring': 'mybom', 'myspring': 'mybom', '나의봄헤어': 'mybom',
     'reen': 'reen', 're & aesthetic': 'reen', 're aesthetic': 'reen', '리엔에스테틱': 'reen',
     'hyun scalp, ewha': 'hyun', 'hyun scalp': 'hyun', 'hyunscalp': 'hyun', '현스칼프': 'hyun', '현스칼프 이대점': 'hyun',
-    'nail yellu': 'nail', 'nailyellu': 'nail', '네일옐루': 'nail'
+    'nail yellu': 'nail', 'nailyellu': 'nail', '네일옐루': 'nail',
+    'element spa': 'element', 'element': 'element', '엘레먼트 스파': 'element', 'element spa（明洞）': 'element',
+    'arden': 'arden', 'arden spa': 'arden', 'arden spa（江南）': 'arden', '아덴스파': 'arden', '아덴 스파': 'arden'
   };
   function keyOf(link) {
     if (!link) return '';
@@ -1588,6 +1691,7 @@ body.kpm-open{overflow:hidden}
   });
 
   var lastFocus = null;
+  var HIST = false;     /* 모달이 history 항목을 하나 얹었는지(인앱 뒤로가기 = 모달 닫기) */
 
   function photoUrl(folder, file) { return IMG_BASE + folder + '/' + file; }
 
@@ -1613,6 +1717,8 @@ body.kpm-open{overflow:hidden}
     if ($('kpmName')) $('kpmName').textContent = s.name;
     if ($('kpmKr')) $('kpmKr').textContent = s.kr;
     if ($('kpmRate')) {
+      /* 평점·리뷰 수가 확인되지 않은 매장(아덴스파)은 빈 평점 줄을 숨긴다. */
+      $('kpmRate').hidden = !s.rating;
       /* 리뷰 1건은 단수형 문구가 있으면 그쪽을 쓴다(영문 '1 Google review'). */
       var rateKey = (s.src === 'n') ? 'rateN' : 'rateG';
       if (s.reviews === '1' && T[rateKey + '_one']) rateKey = rateKey + '_one';
@@ -1628,7 +1734,8 @@ body.kpm-open{overflow:hidden}
       });
     }
     if ($('kpmPrice')) $('kpmPrice').textContent = s.price;
-    if ($('kpmNote')) $('kpmNote').textContent = T.note;
+    if ($('kpmSep')) { if (key === 'heum') { $('kpmSep').innerHTML = HEUM_SEP_HTML; $('kpmSep').hidden = false; } else { $('kpmSep').innerHTML = ''; $('kpmSep').hidden = true; } }
+    if ($('kpmNote')) $('kpmNote').textContent = s.note || T.note;
     if ($('kpmMaps')) {
       var maps = $('kpmMaps');
       maps.href = s.maps;
@@ -1650,10 +1757,17 @@ body.kpm-open{overflow:hidden}
       var x = $('kpmModal').querySelector('.kpm-x');
       if (x) x.setAttribute('aria-label', T.close);
     }
+    if ($('kpmClose')) $('kpmClose').textContent = T.close;
 
     box.hidden = false;
     box.setAttribute('aria-hidden', 'false');
     document.body.classList.add('kpm-open');
+    /* 인앱 하단 < 뒤로가기로 페이지를 떠나지 않고 모달만 닫히게 history 항목을 하나 얹는다(2026-12-18).
+       모달 안 예약 링크(<a href="/book…">)는 그대로 이동한다 — pushState 로 막지 않는다. */
+    if (!HIST) {
+      HIST = true;
+      try { history.pushState({ kpm: key }, ''); } catch (e) { HIST = false; }
+    }
     setTimeout(function () {
       var t = $('kpmCta') || box;
       try { t.focus({ preventScroll: true }); } catch (e) {}
@@ -1661,13 +1775,18 @@ body.kpm-open{overflow:hidden}
     track('venue_detail_open', { venue: key, lang: LANGCODE, page: location.pathname });
   }
 
-  function close() {
+  function close(fromPop) {
     var box = $('kpmModal');
     if (!box || box.hidden) return;
     box.hidden = true;
     box.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('kpm-open');
     OPEN = '';
+    /* 모달이 얹은 history 항목은 되돌린다 — popstate 로 이미 돌아온 경우(fromPop)엔 부르지 않는다. */
+    if (HIST) {
+      HIST = false;
+      if (!fromPop) { try { history.back(); } catch (e) {} }
+    }
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
   }
 
@@ -1687,6 +1806,10 @@ body.kpm-open{overflow:hidden}
     });
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape' && !$('kpmModal').hidden) close();
+    });
+    /* 인앱 뒤로가기(popstate) — 모달이 열려 있으면 페이지 이탈 대신 모달만 닫는다(2026-12-18). */
+    window.addEventListener('popstate', function () {
+      if (!$('kpmModal').hidden) close(true);
     });
     if ($('kpmCta')) {
       $('kpmCta').addEventListener('click', function () {
@@ -1782,6 +1905,7 @@ body.kpm-open{overflow:hidden}
     var LANG = 'zh-Hans';
     var SRC_SHOP = '店家', SRC_NAVER = 'Naver 地图', SRC_KAKAO = 'KakaoTalk', SRC_WEB = '网站';
     var DEFAULT_CAT = '美发沙龙';
+    var NO_CAT_LABEL = '未选择';
     var body = document.body;
     var $ = function (id) { return document.getElementById(id); };
     var link = $('f-shoplink'), cta = $('entryCta'), detect = $('detect'),
@@ -1792,16 +1916,34 @@ body.kpm-open{overflow:hidden}
     var cards = Array.prototype.slice.call(document.querySelectorAll('.vcard'));
     var seg = Array.prototype.slice.call(document.querySelectorAll('.seg button'));
     tabLink = seg[0]; tabShops = seg[1];
-    var curCat = 'hair', curLabel = DEFAULT_CAT;
+    var curCat = '', curLabel = NO_CAT_LABEL;   /* 2026-12-18 P0-01 — 未选择时不自动带 cat=hair */
 
     var ref = '';
     try { ref = (new URLSearchParams(location.search).get('ref') || '').trim().slice(0, 60); } catch (e) {}
     if (!ref) { try { ref = (sessionStorage.getItem('kpb_ref') || '').trim().slice(0, 60); } catch (e) {} }
 
+    /* 2026-12-18 P0-01 — 剪贴板为空或读取被拒时，不把示例网址当成实际输入值。
+       保留原有输入并提示直接粘贴；超过 200 字符的链接不默默截断，而是提示改贴短链接或输入店名。 */
+    var MAX_SHOP_LEN = 200;
+    var SHOP_MSG = {
+      empty: '剪贴板是空的。请长按输入框选“粘贴”，或直接输入店名。',
+      denied: '无法读取剪贴板。请长按输入框选“粘贴”，或直接输入店名。',
+      long: '链接超过 200 个字符。请粘贴较短的分享链接，或输入店名和区域。'
+    };
+    var hintEl = $('shopHint');
+    var hintBase = hintEl ? hintEl.textContent : '';
+    function isTooLong(v) { return v.length > MAX_SHOP_LEN; }
+    function showHint(msg) {
+      if (!hintEl) return;
+      hintEl.textContent = msg || hintBase;
+      if (msg) hintEl.setAttribute('data-alert', '1'); else hintEl.removeAttribute('data-alert');
+    }
+    function syncHint() { showHint(isTooLong((link.value || '').trim()) ? SHOP_MSG.long : ''); }
+
     function bookHref() {
       var q = ['lang=' + LANG];
       var v = (link.value || '').trim();
-      if (v) q.push('shop=' + encodeURIComponent(v.slice(0, 200)));
+      if (v && !isTooLong(v)) q.push('shop=' + encodeURIComponent(v));
       else q.push('venue=own');   /* 2026-12-14 — 未填链接时 /book 以「已找到的店」表单打开 */
       if (curCat) q.push('cat=' + encodeURIComponent(curCat));
       /* 2026-12-12 v3 — 지역 필터도 /book 으로 함께 넘긴다(추천 지역 라디오 프리필). */
@@ -1860,16 +2002,17 @@ body.kpm-open{overflow:hidden}
       span.innerHTML = p.src + ' · <em>' + esc(p.handle) + '</em> → ' + esc(catNow.textContent);
       detect.hidden = false;
     }
-    link.addEventListener('input', function () { syncDetect(); syncCta(); });
+    link.addEventListener('input', function () { syncHint(); syncDetect(); syncCta(); });
 
     var paste = $('btnPaste');
     if (paste) paste.addEventListener('click', function () {
-      var sample = 'instagram.com/mybom_sujung';
       if (navigator.clipboard && navigator.clipboard.readText) {
         navigator.clipboard.readText().then(function (t) {
-          link.value = (t || '').trim() || sample; syncDetect(); syncCta();
-        }).catch(function () { /* 붙여넣기 거부 — 손으로 입력하면 된다 */ });
-      } else { link.focus(); }
+          var s = (t || '').trim();
+          if (!s) { showHint(SHOP_MSG.empty); link.focus(); return; }   /* 空剪贴板 — 保留原有的输入 */
+          link.value = s; syncHint(); syncDetect(); syncCta();
+        }).catch(function () { showHint(SHOP_MSG.denied); link.focus(); });
+      } else { showHint(SHOP_MSG.denied); link.focus(); }
     });
 
     var back = $('backToLink');
@@ -1880,7 +2023,7 @@ body.kpm-open{overflow:hidden}
     });
 
     body.setAttribute('data-mode', 'link');
-    setCat('hair', DEFAULT_CAT);
+    setCat('', NO_CAT_LABEL);
   } catch (e) { /* 모듈이 없거나 막혀도 페이지·결제 링크는 그대로 동작한다 */ }
 })();
 </script>
@@ -1891,8 +2034,9 @@ body.kpm-open{overflow:hidden}
   document.querySelectorAll('a[data-cta][href="/book"], a[data-cta][href^="/book?"]').forEach(function(a){
     a.addEventListener('click', function(){
       if (typeof window.gtag !== 'function') return;
+      var safeUrl = (typeof window.__kpbReportUrl === 'function') ? window.__kpbReportUrl(a.href) : (location.origin + location.pathname);
       window.gtag('event','booking_click',{ref_code:ref||'direct', cta:a.getAttribute('data-cta'),
-        link_text:a.textContent.replace(/\s+/g,' ').trim().slice(0,60), link_url:a.href, transport_type:'beacon'});
+        link_text:a.textContent.replace(/\s+/g,' ').trim().slice(0,60), link_url:safeUrl, transport_type:'beacon'});
     });
   });
 })();
@@ -1903,7 +2047,7 @@ body.kpm-open{overflow:hidden}
 (function () {
   'use strict';
   var SETS = {
-    'spa-heum': ['1.jpg', '4.jpg', '5.jpg'],
+    'spa-heum': ['room-scrub-bed.jpg', 'room-bath.jpg', 'room-sauna.jpg'],
     'reen': ['5.jpg', '3.jpg', '2.jpg'],
     'my-spring': ['4.jpg', '2.jpg', '1.jpg']
   };
@@ -1913,7 +2057,7 @@ body.kpm-open{overflow:hidden}
     if (!list) return;
     list.forEach(function (file) {
       var img = new Image();
-      img.alt = key + ' — 店家 Google 地图照片';
+      img.alt = key + ' — 店家照片';
       img.decoding = 'async';
       img.addEventListener('load', function () { if (img.naturalWidth > 0) box.hidden = false; });
       img.addEventListener('error', function () { if (img.parentNode) img.parentNode.removeChild(img); });

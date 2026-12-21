@@ -3,7 +3,7 @@
   K-Pass Beauty — 영문 원페이지 랜딩 (2026-11-15)
   · 대상: 싱가포르·미국·홍콩 방한 외국인 / 목적: 세신·K-웰니스 스파 예약 대행 전환
   · 예약: /book (1페이지, 2026-12-06~) — 2026-12-14부터 예약 창구는 이 하나뿐(구형 폼 전부 닫힘)
-  · 가격: 오픈 특가 $4.90 (스파 헤움·MY SPRING·리엔에스테틱·스와니 에스테틱 4곳 · 2027-01-08까지 · 정가 $9.90) — 결제는 카드(비회원)/PayPal (https://www.paypal.com/ncp/payment/A4AQ57Q95UE8Y)
+  · 가격: 오픈 특가 $4.90 (스파 헤움·MY SPRING·리엔에스테틱·스와니 에스테틱·언니헤어 홍대 2곳·VOG 홍대 1곳 7곳 · 2027-01-08까지 · 정가 $9.90) — 결제는 카드(비회원)/PayPal (https://www.paypal.com/ncp/payment/A4AQ57Q95UE8Y)
     * 결제는 /book 안에서 이뤄지고, 랜딩에는 결제 링크를 인쇄하지 않는다(결제만 먼저 오는 것 방지, 예약 접수 유도).
   · 2026-11-24: 'Klook·Creatrip에 없는 로컬 1인샵' 포지션 반영 — 히어로·비교 섹션·직답 05·FAQ 2항.
   · 2026-11-27: 타 플랫폼 예약 유도 문구 전부 삭제 — '클룩에 있으면 클룩에서 예약'·'직접 예약하면 더 싸다' 식 선택지 제거, 경쟁사 이름은 'big booking apps'로 일반화.
@@ -31,14 +31,38 @@
      qa=1/test=1 파라미터 또는 localStorage.kpb_qa='1' 이면 GA4 로 전송하지 않는다. */
   var __kpbQA = false;
   try {
-    __kpbQA = /(?:^|[?&])(?:qa|test)=1(?:&|$)/.test(location.search) ||
+    /* 2026-12-16 GA4 청정화 — 로컬(localhost·127.0.0.1) 실행은 QA 와 같이 취급해 GA4 로 보내지 않는다. */
+    __kpbQA = location.hostname === "localhost" || location.hostname === "127.0.0.1" ||
+              /(?:^|[?&])(?:qa|test)=1(?:&|$)/.test(location.search) ||
               localStorage.getItem("kpb_qa") === "1";
   } catch (e) {}
   window.dataLayer = window.dataLayer || [];
   function gtag(){ if (!__kpbQA) dataLayer.push(arguments); }
+  /* 2026-12-15 P0-c — ?pay= 결제 참조 토큰은 GA4 로 보내지 않는다(book.html 과 같은 규칙).
+     2026-12-18 P0-03 — 고객이 입력한 ?shop= 원문(URL·핸들·연락처)도 보내지 않는다.
+     분석에는 경로·언어·공식 매장 코드·카테고리·지역·유입 코드(토큰)만 남긴다. */
+  function kpbReportUrl(href){
+    try {
+      var u = new URL(href || location.href, location.href);
+      var sp = u.searchParams, out = [];
+      var lang = sp.get("lang") || "", venue = sp.get("venue") || "", cat = sp.get("cat") || "",
+          area = sp.get("area") || "", lite = sp.get("lite") || "";
+      if (/^(en|ja|ko|zh|zh-hant|zh-hans|zh-tw|zh-cn|zh-hk)$/i.test(lang)) out.push("lang=" + encodeURIComponent(lang));
+      if (/^(own|reco|heum|mybom|blossom|reen|swany|hyun|nail|unni1|vog2|unni3)$/.test(venue)) out.push("venue=" + encodeURIComponent(venue));
+      if (/^(hair|headspa|scrub|nail|lash|esthetic|personal|wellness|any)$/.test(cat)) out.push("cat=" + encodeURIComponent(cat));
+      if (/^[a-z0-9_-]{1,20}$/i.test(area)) out.push("area=" + encodeURIComponent(area));
+      if (lite === "1") out.push("lite=1");
+      ["ref","utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){
+        var v = sp.get(k) || "";
+        if (/^[A-Za-z0-9._~%-]{1,60}$/.test(v)) out.push(k + "=" + encodeURIComponent(v));
+      });
+      return u.origin + u.pathname + (out.length ? "?" + out.join("&") : "");
+    } catch (e) { return location.origin + location.pathname; }
+  }
+  window.__kpbReportUrl = kpbReportUrl;
   if (!__kpbQA) {
     gtag('js', new Date());
-    gtag('config', 'G-75QNHCLDK6');
+    gtag('config', 'G-75QNHCLDK6', { page_location: kpbReportUrl() });
   }
   window.__kpbQA = __kpbQA;
 </script>
@@ -68,13 +92,13 @@
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1475312311382249&ev=PageView&noscript=1"></noscript>
 
 <title>Book Seoul Hair Salons, Head Spas &amp; Korean Scrubs | K-Pass Beauty</title>
-<meta name="description" content="Seoul hair salons, head spas and Korean scrubs booked for visitors without a Korean phone number — six shops verified with us, free to request — the booking fee (from $4.90 in the open promo; $9.90 otherwise) is charged only after a time is confirmed, and nothing is charged if no time can be confirmed.">
+<meta name="description" content="Book a Seoul hair salon, head spa or private Korean scrub without a Korean phone number. Send a venue link for free. Pay only after we confirm a time.">
 <link rel="canonical" href="https://kpassbeauty.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="K-Pass Beauty">
 <meta property="og:url" content="https://kpassbeauty.com/">
 <meta property="og:title" content="Book Seoul Hair Salons, Head Spas &amp; Korean Scrubs | K-Pass Beauty">
-<meta property="og:description" content="Seoul hair salons, head spas and Korean scrubs booked for visitors without a Korean phone number — six shops verified with us, free to request — the booking fee (from $4.90 in the open promo; $9.90 otherwise) is charged only after a time is confirmed, and nothing is charged if no time can be confirmed.">
+<meta property="og:description" content="Book a Seoul hair salon, head spa or private Korean scrub without a Korean phone number. Send a venue link for free. Pay only after we confirm a time.">
 <meta property="og:image" content="https://kpassbeauty.com/og.png?v=20261212">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -83,7 +107,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Book Seoul Hair Salons, Head Spas &amp; Korean Scrubs | K-Pass Beauty">
-<meta name="twitter:description" content="Seoul hair salons, head spas and Korean scrubs booked for visitors without a Korean phone number — six shops verified with us, free to request — the booking fee (from $4.90 in the open promo; $9.90 otherwise) is charged only after a time is confirmed, and nothing is charged if no time can be confirmed.">
+<meta name="twitter:description" content="Book a Seoul hair salon, head spa or private Korean scrub without a Korean phone number. Send a venue link for free. Pay only after we confirm a time.">
 <meta name="twitter:image" content="https://kpassbeauty.com/og.png?v=20261212">
 <meta name="robots" content="index,follow">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -99,7 +123,8 @@
     margin:0; background:var(--bg); color:var(--ink);
     font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
     line-height:1.62; font-size:16px; letter-spacing:-.02em;
-    padding-bottom:calc(86px + env(safe-area-inset-bottom));
+    /* 2026-12-18 지시 #127917 — 하단 고정 바 높이(≈109px)보다 넉넉히: 푸터 마지막 줄이 바에 가리지 않게. */
+    padding-bottom:calc(118px + env(safe-area-inset-bottom));
   }
   .wrap{max-width:640px; margin:0 auto; padding:0 20px;}
   h1,h2,h3{letter-spacing:-.02em; line-height:1.22; margin:0;}
@@ -351,11 +376,11 @@
 
   @media (min-width:600px){
     .two{grid-template-columns:1fr 1fr;}
-    body{padding-bottom:96px;}
+    body{padding-bottom:118px;}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important; animation:none!important;}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","@id":"https://kpassbeauty.com/#service","name":"K-Pass Beauty","serviceType":"English-language appointment booking assistance for Seoul hair salons, head spas and Korean body scrubs","url":"https://kpassbeauty.com/","areaServed":{"@type":"City","name":"Seoul","address":{"@type":"PostalAddress","addressCountry":"KR"}},"provider":{"@type":"Organization","@id":"https://kpassbeauty.com/#organization","name":"K-Pass Beauty","url":"https://kpassbeauty.com/","address":{"@type":"PostalAddress","addressCountry":"KR"}},"description":"Send the Seoul venue you found — hair salon, head spa or Korean scrub room — and we call the venue in Korean, confirm a time and send an English voucher. No Korean phone number needed. Venue prices are paid to the venue; sending a request is free, and the booking fee ($4.90 USD in the open promo at our partner venues Spa Heum, MY SPRING, Re & Aesthetic and Swany Esthetic until 8 Jan 2027; $9.90 otherwise) is charged only after a time is confirmed — nothing is charged if none of the times you gave can be confirmed.","availableLanguage":[{"@type":"Language","name":"English","alternateName":"en"},{"@type":"Language","name":"Japanese","alternateName":"ja"},{"@type":"Language","name":"Traditional Chinese","alternateName":"zh-Hant"},{"@type":"Language","name":"Simplified Chinese","alternateName":"zh-Hans"}],"offers":{"@type":"Offer","@id":"https://kpassbeauty.com/#offer","name":"Booking request fee","url":"https://kpassbeauty.com/book","price":"4.90","priceCurrency":"USD","priceValidUntil":"2027-01-08","availability":"https://schema.org/InStock","description":"Open promo $4.90 USD per booking request at Spa Heum, MY SPRING, Re & Aesthetic and Swany Esthetic until 8 Jan 2027 (regular $9.90; other salons $9.90). Free to request; the booking fee is paid by card or PayPal through the link we send once a time is confirmed (no PayPal account or sign-in needed). Nothing is charged if none of the requested times can be confirmed."},"potentialAction":{"@type":"ReserveAction","target":{"@type":"EntryPoint","urlTemplate":"https://kpassbeauty.com/book","actionPlatform":["https://schema.org/DesktopWebPlatform","https://schema.org/MobileWebPlatform"],"inLanguage":["en","ja","zh-Hant","zh-Hans"]}}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://kpassbeauty.com/#organization","name":"K-Pass Beauty","legalName":"FUKU Market","url":"https://kpassbeauty.com/","logo":{"@type":"ImageObject","url":"https://kpassbeauty.com/assets/brand-emblem-192.png","width":192,"height":192},"email":"hello@kpassbeauty.com","address":{"@type":"PostalAddress","addressCountry":"KR","addressLocality":"Seoul"},"identifier":{"@type":"PropertyValue","propertyID":"Business Registration Number","value":"662-38-01061"},"sameAs":["https://www.instagram.com/kpassbeauty.seoul"]},{"@type":"Service","@id":"https://kpassbeauty.com/#service","name":"K-Pass Beauty","serviceType":"English-language appointment booking assistance for Seoul hair salons, head spas and Korean body scrubs","url":"https://kpassbeauty.com/","areaServed":{"@type":"City","name":"Seoul","address":{"@type":"PostalAddress","addressCountry":"KR"}},"provider":{"@id":"https://kpassbeauty.com/#organization"},"description":"Send the Seoul venue you found — hair salon, head spa or Korean scrub room — and we call the venue in Korean, confirm a time and send an English voucher. No Korean phone number needed. Venue prices are paid to the venue; sending a request is free, and the booking fee ($4.90 USD in the open promo at our partner venues Spa Heum, MY SPRING, Re & Aesthetic, Swany Esthetic and the three Unni Hair × VOG Hair Hongdae branches until 8 Jan 2027; $9.90 otherwise) is charged only after a time is confirmed — nothing is charged if none of the times you gave can be confirmed.","availableLanguage":[{"@type":"Language","name":"English","alternateName":"en"},{"@type":"Language","name":"Japanese","alternateName":"ja"},{"@type":"Language","name":"Traditional Chinese","alternateName":"zh-Hant"},{"@type":"Language","name":"Simplified Chinese","alternateName":"zh-Hans"}],"offers":[{"@type":"Offer","name":"Standard booking fee after confirmation","price":"9.90","priceCurrency":"USD","url":"https://kpassbeauty.com/book","description":"Per booking. Treatment charges and any venue deposit are separate."},{"@type":"Offer","@id":"https://kpassbeauty.com/#offer","name":"Promotional booking fee at Spa Heum, MY SPRING, Re & Aesthetic, Swany Esthetic and the three Unni Hair × VOG Hair Hongdae branches","url":"https://kpassbeauty.com/book","price":"4.90","priceCurrency":"USD","priceValidUntil":"2027-01-08","description":"Open promo $4.90 USD per booking request at Spa Heum, MY SPRING, Re & Aesthetic, Swany Esthetic and the three Unni Hair × VOG Hair Hongdae branches until 8 Jan 2027 (regular $9.90; other salons $9.90). Free to request; the booking fee is paid by card or PayPal through the link we send once a time is confirmed (no PayPal account or sign-in needed). Nothing is charged if none of the requested times can be confirmed."}],"potentialAction":{"@type":"ReserveAction","target":{"@type":"EntryPoint","urlTemplate":"https://kpassbeauty.com/book","actionPlatform":["https://schema.org/DesktopWebPlatform","https://schema.org/MobileWebPlatform"],"inLanguage":["en","ja","zh-Hant","zh-Hans"]}}},{"@type":"WebSite","@id":"https://kpassbeauty.com/#website","url":"https://kpassbeauty.com/","name":"K-Pass Beauty","publisher":{"@id":"https://kpassbeauty.com/#organization"},"inLanguage":["en","ja","zh-Hant","zh-Hans"]},{"@type":"WebPage","@id":"https://kpassbeauty.com/#page","url":"https://kpassbeauty.com/","name":"Seoul beauty booking assistance","inLanguage":"en","isPartOf":{"@id":"https://kpassbeauty.com/#website"},"mainEntity":{"@id":"https://kpassbeauty.com/#service"},"description":"Book a Seoul hair salon, head spa or private Korean scrub without a Korean phone number. Send a venue link for free. Pay only after we confirm a time."},{"@type":"FAQPage","@id":"https://kpassbeauty.com/#faq","inLanguage":"en","isPartOf":{"@id":"https://kpassbeauty.com/#webpage"},"mainEntity":[{"@type":"Question","name":"Is the fee a deposit, or taken off the treatment?","acceptedAnswer":{"@type":"Answer","text":"Neither. Our fee is $4.90 during the open promo (until 8 Jan 2027) at Spa Heum, MY SPRING, Re & Aesthetic, Swany Esthetic and the three Unni Hair × VOG Hair Hongdae branches, and $9.90 at every other shop — charged once after we confirm your time. The treatment is paid to the venue at its own price — we take no cut. Spa Heum is the one exception: its ₩50,000 deposit is collected with the fee and deducted in full from your bill there."}},{"@type":"Question","name":"Do I need a Korean phone number or a Korean card?","acceptedAnswer":{"@type":"Answer","text":"No. That’s the point — the venue’s booking page asks for both, and we’re the ones who get past it. You need WhatsApp or email, and a debit or credit card (or PayPal) for the fee."}},{"@type":"Question","name":"Can’t I just book the venue myself?","acceptedAnswer":{"@type":"Answer","text":"Sometimes. Naver Booking has accepted foreign passport verification since 4 June 2026, so a Korean mobile number is no longer always required — but many local shops still take bookings only by phone, KakaoTalk or a Korean-only app, in Korean. If the venue’s own channel is Korean-only, we make that call and come back with a confirmed time, or with nothing charged."}},{"@type":"Question","name":"All I have is an Instagram handle. Is that enough?","acceptedAnswer":{"@type":"Answer","text":"Yes. A profile, a Naver Map pin, a screenshot, or just the shop’s name and area. If it’s the wrong branch, fully booked or won’t take foreign guests, nothing is charged and we tell you the reason."}},{"@type":"Question","name":"I haven’t picked a shop yet — can you choose one for me?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose “Not sure yet — recommend a salon” and the area on the form. We come back with two or three verified shops and book the one that fits. Same fee; the treatment is paid to the shop."}},{"@type":"Question","name":"I have tattoos, or I’ll be on my period — can I still go?","acceptedAnswer":{"@type":"Answer","text":"Rules are set by each venue — many scrub rooms restrict tattoos, and some decline guests who are menstruating. We ask that venue before booking and put their real answer in your voucher, including “no”. Pregnancy, allergies and period go on the form and to the therapist in Korean."}},{"@type":"Question","name":"Will I be naked? Who is in the room?","acceptedAnswer":{"@type":"Answer","text":"Depends on the venue: private one-person rooms, some shared floors, some disposable underwear. We confirm the room type and whether the therapist is the same sex as you, and write it in the voucher."}},{"@type":"Question","name":"What if I need to cancel or move my booking?","acceptedAnswer":{"@type":"Answer","text":"Before a time is confirmed: you have paid nothing — message us and we stop. After: the venue’s own window applies (usually 24 hours) and is written in your voucher before you go. Moving the time: we ask the venue first and tell you the answer."}},{"@type":"Question","name":"What do you do with my details?","acceptedAnswer":{"@type":"Answer","text":"Name as on your passport, country, messenger, email, and the answers the venue needs. Never your passport number or card details. Shared with that one venue for that one booking; deleted 90 days after the voucher."}}]},{"@type":["LocalBusiness","HealthAndBeautyBusiness"],"@id":"https://kpassbeauty.com/#venue-heum","name":"Spa Heum","alternateName":"스파 헤움","url":"https://kpassbeauty.com/book?shop=Spa%20Heum&cat=scrub","description":"Women-only Korean body scrub (sesin) in one-person private rooms, Yeoksam, Gangnam — body ampoule, moisturising massage, hair and facial care. Foreign guests are booked in the weekday 12:00–17:00 start window first. Open promo $4.90 booking fee until 8 Jan 2027; ₩50,000 deposit taken off the bill at the venue.","address":{"@type":"PostalAddress","streetAddress":"B1 #102 Rose 1 Tower, 311 Eonju-ro","addressLocality":"Gangnam-gu","addressRegion":"Seoul","addressCountry":"KR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"24:00"}],"priceRange":"₩132,000–₩297,000","currenciesAccepted":"KRW, USD","makesOffer":[{"@type":"Offer","name":"Treatment courses — paid at the venue","priceCurrency":"KRW","priceSpecification":{"@type":"PriceSpecification","minPrice":"132000","maxPrice":"297000","priceCurrency":"KRW"},"url":"https://kpassbeauty.com/book?shop=Spa%20Heum&cat=scrub"}],"offers":{"@type":"Offer","name":"K-Pass Beauty booking fee — open promo","price":"4.90","priceCurrency":"USD","priceValidUntil":"2027-01-08","url":"https://kpassbeauty.com/book?shop=Spa%20Heum&cat=scrub","description":"Per confirmed booking request. Free to request; charged only after a time is confirmed; nothing is charged if no time can be confirmed."},"image":"https://kpassbeauty.com/assets/shops/spa-heum/room-scrub-bed.jpg"},{"@type":["LocalBusiness","HealthAndBeautyBusiness"],"@id":"https://kpassbeauty.com/#venue-mybom","name":"MY SPRING, HAIR","alternateName":"나의봄헤어","url":"https://kpassbeauty.com/book?shop=MY%20SPRING%2C%20HAIR&cat=hair","description":"Hair salon in Sinsa with a private 1:1 chair and English spoken at the chair. Cut from ₩38,000; perm and colour are quoted by hair length on the day. Open promo $4.90 booking fee until 8 Jan 2027.","address":{"@type":"PostalAddress","streetAddress":"1F #103, 7 Gangnam-daero 146-gil","addressLocality":"Gangnam-gu","addressRegion":"Seoul","addressCountry":"KR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Friday","Saturday"],"opens":"11:00","closes":"20:00"}],"priceRange":"From ₩38,000","currenciesAccepted":"KRW, USD","makesOffer":[{"@type":"Offer","name":"Treatment courses — paid at the venue","priceCurrency":"KRW","priceSpecification":{"@type":"PriceSpecification","minPrice":"38000","priceCurrency":"KRW"},"url":"https://kpassbeauty.com/book?shop=MY%20SPRING%2C%20HAIR&cat=hair"}],"offers":{"@type":"Offer","name":"K-Pass Beauty booking fee — open promo","price":"4.90","priceCurrency":"USD","priceValidUntil":"2027-01-08","url":"https://kpassbeauty.com/book?shop=MY%20SPRING%2C%20HAIR&cat=hair","description":"Per confirmed booking request. Free to request; charged only after a time is confirmed; nothing is charged if no time can be confirmed."},"image":"https://kpassbeauty.com/assets/shops/my-spring/4.jpg","telephone":"+82-70-4616-1450"},{"@type":["LocalBusiness","HealthAndBeautyBusiness"],"@id":"https://kpassbeauty.com/#venue-blossom","name":"Personal Blossom","alternateName":"퍼스널블라썸","url":"https://kpassbeauty.com/book?shop=Personal%20Blossom&cat=personal","description":"Personal colour analysis studio in Yangjae: 1:1 80 minutes, 2 guests 2 hours, 3 guests 3 hours; the shop arranges translation. Courses ₩49,000–₩310,000 paid at the shop. Closed Sunday.","address":{"@type":"PostalAddress","streetAddress":"3F #301 Aesa Building, 11 Nonhyeon-ro 17-gil","addressLocality":"Gangnam-gu","addressRegion":"Seoul","addressCountry":"KR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:20","closes":"20:00"}],"priceRange":"₩49,000–₩310,000","currenciesAccepted":"KRW, USD","makesOffer":[{"@type":"Offer","name":"Treatment courses — paid at the venue","priceCurrency":"KRW","priceSpecification":{"@type":"PriceSpecification","minPrice":"49000","maxPrice":"310000","priceCurrency":"KRW"},"url":"https://kpassbeauty.com/book?shop=Personal%20Blossom&cat=personal"}],"offers":{"@type":"Offer","name":"K-Pass Beauty booking fee — standard","price":"9.90","priceCurrency":"USD","url":"https://kpassbeauty.com/book?shop=Personal%20Blossom&cat=personal","description":"Per confirmed booking request. Free to request; charged only after a time is confirmed; nothing is charged if no time can be confirmed."}},{"@type":["LocalBusiness","HealthAndBeautyBusiness"],"@id":"https://kpassbeauty.com/#venue-reen","name":"Re & Aesthetic","alternateName":"리엔에스테틱","url":"https://kpassbeauty.com/book?shop=Reen&cat=esthetic","description":"Facial and body care in Yeoksam with 16 courses ₩93,000–₩573,000; weekday 13:00–17:00 starts get 10% off (20% for 2+ guests or a 90-minute course). Deposit 10% of the discounted price. English and Japanese spoken.","address":{"@type":"PostalAddress","streetAddress":"3F, 11 Gangnam-daero 106-gil","addressLocality":"Gangnam-gu","addressRegion":"Seoul","addressCountry":"KR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"13:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday"],"opens":"10:00","closes":"18:00"}],"priceRange":"₩93,000–₩573,000","currenciesAccepted":"KRW, USD","makesOffer":[{"@type":"Offer","name":"Treatment courses — paid at the venue","priceCurrency":"KRW","priceSpecification":{"@type":"PriceSpecification","minPrice":"93000","maxPrice":"573000","priceCurrency":"KRW"},"url":"https://kpassbeauty.com/book?shop=Reen&cat=esthetic"}],"offers":{"@type":"Offer","name":"K-Pass Beauty booking fee — open promo","price":"4.90","priceCurrency":"USD","priceValidUntil":"2027-01-08","url":"https://kpassbeauty.com/book?shop=Reen&cat=esthetic","description":"Per confirmed booking request. Free to request; charged only after a time is confirmed; nothing is charged if no time can be confirmed."},"image":"https://kpassbeauty.com/assets/shops/reen/5.jpg"},{"@type":["LocalBusiness","HealthAndBeautyBusiness"],"@id":"https://kpassbeauty.com/#venue-swany","name":"Swany Esthetic","alternateName":"스와니 에스테틱","url":"https://kpassbeauty.com/book?shop=Swany%20Esthetic&cat=esthetic","description":"All-in-one healing spa in Myeongdong — body and face care in one visit. Five signature courses ₩150,000–₩400,000; VVIP Healing Therapy 01–03 (120 min) recommended. K-Pass guests get 5% off the course price. Weekday 13:00–17:00 starts only; closed Saturday and Sunday. Open promo $4.90 booking fee until 8 Jan 2027.","address":{"@type":"PostalAddress","streetAddress":"4F #407 Arnuvo Centum, 21 Myeongdong 7-gil","addressLocality":"Jung-gu","addressRegion":"Seoul","addressCountry":"KR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"13:00","closes":"22:00"}],"priceRange":"₩150,000–₩400,000","currenciesAccepted":"KRW, USD","makesOffer":[{"@type":"Offer","name":"Treatment courses — paid at the venue","priceCurrency":"KRW","priceSpecification":{"@type":"PriceSpecification","minPrice":"150000","maxPrice":"400000","priceCurrency":"KRW"},"url":"https://kpassbeauty.com/book?shop=Swany%20Esthetic&cat=esthetic"}],"offers":{"@type":"Offer","name":"K-Pass Beauty booking fee — open promo","price":"4.90","priceCurrency":"USD","priceValidUntil":"2027-01-08","url":"https://kpassbeauty.com/book?shop=Swany%20Esthetic&cat=esthetic","description":"Per confirmed booking request. Free to request; charged only after a time is confirmed; nothing is charged if no time can be confirmed."},"image":"https://kpassbeauty.com/assets/shops/swany/1.jpg"},{"@type":["LocalBusiness","HealthAndBeautyBusiness"],"@id":"https://kpassbeauty.com/#venue-hyun","name":"Hyun Scalp, Ewha","alternateName":"현스칼프 이대점","url":"https://kpassbeauty.com/book?shop=Hyun%20Scalp%2C%20Ewha&cat=headspa","description":"Head spa and scalp care in Ewha, Mapo — 1:1 director, 30 min ₩50,000 / 70 min ₩133,000, no deposit, max 4 guests a day. Closed Sunday.","address":{"@type":"PostalAddress","streetAddress":"3F #302, 160 Sinchon-ro","addressLocality":"Mapo-gu","addressRegion":"Seoul","addressCountry":"KR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"10:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday"],"opens":"10:00","closes":"19:00"}],"priceRange":"₩50,000–₩133,000","currenciesAccepted":"KRW, USD","makesOffer":[{"@type":"Offer","name":"Treatment courses — paid at the venue","priceCurrency":"KRW","priceSpecification":{"@type":"PriceSpecification","minPrice":"50000","maxPrice":"133000","priceCurrency":"KRW"},"url":"https://kpassbeauty.com/book?shop=Hyun%20Scalp%2C%20Ewha&cat=headspa"}],"offers":{"@type":"Offer","name":"K-Pass Beauty booking fee — standard","price":"9.90","priceCurrency":"USD","url":"https://kpassbeauty.com/book?shop=Hyun%20Scalp%2C%20Ewha&cat=headspa","description":"Per confirmed booking request. Free to request; charged only after a time is confirmed; nothing is charged if no time can be confirmed."},"image":"https://kpassbeauty.com/assets/shops/hyun-scalp/1.jpg"},{"@type":["LocalBusiness","HealthAndBeautyBusiness"],"@id":"https://kpassbeauty.com/#venue-nail","name":"Nail Yellu","alternateName":"네일옐루","url":"https://kpassbeauty.com/book?shop=Nail%20Yellu&cat=nail","description":"Nail art studio in Hongdae, Mapo — hand art ₩88,000, feet ₩83,000; slots 11:00, 12:45, 15:10, 17:00 and 19:00; closed Sunday. No deposit in advance.","address":{"@type":"PostalAddress","streetAddress":"3F #301, 5-5 Sinchon-ro 4-gil","addressLocality":"Mapo-gu","addressRegion":"Seoul","addressCountry":"KR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"11:00","closes":"21:00"}],"priceRange":"₩83,000–₩88,000","currenciesAccepted":"KRW, USD","makesOffer":[{"@type":"Offer","name":"Treatment courses — paid at the venue","priceCurrency":"KRW","priceSpecification":{"@type":"PriceSpecification","minPrice":"83000","maxPrice":"88000","priceCurrency":"KRW"},"url":"https://kpassbeauty.com/book?shop=Nail%20Yellu&cat=nail"}],"offers":{"@type":"Offer","name":"K-Pass Beauty booking fee — standard","price":"9.90","priceCurrency":"USD","url":"https://kpassbeauty.com/book?shop=Nail%20Yellu&cat=nail","description":"Per confirmed booking request. Free to request; charged only after a time is confirmed; nothing is charged if no time can be confirmed."},"image":"https://kpassbeauty.com/assets/shops/nail-yellu/1.jpg"}]}</script>
 <style>
   /* --- language switch bar: 4 languages (2026-11-28) ---
      Desktop: inline pill next to the brand. <=430px: full-width row,
@@ -584,6 +609,7 @@
     color:#4F4A3E; font-family:inherit; font-size:12.5px; font-weight:750; cursor:pointer; letter-spacing:-.01em;}
   .entry .paste:hover{background:#EAE3D4;}
   .entry .hint{margin-top:8px; font-size:12.5px; line-height:1.5; color:var(--sub);}
+  .entry .hint[data-alert]{color:#9B3B28; font-weight:700;}
   .entry .cta{width:100%; height:54px; border-radius:14px; background:var(--ink); color:#fff; text-decoration:none;
     font-size:16px; font-weight:750; letter-spacing:-.02em; display:flex; align-items:center; justify-content:center; gap:9px;
     box-shadow:0 12px 26px -16px rgba(34,32,29,.7); transition:background .15s, transform .12s;}
@@ -701,6 +727,7 @@
     position:absolute; right:5px; height:40px; padding:0 12px; border:0; border-radius:9px;
     background:#F2EDE1; color:#4F4A3E; font-family:inherit; font-size:12.5px; font-weight:750; cursor:pointer;
   }
+  .ks-hint{margin:7px 2px 0; font-size:11.5px; line-height:1.45; color:#9B3B28; text-align:left;}
   .ks-cta{
     display:flex; align-items:center; justify-content:center; height:50px; margin-top:9px;
     border-radius:12px; background:var(--ink); color:#fff; text-decoration:none;
@@ -734,6 +761,8 @@
   .pcard .gal{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:3px;height:168px;overflow:hidden;background:var(--soft);}
   .pcard .gal img{width:100%;height:100%;min-height:0;min-width:0;object-fit:cover;display:block;}
   .pcard .gal img:first-child{grid-row:span 2;}
+  /* 2026-12-17 — 사진 5장인 매장(스와니)은 같은 168px 높이에서 큰 칸 1 + 작은 칸 4로 나눈다(높이 그대로 → CLS 변동 없음). */
+  .pcard .gal[data-n="5"]{grid-template-columns:1.7fr 1fr 1fr;}
   .pcard .gal[hidden]{display:none;}
   .pcard .pbody{padding:13px 14px 14px;display:flex;flex-direction:column;gap:5px;}
   .pcard .pk{font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--accent);}
@@ -892,7 +921,7 @@
     <div class="wrap">
       <div class="brandrow">
         <div class="brand"><img class="brandmark" src="assets/brand-emblem-96.png" srcset="assets/brand-emblem-96.png 1x, assets/brand-emblem-192.png 2x" width="22" height="22" alt="K-Pass Beauty emblem" decoding="async"> K-Pass Beauty · Seoul</div>
-        <nav class="langbar" aria-label="Language"><a href="/" hreflang="en" data-keep-ref aria-current="page">English</a><a href="guides/seoul-beauty-reservation-ja.html" hreflang="ja" data-keep-ref>日本語</a><a href="guides/seoul-beauty-reservation-zh.html" hreflang="zh-Hant" data-keep-ref>繁體中文</a><a href="guides/seoul-beauty-reservation-zh-hans.html" hreflang="zh-Hans" data-keep-ref>简体中文</a></nav>
+        <nav class="langbar" aria-label="Language"><a href="/" hreflang="en" data-keep-ref aria-current="page">English</a><a href="guides/seoul-beauty-reservation-ja" hreflang="ja" data-keep-ref>日本語</a><a href="guides/seoul-beauty-reservation-zh" hreflang="zh-Hant" data-keep-ref>繁體中文</a><a href="guides/seoul-beauty-reservation-zh-hans" hreflang="zh-Hans" data-keep-ref>简体中文</a></nav>
       </div>
     </div>
   </div>
@@ -903,7 +932,7 @@
     <div class="wrap hero-inner">
       <div class="hero-tags"><span>K-Pass Beauty</span><span>Seoul</span></div>
       <h1>Book Seoul’s <em>private Korean scrub</em> &amp; head spa — no Korean phone needed.</h1>
-      <p class="badge"><span><b>Free to request</b> · from $4.90 after we confirm <em class="off">-50% at 4 shops · to 8 Jan</em></span></p>
+      <p class="badge"><span><b>Free to request</b> · from $4.90 after we confirm <em class="off">-50% at 7 shops · to 8 Jan</em></span></p>
     </div>
   </div>
 
@@ -914,7 +943,7 @@
       <div class="g3">
         <div class="gi"><b>No slot</b><span>= $0</span></div>
         <div class="gi"><b>Not confirmed</b><span>= $0</span></div>
-        <div class="gi"><b>Cancel by day before</b><span>100% refund</span></div>
+        <div class="gi"><b>Cancel by day before</b><span>booking fee 100% back</span></div>
       </div>
       <p class="gsub">No Korean number · WhatsApp or email only · Card or PayPal</p>
       <p class="proofnote">Ratings on this page are each shop’s own Google or Naver rating, credited to that listing. No bought reviews, no invented testimonials.</p>
@@ -922,7 +951,7 @@
 
     <div class="shops-head" id="linkHead"><h2>Any salon or spa in Seoul — send the link</h2><p>It doesn’t have to be one of our partners. Paste an Instagram, Naver Map or Kakao link and we make the Korean call.</p></div>
     <div class="cats" role="tablist" aria-label="Service category">
-      <button type="button" class="cat" role="tab" aria-selected="true" data-cat="hair" data-label="Hair salon"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.4" cy="17.6" r="2.7"/><circle cx="17.6" cy="17.6" r="2.7"/><path d="M8.4 15.5 18.2 4.6"/><path d="M15.6 15.5 5.8 4.6"/></svg></i><span>Hair</span></button>
+      <button type="button" class="cat" role="tab" aria-selected="false" data-cat="hair" data-label="Hair salon"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.4" cy="17.6" r="2.7"/><circle cx="17.6" cy="17.6" r="2.7"/><path d="M8.4 15.5 18.2 4.6"/><path d="M15.6 15.5 5.8 4.6"/></svg></i><span>Hair</span></button>
       <button type="button" class="cat" role="tab" aria-selected="false" data-cat="headspa" data-label="Head spa"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.9c2.7 3.4 4.5 6 4.5 8.5a4.5 4.5 0 0 1-9 0c0-2.5 1.8-5.1 4.5-8.5Z"/><path d="M6.4 18.6c1.3-1.2 2.5-1.2 3.8 0s2.5 1.2 3.8 0 2.5-1.2 3.8 0"/><path d="M8.6 21.4c1-.9 1.9-.9 2.9 0s1.9.9 2.9 0"/></svg></i><span>Head Spa</span></button>
       <button type="button" class="cat" role="tab" aria-selected="false" data-cat="scrub" data-label="Korean scrub"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.6"/><circle cx="9.5" cy="10.3" r=".85" fill="currentColor" stroke="none"/><circle cx="14.5" cy="10.3" r=".85" fill="currentColor" stroke="none"/><circle cx="12" cy="12.5" r=".85" fill="currentColor" stroke="none"/><circle cx="9.5" cy="14.7" r=".85" fill="currentColor" stroke="none"/><circle cx="14.5" cy="14.7" r=".85" fill="currentColor" stroke="none"/></svg></i><span>Scrub</span></button>
       <button type="button" class="cat" role="tab" aria-selected="false" data-cat="nail" data-label="Nail"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.2" y="9" width="7.6" height="11.4" rx="2.6"/><path d="M10.3 9V7.1h3.4V9"/><rect x="10.4" y="2.8" width="3.2" height="4.3" rx="1.2"/></svg></i><span>Nail</span></button>
@@ -939,7 +968,7 @@
           </button>
           <button type="button" role="tab" aria-selected="false" data-tab="shops">
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.4 8.2 4.8 4h10.4l1.4 4.2"/><path d="M3.4 8.2h13.2v1.1a2.2 2.2 0 0 1-4.4 0 2.2 2.2 0 0 1-4.4 0 2.2 2.2 0 0 1-4.4 0V8.2Z"/><path d="M4.6 11v5.4h10.8V11"/></svg>
-            Verified shops <span class="n">6</span>
+            Verified shops <span class="n">11</span>
           </button>
         </div>
 
@@ -958,13 +987,13 @@
           <p class="detect" id="detect" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.6l3.9 3.9L16 5.6"/></svg><span></span></p>
           <div class="catline">
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h14M3 10h14M3 13.5h9"/></svg>
-            <span>Category: <b id="catNow">Hair salon</b></span>
+            <span>Category: <b id="catNow">Any category</b></span>
           </div>
           <div class="trust">
             <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.6l3.9 3.9L16 5.6"/></svg>Shop price, paid there</span>
             <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.6l3.9 3.9L16 5.6"/></svg>Pay after we confirm</span>
           </div>
-          <p class="fineprint mod-fine">$4.90 open special at Spa Heum, MY SPRING, Re &amp; Aesthetic &amp; Swany Esthetic until 8 Jan 2027 · $9.90 otherwise</p>
+          <p class="fineprint mod-fine">$4.90 open special at 7 partner shops (Spa Heum · MY SPRING · Re &amp; Aesthetic · Swany and the 3 Unni Hair × VOG Hair Hongdae branches) until 8 Jan 2027 · $9.90 otherwise</p>
         </div>
 
         <div class="panel" id="panelShops" hidden>
@@ -975,7 +1004,7 @@
     </section>
 
     <section class="partners" id="partners" aria-label="Partner shops">
-      <div class="shops-head"><h2>Three shops we call every day</h2><p>Each shop’s own Google rating. You pay the shop’s price at the counter.</p></div>
+      <div class="shops-head"><h2>Four shops we call every day</h2><p>Each shop’s own Google rating. You pay the shop’s price at the counter.</p></div>
       <div class="pcards">
         <article class="pcard" id="pHeum">
           <div class="gal" data-gal="spa-heum" hidden></div>
@@ -1004,13 +1033,25 @@
         <article class="pcard zh-hide" id="pSwany">
           <div class="gal" data-gal="swany" hidden></div>
           <div class="pbody">
-            <p class="pk">Facial &amp; healing therapy · Myeongdong</p>
+            <p class="pk">All-in-one Healing Spa · Body + face in one visit · Myeongdong</p>
             <h3>Swany Esthetic <span>스와니 에스테틱</span></h3>
             <p class="pmeta">Myeongdong · Myeongdong Stn 4 min · Mon–Fri 13:00–17:00 start</p>
             <p class="prate"><b>5.0 ★</b> <span>Shop’s Google rating · 1,149 Google reviews</span></p>
             <p class="pdeal"><b>$4.90</b> <s>$9.90</s> booking fee · <b>50% off</b> · until 8 Jan 2027</p>
-            <p class="pprice">5 courses ₩150,000–₩400,000 <span>· 10% deposit, the rest at the shop</span></p>
+            <p class="pprice"><b>Recommended:</b> VVIP Healing Therapy 01–03 (body + face · 120 min for 01–02, 150 min for 03) · 5 courses ₩150,000–₩400,000 <span>· K-Pass guests 5% off · 10% deposit, the rest at the shop</span></p>
             <a class="pbtn" href="/book?lang=en&shop=Swany%20Esthetic&amp;cat=esthetic" data-keep-ref data-cta="card_swany">Book Swany Esthetic — free</a>
+          </div>
+        </article>
+        <article class="pcard" id="pMySpring">
+          <div class="gal" data-gal="my-spring" hidden></div>
+          <div class="pbody">
+            <p class="pk">Hair · private 1:1 · English spoken</p>
+            <h3>MY SPRING, HAIR <span>나의봄헤어</span></h3>
+            <p class="pmeta">Sinsa, Gangnam · Sinsa Stn 2–3 min · Mon–Wed, Fri–Sat 11:00–20:00 · Closed Thu &amp; Sun</p>
+            <p class="prate"><b>5.0 ★</b> <span>Shop’s Google rating · 46 Google reviews</span></p>
+            <p class="pdeal"><b>$4.90</b> <s>$9.90</s> booking fee · <b>50% off</b> · until 8 Jan 2027</p>
+            <p class="pprice">Cut from ₩38,000 <span>· perm and colour quoted by hair length on the day · no deposit</span></p>
+            <a class="pbtn" href="/book?lang=en&shop=MY%20SPRING%2C%20HAIR&amp;cat=hair" data-keep-ref data-cta="card_mybom">Book MY SPRING, HAIR — free</a>
           </div>
         </article>
       </div>
@@ -1020,7 +1061,7 @@
     <section class="shops" id="verified-shops" aria-label="Verified shops">
       <div class="shops-head">
         <h2>Verified by us</h2>
-        <p>6 shops · prices and hours checked Nov–Dec 2026</p>
+        <p>11 shops · prices and hours checked Nov–Dec 2026</p>
       </div>
       <div class="kfilters" id="kFilters" role="group" aria-label="Area" data-tpl-one="{n} shop" data-tpl-many="{n} shops"><div class="kf-row"><span class="kf-lbl">Area</span><div class="kf-chips"><button type="button" class="kfchip is-on" data-farea="all">Anywhere</button><button type="button" class="kfchip" data-farea="gangnam">Gangnam</button><button type="button" class="kfchip" data-farea="hongdae">Hongdae</button><button type="button" class="kfchip" data-farea="myeongdong">Myeongdong</button><button type="button" class="kfchip" data-farea="seongsu">Seongsu</button></div><span class="kf-count" id="kfCount"></span></div></div><p class="kfempty" id="kfEmpty" hidden>No verified partner in <b>{what}</b> yet. That doesn’t stop us — paste the shop you saved and we call them in Korean. <button type="button" class="kf-empty-btn" id="kfGoLink">Send the shop link</button></p>
       <div class="cards">
@@ -1055,7 +1096,7 @@
           <a class="vpick" href="/book?lang=en&shop=Hyun%20Scalp%2C%20Ewha&amp;cat=headspa" data-keep-ref data-cta="shop_hyunscalp">Choose this shop <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
         </article>
         <article class="vcard" data-cat="scrub" data-area="gangnam">
-          <div class="vthumb"><img src="assets/shops/spa-heum/1.jpg" width="800" height="1067" alt="A private scrub room at Spa Heum with the treatment table." loading="lazy" decoding="async"></div>
+          <div class="vthumb"><img src="assets/shops/spa-heum/room-scrub-bed.jpg" width="1200" height="900" alt="The scrub bed and bath in a private room at Spa Heum, Yeoksam." loading="lazy" decoding="async"></div>
           <div class="vtop">
             <span class="vth" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.6"/><circle cx="9.5" cy="10.3" r=".85" fill="currentColor" stroke="none"/><circle cx="14.5" cy="10.3" r=".85" fill="currentColor" stroke="none"/><circle cx="12" cy="12.5" r=".85" fill="currentColor" stroke="none"/><circle cx="9.5" cy="14.7" r=".85" fill="currentColor" stroke="none"/><circle cx="14.5" cy="14.7" r=".85" fill="currentColor" stroke="none"/></svg></span>
             <div style="min-width:0">
@@ -1100,9 +1141,12 @@
           <a class="vpick" href="/book?lang=en&shop=Reen&amp;cat=esthetic" data-keep-ref data-cta="shop_reen">Choose this shop <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
         </article>
         <!-- 2026-12-15 — /book·llms.txt 에는 있는데 랜딩에만 빠져 있던 퍼스널블라썸(양재) 카드.
-             사진은 매장 제공분이 아직 없어 넣지 않는다(가짜·스톡 사진 금지). 값은 /book 모달과 같은 출처
-             (네이버 플레이스 5.0·방문자 리뷰 262건 2026-12-14 실측, 상품 49,000~310,000원, 월~토 09:20~20:00). -->
+             2026-12-21 — 매장이 회신으로 보내온 외국인 고객 퍼스널컬러 진단 실사 15장 중 대표 컷을 넣는다.
+             카드 썸네일은 #3(하늘색 드레이프) 3:1 크롭 card.jpg, 모달 갤러리는 4:3 실사 6장(EXIF 제거·JPEG q82).
+             값은 /book 모달과 같은 출처(네이버 플레이스 5.0·방문자 리뷰 262건 2026-12-14 실측,
+             상품 49,000~310,000원, 월~토 09:20~20:00). -->
         <article class="vcard" data-cat="esthetic" data-area="gangnam">
+          <div class="vthumb"><img src="assets/shops/blossom/card.jpg" width="900" height="300" alt="A guest at Personal Blossom smiling behind a sky-blue drape during a personal colour analysis." loading="lazy" decoding="async"></div>
           <div class="vtop">
             <span class="vth" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="8.3" r="1.45"/><circle cx="15.7" cy="12" r="1.45"/><circle cx="12" cy="15.7" r="1.45"/><circle cx="8.3" cy="12" r="1.45"/></svg></span>
             <div style="min-width:0">
@@ -1116,8 +1160,86 @@
           <p class="vmore">Yangjae Citizens’ Forest station exit 2, 954 m — about 15 min on foot, or a village bus. 1:1 is 80 minutes; two guests 2 h and three guests 3 h. The shop arranges the translator: on site, a pocket translator, or an interpreter when the day can be coordinated.</p>
           <a class="vpick" href="/book?lang=en&shop=Personal%20Blossom&amp;cat=personal" data-keep-ref data-cta="shop_blossom">Choose this shop <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
         </article>
+        <!-- 2026-12-17 — Unni Hair × VOG Hair 홍대 3개 지점(대행형). 사진·평점은 각 매장 Naver Place(2026-12-17 실측). -->
+        <article class="vcard" id="pUnni1" data-cat="hair" data-area="hongdae">
+          <div class="vthumb"><img src="assets/shops/unni-hongdae1/interior.jpg" width="1041" height="1077" alt="Styling chairs and mirrors inside Unni Hair Hongdae No. 1." loading="lazy" decoding="async"></div>
+          <div class="vtop">
+            <span class="vth" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.4" cy="17.6" r="2.7"/><circle cx="17.6" cy="17.6" r="2.7"/><path d="M8.4 15.5 18.2 4.6"/><path d="M15.6 15.5 5.8 4.6"/></svg></span>
+            <div style="min-width:0">
+              <p class="vname">Unni Hair · Hongdae No. 1<span class="vkr">언니헤어 서울 홍대1호점</span></p>
+            </div>
+          </div>
+          <p class="vmeta">Haircut · colour · perm · head spa · Hongdae, Mapo</p>
+          <p class="vprice">5 courses ₩32,000–₩144,000 <small>· Naver Place prices</small></p>
+          <p class="vrate"><b>4.97 ★</b> Shop’s Naver rating · 10,529 Naver reviews</p>
+          <div class="vbadges"><span class="bd clay">Open promo $4.90</span><span class="bd sage">Naver Booking handled for you</span><span class="bd d">Daily 11:00–21:00</span></div>
+          <p class="vmore">3F Munjeong Building, 7 Yanghwa-ro 18an-gil. We register your request on the shop’s Naver Booking and confirm the time — no deposit, the course is paid at the salon.</p>
+          <a class="vpick" href="/book?lang=en&shop=Unni%20Hair%20Hongdae%201&amp;cat=hair" data-keep-ref data-cta="shop_unni1">Choose this shop <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
+        </article>
+        <article class="vcard" id="pVog2" data-cat="hair" data-area="hongdae">
+          <div class="vthumb"><img src="assets/shops/vog-hongdae2/exterior.jpg" width="1200" height="1128" alt="The VOG Hair Hongdae Street building on Wausan-ro 27-gil." loading="lazy" decoding="async"></div>
+          <div class="vtop">
+            <span class="vth" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.4" cy="17.6" r="2.7"/><circle cx="17.6" cy="17.6" r="2.7"/><path d="M8.4 15.5 18.2 4.6"/><path d="M15.6 15.5 5.8 4.6"/></svg></span>
+            <div style="min-width:0">
+              <p class="vname">VOG Hair × Unni Hair · Hongdae No. 2<span class="vkr">보그헤어 홍대거리점</span></p>
+            </div>
+          </div>
+          <p class="vmeta">Haircut · colour · perm · head spa · Hongdae, Mapo</p>
+          <p class="vprice">5 courses ₩32,000–₩352,000 <small>· Naver Place prices</small></p>
+          <p class="vrate"><b>4.95 ★</b> Shop’s Naver rating · 1,314 Naver reviews</p>
+          <div class="vbadges"><span class="bd clay">Open promo $4.90</span><span class="bd sage">HALAL Friendly Room on request</span><span class="bd d">Daily 10:00–20:00</span></div>
+          <p class="vmore">2–4F, 76 Wausan-ro 27-gil. Private room (HALAL Friendly Room) and vegan hair products are Naver Booking options — we select them when we register your booking. No deposit.</p>
+          <a class="vpick" href="/book?lang=en&shop=VOG%20Hair%20Hongdae&amp;cat=hair" data-keep-ref data-cta="shop_vog2">Choose this shop <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
+        </article>
+        <article class="vcard" id="pUnni3" data-cat="hair" data-area="hongdae">
+          <div class="vthumb"><img src="assets/shops/unni-hongdae3/exterior.jpg" width="1200" height="676" alt="The LG Palace Building on Yanghwa-ro, home of Unni Hair K-Beauty Private Lounge Hongdae No. 3." loading="lazy" decoding="async"></div>
+          <div class="vtop">
+            <span class="vth" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.4" cy="17.6" r="2.7"/><circle cx="17.6" cy="17.6" r="2.7"/><path d="M8.4 15.5 18.2 4.6"/><path d="M15.6 15.5 5.8 4.6"/></svg></span>
+            <div style="min-width:0">
+              <p class="vname">Unni Hair K-Beauty Private Lounge · Hongdae No. 3<span class="vkr">언니헤어 서울 홍대3호점</span></p>
+            </div>
+          </div>
+          <p class="vmeta">Haircut · colour · perm · hair treatment · Hongdae, Mapo</p>
+          <p class="vprice">5 courses ₩32,000–₩352,000 <small>· Naver Place prices</small></p>
+          <p class="vrate"><b>4.97 ★</b> Shop’s Naver rating · 617 Naver reviews</p>
+          <div class="vbadges"><span class="bd clay">Open promo $4.90</span><span class="bd sage">Women’s private room</span><span class="bd d">Daily 10:00–20:00</span></div>
+          <p class="vmore">202–203 LG Palace Building, 156 Yanghwa-ro — 2F, connected to Hongdae station exit 9. Women’s Private Room / HALAL Friendly Room and vegan products are Naver Booking options; we select them when we book.</p>
+          <a class="vpick" href="/book?lang=en&shop=Unni%20Hair%20Hongdae%203&amp;cat=hair" data-keep-ref data-cta="shop_unni3">Choose this shop <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
+        </article>
+        <!-- 2026-12-18 — Element Spa 명동(로얄호텔 지하1층). 매장 제공 사진이 아직 없어 사진 칸은 넣지 않는다(가짜·스톡 사진 금지).
+             값: 구글 지도 4.8·리뷰 37건(2026-12-18 실측) · 2026-12-19 대면 미팅 확정: 매일 10:30–21:00(라스트 오더 90분 이하 19:00 · 120분 18:30 · 150분 18:00) · K-Pass 5% 현장 할인 · 예약금 1인당 ₩50,000 선대납 · 24시간 전 무료 취소 · 대표 코스 Aroma Healing Therapy 60m ₩180,000 · 대행료 $9.90(정가). -->
+        <article class="vcard" id="pElement" data-cat="esthetic" data-area="myeongdong">
+          <div class="vtop">
+            <span class="vth" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.1" y="5.6" width="9.8" height="2.8" rx="1.3"/><path d="M5.9 10.2h12.2v7.1a2.8 2.8 0 0 1-2.8 2.8H8.7a2.8 2.8 0 0 1-2.8-2.8z"/><path d="m18.6 3.5.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z"/></svg></span>
+            <div style="min-width:0">
+              <p class="vname">Element Spa<span class="vkr">엘레먼트 스파</span></p>
+            </div>
+          </div>
+          <p class="vmeta">Spa &amp; esthetic · Aroma healing therapy · Myeongdong, Jung-gu</p>
+          <p class="vprice">Aroma Healing Therapy 60m ₩180,000 <small>· paid at the shop</small></p>
+          <p class="vrate"><b>4.8 ★</b> Shop’s Google rating · 37 Google reviews</p>
+          <div class="vbadges"><span class="bd clay">5% off at the shop</span><span class="bd">Deposit ₩50,000 / person</span><span class="bd">1 course confirmed</span><span class="bd d">Daily 10:30–21:00</span><span class="bd d">Last start 19:00</span></div>
+          <p class="vmore">B1F Royal Hotel Seoul, 61 Myeongdong-gil. Aroma healing therapy and aesthetic care in Myeongdong — no medical treatments. K-Pass guests get 5% off at the venue; the ₩50,000-per-person deposit is charged after we confirm and deducted at the venue; free cancellation up to 24 hours before. More courses will be added once the shop’s Naver Booking price list is confirmed. $9.90 booking fee.</p>
+          <a class="vpick" href="/book?lang=en&shop=Element%20Spa&amp;cat=esthetic" data-keep-ref data-cta="shop_element">Choose this shop <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
+        </article>
+        <!-- 2026-12-19 — 아덴스파 Arden Spa (그랜드 머큐어 임피리얼 팰리스 서울 강남 3층). 사진은 매장이 보낸 실사 2장(트리트먼트룸·다과 티트레이 · 1200px WebP).
+             값: 매장 회신 2026-12-19 12:23 · 매일 10:00–20:30(마지막 입장 20:30) · 동시 최대 4명 · 대표 코스 5종 ₩145,000–₩690,000(VAT 포함) · K-Pass 15% 할인(현장) · 예약금 1인당 ₩50,000 · 대행료 $9.90(정가). -->
+        <article class="vcard" id="pArden" data-cat="esthetic" data-area="gangnam">
+          <div class="vthumb"><img src="assets/shops/arden/treatment-room.webp" width="1200" height="1200" alt="Arden Spa — a private treatment room with a massage bed and a white orchid." loading="lazy" decoding="async"></div>
+          <div class="vtop">
+            <span class="vth" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.1" y="5.6" width="9.8" height="2.8" rx="1.3"/><path d="M5.9 10.2h12.2v7.1a2.8 2.8 0 0 1-2.8 2.8H8.7a2.8 2.8 0 0 1-2.8-2.8z"/><path d="m18.6 3.5.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z"/></svg></span>
+            <div style="min-width:0">
+              <p class="vname">Arden Spa<span class="vkr">아덴스파</span></p>
+            </div>
+          </div>
+          <p class="vmeta">Spa &amp; esthetic · Neuro recovery &amp; longevity · Nonhyeon, Gangnam</p>
+          <p class="vprice">5 signature courses ₩145,000–₩690,000 <small>· paid at the shop · 15% off for K-Pass guests</small></p>
+          <div class="vbadges"><span class="bd clay">15% off at the shop</span><span class="bd">Deposit ₩50,000 / person</span><span class="bd d">Daily 10:00–20:30</span><span class="bd d">Up to 4 guests at once</span></div>
+          <p class="vmore">3F Grand Mercure Imperial Palace Seoul, 640 Eonju-ro, Gangnam-gu (Nonhyeon). Private treatment rooms; five signature courses, VAT included. The 15% K-Pass discount is taken off your bill at the venue. The ₩50,000-per-person deposit is charged after we confirm your time and deducted at the venue. $9.90 booking fee.</p>
+          <a class="vpick" href="/book?lang=en&shop=Arden%20Spa&amp;cat=esthetic" data-keep-ref data-cta="shop_arden">Choose this shop <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.6 15.4 10 11 14.4"/></svg></a>
+        </article>
       </div>
-      <p class="galnote" style="margin:10px 2px 0">Photos from each shop’s Google Maps or Naver Place listing · the rating shown is that shop’s own rating, not a K-Pass review.</p>
+      <p class="galnote" style="margin:10px 2px 0">Photos from each shop’s Google Maps or Naver Place listing, or supplied by the shop · the rating shown is that shop’s own rating, not a K-Pass review.</p>
       <p class="altline">Your shop isn't here? <button type="button" id="backToLink">Send the link you saved</button> — that is the normal case.</p>
     </section>
   </div>
@@ -1260,7 +1382,7 @@
             <div><dt>Price</dt><dd>45 min ₩120,000 · 60 min ₩200,000–230,000 · 90 min ₩300,000 (VAT extra)</dd></div>
             <div><dt>Phone</dt><dd>0507-791-2377</dd></div>
           </dl>
-          <p class="snote">Bookings run through Naver’s Korean booking page, which is exactly where a foreign guest stops. Our call is the way in.</p>
+          <p class="snote">Bookings run through Naver’s Korean booking page. Naver has accepted foreign passport verification since June 2026, but the page and messages are Korean-only — our call is the way in if you would rather not navigate it in Korean.</p>
         </div>
         <div class="shop">
           <div class="sname">Salon de Moon <span>살롱드문</span></div>
@@ -1397,7 +1519,7 @@
       <div class="fee ours">
         <div class="flabel">Our booking fee — once, after we confirm</div>
         <div class="fnum">$4.90 <s>$9.90</s> <em class="off">-50%</em></div>
-        <p>Open special at Spa Heum, MY SPRING, Re &amp; Aesthetic &amp; Swany Esthetic until 8 Jan 2027 · $9.90 elsewhere. Includes the Korean call, voucher, Korean card, map links and rebooking.</p>
+        <p>Open special at 7 partner shops (Spa Heum · MY SPRING · Re &amp; Aesthetic · Swany and the 3 Unni Hair × VOG Hair Hongdae branches) until 8 Jan 2027 · $9.90 elsewhere. Includes the Korean call, voucher, Korean card, map links and rebooking.</p>
       </div>
       <div class="fee">
         <div class="flabel">Spa Heum only — venue deposit</div>
@@ -1522,7 +1644,7 @@
     <ol class="steps">
       <li>
         <b>Send the request</b>
-        <span>Link, treatment, two times. Two minutes, nothing to pay.</span>
+        <span>Link, treatment, preferred time. Two minutes, nothing to pay.</span>
       </li>
       <li>
         <b>We call the venue in Korean</b>
@@ -1549,7 +1671,7 @@
       <div class="flash">
         <div class="fname">Private Korean scrub — therapist card</div>
         <p class="k">안녕하세요! 외국인 고객님의 세신 예약 확인서입니다.</p>
-        <p class="k">예약자 성함: <u>NAME</u> / 예약 시간: <u>12월 5일(토) 오후 2시</u> / 인원: <u>1</u>명 / 예약번호: <u>KBP-202611-003</u></p>
+        <p class="k">예약자 성함: <u>NAME</u> / 예약 시간: <u>12월 5일(토) 오후 2시</u> / 인원: <u>1</u>명 / 예약번호: <u>KPB-261217-7X9K2M</u></p>
         <p class="k">이 고객님은 세신이 처음입니다. <b>압은 <u>보통</u>으로 해주세요.</b></p>
         <p class="k">세신 중 불편하거나 아프면 말로 알려주시면 감사하겠습니다. 고객님은 번역기를 사용합니다.</p>
         <hr>
@@ -1576,7 +1698,7 @@
 
     <details>
       <summary>Is the fee a deposit, or taken off the treatment?</summary>
-      <div class="a"><p>Neither. Our fee is $4.90 during the open promo (until 8 Jan 2027) at Spa Heum, MY SPRING, Re &amp; Aesthetic and Swany Esthetic, and $9.90 at every other shop — charged once after we confirm your time. The treatment is paid to the venue at its own price — we take no cut. <b>Spa Heum</b> is the one exception: its ₩50,000 deposit is collected with the fee and deducted in full from your bill there.</p></div>
+      <div class="a"><p>Neither. Our fee is $4.90 during the open promo (until 8 Jan 2027) at Spa Heum, MY SPRING, Re &amp; Aesthetic, Swany Esthetic and the three Unni Hair × VOG Hair Hongdae branches, and $9.90 at every other shop — charged once after we confirm your time. The treatment is paid to the venue at its own price — we take no cut. <b>Spa Heum</b> is the one exception: its ₩50,000 deposit is collected with the fee and deducted in full from your bill there.</p></div>
     </details>
 
     <details>
@@ -1586,7 +1708,7 @@
 
     <details>
       <summary>Can’t I just book the venue myself?</summary>
-      <div class="a"><p>Not for these shops. Booking runs on KakaoTalk, a phone line or a Korean-only app — in Korean, with a Korean number. We make that call and come back with a confirmed time, or with nothing charged.</p></div>
+      <div class="a"><p>Sometimes. Naver Booking has accepted foreign passport verification since 4 June 2026, so a Korean mobile number is no longer always required — but many local shops still take bookings only by phone, KakaoTalk or a Korean-only app, in Korean. If the venue’s own channel is Korean-only, we make that call and come back with a confirmed time, or with nothing charged.</p></div>
     </details>
 
     <details>
@@ -1618,6 +1740,8 @@
       <summary>What do you do with my details?</summary>
       <div class="a"><p>Name as on your passport, country, messenger, email, and the answers the venue needs. Never your passport number or card details. Shared with that one venue for that one booking; deleted 90 days after the voucher.</p></div>
     </details>
+
+    <div class="note" style="margin-top:18px"><a href="https://chatgpt.com/b/kpassbeauty-com" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700;text-decoration:underline;">Ask K-Pass Beauty on ChatGPT</a></div>
   </div>
 </section>
 
@@ -1633,7 +1757,7 @@
   </div>
 </section>
 
-<section id="booking-guides"><div class="wrap"><div class="kicker">Booking guides</div><h2>Book local Seoul beauty appointments in English</h2><p class="sub">Independent booking help for Seoul salons and spas. Send a link and two times.</p><div class="two"><div class="card"><h3><a href="guides/seoul-beauty-reservation-en.html" data-keep-ref>How to book a Korean head spa without a Korean phone number</a></h3></div><div class="card"><h3><a href="guides/seoul-beauty-reservation-ja.html" hreflang="ja" data-keep-ref>韓国ヘッドスパ・美容室の予約を、日本語だけで終わらせる（日本語）</a></h3></div><div class="card"><h3><a href="guides/seoul-beauty-reservation-zh.html" hreflang="zh-Hant" data-keep-ref>韓國頭皮SPA、美髮沙龍怎麼預約？沒有韓國手機號碼也能訂到位（中文・繁體）</a></h3></div><div class="card"><h3><a href="guides/seoul-beauty-reservation-zh-hans.html" hreflang="zh-Hans" data-keep-ref>韩国头皮SPA、美发沙龙怎么预约？没有韩国手机号也能订到（中文・简体）</a></h3></div><div class="card"><h3><a href="guides/hair-salon-without-korean-phone.html" data-keep-ref>How to book a Seoul hair salon without a Korean phone number</a></h3></div><div class="card"><h3><a href="guides/head-spa-booking.html" data-keep-ref>How to book a head spa in Seoul</a></h3></div><div class="card"><h3><a href="guides/private-korean-scrub.html" data-keep-ref>How to book a private Korean body scrub in Seoul</a></h3></div><div class="card"><h3><a href="guides/korean-beauty-booking-options.html" data-keep-ref>Korean beauty booking options for tourists in Seoul</a></h3></div></div></div></section>
+<section id="booking-guides"><div class="wrap"><div class="kicker">Booking guides</div><h2>Book local Seoul beauty appointments in English</h2><p class="sub">Independent booking help for Seoul salons and spas. Send a link and preferred times.</p><div class="two"><div class="card"><h3><a href="guides/seoul-beauty-reservation-en" data-keep-ref>How to book a Korean head spa without a Korean phone number</a></h3></div><div class="card"><h3><a href="guides/seoul-beauty-reservation-ja" hreflang="ja" data-keep-ref>韓国ヘッドスパ・美容室の予約を、日本語だけで終わらせる（日本語）</a></h3></div><div class="card"><h3><a href="guides/seoul-beauty-reservation-zh" hreflang="zh-Hant" data-keep-ref>韓國頭皮SPA、美髮沙龍怎麼預約？沒有韓國手機號碼也能訂到位（中文・繁體）</a></h3></div><div class="card"><h3><a href="guides/seoul-beauty-reservation-zh-hans" hreflang="zh-Hans" data-keep-ref>韩国头皮SPA、美发沙龙怎么预约？没有韩国手机号也能订到（中文・简体）</a></h3></div><div class="card"><h3><a href="guides/hair-salon-without-korean-phone" data-keep-ref>How to book a Seoul hair salon without a Korean phone number</a></h3></div><div class="card"><h3><a href="guides/head-spa-booking" data-keep-ref>How to book a head spa in Seoul</a></h3></div><div class="card"><h3><a href="guides/private-korean-scrub" data-keep-ref>How to book a private Korean body scrub in Seoul</a></h3></div><div class="card"><h3><a href="guides/korean-beauty-booking-options" data-keep-ref>Korean beauty booking options for tourists in Seoul</a></h3></div><div class="card"><h3><a href="/guides/spa-heum-gangnam-en/" data-keep-ref>Spa Heum in Gangnam: courses, deposit and directions</a></h3></div><div class="card"><h3><a href="/guides/seoul-beauty-booking-guide-en" data-keep-ref>Seoul salon booking checklist for visitors</a></h3></div></div></div></section>
 <div class="trustblock" id="trustBlock"><h2>Who you are booking with</h2><ul><li><b>K-Pass Beauty</b> is a booking desk run by <b>FUKU Market</b>, a registered Korean business (No. 662-38-01061) in Seoul. We are not the salon.</li><li><b>$0 today.</b> Sending a request costs nothing. The booking fee is charged only after one of your times is confirmed — if none can be confirmed, <b>you are never charged</b>.</li><li><b>Cancel by the day before</b> and the booking fee is refunded in full. At Spa Heum the ₩50,000 deposit follows the same day-before rule.</li><li><b>Real people, 09:00–22:00 KST daily.</b> <a href="mailto:hello@kpassbeauty.com">hello@kpassbeauty.com</a> · <a href="https://instagram.com/kpassbeauty.seoul" target="_blank" rel="noopener">@kpassbeauty.seoul</a></li><li><b>Reviews, honestly.</b> We do not publish invented reviews or pay for ratings. Every rating on this site is the shop’s own Google or Naver rating, credited to that listing.</li></ul></div>
 <footer>
   <div class="wrap">
@@ -1662,6 +1786,7 @@
     <input id="ksInput" type="text" inputmode="url" autocomplete="off" enterkeyhint="go" placeholder="instagram.com/… or a map pin">
     <button type="button" class="ks-paste" id="ksPaste">Paste</button>
   </div>
+  <p class="ks-hint" id="ksHint" role="status" hidden></p>
   <a class="ks-cta" id="ksCta" href="/book?lang=en" data-keep-ref data-cta="prompt_sheet">Send it — free</a>
   <p class="ks-note">$0 today · from $4.90 after we confirm · <button type="button" id="ksSkip">Just browsing</button></p>
 </section>
@@ -1683,9 +1808,11 @@ body.kpm-open{overflow:hidden}
   border-radius:18px;padding:18px 18px 20px;box-shadow:0 24px 60px rgba(0,0,0,.24);animation:kpmIn .18s ease-out;
   -webkit-overflow-scrolling:touch}
 @keyframes kpmIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.kpm-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:50%;
-  background:rgba(255,255,255,.94);box-shadow:0 2px 10px rgba(0,0,0,.16);font-size:19px;line-height:1;
-  color:var(--ink2);cursor:pointer}
+/* 2026-12-18 — 닫기 버튼을 sticky 로: 시트를 스크롤해도 사진 위에 떠서 사라지지 않는다 */
+.kpm-x{position:sticky;top:8px;z-index:6;display:flex;align-items:center;justify-content:center;
+  margin:-8px -8px -32px auto;width:40px;height:40px;border:0;border-radius:50%;
+  background:rgba(255,255,255,.96);box-shadow:0 2px 10px rgba(0,0,0,.2),0 0 0 1px rgba(18,21,26,.08);
+  font-size:21px;line-height:1;color:var(--ink2);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .kpm-x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .kpm-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:2px 0 14px}
 .kpm-gal img{width:100%;height:92px;object-fit:cover;border-radius:10px;display:block;background:var(--soft)}
@@ -1700,12 +1827,27 @@ body.kpm-open{overflow:hidden}
 .kpm-price{margin:13px 0 0;padding:10px 12px;border-radius:10px;background:var(--soft,#f4f2ec);border:1px solid var(--line,#e5e8ee);
   font-size:12.5px;font-weight:650;line-height:1.5;color:var(--ink2)}
 .kpm-note{margin:10px 0 0;font-size:11px;line-height:1.5;color:var(--sub)}
+
+/* 2026-12-18 ⑦-1 (#130851) — 스파 헤움 상세 모달 CTA 바로 위: 요청 $0 → 확정 후 $42.90 → 매장 잔액 분리 */
+.kpm-sep{margin:10px 0 0;padding:10px 12px;border-radius:10px;border:1px solid var(--line,#e5e8ee);background:#fff}
+.kpm-sep[hidden]{display:none}
+.kps-flow{display:flex;align-items:stretch;gap:5px}
+.kps-step{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:1px}
+.kps-arr{align-self:center;font-size:12px;font-weight:800;color:var(--accent,#2C5B4C);line-height:1}
+.kps-k{font-size:10px;font-weight:700;line-height:1.3;color:var(--sub,#6B6F66)}
+.kps-v{font-size:14.5px;font-weight:800;line-height:1.25;color:var(--ink,#17181A);letter-spacing:-.02em;white-space:nowrap}
+.kps-break{margin:7px 0 0;padding-top:7px;border-top:1px solid var(--line,#e5e8ee);font-size:11.5px;line-height:1.5;font-weight:700;color:var(--ink2,#33373C)}
+.kps-rest{margin:3px 0 0;font-size:11px;line-height:1.45;color:var(--sub,#6B6F66)}
+.kps-see{margin:4px 0 0;font-size:10.5px;line-height:1.45;color:#8A8F86}
 .kpm-acts{display:grid;gap:8px;margin-top:14px}
 .kpm-acts a{display:flex;align-items:center;justify-content:center;text-align:center;height:46px;border-radius:11px;
   text-decoration:none;font-size:13.5px;font-weight:750;letter-spacing:-.01em}
 .kpm-maps{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
 .kpm-cta{background:var(--ink);color:#fff;border:1.5px solid var(--ink)}
 .kpm-cta:active,.kpm-maps:active{transform:translateY(1px)}
+.kpm-close{display:flex;align-items:center;justify-content:center;width:100%;height:42px;margin:0;padding:0;border:0;
+  background:none;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--sub);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.kpm-close:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 /* 카드에 붙는 칩 — /book 의 'Reviews & details' 와 같은 모양 */
 .kpm-chip{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;padding:5px 11px;margin:0;
   border:1px solid #DCD7C8;border-radius:999px;background:#fff;font-family:inherit;font-size:11px;font-weight:750;
@@ -1715,8 +1857,15 @@ body.kpm-open{overflow:hidden}
 .kpm-chip svg{width:12px;height:12px;flex:0 0 auto}
 @media (max-width:640px){
   .kpm{align-items:flex-end;padding:0}
-  .kpm-sheet{max-width:none;max-height:92vh;border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom))}
+  /* 2026-12-18 — 스레드·인스타 iOS 인앱 브라우저는 상단 75~85px 시트 바가 웹뷰를 덮는다.
+     100dvh 는 그 바 뒤까지 포함하므로 바 높이만큼 빼서 모달 위쪽·닫기 버튼이 절대 가리지 않게 한다. */
+  .kpm-sheet{max-width:none;max-height:82vh;max-height:calc(100dvh - 88px - env(safe-area-inset-top, 0px));border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+  .kpm-x{top:8px;margin:-6px -6px -34px auto}
   .kpm-gal img{height:76px}
+  /* 같은 인앱의 하단 툴바(뒤로·공유·새로고침)가 하단 액션·닫기를 덮지 않게 그만큼 띄운다 */
+  html.kpm-inapp .kpm{padding-bottom:88px}
+  html.kpm-inapp .kpm-sheet{max-height:82vh;max-height:calc(100dvh - 176px - env(safe-area-inset-top, 0px))}
+  html.kpm-inapp .ks-sheet{bottom:88px}
 }
 @media (prefers-reduced-motion:reduce){ .kpm-sheet{animation:none} }
 </style>
@@ -1732,9 +1881,11 @@ body.kpm-open{overflow:hidden}
     <ul class="kpm-points" id="kpmPoints"></ul>
     <p class="kpm-price" id="kpmPrice"></p>
     <p class="kpm-note" id="kpmNote"></p>
+    <div class="kpm-sep" id="kpmSep" hidden></div>
     <div class="kpm-acts">
       <a class="kpm-maps" id="kpmMaps" href="#" target="_blank" rel="noopener"></a>
       <a class="kpm-cta" id="kpmCta" href="/book" data-cta="modal_book"></a>
+      <button type="button" class="kpm-close" id="kpmClose" data-kpm-close></button>
     </div>
   </div>
 </div>
@@ -1745,8 +1896,17 @@ body.kpm-open{overflow:hidden}
   if (window.__kpbVenueModal) return;
   window.__kpbVenueModal = true;
 
-  var PAYLOAD = {"lang":"en","t":{"kicker":"Verified partner · we call them in Korean","close":"Close","note":"Rating and photos come from the shop’s own Google Maps or Naver Place listing (checked 13 Dec 2026) — not a K-Pass review.","rateG":"{n} Google reviews · the shop’s own rating","rateN":"{n} Naver reviews · the shop’s own rating","rateG_one":"1 Google review · the shop’s own rating","mapsG":"See Google Maps reviews","mapsN":"See Naver Map reviews","cta":"Book this shop — free","chip":"Reviews & details","photoAlt":"{shop} — photo from the shop’s own listing"},"shops":{"blossom":{"name":"Personal Blossom","kr":"퍼스널블라썸","folder":"blossom","rating":"5.0","reviews":"262","src":"n","photos":[],"maps":"https://naver.me/Go2KrNtX","points":["Personal colour analysis in Yangjae — 1:1 is 80 minutes; two guests 2 hours and three guests 3 hours on the shop’s own Naver booking.","The shop arranges the translation — a translator on site, a pocket translator, or an interpreter when the day can be coordinated.","3F #301 Aesa Building, 11 Nonhyeon-ro 17-gil, Yangjae — Yangjae Citizens’ Forest Stn exit 2, 954 m (about 15 min on foot, or a village bus) · Mon–Sat 09:20–20:00, closed Sun."],"price":"Courses ₩49,000–₩310,000 on the shop’s Naver booking (checked 7 Dec 2026), paid at the shop · $9.90 after we confirm."},"heum":{"name":"Spa Heum","kr":"스파 헤움","folder":"spa-heum","rating":"4.5","reviews":"59","src":"g","photos":["1.jpg","4.jpg","5.jpg"],"maps":"https://www.google.com/maps/search/?api=1&query=Spa+Heum+%EC%8A%A4%ED%8C%8C%ED%97%A4%EC%9B%80+311+Eonju-ro+Gangnam-gu+Seoul","points":["A private 1:1 scrub room with its own bath — women only, no shared bathhouse.","The shop works in Korean. We make the call and pass on your pressure choice in English.","B1 Rose 1 Tower, 311 Eonju-ro, Gangnam — 10 min from Hanti Stn exit 7 · open daily from 08:00."],"price":"85 min ₩132,000 · $42.90 after we confirm ($4.90 fee + ₩50,000 deposit, deducted at the spa)."},"reen":{"name":"Re & Aesthetic","kr":"리엔에스테틱","folder":"reen","rating":"5.0","reviews":"516","src":"g","photos":["5.jpg","3.jpg","2.jpg"],"maps":"https://www.google.com/maps/search/?api=1&query=Re+%26+Aesthetic+%EB%A6%AC%EC%97%94%EC%97%90%EC%8A%A4%ED%85%8C%ED%8B%B1+810-10+Yeoksam-dong+Gangnam-gu+Seoul","points":["Facial and body care with a 16-course menu — ₩93,000 to ₩573,000, the shop’s own prices.","English and Japanese spoken at the shop; we also hand over the course name in Korean.","3F, 810-10 Yeoksam-dong — 3 min from Sinnonhyeon Stn exit 6 · weekdays 13:00–21:00, Saturday daytime, closed Sun."],"price":"Weekday 13:00–17:00 start: 10% off, or 20% for 2+ guests or 90 min+. Deposit is 10% of the discounted price now; the rest at the shop."},"mybom":{"name":"MY SPRING, HAIR","kr":"나의봄헤어","folder":"my-spring","rating":"5.0","reviews":"46","src":"g","photos":["4.jpg","2.jpg","1.jpg"],"maps":"https://maps.app.goo.gl/rNZXJ5LSqJRRkNmG9","points":["One chair, one stylist — a private 1:1 cut and perm in Sinsa.","English spoken at the chair: you explain the cut yourself.","1F, 7 Gangnam-daero 146-gil — 2–3 min from Sinsa Stn · Mon/Tue/Wed/Fri/Sat 11:00–20:00, closed Thu & Sun."],"price":"Cut from ₩38,000 · $4.90 after we confirm (regular $9.90). The cut is paid at the salon."},"hyun":{"name":"Hyun Scalp, Ewha","kr":"현스칼프 이대점","folder":"hyun-scalp","rating":"5.0","reviews":"279","src":"n","photos":["1.jpg","3.jpg","4.jpg"],"maps":"https://map.naver.com/p/search/%ED%98%84%EC%8A%A4%EC%B9%BC%ED%94%84%20%EC%9D%B4%EB%8C%80%EC%A0%90","points":["A private head-spa room with a 1:1 director — at most 4 guests a day, and closed on Sunday.","No deposit. You pay the $9.90 booking fee only after we confirm a time with the shop.","194 m from Ewha Stn exit 6 (160 Sinchon-ro, Mapo). Scalp diagnosis is part of the consultation; a detailed check is +₩20,000, and we translate your intake form before you arrive."],"price":"30 min ₩50,000 · 70 min ₩133,000 · $9.90 after we confirm · no deposit; the course is paid at the shop."},"nail":{"name":"Nail Yellu","kr":"네일옐루","folder":"nail-yellu","rating":"5.0","reviews":"1","src":"g","photos":["1.jpg","3.jpg","4.jpg"],"maps":"https://www.google.com/maps/search/?api=1&query=Nail+Yellu+%EB%84%A4%EC%9D%BC%EC%98%90%EB%A3%A8+5-5+Sinchon-ro+4-gil+Mapo-gu+Seoul","points":["Hongdae Stn exit 3, 335 m — 3F, 5-5 Sinchon-ro 4-gil, no lift. Up to 3 guests at once.","The shop confirms on KakaoTalk, usually within an hour. Slots at 11:00, 12:45, 15:10, 17:00 and 19:00.","No deposit is collected in advance: the $9.90 fee only after we confirm a time, and the nail art paid at the shop. Closed Sunday."],"price":"Hand art ₩88,000 · feet ₩83,000 · $9.90 after we confirm · no deposit; the nail art is paid at the shop."}}};
+  /* 2026-12-18 — 스레드·인스타 등 iOS 인앱 브라우저는 상·하단 툴바가 웹뷰를 덮는다.
+     CSS 는 html.kpm-inapp 일 때만 모달을 툴바 안쪽으로 들인다(일반 브라우저 화면은 그대로). */
+  var UA = navigator.userAgent || '';
+  if (/Instagram|Threads|Barcelona|FBAN|FBAV|FB_IAB|Line\/|KAKAOTALK|NAVER\(inapp|DaumApps|Snapchat|TikTok|musical_ly|MicroMessenger|WhatsApp|Telegram|; wv\)/i.test(UA)) {
+    document.documentElement.classList.add('kpm-inapp');
+  }
+
+  var PAYLOAD = {"lang":"en","t":{"kicker":"Verified partner · we call them in Korean","close":"Close","note":"Rating and photos come from the shop’s own Google Maps or Naver Place listing (checked 13 Dec 2026) — not a K-Pass review.","rateG":"{n} Google reviews · the shop’s own rating","rateN":"{n} Naver reviews · the shop’s own rating","rateG_one":"1 Google review · the shop’s own rating","mapsG":"See Google Maps reviews","mapsN":"See Naver Map reviews","cta":"Book this shop — free","chip":"Reviews & details","photoAlt":"{shop} — photo from the shop’s own listing"},"shops":{"blossom":{"name":"Personal Blossom","kr":"퍼스널블라썸","folder":"blossom","rating":"5.0","reviews":"262","src":"n","photos":["drape-blue.jpg","drape-rainbow.jpg","tone-table.jpg","drape-red.jpg","drape-striped.jpg","drape-lavender.jpg"],"alts":["Personal Blossom — a guest draped in sky blue during a personal colour analysis","Personal Blossom — a guest holding red and multicolour drapes","Personal Blossom — a guest holding the shop’s colour chart and purple drapes","Personal Blossom — a guest holding red swatches and a red drape","Personal Blossom — a guest wearing a striped colour drape","Personal Blossom — a guest holding a lavender drape and a colour swatch"],"note":"Photos were sent to us by the shop (Dec 2026). Rating is the shop’s own Naver Place visitor rating (checked 14 Dec 2026) — not a K-Pass review.","maps":"https://naver.me/Go2KrNtX","points":["Personal colour analysis in Yangjae — 1:1 is 80 minutes; two guests 2 hours and three guests 3 hours on the shop’s own Naver booking.","The shop arranges the translation — a translator on site, a pocket translator, or an interpreter when the day can be coordinated.","3F #301 Aesa Building, 11 Nonhyeon-ro 17-gil, Yangjae — Yangjae Citizens’ Forest Stn exit 2, 954 m (about 15 min on foot, or a village bus) · Mon–Sat 09:20–20:00, closed Sun."],"price":"Courses ₩49,000–₩310,000 on the shop’s Naver booking (checked 7 Dec 2026), paid at the shop · $9.90 after we confirm."},"heum":{"name":"Spa Heum","kr":"스파 헤움","folder":"spa-heum","rating":"4.5","reviews":"59","src":"g","photos":["1.jpg","4.jpg","5.jpg"],"maps":"https://www.google.com/maps/search/?api=1&query=Spa+Heum+%EC%8A%A4%ED%8C%8C%ED%97%A4%EC%9B%80+311+Eonju-ro+Gangnam-gu+Seoul","points":["A private 1:1 scrub room with its own bath — women only, no shared bathhouse.","The shop works in Korean. We make the call and pass on your pressure choice in English.","B1 Rose 1 Tower, 311 Eonju-ro, Gangnam — 10 min from Hanti Stn exit 7 · open daily from 08:00."],"price":"85 min ₩132,000"},"reen":{"name":"Re & Aesthetic","kr":"리엔에스테틱","folder":"reen","rating":"5.0","reviews":"516","src":"g","photos":["5.jpg","3.jpg","2.jpg"],"maps":"https://www.google.com/maps/search/?api=1&query=Re+%26+Aesthetic+%EB%A6%AC%EC%97%94%EC%97%90%EC%8A%A4%ED%85%8C%ED%8B%B1+810-10+Yeoksam-dong+Gangnam-gu+Seoul","points":["Facial and body care with a 16-course menu — ₩93,000 to ₩573,000, the shop’s own prices.","English and Japanese spoken at the shop; we also hand over the course name in Korean.","3F, 810-10 Yeoksam-dong — 3 min from Sinnonhyeon Stn exit 6 · weekdays 13:00–21:00, Saturday daytime, closed Sun."],"price":"Weekday 13:00–17:00 start: 10% off, or 20% for 2+ guests or 90 min+. Deposit is 10% of the discounted price, charged after we confirm; the rest at the shop."},"mybom":{"name":"MY SPRING, HAIR","kr":"나의봄헤어","folder":"my-spring","rating":"5.0","reviews":"46","src":"g","photos":["4.jpg","2.jpg","1.jpg"],"maps":"https://maps.app.goo.gl/rNZXJ5LSqJRRkNmG9","points":["One chair, one stylist — a private 1:1 cut and perm in Sinsa.","English spoken at the chair: you explain the cut yourself.","1F, 7 Gangnam-daero 146-gil — 2–3 min from Sinsa Stn · Mon/Tue/Wed/Fri/Sat 11:00–20:00, closed Thu & Sun."],"price":"Cut from ₩38,000 · $4.90 after we confirm (regular $9.90). The cut is paid at the salon."},"hyun":{"name":"Hyun Scalp, Ewha","kr":"현스칼프 이대점","folder":"hyun-scalp","rating":"5.0","reviews":"279","src":"n","photos":["1.jpg","3.jpg","4.jpg"],"maps":"https://map.naver.com/p/search/%ED%98%84%EC%8A%A4%EC%B9%BC%ED%94%84%20%EC%9D%B4%EB%8C%80%EC%A0%90","points":["A private head-spa room with a 1:1 director — at most 4 guests a day, and closed on Sunday.","No deposit. You pay the $9.90 booking fee only after we confirm a time with the shop.","194 m from Ewha Stn exit 6 (160 Sinchon-ro, Mapo). Scalp diagnosis is part of the consultation; a detailed check is +₩20,000, and we translate your intake form before you arrive."],"price":"30 min ₩50,000 · 70 min ₩133,000 · $9.90 after we confirm · no deposit; the course is paid at the shop."},"nail":{"name":"Nail Yellu","kr":"네일옐루","folder":"nail-yellu","rating":"5.0","reviews":"1","src":"g","photos":["1.jpg","3.jpg","4.jpg"],"maps":"https://www.google.com/maps/search/?api=1&query=Nail+Yellu+%EB%84%A4%EC%9D%BC%EC%98%90%EB%A3%A8+5-5+Sinchon-ro+4-gil+Mapo-gu+Seoul","points":["Hongdae Stn exit 3, 335 m — 3F, 5-5 Sinchon-ro 4-gil, no lift. Up to 3 guests at once.","The shop confirms on KakaoTalk, usually within an hour. Slots at 11:00, 12:45, 15:10, 17:00 and 19:00.","No deposit is collected in advance: the $9.90 fee only after we confirm a time, and the nail art paid at the shop. Closed Sunday."],"price":"Hand art ₩88,000 · feet ₩83,000 · $9.90 after we confirm · no deposit; the nail art is paid at the shop."}}};
   var T = PAYLOAD.t, SHOPS = PAYLOAD.shops, LANGCODE = PAYLOAD.lang;
+  /* 2026-12-18 ⑦-1 (#130851) — 스파 헤움 상세 모달 CTA 바로 위 요금 분리 표기 */
+  var HEUM_SEP_HTML = '<div class="kps-flow"><span class="kps-step"><span class="kps-k">To request</span><b class="kps-v">$0</b></span><span class="kps-arr" aria-hidden="true">→</span><span class="kps-step"><span class="kps-k">After we confirm</span><b class="kps-v">$42.90</b></span><span class="kps-arr" aria-hidden="true">→</span><span class="kps-step"><span class="kps-k">At the shop</span><b class="kps-v">the balance</b></span></div><p class="kps-break">$4.90 booking fee + $38 deposit (₩50,000) · deducted in full from your bill at Spa Heum</p><p class="kps-rest">The treatment price — or the balance after the deposit — is paid at the shop on the day.</p><p class="kps-see">See the booking fee, any deposit, and what you\'ll pay at the shop before you pay.</p>';
 
   function $(id) { return document.getElementById(id); }
   function track(name, params) {
@@ -1817,6 +1977,7 @@ body.kpm-open{overflow:hidden}
   });
 
   var lastFocus = null;
+  var HIST = false;     /* 모달이 history 항목을 하나 얹었는지(인앱 뒤로가기 = 모달 닫기) */
 
   function photoUrl(folder, file) { return IMG_BASE + folder + '/' + file; }
 
@@ -1829,9 +1990,9 @@ body.kpm-open{overflow:hidden}
     var gal = $('kpmGal');
     if (gal) {
       gal.innerHTML = '';
-      s.photos.forEach(function (f) {
+      s.photos.forEach(function (f, i) {
         var img = new Image();
-        img.alt = tf(T.photoAlt, { shop: s.name });
+        img.alt = (s.alts && s.alts[i]) || tf(T.photoAlt, { shop: s.name });
         img.decoding = 'async';
         img.addEventListener('error', function () { if (img.parentNode) img.parentNode.removeChild(img); });
         img.src = photoUrl(s.folder, f);
@@ -1857,7 +2018,8 @@ body.kpm-open{overflow:hidden}
       });
     }
     if ($('kpmPrice')) $('kpmPrice').textContent = s.price;
-    if ($('kpmNote')) $('kpmNote').textContent = T.note;
+    if ($('kpmSep')) { if (key === 'heum') { $('kpmSep').innerHTML = HEUM_SEP_HTML; $('kpmSep').hidden = false; } else { $('kpmSep').innerHTML = ''; $('kpmSep').hidden = true; } }
+    if ($('kpmNote')) $('kpmNote').textContent = s.note || T.note;
     if ($('kpmMaps')) {
       var maps = $('kpmMaps');
       maps.href = s.maps;
@@ -1879,10 +2041,17 @@ body.kpm-open{overflow:hidden}
       var x = $('kpmModal').querySelector('.kpm-x');
       if (x) x.setAttribute('aria-label', T.close);
     }
+    if ($('kpmClose')) $('kpmClose').textContent = T.close;
 
     box.hidden = false;
     box.setAttribute('aria-hidden', 'false');
     document.body.classList.add('kpm-open');
+    /* 인앱 하단 < 뒤로가기로 페이지를 떠나지 않고 모달만 닫히게 history 항목을 하나 얹는다(2026-12-18).
+       모달 안 예약 링크(<a href="/book…">)는 그대로 이동한다 — pushState 로 막지 않는다. */
+    if (!HIST) {
+      HIST = true;
+      try { history.pushState({ kpm: key }, ''); } catch (e) { HIST = false; }
+    }
     setTimeout(function () {
       var t = $('kpmCta') || box;
       try { t.focus({ preventScroll: true }); } catch (e) {}
@@ -1890,13 +2059,18 @@ body.kpm-open{overflow:hidden}
     track('venue_detail_open', { venue: key, lang: LANGCODE, page: location.pathname });
   }
 
-  function close() {
+  function close(fromPop) {
     var box = $('kpmModal');
     if (!box || box.hidden) return;
     box.hidden = true;
     box.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('kpm-open');
     OPEN = '';
+    /* 모달이 얹은 history 항목은 되돌린다 — popstate 로 이미 돌아온 경우(fromPop)엔 부르지 않는다. */
+    if (HIST) {
+      HIST = false;
+      if (!fromPop) { try { history.back(); } catch (e) {} }
+    }
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
   }
 
@@ -1916,6 +2090,10 @@ body.kpm-open{overflow:hidden}
     });
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape' && !$('kpmModal').hidden) close();
+    });
+    /* 인앱 뒤로가기(popstate) — 모달이 열려 있으면 페이지 이탈 대신 모달만 닫는다(2026-12-18). */
+    window.addEventListener('popstate', function () {
+      if (!$('kpmModal').hidden) close(true);
     });
     if ($('kpmCta')) {
       $('kpmCta').addEventListener('click', function () {
@@ -1951,6 +2129,9 @@ body.kpm-open{overflow:hidden}
   /* --- 4. 버튼별 booking_click --- */
   document.querySelectorAll('a[data-cta][href="/book"], a[data-cta][href^="/book?"]').forEach(function(a){
     a.addEventListener('click', function(){
+      /* 2026-12-18 P0-03 — link_url 에 ?shop= 원문(고객 입력 링크·핸들·연락처)을 싣지 않는다.
+         실제 이동은 a.href 그대로 두고 분석값만 허용된 파라미터로 정리한다. */
+      var safeUrl = (typeof window.__kpbReportUrl === 'function') ? window.__kpbReportUrl(a.href) : (location.origin + location.pathname);
       track('booking_click', {
         ref_code: refCode(),
         page: location.pathname,
@@ -1958,7 +2139,7 @@ body.kpm-open{overflow:hidden}
         button_id: a.id || a.getAttribute('data-cta') || 'cta',
         button_label: labelOf(a),
         link_text: labelOf(a),
-        link_url: a.href,
+        link_url: safeUrl,
         transport_type: 'beacon'
       });
     });
@@ -2015,14 +2196,31 @@ body.kpm-open{overflow:hidden}
   var sheet = document.getElementById('ksSheet'), ov = document.getElementById('ksOv'),
       input = document.getElementById('ksInput'), cta = document.getElementById('ksCta'),
       paste = document.getElementById('ksPaste'), skip = document.getElementById('ksSkip'),
-      xBtn = document.getElementById('ksX');
+      xBtn = document.getElementById('ksX'), ksHint = document.getElementById('ksHint');
   if (!sheet || !ov || !input || !cta) return;
   var engaged = false, shownAt = 0, opened = false;
+  /* 2026-12-18 P0-01 — 클립보드가 비거나 읽기가 거부돼도 예시 주소를 실제 값으로 넣지 않는다.
+     기존 입력은 보존하고 직접 붙여넣기를 안내한다. 200자를 넘으면 조용히 자르지 않고 안내한다. */
+  var MAX_SHOP_LEN = 200;
+  var KS_MSG = {
+    empty: 'Your clipboard is empty. Press and hold the box and choose Paste, or type the shop name.',
+    denied: 'We couldn’t read your clipboard. Press and hold the box and choose Paste, or type the shop name.',
+    long: 'That link is over 200 characters. Paste a shorter share link, or enter the shop name and area.'
+  };
+  var hintMode = '';
+  function showHint(mode, text){
+    hintMode = mode || '';
+    if (!ksHint) return;
+    ksHint.textContent = text || '';
+    ksHint.hidden = !text;
+  }
   function dismissKey(){ try { sessionStorage.setItem('kpb_prompt_dismissed', String(Date.now())); } catch(e){} }
   function dismissed(){ try { return !!sessionStorage.getItem('kpb_prompt_dismissed'); } catch(e){ return false; } }
   function syncHref(){
     var v = (input.value || '').trim(), q = [];
-    if (v) q.push('shop=' + encodeURIComponent(v.slice(0,200)));
+    if (v.length > MAX_SHOP_LEN) showHint('long', KS_MSG.long);
+    else if (hintMode === 'long') showHint('', '');
+    if (v && v.length <= MAX_SHOP_LEN) q.push('shop=' + encodeURIComponent(v));
     var catEl = document.querySelector('.cats .cat[aria-selected="true"]');
     if (catEl && catEl.getAttribute('data-cat')) q.push('cat=' + encodeURIComponent(catEl.getAttribute('data-cat')));
     var r = refCode(); if (r && r !== 'direct') q.push('ref=' + encodeURIComponent(r));
@@ -2048,13 +2246,18 @@ body.kpm-open{overflow:hidden}
     dismissKey();
     track('shop_prompt_dismiss', { reason: reason, after_s: Math.round((Date.now() - shownAt)/1000), page: location.pathname });
   }
-  input.addEventListener('input', syncHref);
+  input.addEventListener('input', function(){
+    if (hintMode && hintMode !== 'long') showHint('', '');
+    syncHref();
+  });
   paste.addEventListener('click', function(){
     if (navigator.clipboard && navigator.clipboard.readText) {
       navigator.clipboard.readText().then(function(t){
-        if (t) { input.value = t.trim(); syncHref(); }
-      }).catch(function(){ input.focus(); });
-    } else { input.focus(); }
+        var s = (t || '').trim();
+        if (!s) { showHint('empty', KS_MSG.empty); input.focus(); return; }   /* 기존 입력 보존 */
+        input.value = s; showHint('', ''); syncHref();
+      }).catch(function(){ showHint('denied', KS_MSG.denied); input.focus(); });
+    } else { showHint('denied', KS_MSG.denied); input.focus(); }
   });
   cta.addEventListener('click', function(){
     track('shop_prompt_submit', { after_s: Math.round((Date.now() - shownAt)/1000), has_link: !!input.value.trim(), page: location.pathname });
@@ -2174,17 +2377,36 @@ body.kpm-open{overflow:hidden}
     var cards = Array.prototype.slice.call(document.querySelectorAll('.vcard'));
     var seg = Array.prototype.slice.call(document.querySelectorAll('.seg button'));
     tabLink = seg[0]; tabShops = seg[1];
-    var curCat = 'hair', curLabel = 'Hair salon';
+    var curCat = '', curLabel = 'Any category';
 
     var ref = '';
     try { ref = (new URLSearchParams(location.search).get('ref') || '').trim().slice(0, 60); } catch (e) {}
     if (!ref) { try { ref = (sessionStorage.getItem('kpb_ref') || '').trim().slice(0, 60); } catch (e) {} }
 
+    /* 2026-12-18 P0-01 — 클립보드가 비거나 읽기가 거부돼도 예시 주소를 실제 입력값으로 넣지 않는다.
+       기존 입력을 보존하고 직접 붙여넣기를 안내한다. 200자를 넘으면 조용히 자르지 않고 안내한다. */
+    var MAX_SHOP_LEN = 200;
+    var SHOP_MSG = {
+      empty: 'Your clipboard is empty. Press and hold the box and choose Paste, or type the shop name.',
+      denied: 'We couldn’t read your clipboard. Press and hold the box and choose Paste, or type the shop name.',
+      long: 'That link is over 200 characters. Paste a shorter share link, or enter the shop name and area.'
+    };
+    var hintEl = $('shopHint');
+    var hintBase = hintEl ? hintEl.textContent : '';
+    function isTooLong(v) { return v.length > MAX_SHOP_LEN; }
+    function showHint(msg) {
+      if (!hintEl) return;
+      hintEl.textContent = msg || hintBase;
+      if (msg) hintEl.setAttribute('data-alert', '1'); else hintEl.removeAttribute('data-alert');
+    }
+    function syncHint() { showHint(isTooLong((link.value || '').trim()) ? SHOP_MSG.long : ''); }
+
     function bookHref() {
       var q = ['lang=en'];   /* 2026-12-12 KPASS-SALES-05 — 이 랜딩은 영문: 저장된 마지막 언어 대신 영문 폼으로 */
       var v = (link.value || '').trim();
-      if (v) q.push('shop=' + encodeURIComponent(v.slice(0, 200)));
+      if (v && !isTooLong(v)) q.push('shop=' + encodeURIComponent(v));
       else q.push('venue=own');   /* 2026-12-14 — 링크가 비어 있으면 /book 이 '내가 찾은 매장' 폼으로 열린다(전략 #1) */
+      /* 2026-12-18 P0-01 — 200자 초과 링크는 잘라서 shop= 에 넣지 않는다(짧은 링크·매장명 안내). */
       if (curCat) q.push('cat=' + encodeURIComponent(curCat));
       /* 2026-12-12 v3 — 지역 필터도 /book 으로 함께 넘긴다(추천 지역 라디오 프리필). */
       if (window.__kpbArea) q.push('area=' + encodeURIComponent(window.__kpbArea));
@@ -2242,16 +2464,17 @@ body.kpm-open{overflow:hidden}
       span.innerHTML = p.src + ' · <em>' + esc(p.handle) + '</em> → ' + esc(catNow.textContent);
       detect.hidden = false;
     }
-    link.addEventListener('input', function () { syncDetect(); syncCta(); });
+    link.addEventListener('input', function () { syncHint(); syncDetect(); syncCta(); });
 
     var paste = $('btnPaste');
     if (paste) paste.addEventListener('click', function () {
-      var sample = 'instagram.com/mybom_sujung';
       if (navigator.clipboard && navigator.clipboard.readText) {
         navigator.clipboard.readText().then(function (t) {
-          link.value = (t || '').trim() || sample; syncDetect(); syncCta();
-        }).catch(function () { /* 붙여넣기 거부 — 손으로 입력하면 된다 */ });
-      } else { link.focus(); }
+          var s = (t || '').trim();
+          if (!s) { showHint(SHOP_MSG.empty); link.focus(); return; }   /* 빈 클립보드 — 기존 입력 보존 */
+          link.value = s; syncHint(); syncDetect(); syncCta();
+        }).catch(function () { showHint(SHOP_MSG.denied); link.focus(); });
+      } else { showHint(SHOP_MSG.denied); link.focus(); }
     });
 
     var back = $('backToLink');
@@ -2262,7 +2485,7 @@ body.kpm-open{overflow:hidden}
     });
 
     body.setAttribute('data-mode', 'link');
-    setCat('hair', 'Hair salon');
+    setCat('', 'Any category');
   } catch (e) { /* 모듈이 없거나 막혀도 페이지·결제 링크는 그대로 동작한다 */ }
 })();
 </script>
@@ -2273,18 +2496,19 @@ body.kpm-open{overflow:hidden}
 (function () {
   'use strict';
   var SETS = {
-    'spa-heum': [['1.jpg', 'Private scrub room'], ['4.jpg', 'Bath in the private room'], ['5.jpg', 'Vanity and changing room']],
+    'spa-heum': [['room-scrub-bed.jpg', 'The scrub bed and bath in the private room'], ['room-bath.jpg', 'The bath in the private room, with tea on the tray'], ['room-sauna.jpg', 'The one-person sauna cabin in the room']],
     'reen': [['5.jpg', 'Treatment room'], ['3.jpg', 'Lounge'], ['2.jpg', 'Reception hallway']],
-    'swany': [['1.jpg', 'Reception with the shop’s wall sign'], ['2.jpg', 'Treatment room'], ['3.jpg', 'LED light therapy in progress']],
-    'my-spring': [['4.jpg', 'Shop front'], ['2.jpg', 'At the chair'], ['1.jpg', 'Street entrance']]
+    'swany': [['sign.jpg', 'The shop’s wall sign at the entrance'], ['wall-art.jpg', 'Framed treatment posters on the wall'], ['leg-massage.jpg', 'A leg and foot massage in the treatment room'], ['facial-mask.jpg', 'A facial pack being applied'], ['device.jpg', 'A facial treatment with the shop’s device']],
+    'my-spring': [['4.jpg', 'Shop front'], ['2.jpg', 'At the chair'], ['1.jpg', 'Street entrance'], ['3.jpg', 'A short cut seen from behind'], ['5.jpg', 'A side-profile short cut in the chair']]
   };
   var boxes = document.querySelectorAll('[data-gal]');
   Array.prototype.forEach.call(boxes, function (box) {
     var key = box.getAttribute('data-gal'), list = SETS[key];
     if (!list) return;
+    box.setAttribute('data-n', String(list.length));
     list.forEach(function (it) {
       var img = new Image();
-      img.alt = it[1] + ' — ' + key + ' (photo from the shop’s Google Maps listing)';
+      img.alt = it[1] + ' — ' + key + ' (photo of the shop)';
       img.decoding = 'async';
       img.addEventListener('load', function () { if (img.naturalWidth > 0) box.hidden = false; });
       img.addEventListener('error', function () { if (img.parentNode) img.parentNode.removeChild(img); });
